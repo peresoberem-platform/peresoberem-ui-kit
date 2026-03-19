@@ -1,0 +1,106 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  border-radius: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  transition: box-shadow 0.2s;
+  cursor: pointer;
+}
+
+/* размеры из Figma: (height x font-size) */
+.size-40x18 {
+  height: 40px;
+  font-size: 18px;
+}
+
+.size-30x18 {
+  height: 30px;
+  font-size: 18px;
+  padding: 0 16px;
+  border-radius: 8px;
+}
+
+.size-30x15 {
+  height: 30px;
+  font-size: 15px;
+  padding: 0 16px;
+  border-radius: 8px;
+}
+
+.size-25x15 {
+  height: 25px;
+  font-size: 15px;
+  padding: 0 14px;
+  border-radius: 8px;
+}
+
+.hover {
+  box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25);
+}
+
+/* варианты сверху вниз: main, light, white, black, grey, locked */
+.main {
+  background-color: #FCD757;
+  color: #101820;
+}
+
+.main:hover {
+  box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25);
+}
+
+.light {
+  background-color: #FFF2CB;
+  color: #101820;
+}
+
+.light:hover {
+  box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25);
+}
+
+.white {
+  background-color: #ffffff;
+  color: #101820;
+}
+
+.white:hover {
+  box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25);
+}
+
+.black {
+  background-color: #101820;
+  color: #ffffff;
+}
+
+.black:hover {
+  box-shadow: inset 0px 2px 2px rgba(255, 255, 255, 0.5);
+}
+
+.grey {
+  background-color: #888787;
+  color: #ffffff;
+}
+
+.grey:hover {
+  box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.5);
+}
+
+.locked {
+  pointer-events: none;
+  background-color: transparent;
+  color: #888787;
+  border-color: #888787;
+  box-shadow: none;
+}
+
+.locked:hover {
+  box-shadow: none;
+}
+
+.disabled {
+  opacity: 0.6;
+}
+
