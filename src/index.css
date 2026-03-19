@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  /* Базовые цвета интерфейса */
+  --color-bg-main:            #101820; /* Backgrounds / Elements / Icons / Fonts */
+  --color-problem-main:       #FCD757; /* General color Problem */
+  --color-problem-element:    #FFF2CB; /* Elements Problem */
+  --color-expert-element:     #00957A; /* Elements Expert */
+  --color-expert-bg:          #B0F9EB; /* Expert (фон) */
+  --color-solution-bg:        #B7EAFF; /* Elements Solution */
+  --color-warning-main:       #DC582A; /* Elements Rules / Warning / Forbidden */
+  --color-gray-base:          #888787; /* Elements Inactive Fonts */
+  --color-element-default:    #E6E6E6; /* Elements */
+  --color-accent-purple:      #AA62C3; /* Elements Fonts Solution */
+
+  /* Subjects */
+  --color-subjects-base:      #0DDF93;
+  --color-subjects-medium:    #86EFC9;
+  --color-subjects-light:     #C3F7E4;
+
+  /* After */
+  --color-after-base:         #FFB53D;
+  --color-after-medium:       #FFDA9E;
+  --color-after-light:        #FFECCF;
+
+  /* Departments */
+  --color-departments-base:   #7C98A2;
+  --color-departments-medium: #BDCBD0;
+  --color-departments-light:  #DEE5E8;
+
+  /* Rules */
+  --color-rules-base:         #A961B8;
+  --color-rules-medium:       #D4B0DB;
+  --color-rules-light:        #E9D7ED;
+
+  /* Ally */
+  --color-ally-base:          #8C78FF;
+  --color-ally-medium:        #C6BCFF;
+  --color-ally-light:         #E2DDFF;
+
+  /* Opposite */
+  --color-opposite-base:      #F5335D;
+  --color-opposite-medium:    #FA99AE;
+  --color-opposite-light:     #FCCCD7;
+
+  /* Solution */
+  --color-solution-base:      #8AE857;
+  --color-solution-medium:    #C4F3AB;
+  --color-solution-light:     #E2F9D5;
+
+  /* Reasons */
+  --color-reasons-base:       #52B19B;
+  --color-reasons-medium:     #A8D8CD;
+  --color-reasons-light:      #D4EBE6;
+
+  /* Stages */
+  --color-stages-base:        #6DE1E5;
+  --color-stages-medium:      #B6F0F2;
+  --color-stages-light:       #DBF8F9;
+
+  /* Costs */
+  --color-costs-base:         #A28F5B;
+  --color-costs-medium:       #D0C7AD;
+  --color-costs-light:        #E8E3D6;
+
+  /* Result */
+  --color-result-base:        #FF7A4A;
+  --color-result-selected:    #FFBCA4; /* Выбранная карточка */
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}

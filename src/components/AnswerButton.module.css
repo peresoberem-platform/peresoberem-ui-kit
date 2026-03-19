@@ -1,0 +1,64 @@
+/* AnswerButton.module.css */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    transition: box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  /* sizes */
+  .size-big {
+    height: 40px;
+    font-size: 24px;
+  }
+
+  .size-medium {
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .size-small {
+    height: 30px;
+    font-size: 15px;
+    padding: 0 16px;
+    border-radius: 8px;
+  }
+
+  /* background="white" */
+  .white-ok   { background-color: #FFF2CB; color: #101820; }
+  .white-no   { background-color: #E6E6E6; color: #101820; }
+  .white-skip { background-color: #B7EAFF; color: #101820; }
+  
+  .white-ok:hover   { box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25); }
+  .white-no:hover   { box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25); }
+  .white-skip:hover { box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25); }
+  
+  .white-locked {
+    background-color: #FFFFFF;
+    color: #888787;
+    border-color: #888787;
+  }
+  
+  .color-ok   { background-color: #FFFFFF; color: #101820; }
+  .color-no   { background-color: #101820; color: #FFFFFF; }
+  .color-skip { background-color: #888787; color: #FFFFFF; }
+  
+  .color-ok:hover   { box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25); }
+  .color-no:hover   { box-shadow: inset 0px 2px 2px rgba(255, 255, 255, 0.5); }
+  .color-skip:hover { box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.5); }
+  
+  .color-locked {
+    background-color: transparent;
+    color: white;
+    border-color: white;
+  }
+  
+  .locked {
+    pointer-events: none;
+  }
