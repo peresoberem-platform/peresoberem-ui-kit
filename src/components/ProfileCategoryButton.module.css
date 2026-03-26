@@ -1,0 +1,66 @@
+/* Профильные категории: капсула 20px, курсив 15pt — отдельно от Answer/Basic/Princeps */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: auto;
+  max-width: 100%;
+  height: 20px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  font-size: 15px;
+  line-height: 18px;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  cursor: pointer;
+  transition: box-shadow 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.active {
+  background-color: #fcd757;
+  color: #101820;
+}
+
+.inactive {
+  background-color: #fff2cb;
+  color: #101820;
+}
+
+.hover {
+  background-color: #fcd757;
+  color: #101820;
+  box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25);
+}
+
+.inactiveHover {
+  background-color: #fff2cb;
+  color: #101820;
+  box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25);
+}
+
+.locked {
+  pointer-events: none;
+  background-color: #ffffff;
+  border-color: #888787;
+  color: #888787;
+  box-shadow: none;
+}
+
+.active:hover:not(:disabled),
+.inactive:hover:not(:disabled) {
+  box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25);
+}
+
+.hover:hover:not(:disabled),
+.inactiveHover:hover:not(:disabled) {
+  box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25);
+}
+
+.locked:hover {
+  box-shadow: none;
+}
