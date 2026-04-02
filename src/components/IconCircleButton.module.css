@@ -1,0 +1,165 @@
+/* Круглые кнопки-иконки 40/20px — макет Rebuilding-prototype (emerald #00957a, grey #888787, warning #fcd757). */
+
+.button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.15s ease,
+    filter 0.15s ease;
+}
+
+.button:focus-visible {
+  outline: 2px solid #00957a;
+  outline-offset: 2px;
+}
+
+.icon :global(svg path) {
+  fill: currentColor;
+}
+
+/* —— 40px (rounded 20) —— */
+
+.emerald40Filled {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background-color: #00957a;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.grey40Filled {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background-color: #888787;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.white40Outline {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background-color: #ffffff;
+  color: #00957a;
+  border: 2px solid #00957a;
+  box-shadow: none;
+}
+
+.white40OutlineInset {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background-color: #ffffff;
+  color: #00957a;
+  border: 2px solid #00957a;
+  box-shadow: inset 0 4px 4px rgba(16, 24, 32, 0.25);
+}
+
+.emerald40FilledInset {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background-color: #00957a;
+  color: #ffffff;
+  box-shadow: inset 0 4px 4px rgba(16, 24, 32, 0.25);
+}
+
+/* —— 20px (rounded 10), блок «другие цвета» / компактные —— */
+
+.warning20Filled {
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background-color: #fcd757;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.white20Glyph {
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #00957a;
+  box-shadow: none;
+}
+
+.grey20Filled {
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background-color: #888787;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.emerald20Filled {
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background-color: #00957a;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* —— Интерактив: Base / Hover / Touched (нажатие) ——
+   TouchHover = :active:hover; Disactive = :disabled */
+
+.emerald40Filled:hover:not(:disabled),
+.grey40Filled:hover:not(:disabled),
+.emerald40FilledInset:hover:not(:disabled),
+.warning20Filled:hover:not(:disabled),
+.grey20Filled:hover:not(:disabled),
+.emerald20Filled:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.white40Outline:hover:not(:disabled),
+.white40OutlineInset:hover:not(:disabled),
+.white20Glyph:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+
+.emerald40Filled:active:not(:disabled),
+.grey40Filled:active:not(:disabled),
+.white40Outline:active:not(:disabled),
+.warning20Filled:active:not(:disabled),
+.grey20Filled:active:not(:disabled),
+.emerald20Filled:active:not(:disabled),
+.white20Glyph:active:not(:disabled) {
+  box-shadow: inset 0 4px 4px rgba(16, 24, 32, 0.25);
+}
+
+.white40OutlineInset:active:not(:disabled),
+.emerald40FilledInset:active:not(:disabled) {
+  box-shadow: inset 0 4px 4px rgba(16, 24, 32, 0.35);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.15);
+  opacity: 0.45;
+}
+
+.white40Outline:disabled,
+.white40OutlineInset:disabled {
+  border-color: #c4c4c4;
+  color: #b0b0b0;
+  filter: none;
+}
+
+.white20Glyph:disabled {
+  color: #b0b0b0;
+  filter: none;
+}
