@@ -1,6 +1,7 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import svgr from 'vite-plugin-svgr';
 import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
@@ -12,7 +13,18 @@ const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(file
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    svgr({
+      svgrOptions: {
+        replaceAttrValues: {
+          '#101820': 'currentColor',
+          '#000000': 'currentColor',
+          '#000': 'currentColor',
+        },
+      },
+    }),
+  ],
   test: {
     projects: [{
       extends: true,
