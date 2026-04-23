@@ -22,32 +22,32 @@
 }
 
 .active {
-  background-color: #fcd757;
-  color: #101820;
+  background-color: var(--color-problem-base);
+  color: var(--color-bg-main);
 }
 
 .inactive {
-  background-color: #fff2cb;
-  color: #101820;
+  background-color: var(--color-problem-element);
+  color: var(--color-bg-main);
 }
 
 .hover {
-  background-color: #fcd757;
-  color: #101820;
+  background-color: var(--color-problem-base);
+  color: var(--color-bg-main);
   box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25);
 }
 
 .inactiveHover {
-  background-color: #fff2cb;
-  color: #101820;
+  background-color: var(--color-problem-element);
+  color: var(--color-bg-main);
   box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25);
 }
 
 .locked {
   pointer-events: none;
   background-color: #ffffff;
-  border-color: #888787;
-  color: #888787;
+  border-color: var(--color-gray-base);
+  color: var(--color-gray-base);
   box-shadow: none;
 }
 

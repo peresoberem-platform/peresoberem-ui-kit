@@ -4,6 +4,7 @@
   /* Базовые цвета интерфейса */
   --color-bg-main:            #101820; /* Backgrounds / Elements / Icons / Fonts */
   --color-problem-main:       #FCD757; /* General color Problem */
+  --color-problem-base:       var(--color-problem-main); /* базовый Problem / General (кнопки, категории) */
   --color-problem-element:    #FFF2CB; /* Elements Problem */
   --color-expert-element:     #00957A; /* Elements Expert */
   --color-expert-bg:          #B0F9EB; /* Expert (фон) */
@@ -12,6 +13,7 @@
   --color-gray-base:          #888787; /* Elements Inactive Fonts */
   --color-element-default:    #E6E6E6; /* Elements */
   --color-accent-purple:      #AA62C3; /* Elements Fonts Solution */
+  --color-general-black-25:   rgba(16, 24, 32, 0.25); /* inset / hover shadow */
 
   /* Subjects */
   --color-subjects-base:      #0DDF93;
