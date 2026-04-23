@@ -1,0 +1,97 @@
+/* Текст карточек — макет Rebuilding-prototype (4612:86472 … 4877:18594) */
+
+.root {
+  margin: 0;
+  font-family: var(--font-card);
+}
+
+.titleL,
+.titleM,
+.titleS,
+.textProblem,
+.textProblemCompact {
+  color: var(--color-bg-main);
+}
+
+/* —— Title / L — заголовок проблем и решений */
+.titleL {
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 20px;
+  text-transform: uppercase;
+}
+
+/* —— Title / M — заголовок атрибутов */
+.titleM {
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 20px;
+}
+
+/* —— Title / S — подразделы атрибутов */
+.titleS {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 18px;
+}
+
+/* —— Variant — заголовки варианта карточки */
+.variant {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-gray-base);
+}
+
+/* —— Placeholder / Light — поле под текст */
+.placeholderLight {
+  font-weight: 300;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-gray-base);
+}
+
+/* —— Placeholder / Bold — поле под заголовок */
+.placeholderBold {
+  font-weight: 500;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-gray-base);
+}
+
+/* —— Text / Problem — описание проблем и решений (18px) */
+.textProblem {
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 20px;
+}
+
+/* —— Text / Problem — компактный 15px (4877:18594) */
+.textProblemCompact {
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 18px;
+}
+
+/* —— Text / Attribute — описание карточек, Thin 15px */
+.textAttribute {
+  font-weight: 200;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-gray-base);
+}
+
+/* выделение слова внутри атрибута (как в макете) */
+.attributeEmphasis {
+  font-weight: 500;
+  font-style: normal;
+  color: var(--color-gray-base);
+}
+
+/* многострочное обрезание — остальное задаётся через style при lineClamp */
+.lineClamp {
+  overflow: hidden;
+}

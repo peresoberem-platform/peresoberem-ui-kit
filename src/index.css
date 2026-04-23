@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 :root {
+  /* Типографика карточек (Figma: PF DinDisplay Pro) */
+  --font-card: 'PF DinDisplay Pro', 'DIN Pro', 'DIN Alternate', system-ui, sans-serif;
+
   /* Базовые цвета интерфейса */
   --color-bg-main:            #101820; /* Backgrounds / Elements / Icons / Fonts */
   --color-problem-main:       #FCD757; /* General color Problem */
