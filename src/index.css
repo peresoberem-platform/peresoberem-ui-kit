@@ -14,6 +14,7 @@
   --color-element-default:    #E6E6E6; /* Elements */
   --color-accent-purple:      #AA62C3; /* Elements Fonts Solution */
   --color-general-black-25:   rgba(16, 24, 32, 0.25); /* inset / hover shadow */
+  --color-general-white-25:   rgba(255, 255, 255, 0.25); /* hover highlight на круглых кнопках */
 
   /* Subjects */
   --color-subjects-base:      #0DDF93;
