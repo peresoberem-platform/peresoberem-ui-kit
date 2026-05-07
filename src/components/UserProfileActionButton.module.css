@@ -1,0 +1,80 @@
+.root {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border: none;
+  border-radius: 20px;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-problem-base);
+  color: var(--color-bg-main);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.yellow {
+  background: var(--color-problem-base);
+  color: var(--color-bg-main);
+}
+
+.yellowInset {
+  background: var(--color-problem-base);
+  color: var(--color-bg-main);
+  box-shadow: inset 0 4px 4px var(--color-general-black-25);
+}
+
+.white {
+  background: #ffffff;
+  color: var(--color-bg-main);
+}
+
+.gray {
+  background: var(--color-gray-base);
+  color: #ffffff;
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--color-expert-element);
+  outline-offset: 2px;
+}
+
+.yellow:hover:not(:disabled) {
+  box-shadow: inset 0 4px 4px var(--color-general-black-25);
+}
+
+.yellow:active:not(:disabled) {
+  background: #ffffff;
+  color: var(--color-bg-main);
+  box-shadow: none;
+}
+
+.yellowInset:active:not(:disabled) {
+  background: #ffffff;
+  color: var(--color-bg-main);
+  box-shadow: none;
+}
+
+.root:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.glyph {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glyph :global(svg),
+.glyph :global(svg path) {
+  fill: currentColor;
+}

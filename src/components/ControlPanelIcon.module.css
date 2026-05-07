@@ -1,0 +1,58 @@
+.root {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  border: none;
+  padding: 0;
+  margin: 0;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-bg-main);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.stateBase {
+  background: transparent;
+}
+
+.stateTouched {
+  background: var(--color-problem-base);
+}
+
+.stateDisactive {
+  background: var(--color-element-default);
+  color: var(--color-gray-base);
+  cursor: not-allowed;
+}
+
+.stateBase:active {
+  background: var(--color-problem-base);
+}
+
+.toneDefault {
+  color: var(--color-bg-main);
+}
+
+.toneInactive {
+  color: var(--color-gray-base);
+}
+
+.glyph {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glyph :global(svg),
+.glyph :global(svg path) {
+  fill: currentColor;
+}

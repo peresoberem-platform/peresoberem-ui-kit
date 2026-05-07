@@ -1,0 +1,77 @@
+.root {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border: none;
+  border-radius: 10px;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: var(--color-bg-main);
+  cursor: pointer;
+  transition:
+    filter 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.stateInactive {
+  background: var(--color-element-default);
+}
+
+.stateActive {
+  background: var(--color-problem-base);
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--color-expert-element);
+  outline-offset: 2px;
+}
+
+.root:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+
+.root:active:not(:disabled) {
+  box-shadow: inset 0 4px 4px var(--color-general-black-25);
+}
+
+.root:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.glyph {
+  width: 100%;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-bg-main);
+}
+
+.glyph :global(svg),
+.glyph :global(svg path) {
+  fill: currentColor;
+}
+
+.glyph :global(svg) {
+  width: 100%;
+  height: 100%;
+}
+
+.titleGlyph {
+  font-family: var(--font-card);
+  font-weight: 300;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 20px;
+  transform: translateY(-0.5px);
+}
+
+.numberedGlyph {
+  width: 100%;
+  height: 100%;
+}

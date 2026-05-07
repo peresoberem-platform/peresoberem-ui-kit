@@ -1,0 +1,70 @@
+.root {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  border: none;
+  border-radius: 5px;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--color-bg-main);
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--color-expert-element);
+  outline-offset: 1px;
+}
+
+.root:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background-color: transparent;
+}
+
+.stateBase {
+  background: transparent;
+}
+
+.stateHover {
+  background: var(--color-element-default);
+}
+
+.stateTouchedDark {
+  background: var(--color-bg-main);
+  color: #ffffff;
+}
+
+.stateTouchedYellow {
+  background: var(--color-problem-base);
+  color: var(--color-bg-main);
+}
+
+.stateTouchedTransparent {
+  background: transparent;
+  color: var(--color-problem-base);
+}
+
+.glyph {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glyph :global(svg),
+.glyph :global(svg path) {
+  fill: currentColor;
+}
+
+.dislikeGlyph {
+  transform: rotate(180deg);
+}

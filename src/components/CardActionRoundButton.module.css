@@ -1,0 +1,69 @@
+.root {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border: none;
+  border-radius: 20px;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-expert-element);
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease,
+    color 0.15s ease;
+}
+
+.white {
+  background: #ffffff;
+  color: var(--color-expert-element);
+}
+
+.emerald {
+  background: var(--color-expert-element);
+  color: #ffffff;
+}
+
+.gray {
+  background: var(--color-gray-base);
+  color: #ffffff;
+}
+
+.touched {
+  box-shadow: inset 0 4px 4px var(--color-general-black-25);
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--color-expert-element);
+  outline-offset: 2px;
+}
+
+.root:active:not(:disabled) {
+  box-shadow: inset 0 4px 4px var(--color-general-black-25);
+}
+
+.root:disabled {
+  cursor: not-allowed;
+}
+
+.glyph {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glyph :global(svg),
+.glyph :global(svg path) {
+  fill: currentColor;
+}
+
+.rotate180 {
+  transform: rotate(180deg);
+}
