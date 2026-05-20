@@ -22,17 +22,14 @@
   background: transparent;
 }
 
-.stateTouched {
-  background: var(--color-problem-base);
-}
-
 .stateDisactive {
   background: var(--color-element-default);
   color: var(--color-gray-base);
   cursor: not-allowed;
 }
 
-.stateBase:active {
+.stateBase:hover:not(:disabled),
+.stateBase:active:not(:disabled) {
   background: var(--color-problem-base);
 }
 

@@ -1,0 +1,152 @@
+.root {
+  --sphere-tone: var(--color-problem-base);
+  min-height: 40px;
+  padding: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition:
+    background-color 0.12s ease,
+    box-shadow 0.2s;
+}
+
+.sizeSmall {
+  width: 20px;
+  min-width: 20px;
+  justify-content: center;
+}
+
+.sizeFull {
+  width: 100px;
+}
+
+.dot {
+  width: 10px;
+  height: 20px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  background: var(--sphere-tone);
+}
+
+.label {
+  width: 67px;
+  font-family: var(--font-card);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 12px;
+  line-height: 12px;
+  color: var(--color-bg-main);
+}
+
+.stateActive {
+  background: #ffffff;
+}
+
+.stateHover {
+  background: var(--color-general-white-25);
+}
+
+.stateDisactive {
+  background: #ffffff;
+}
+
+.stateDisactiveHover {
+  background: var(--color-general-white-25);
+}
+
+.stateCanceled {
+  background: var(--color-element-default);
+}
+
+.stateActive .dot,
+.stateHover .dot {
+  background: var(--sphere-tone);
+}
+
+.stateDisactive .dot,
+.stateDisactiveHover .dot {
+  background: var(--color-element-default);
+}
+
+.stateCanceled .dot {
+  background: transparent;
+  border: 1px solid var(--color-gray-base);
+}
+
+.stateActive .label,
+.stateHover .label,
+.stateDisactive .label {
+  font-weight: 300;
+  letter-spacing: 0;
+  color: var(--color-bg-main);
+}
+
+.stateDisactiveHover .label,
+.stateCanceled .label {
+  font-weight: 400;
+  letter-spacing: -0.12px;
+  color: var(--color-gray-base);
+}
+
+.root.interactive:hover {
+  box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25);
+}
+
+.stateCanceled.interactive:hover {
+  background: var(--color-element-default);
+  box-shadow: none;
+}
+
+.stateDisactive.interactive:hover .label {
+  font-weight: 400;
+  letter-spacing: -0.12px;
+  color: var(--color-gray-base);
+}
+
+.typeProblem {
+  --sphere-tone: var(--color-problem-base);
+}
+
+.typeSubjects {
+  --sphere-tone: var(--color-subjects-base);
+}
+
+.typeAfter {
+  --sphere-tone: var(--color-after-base);
+}
+
+.typeDepartments {
+  --sphere-tone: var(--color-departments-base);
+}
+
+.typeRules {
+  --sphere-tone: var(--color-rules-base);
+}
+
+.typeAlly {
+  --sphere-tone: var(--color-ally-base);
+}
+
+.typeOpposite {
+  --sphere-tone: var(--color-opposite-base);
+}
+
+.typeSolution {
+  --sphere-tone: var(--color-solution-base);
+}
+
+.typeReasons {
+  --sphere-tone: var(--color-reasons-base);
+}
+
+.typeStages {
+  --sphere-tone: var(--color-stages-base);
+}
+
+.typeCosts {
+  --sphere-tone: var(--color-costs-base);
+}
+
+.typeResult {
+  --sphere-tone: var(--color-result-base);
+}

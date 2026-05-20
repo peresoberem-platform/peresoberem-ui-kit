@@ -1,0 +1,47 @@
+.root {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border: none;
+  border-radius: 20px;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--color-bg-main);
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.stateBase {
+  background: transparent;
+}
+
+.stateDisactive {
+  background: var(--color-element-default);
+  color: var(--color-gray-base);
+  cursor: not-allowed;
+}
+
+.stateBase:hover:not(:disabled),
+.stateBase:active:not(:disabled) {
+  background: var(--color-general-white-25, rgba(255, 255, 255, 0.25));
+}
+
+.glyph {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glyph :global(svg),
+.glyph :global(svg path) {
+  fill: currentColor;
+}

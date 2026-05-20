@@ -1,0 +1,34 @@
+.root {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border: none;
+  border-radius: 20px;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+.stateBase:hover:not(:disabled),
+.stateBase:active:not(:disabled) {
+  box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25);
+}
+
+.stateDisactive {
+  background: var(--color-element-default);
+  cursor: not-allowed;
+}
+
+.glyph {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

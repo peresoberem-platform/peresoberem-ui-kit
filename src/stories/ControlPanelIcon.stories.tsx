@@ -2,8 +2,14 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { ControlPanelIcon, type ControlPanelIconName } from '../components/ControlPanelIcon';
 
-const iconNames: ControlPanelIconName[] = ['tipsOn', 'tipsOff', 'online', 'offline', 'instruction'];
-const states = ['base', 'touched', 'disactive'] as const;
+const iconNames: ControlPanelIconName[] = [
+  'tipsOn',
+  'tipsOff',
+  'online',
+  'offline',
+  'instruction',
+];
+const states = ['base', 'disactive'] as const;
 
 const meta = {
   title: 'Components/ControlPanelIcon',

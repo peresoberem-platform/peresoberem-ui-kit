@@ -11,8 +11,13 @@ import {
 
 import styles from './ControlPanelIcon.module.css';
 
-export type ControlPanelIconName = 'tipsOn' | 'tipsOff' | 'online' | 'offline' | 'instruction';
-export type ControlPanelIconState = 'base' | 'touched' | 'disactive';
+export type ControlPanelIconName =
+  | 'tipsOn'
+  | 'tipsOff'
+  | 'online'
+  | 'offline'
+  | 'instruction';
+export type ControlPanelIconState = 'base' | 'disactive';
 export type ControlPanelIconTone = 'default' | 'inactive';
 
 const iconComponent: Record<ControlPanelIconName, ComponentType<IconProps>> = {
@@ -25,7 +30,6 @@ const iconComponent: Record<ControlPanelIconName, ComponentType<IconProps>> = {
 
 const stateClass: Record<ControlPanelIconState, string> = {
   base: styles.stateBase,
-  touched: styles.stateTouched,
   disactive: styles.stateDisactive,
 };
 
