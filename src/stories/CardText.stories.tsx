@@ -11,7 +11,7 @@ const longProblemText =
   'Организации, от модель количественный а постоянный сфера повседневная высшего и соответствующий сложившаяся рост эксперимент структура от участниками показывает, дальнейших развития.';
 
 const meta = {
-  title: 'Components/CardText',
+  title: 'Typography/CardText',
   component: CardText,
   parameters: { layout: 'padded' },
   tags: ['autodocs'],

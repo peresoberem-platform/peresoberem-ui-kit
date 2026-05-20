@@ -26,6 +26,8 @@ export const CARD_TEXT_VARIANTS: CardTextVariant[] = [
   'textAttribute',
 ];
 
+export type CardTextAlign = 'start' | 'center';
+
 const variantClass: Record<CardTextVariant, string> = {
   titleL: styles.titleL,
   titleM: styles.titleM,
@@ -38,27 +40,44 @@ const variantClass: Record<CardTextVariant, string> = {
   textAttribute: styles.textAttribute,
 };
 
+const defaultAlign: Record<CardTextVariant, CardTextAlign> = {
+  titleL: 'center',
+  titleM: 'center',
+  titleS: 'center',
+  variant: 'start',
+  placeholderLight: 'start',
+  placeholderBold: 'start',
+  textProblem: 'start',
+  textProblemCompact: 'start',
+  textAttribute: 'start',
+};
+
+const alignClass: Record<CardTextAlign, string> = {
+  start: styles.alignStart,
+  center: styles.alignCenter,
+};
+
 export type CardTextProps = {
   variant: CardTextVariant;
-  /** По умолчанию `p`; для заголовков можно `as="h2"` и т.д. */
   as?: ElementType;
+  align?: CardTextAlign;
   className?: string;
   children?: ReactNode;
-  /** Многострочное обрезание (`-webkit-line-clamp`) */
   lineClamp?: number;
 } & Omit<HTMLAttributes<HTMLElement>, 'color'>;
 
-/** Класс для выделенного слова внутри `variant="textAttribute"` (макет 4612:86539). */
+/** Выделение слова внутри `variant="textAttribute"` (Figma: 4612:86539). */
 export const cardTextAttributeEmphasis = styles.attributeEmphasis;
 
 /**
- * Варианты текста для карточек (Figma: Title L/M/S, Variant, Placeholder Light/Bold, Text/Problem, Text/Attribute).
- * Шрифт: `var(--font-card)` в `index.css`.
+ * Текст карточек (Figma: Title L/M/S, Variant, Placeholder, Text/Problem, Text/Attribute).
  */
 export const CardText = forwardRef<HTMLElement, CardTextProps>(function CardText(
-  { variant, as: Component = 'p', className, children, lineClamp, style, ...rest },
+  { variant, as: Component = 'p', align, className, children, lineClamp, style, ...rest },
   ref,
 ) {
+  const resolvedAlign = align ?? defaultAlign[variant];
+
   const clampStyle =
     lineClamp !== undefined
       ? { ...style, WebkitLineClamp: lineClamp, display: '-webkit-box', WebkitBoxOrient: 'vertical' as const }
@@ -70,6 +89,7 @@ export const CardText = forwardRef<HTMLElement, CardTextProps>(function CardText
       className={[
         styles.root,
         variantClass[variant],
+        alignClass[resolvedAlign],
         lineClamp !== undefined ? styles.lineClamp : '',
         className,
       ]

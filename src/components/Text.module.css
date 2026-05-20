@@ -1,0 +1,133 @@
+/* Text — Servise + Modal */
+
+.root {
+  margin: 0;
+  font-family: var(--font-card);
+}
+
+.alignStart {
+  text-align: left;
+}
+
+.alignCenter {
+  text-align: center;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+/* —— Servise —— */
+
+.titleBase {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-bg-main);
+}
+
+.titleAccent {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 18px;
+  color: #22aae0;
+}
+
+.titleUp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 5px 0;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 18px;
+  color: #fff;
+  background-color: var(--color-bg-main);
+}
+
+.text {
+  font-weight: 200;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-bg-main);
+}
+
+.notes {
+  font-weight: 300;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-gray-base);
+}
+
+.userProfile {
+  font-weight: 300;
+  font-size: 36px;
+  line-height: 40px;
+  color: var(--color-gray-base);
+}
+
+.date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 200;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-bg-main);
+  white-space: nowrap;
+}
+
+/* —— Modal (Contents / Text, Title, Link) —— */
+
+.modalBody {
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-bg-main);
+  word-break: break-word;
+}
+
+.modalTitle {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-bg-main);
+  white-space: nowrap;
+}
+
+.modalTitleWrap {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.link {
+  display: block;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 18px;
+  color: #22aae0;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 1280px) {
+  .modalBody {
+    font-size: 18px;
+    line-height: 20px;
+  }
+
+  .modalTitle {
+    font-size: 18px;
+    line-height: 20px;
+  }
+}
+
+.lineClamp {
+  overflow: hidden;
+}
