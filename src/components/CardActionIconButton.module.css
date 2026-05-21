@@ -49,7 +49,6 @@
 
 .stateTouchedTransparent {
   background: transparent;
-  color: var(--color-problem-base);
 }
 
 .glyph {
@@ -60,8 +59,8 @@
   justify-content: center;
 }
 
-.glyph :global(svg),
-.glyph :global(svg path) {
+.glyph:not(.glyphNative) :global(svg),
+.glyph:not(.glyphNative) :global(svg path) {
   fill: currentColor;
 }
 

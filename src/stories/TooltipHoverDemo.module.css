@@ -1,0 +1,64 @@
+.scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  padding: 48px;
+}
+
+.anchorWrap {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltipLayer {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  width: max-content;
+  max-width: 340px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* стрелка сверху — подсказка под якорем */
+.tooltipBelow {
+  top: calc(100% + 4px);
+}
+
+/* без стрелки — чуть больше зазор */
+.tooltipBelowNone {
+  top: calc(100% + 8px);
+}
+
+/* стрелка снизу — подсказка над якорем */
+.tooltipAbove {
+  bottom: calc(100% + 8px);
+}
+
+.anchor {
+  padding: 8px 16px;
+  border: 1px solid var(--color-element-default);
+  border-radius: 5px;
+  background: #fff;
+  font-family: var(--font-card);
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-bg-main);
+  cursor: default;
+}
+
+.anchor:hover,
+.anchor:focus-visible {
+  border-color: var(--color-bg-main);
+  outline: none;
+}
+
+.allGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 64px 80px;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+}
