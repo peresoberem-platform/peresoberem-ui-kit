@@ -1,0 +1,97 @@
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.textBox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.userName {
+  margin: 0;
+  font-family: var(--font-card);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-bg-main);
+}
+
+.date {
+  margin: 0;
+  font-family: var(--font-card);
+  font-weight: 200;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-bg-main);
+}
+
+.highlight {
+  width: 540px;
+  min-width: 540px;
+  padding: 5px 10px;
+}
+
+.toneProblem {
+  background: var(--color-problem-element);
+}
+
+.toneSolution {
+  background: #b7eaff;
+}
+
+.variantList .textBox {
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+}
+
+.links {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.linkItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bullet {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-bg-main);
+}
+
+.link,
+.linkButton {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: var(--font-card);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 18px;
+  color: #22aae0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link:hover,
+.linkButton:hover {
+  text-decoration: underline;
+}
