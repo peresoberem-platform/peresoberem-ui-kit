@@ -32,6 +32,8 @@ const COLOR_GROUPS: ColorGroup[] = [
     title: 'Общие',
     colors: [
       { label: 'Background / Main', token: '--color-bg-main', code: '#101820', onDark: true },
+      { label: 'White', token: '--color-white-base', code: '#FFFFFF' },
+      { label: 'Blue', token: '--color-blue-base', code: '#22AAE0' },
       { label: 'Gray', token: '--color-gray-base', code: '#888787' },
       { label: 'Element default', token: '--color-element-default', code: '#E6E6E6' },
       { label: 'Accent purple', token: '--color-accent-purple', code: '#AA62C3' },

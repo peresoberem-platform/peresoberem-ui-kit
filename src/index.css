@@ -6,6 +6,8 @@
 
   /* Базовые цвета интерфейса */
   --color-bg-main:            #101820; /* Backgrounds / Elements / Icons / Fonts */
+  --color-white-base:         #FFFFFF; /* General white */
+  --color-blue-base:          #22AAE0; /* General blue / links */
   --color-problem-main:       #FCD757; /* General color Problem */
   --color-problem-base:       var(--color-problem-main); /* базовый Problem / General (кнопки, категории) */
   --color-problem-element:    #FFF2CB; /* Elements Problem */
@@ -18,6 +20,18 @@
   --color-accent-purple:      #AA62C3; /* Elements Fonts Solution */
   --color-general-black-25:   rgba(16, 24, 32, 0.25); /* inset / hover shadow */
   --color-general-white-25:   rgba(255, 255, 255, 0.25); /* hover highlight на круглых кнопках */
+
+  /* Совместимость с именованием из Figma */
+  --color-general-black-base: var(--color-bg-main);
+  --color-general-white:      var(--color-white-base);
+  --color-general-blue-base:  var(--color-blue-base);
+  --color-general-yellow-base: var(--color-problem-main);
+  --color-general-yellow-light: var(--color-problem-element);
+  --color-general-emerald-base: var(--color-expert-element);
+  --color-general-emerald-light: var(--color-expert-bg);
+  --color-general-grey-base: var(--color-gray-base);
+  --color-general-grey-light: var(--color-element-default);
+  --color-general-vermilllion-base: var(--color-warning-main);
 
   /* Subjects */
   --color-subjects-base:      #0DDF93;

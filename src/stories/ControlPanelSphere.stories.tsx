@@ -1,6 +1,7 @@
 ﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { ControlPanelSphere } from '../components';
+import { CONTROL_PANEL_SPHERE_TYPES } from '../components/icon-buttons/ControlPanelSphere';
 
 const meta = {
   title: 'IconButtons/ControlPanelSphere',
@@ -11,20 +12,7 @@ const meta = {
     size: { control: 'inline-radio', options: ['small', 'full'] },
     type: {
       control: 'select',
-      options: [
-        'problem',
-        'subjects',
-        'after',
-        'departments',
-        'rules',
-        'ally',
-        'opposite',
-        'solution',
-        'reasons',
-        'stages',
-        'costs',
-        'result',
-      ],
+      options: CONTROL_PANEL_SPHERE_TYPES,
     },
     state: {
       control: 'select',

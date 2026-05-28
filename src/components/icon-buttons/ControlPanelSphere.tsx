@@ -8,7 +8,31 @@ export type ControlPanelSphereState =
   | 'disactiveHover'
   | 'canceled';
 export type ControlPanelSphereSize = 'small' | 'full';
-export type ControlPanelSphereType = CaretCategory;
+export type ControlPanelSphereType =
+  | CaretCategory
+  | 'if'
+  | 'positive'
+  | 'famousSolutions'
+  | 'risks';
+
+export const CONTROL_PANEL_SPHERE_TYPES: ControlPanelSphereType[] = [
+  'problem',
+  'subjects',
+  'after',
+  'departments',
+  'rules',
+  'ally',
+  'opposite',
+  'solution',
+  'reasons',
+  'stages',
+  'costs',
+  'result',
+  'if',
+  'positive',
+  'famousSolutions',
+  'risks',
+];
 
 export interface ControlPanelSphereProps {
   state?: ControlPanelSphereState;
@@ -39,6 +63,10 @@ const typeClass: Record<ControlPanelSphereType, string> = {
   stages: styles.typeStages,
   costs: styles.typeCosts,
   result: styles.typeResult,
+  if: styles.typeIf,
+  positive: styles.typePositive,
+  famousSolutions: styles.typeFamousSolutions,
+  risks: styles.typeRisks,
 };
 
 export const ControlPanelSphere = ({
