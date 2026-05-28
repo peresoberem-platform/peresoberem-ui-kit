@@ -1,0 +1,8 @@
+.canvas {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px;
+  background-color: var(--color-expert-bg);
+}
