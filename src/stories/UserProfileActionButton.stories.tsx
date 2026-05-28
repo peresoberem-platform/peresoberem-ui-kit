@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { UserProfileActionButton, type UserProfileActionButtonIcon } from '../components/UserProfileActionButton';
+import { UserProfileActionButton, type UserProfileActionButtonIcon } from '../components';
 
 const icons: UserProfileActionButtonIcon[] = ['settings', 'profile', 'filters'];
 const variants = ['yellow', 'hover', 'touched', 'disabled'] as const;
 
 const meta = {
-  title: 'Components/UserProfileActionButton',
+  title: 'IconButtons/UserProfileActionButton',
   component: UserProfileActionButton,
   parameters: { layout: 'padded' },
   tags: ['autodocs'],

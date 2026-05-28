@@ -1,10 +1,10 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
   SolutionsTopper,
   type SolutionsTopperSolution,
-} from '../components/SolutionsTopper';
+} from '../components';
 
 const demoSolutions: SolutionsTopperSolution[] = [
   { id: '1', label: 'Решение 1' },
@@ -13,7 +13,7 @@ const demoSolutions: SolutionsTopperSolution[] = [
 ];
 
 const meta = {
-  title: 'Components/SolutionsTopper',
+  title: 'Navigation/SolutionsTopper',
   component: SolutionsTopper,
   parameters: { layout: 'padded' },
   tags: ['autodocs'],

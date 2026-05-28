@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { ProfileActionIcon } from '../components/ProfileActionIcon';
+import { ProfileActionIcon } from '../components';
 
 const meta = {
-  title: 'Components/ProfileActionIcon',
+  title: 'IconButtons/ProfileActionIcon',
   component: ProfileActionIcon,
   parameters: { layout: 'padded' },
   tags: ['autodocs'],

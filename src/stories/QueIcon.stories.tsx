@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { QueIcon } from '../components/QueIcon';
+import { QueIcon } from '../components';
 
 const meta = {
-  title: 'Components/QueIcon',
+  title: 'IconButtons/QueIcon',
   component: QueIcon,
   parameters: { layout: 'padded' },
   tags: ['autodocs'],

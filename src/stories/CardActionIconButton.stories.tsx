@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { CardActionIconButton, type CardActionIconType } from '../components/CardActionIconButton';
+import { CardActionIconButton, type CardActionIconType } from '../components';
 
 const iconTypes: CardActionIconType[] = ['favorite', 'like', 'dislike', 'doubleLike', 'comments', 'edit'];
 const states = ['base', 'hover', 'touched'] as const;
 
 const meta = {
-  title: 'Components/CardActionIconButton',
+  title: 'IconButtons/CardActionIconButton',
   component: CardActionIconButton,
   parameters: { layout: 'padded' },
   tags: ['autodocs'],

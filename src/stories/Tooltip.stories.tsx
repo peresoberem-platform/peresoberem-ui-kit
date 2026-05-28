@@ -1,7 +1,7 @@
-import { useState, type ReactNode } from 'react';
+﻿import { useState, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Tooltip, TOOLTIP_ARROWS, type TooltipArrow } from '../components/Tooltip';
+import { Tooltip, TOOLTIP_ARROWS, type TooltipArrow } from '../components';
 
 import demoStyles from './TooltipHoverDemo.module.css';
 
@@ -46,7 +46,7 @@ function TooltipHoverAnchor({ arrow, label = 'Наведите курсор', ch
 }
 
 const meta = {
-  title: 'Components/Tooltip',
+  title: 'Typography/Tooltip',
   component: Tooltip,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],

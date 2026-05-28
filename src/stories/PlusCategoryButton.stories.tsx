@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { fn } from 'storybook/test';
 
@@ -8,14 +8,14 @@ import {
   type PlusCategoryButtonSize,
   type PlusCategoryButtonVariant,
   type PlusCategoryTypeInput,
-} from '../components/PlusCategoryButton';
+} from '../components';
 
 const categories: PlusCategoryTypeInput[] = PLUS_CATEGORY_TYPES;
 const sizes: PlusCategoryButtonSize[] = ['small', 'medium', 'super'];
 const variants: PlusCategoryButtonVariant[] = ['filled', 'outlined'];
 
 const meta = {
-  title: 'Components/PlusCategoryButton',
+  title: 'Buttons/PlusCategoryButton',
   component: PlusCategoryButton,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],

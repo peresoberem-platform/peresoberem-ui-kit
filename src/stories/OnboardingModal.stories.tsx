@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
   OnboardingModal,
   ONBOARDING_MODAL_VARIANTS,
   onboardingModalPresets,
-} from '../components/OnboardingModal';
+} from '../components';
 
 const meta = {
-  title: 'Components/OnboardingModal',
+  title: 'Modals/OnboardingModal',
   component: OnboardingModal,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],

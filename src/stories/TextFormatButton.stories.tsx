@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { TextFormatButton, type TextFormatButtonIcon } from '../components/TextFormatButton';
+import { TextFormatButton, type TextFormatButtonIcon } from '../components';
 
 const icons: TextFormatButtonIcon[] = ['title', 'bold', 'italic', 'bullet', 'link', 'numbered'];
 
 const meta = {
-  title: 'Components/TextFormatButton',
+  title: 'IconButtons/TextFormatButton',
   component: TextFormatButton,
   parameters: { layout: 'padded' },
   tags: ['autodocs'],

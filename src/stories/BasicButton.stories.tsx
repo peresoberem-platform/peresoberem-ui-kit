@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { BasicButton } from '../components/BasicButton';
+﻿import type { Meta, StoryObj } from '@storybook/react';
+import { BasicButton } from '../components';
 
 const meta: Meta<typeof BasicButton> = {
-  title: 'UI/BasicButton',
+  title: 'Buttons/BasicButton',
   component: BasicButton,
   argTypes: {
     variant: {

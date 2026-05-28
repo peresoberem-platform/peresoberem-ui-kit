@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { AnswerButton } from '../components/AnswerButton';
+﻿import type { Meta, StoryObj } from '@storybook/react';
+import { AnswerButton } from '../components';
 
 const meta: Meta<typeof AnswerButton> = {
-  title: 'UI/AnswerButton',
+  title: 'Buttons/AnswerButton',
   component: AnswerButton,
   argTypes: {
     background: {

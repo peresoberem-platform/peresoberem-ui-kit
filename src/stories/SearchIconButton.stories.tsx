@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { fn } from 'storybook/test';
 
-import { SearchIconButton, type SearchIconButtonVariant } from '../components/SearchIconButton';
+import { SearchIconButton, type SearchIconButtonVariant } from '../components';
 
 const variants: SearchIconButtonVariant[] = [
   'emerald40Filled',
@@ -21,7 +21,7 @@ const variantLabels: Record<SearchIconButtonVariant, string> = {
 };
 
 const meta = {
-  title: 'Components/SearchIconButton',
+  title: 'IconButtons/SearchIconButton',
   component: SearchIconButton,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],

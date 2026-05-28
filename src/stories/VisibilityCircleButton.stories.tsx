@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { fn } from 'storybook/test';
 
-import { VisibilityCircleButton } from '../components/VisibilityCircleButton';
+import { VisibilityCircleButton } from '../components';
 
 const meta = {
-  title: 'Components/VisibilityCircleButton',
+  title: 'IconButtons/VisibilityCircleButton',
   component: VisibilityCircleButton,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],

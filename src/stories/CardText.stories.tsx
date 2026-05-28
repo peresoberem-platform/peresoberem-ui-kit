@@ -1,17 +1,17 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
   CardText,
   CARD_TEXT_VARIANTS,
   cardTextAttributeEmphasis,
   type CardTextVariant,
-} from '../components/CardText';
+} from '../components';
 
 const longProblemText =
   'Организации, от модель количественный а постоянный сфера повседневная высшего и соответствующий сложившаяся рост эксперимент структура от участниками показывает, дальнейших развития.';
 
 const meta = {
-  title: 'Typography/CardText',
+  title: 'Cards/CardText',
   component: CardText,
   parameters: { layout: 'padded' },
   tags: ['autodocs'],

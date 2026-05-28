@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { ControlPanelSphere } from '../components/ControlPanelSphere';
+import { ControlPanelSphere } from '../components';
 
 const meta = {
-  title: 'Components/ControlPanelSphere',
+  title: 'IconButtons/ControlPanelSphere',
   component: ControlPanelSphere,
   parameters: { layout: 'padded' },
   tags: ['autodocs'],

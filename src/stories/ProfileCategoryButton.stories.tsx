@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { ProfileCategoryButton } from '../components/ProfileCategoryButton';
+﻿import type { Meta, StoryObj } from '@storybook/react';
+import { ProfileCategoryButton } from '../components';
 
 const meta: Meta<typeof ProfileCategoryButton> = {
-  title: 'UI/ProfileCategoryButton',
+  title: 'Buttons/ProfileCategoryButton',
   component: ProfileCategoryButton,
   argTypes: {
     state: {

@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+﻿import type { ComponentType } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
@@ -18,7 +18,7 @@ const catalogEntries = (Object.entries(GeneratedIcons) as [string, IconComponent
   .sort(([a], [b]) => a.localeCompare(b));
 
 const meta = {
-  title: 'UI/Icons',
+  title: 'Icons/Gallery',
   parameters: {
     layout: 'padded',
   },

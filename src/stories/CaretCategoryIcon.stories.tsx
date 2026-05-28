@@ -1,16 +1,16 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
   CaretCategoryIcon,
   CARET_CATEGORY_TYPES,
   type CaretCategory,
   type CaretDirection,
-} from '../components/CaretCategoryIcon';
+} from '../components';
 
 const directions: CaretDirection[] = ['down', 'up', 'left', 'right'];
 
 const meta = {
-  title: 'Components/CaretCategoryIcon',
+  title: 'Navigation/CaretCategoryIcon',
   component: CaretCategoryIcon,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],

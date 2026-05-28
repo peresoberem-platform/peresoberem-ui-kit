@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
   EventCard,
   EVENT_CARD_MODES,
   eventCardDescriptionLink,
-} from '../components/EventCard';
+} from '../components';
 
 import storyStyles from './EventCard.stories.module.css';
 
 const meta = {
-  title: 'Components/EventCard',
+  title: 'Cards/EventCard',
   component: EventCard,
   parameters: { layout: 'fullscreen' },
   decorators: [

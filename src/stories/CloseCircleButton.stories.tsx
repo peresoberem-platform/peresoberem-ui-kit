@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { fn } from 'storybook/test';
 
-import { CloseCircleButton, type CloseCircleButtonVariant } from '../components/CloseCircleButton';
+import { CloseCircleButton, type CloseCircleButtonVariant } from '../components';
 
 const variants: CloseCircleButtonVariant[] = ['default', 'touched'];
 
 const meta = {
-  title: 'Components/CloseCircleButton',
+  title: 'IconButtons/CloseCircleButton',
   component: CloseCircleButton,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],

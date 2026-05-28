@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { fn } from 'storybook/test';
 
 import {
   NotificationIconButton,
   type NotificationIconButtonVariant,
-} from '../components/NotificationIconButton';
+} from '../components';
 
 const variants: NotificationIconButtonVariant[] = [
   'emerald40Filled',
@@ -32,7 +32,7 @@ const variantLabels: Record<NotificationIconButtonVariant, string> = {
 };
 
 const meta = {
-  title: 'Components/NotificationIconButton',
+  title: 'IconButtons/NotificationIconButton',
   component: NotificationIconButton,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],

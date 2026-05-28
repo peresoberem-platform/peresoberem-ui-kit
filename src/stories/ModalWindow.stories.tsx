@@ -1,13 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { ModalWindow, modalWindowPresets } from '../components/ModalWindow';
+import { ModalWindow, modalWindowPresets } from '../components';
 
 const meta = {
-  title: 'Components/ModalWindow',
+  title: 'Modals/ModalWindow',
   component: ModalWindow,
-  parameters: { layout: 'centered' },
-  tags: ['autodocs'],
   parameters: {
+    layout: 'centered',
     docs: {
       description: {
         component:
@@ -15,6 +14,7 @@ const meta = {
       },
     },
   },
+  tags: ['autodocs'],
 } satisfies Meta<typeof ModalWindow>;
 
 export default meta;

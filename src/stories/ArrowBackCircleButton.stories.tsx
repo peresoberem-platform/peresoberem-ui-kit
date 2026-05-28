@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { fn } from 'storybook/test';
 
@@ -6,13 +6,13 @@ import {
   ArrowBackCircleButton,
   type ArrowBackCircleTone,
   type ArrowBackCircleVariant,
-} from '../components/ArrowBackCircleButton';
+} from '../components';
 
 const tones: ArrowBackCircleTone[] = ['emerald', 'yellow'];
 const variants: ArrowBackCircleVariant[] = ['full', 'stroke'];
 
 const meta = {
-  title: 'Components/ArrowBackCircleButton',
+  title: 'IconButtons/ArrowBackCircleButton',
   component: ArrowBackCircleButton,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],

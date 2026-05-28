@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { UserBox } from '../components/UserBox';
+import { UserBox } from '../components';
 
 const meta = {
-  title: 'Components/UserBox',
+  title: 'User/UserBox',
   component: UserBox,
   parameters: { layout: 'padded' },
   tags: ['autodocs'],

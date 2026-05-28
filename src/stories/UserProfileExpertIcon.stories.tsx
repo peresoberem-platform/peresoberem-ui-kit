@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { UserProfileExpertIcon } from '../components/UserProfileExpertIcon';
+import { UserProfileExpertIcon } from '../components';
 
 const meta = {
-  title: 'Components/UserProfileExpertIcon',
+  title: 'User/UserProfileExpertIcon',
   component: UserProfileExpertIcon,
   parameters: { layout: 'padded' },
   tags: ['autodocs'],

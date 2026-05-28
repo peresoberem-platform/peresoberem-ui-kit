@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+﻿import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Text, TEXT_VARIANTS, type TextVariant } from '../components/Text';
+import { Text, TEXT_VARIANTS, type TextVariant } from '../components';
 
 const meta = {
   title: 'Typography/Text',

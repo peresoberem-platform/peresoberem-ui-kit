@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { CardActionRoundButton, type CardActionRoundButtonIcon } from '../components/CardActionRoundButton';
+import { CardActionRoundButton, type CardActionRoundButtonIcon } from '../components';
 
 const icons: CardActionRoundButtonIcon[] = [
   'createLine',
@@ -14,7 +14,7 @@ const icons: CardActionRoundButtonIcon[] = [
 ];
 
 const meta = {
-  title: 'Components/CardActionRoundButton',
+  title: 'IconButtons/CardActionRoundButton',
   component: CardActionRoundButton,
   parameters: { layout: 'padded' },
   tags: ['autodocs'],

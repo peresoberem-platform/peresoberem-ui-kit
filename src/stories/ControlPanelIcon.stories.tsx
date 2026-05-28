@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { ControlPanelIcon, type ControlPanelIconName } from '../components/ControlPanelIcon';
+import { ControlPanelIcon, type ControlPanelIconName } from '../components';
 
 const iconNames: ControlPanelIconName[] = [
   'tipsOn',
@@ -12,7 +12,7 @@ const iconNames: ControlPanelIconName[] = [
 const states = ['base', 'disactive'] as const;
 
 const meta = {
-  title: 'Components/ControlPanelIcon',
+  title: 'IconButtons/ControlPanelIcon',
   component: ControlPanelIcon,
   parameters: { layout: 'padded' },
   tags: ['autodocs'],
