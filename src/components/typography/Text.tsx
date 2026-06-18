@@ -13,7 +13,8 @@ export type TextVariant =
   | 'date'
   | 'modalBody'
   | 'modalTitle'
-  | 'link';
+  | 'link'
+  | 'linksMenu';
 
 export const TEXT_VARIANTS: TextVariant[] = [
   'titleBase',
@@ -26,6 +27,7 @@ export const TEXT_VARIANTS: TextVariant[] = [
   'modalBody',
   'modalTitle',
   'link',
+  'linksMenu',
 ];
 
 export type TextAlign = 'start' | 'center';
@@ -41,6 +43,7 @@ const variantClass: Record<TextVariant, string> = {
   modalBody: styles.modalBody,
   modalTitle: styles.modalTitle,
   link: styles.link,
+  linksMenu: styles.linksMenu,
 };
 
 const defaultAlign: Record<TextVariant, TextAlign> = {
@@ -54,12 +57,14 @@ const defaultAlign: Record<TextVariant, TextAlign> = {
   modalBody: 'center',
   modalTitle: 'center',
   link: 'center',
+  linksMenu: 'start',
 };
 
 const defaultAs: Partial<Record<TextVariant, ElementType>> = {
   titleUp: 'div',
   date: 'span',
   link: 'a',
+  linksMenu: 'a',
 };
 
 const modalVariants = new Set<TextVariant>(['modalBody', 'modalTitle', 'link']);

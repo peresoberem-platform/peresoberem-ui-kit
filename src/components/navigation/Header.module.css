@@ -1,0 +1,56 @@
+.root {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  width: 100%;
+  min-height: 50px;
+  background: var(--color-expert-element);
+}
+
+.rootFull {
+  padding: 5px 20px 5px 0;
+}
+
+.rootShort {
+  padding: 5px 20px;
+}
+
+.main {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+  padding: 0 5px;
+}
+
+.nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.scrollTop {
+  border: 1.5px solid var(--color-white-base);
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .rootShort {
+    padding-inline: 10px;
+  }
+
+  .nav {
+    gap: 10px;
+  }
+}

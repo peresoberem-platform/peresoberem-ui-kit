@@ -1,0 +1,47 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+
+import { Header } from '../components';
+
+const meta = {
+  title: 'Navigation/Header',
+  component: Header,
+  parameters: { layout: 'fullscreen' },
+  tags: ['autodocs'],
+  argTypes: {
+    variant: { control: 'radio', options: ['full', 'short'] },
+  },
+  args: {
+    variant: 'full',
+    createProblemLabel: 'Создай проблему',
+    loginLabel: 'Войти',
+  },
+} satisfies Meta<typeof Header>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Desktop: Story = {
+  args: {
+    variant: 'full',
+  },
+};
+
+export const Mobile: Story = {
+  args: {
+    variant: 'short',
+  },
+  parameters: {
+    viewport: { defaultViewport: 'mobile1' },
+  },
+};
+
+export const BothVariants: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 24 }}>
+      <Header variant="full" />
+      <div style={{ maxWidth: 390 }}>
+        <Header variant="short" />
+      </div>
+    </div>
+  ),
+};

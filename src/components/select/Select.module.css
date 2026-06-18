@@ -1,0 +1,11 @@
+.root {
+  position: relative;
+  display: inline-flex;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 0;
+  z-index: 20;
+}

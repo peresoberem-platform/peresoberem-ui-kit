@@ -116,6 +116,19 @@
   text-decoration: underline;
 }
 
+/* —— Links / Menu (шапка) —— */
+
+.linksMenu {
+  display: inline;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 22px;
+  color: var(--color-white-base);
+  text-decoration: underline;
+  text-underline-position: from-font;
+  white-space: nowrap;
+}
+
 @media (min-width: 1280px) {
   .modalBody {
     font-size: 18px;

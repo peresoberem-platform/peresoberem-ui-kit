@@ -25,7 +25,7 @@ export const Playground: Story = {
 };
 
 const serviceExamples: Record<
-  Exclude<TextVariant, 'modalBody' | 'modalTitle' | 'link'>,
+  Exclude<TextVariant, 'modalBody' | 'modalTitle' | 'link' | 'linksMenu'>,
   { label: string; children: ReactNode }
 > = {
   titleBase: { label: 'Title / Base', children: 'Имя пользователя' },
@@ -76,6 +76,21 @@ export const AllVariants: Story = {
       </section>
 
       <section>
+        <h3 style={{ fontSize: 12, color: '#888', marginBottom: 16 }}>Links / Menu</h3>
+        <div
+          style={{
+            display: 'inline-flex',
+            padding: '12px 16px',
+            background: 'var(--color-expert-element)',
+          }}
+        >
+          <Text variant="linksMenu" as="span">
+            Заголовок
+          </Text>
+        </div>
+      </section>
+
+      <section>
         <h3 style={{ fontSize: 12, color: '#888', marginBottom: 16 }}>Modal</h3>
         <div style={{ width: 160, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
           <Text variant="modalBody">Уверены ли вы в том, что хотите?</Text>
@@ -91,6 +106,17 @@ export const AllVariants: Story = {
 
 export const TitleBase: Story = { args: { variant: 'titleBase', children: 'Имя пользователя' } };
 export const Notes: Story = { args: { variant: 'notes', children: serviceExamples.notes.children } };
+
+export const LinksMenu: Story = {
+  args: { variant: 'linksMenu', children: 'Заголовок' },
+  decorators: [
+    (Story) => (
+      <div style={{ padding: 16, background: 'var(--color-expert-element)' }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
 
 export const ModalBody: Story = {
   args: { variant: 'modalBody', children: 'У вас что-то случилось' },

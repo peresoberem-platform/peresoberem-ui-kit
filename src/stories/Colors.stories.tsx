@@ -36,7 +36,6 @@ const COLOR_GROUPS: ColorGroup[] = [
       { label: 'Blue', token: '--color-blue-base', code: '#22AAE0' },
       { label: 'Gray', token: '--color-gray-base', code: '#888787' },
       { label: 'Element default', token: '--color-element-default', code: '#E6E6E6' },
-      { label: 'Accent purple', token: '--color-accent-purple', code: '#AA62C3' },
       { label: 'Black 25%', token: '--color-general-black-25', code: 'rgba(16, 24, 32, 0.25)' },
       { label: 'White 25%', token: '--color-general-white-25', code: 'rgba(255, 255, 255, 0.25)' },
     ],
@@ -45,7 +44,6 @@ const COLOR_GROUPS: ColorGroup[] = [
     title: 'Problem',
     colors: [
       { label: 'Main', token: '--color-problem-main', code: '#FCD757' },
-      { label: 'Base (alias)', token: '--color-problem-base', code: 'var(--color-problem-main)' },
       { label: 'Element', token: '--color-problem-element', code: '#FFF2CB' },
     ],
   },

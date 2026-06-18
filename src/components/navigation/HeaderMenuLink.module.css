@@ -1,0 +1,29 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.label {
+  display: inline-block;
+}
+
+.caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 10px;
+  flex-shrink: 0;
+  color: var(--color-white-base);
+}
+
+.caret :global(svg),
+.caret :global(svg path) {
+  fill: currentColor;
+}
