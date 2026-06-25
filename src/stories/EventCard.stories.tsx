@@ -103,3 +103,20 @@ export const DescriptionParts: Story = {
     descriptionParts: figmaDefaults.descriptionParts,
   },
 };
+
+export const Collapsed: Story = {
+  name: 'Expandable — collapsed (default)',
+  args: {
+    ...figmaDefaults,
+    expandable: true,
+  },
+};
+
+export const ExpandedByDefault: Story = {
+  name: 'Expandable — expanded',
+  args: {
+    ...figmaDefaults,
+    expandable: true,
+    defaultExpanded: true,
+  },
+};

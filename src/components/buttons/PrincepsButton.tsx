@@ -1,49 +1,36 @@
-import React from 'react';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import styles from './PrincepsButton.module.css';
 
 export type PrincepsButtonVariant = 'main' | 'attr' | 'solution' | 'half';
-export type PrincepsButtonState = 'base' | 'hover' | 'locked';
 export type PrincepsButtonSize = '40x24' | '35x18' | '30x15' | '25x12';
 
-export interface PrincepsButtonProps {
+export interface PrincepsButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   variant?: PrincepsButtonVariant;
-  state?: PrincepsButtonState;
   size?: PrincepsButtonSize;
-  label: string;
-  className?: string;
-  disabled?: boolean;
-  onClick?: () => void;
+  children: ReactNode;
 }
 
-export const PrincepsButton: React.FC<PrincepsButtonProps> = ({
+export const PrincepsButton = ({
   variant = 'main',
-  state = 'base',
   size = '40x24',
-  label,
+  children,
   className,
-  disabled,
-  onClick,
-}) => {
-  const isLocked = state === 'locked' || disabled;
-  const showHover = state === 'hover' && !isLocked;
-
-  return (
-    <button
-      type="button"
-      className={[
-        styles.button,
-        styles[`size-${size}`],
-        variant === 'half' ? styles[`widthHalf-${size}`] : styles[`widthFull-${size}`],
-        isLocked ? styles.locked : styles[variant],
-        showHover && styles.hover,
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
-      onClick={onClick}
-      disabled={isLocked}
-    >
-      {label}
-    </button>
-  );
-};
+  type = 'button',
+  ...rest
+}: PrincepsButtonProps) => (
+  <button
+    type={type}
+    className={[
+      styles.button,
+      styles[`size-${size}`],
+      variant === 'half' ? styles[`widthHalf-${size}`] : styles[`widthFull-${size}`],
+      styles[variant],
+      className,
+    ]
+      .filter(Boolean)
+      .join(' ')}
+    {...rest}
+  >
+    {children}
+  </button>
+);

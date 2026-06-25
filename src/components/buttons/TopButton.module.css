@@ -35,3 +35,10 @@
   color: var(--color-expert-element);
   line-height: 18px;
 }
+
+.emerald {
+  background: var(--color-expert-element);
+  border-color: var(--color-expert-element);
+  color: var(--color-white-base);
+  line-height: 18px;
+}

@@ -13,7 +13,8 @@
   --color-problem-element:    #FFF2CB; /* Elements Problem */
   --color-expert-element:     #00957A; /* Elements Expert */
   --color-expert-bg:          #B0F9EB; /* Expert (фон) */
-  --color-solution-bg:        #B7EAFF; /* Elements Solution */
+  --color-solution-bg:        #22AAE0; /* Elements Solution */
+  --color-solution-light:     #B7EAFF; /* Solution (фон) */
   --color-warning-main:       #DC582A; /* Elements Rules / Warning / Forbidden */
   --color-gray-base:          #888787; /* Elements Inactive Fonts */
   --color-element-default:    #E6E6E6; /* Elements */

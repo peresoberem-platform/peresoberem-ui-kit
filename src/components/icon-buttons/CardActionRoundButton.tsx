@@ -1,4 +1,5 @@
-﻿import { IconCreate40PxLine, IconCreate40PxStroke, IconHamburger40PxLine, IconHamburger40PxStroke, IconRollUp40PxLine, IconRollUp40PxStroke } from '../../icons';
+﻿import type { ButtonHTMLAttributes } from 'react';
+import { IconCreate40PxLine, IconCreate40PxStroke, IconHamburger40PxLine, IconHamburger40PxStroke, IconRollUp40PxLine, IconRollUp40PxStroke } from '../../icons';
 
 import styles from './CardActionRoundButton.module.css';
 
@@ -20,7 +21,12 @@ const variantClass: Record<CardActionRoundButtonVariant, string> = {
   gray: styles.gray,
 };
 
-export interface CardActionRoundButtonProps {
+type CardActionRoundButtonA11yProps = Pick<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  'aria-expanded' | 'aria-haspopup' | 'aria-controls'
+>;
+
+export interface CardActionRoundButtonProps extends CardActionRoundButtonA11yProps {
   icon: CardActionRoundButtonIcon;
   variant?: CardActionRoundButtonVariant;
   touched?: boolean;
@@ -40,6 +46,9 @@ export const CardActionRoundButton = ({
   title,
   'aria-label': ariaLabel,
   onClick,
+  'aria-expanded': ariaExpanded,
+  'aria-haspopup': ariaHasPopup,
+  'aria-controls': ariaControls,
 }: CardActionRoundButtonProps) => {
   const isDisabled = disabled ?? variant === 'gray';
   const useTouched = touched && !isDisabled;
@@ -65,6 +74,9 @@ export const CardActionRoundButton = ({
       disabled={isDisabled}
       title={title}
       aria-label={ariaLabel ?? icon}
+      aria-expanded={ariaExpanded}
+      aria-haspopup={ariaHasPopup}
+      aria-controls={ariaControls}
       onClick={onClick}
     >
       <span className={[styles.glyph, isDown ? styles.rotate180 : ''].filter(Boolean).join(' ')}>

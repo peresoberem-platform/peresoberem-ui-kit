@@ -57,7 +57,9 @@ const COLOR_GROUPS: ColorGroup[] = [
   {
     title: 'Solution (элементы UI)',
     hint: 'Фон кнопок и акцентов решения',
-    colors: [{ label: 'Background', token: '--color-solution-bg', code: '#B7EAFF' }],
+    colors: [{ label: 'Background', token: '--color-solution-light', code: '#B7EAFF' },
+      {label: 'Element', token: '--color-solution', code: '#22AAE0'}
+    ],
   },
   {
     title: 'Warning',

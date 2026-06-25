@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 
+import { IconChevronUp30x20PxColor, IconChevronDown30x20PxColor } from '../../icons';
 import styles from './EventCard.module.css';
 
 export type EventCardMode = 'online' | 'offline';
@@ -33,6 +35,10 @@ export type EventCardProps = {
   /** Описание; можно передать ReactNode со ссылками или `descriptionParts` */
   description?: ReactNode;
   descriptionParts?: EventCardDescriptionPart[];
+  /** Включает кнопку раскрытия/сворачивания; в свёрнутом состоянии скрывает subtitle и description */
+  expandable?: boolean;
+  /** Начальное состояние при expandable=true (по умолчанию false — свёрнуто) */
+  defaultExpanded?: boolean;
   className?: string;
 } & Omit<HTMLAttributes<HTMLElement>, 'title'>;
 
@@ -84,12 +90,24 @@ function EventCardDate({
   );
 }
 
-/**
- * Карточка события (Figma: Event, 3448:108669).
- * Без кнопки «Результаты»; теги режима и сферы; описание со ссылками.
- */
-export const EventCard = ({
-  title,
+export type EventCardBodyProps = Pick<
+  EventCardProps,
+  | 'time'
+  | 'dateParts'
+  | 'date'
+  | 'mode'
+  | 'modeLabel'
+  | 'sphere'
+  | 'subtitle'
+  | 'description'
+  | 'descriptionParts'
+> & {
+  /** Показывать subtitle и description (для режима expandable) */
+  expanded?: boolean;
+};
+
+/** Мета, подзаголовок и описание карточки события. */
+export const EventCardBody = ({
   time,
   dateParts,
   date,
@@ -99,9 +117,8 @@ export const EventCard = ({
   subtitle,
   description,
   descriptionParts,
-  className,
-  ...rest
-}: EventCardProps) => {
+  expanded = true,
+}: EventCardBodyProps) => {
   const resolvedModeLabel = mode != null ? (modeLabel ?? MODE_LABEL[mode]) : null;
   const resolvedDescription =
     description ?? (descriptionParts != null ? renderEventCardDescription(descriptionParts) : null);
@@ -114,30 +131,78 @@ export const EventCard = ({
     sphere != null;
 
   return (
+    <div className={styles.body}>
+      {hasMeta && (
+        <div className={styles.meta}>
+          <EventCardDate time={time} dateParts={dateParts} date={date} />
+          {(resolvedModeLabel != null || sphere != null) && (
+            <div className={styles.tags}>
+              {resolvedModeLabel != null && (
+                <span className={[styles.tag, styles.tagMode].join(' ')}>{resolvedModeLabel}</span>
+              )}
+              {sphere != null && <span className={[styles.tag, styles.tagSphere].join(' ')}>{sphere}</span>}
+            </div>
+          )}
+        </div>
+      )}
+
+      {expanded && subtitle != null && <p className={styles.subtitle}>{subtitle}</p>}
+      {expanded && resolvedDescription != null && <p className={styles.description}>{resolvedDescription}</p>}
+    </div>
+  );
+};
+
+/**
+ * Карточка события (Figma: Event, 3448:108669).
+ * Без кнопки «Результаты»; теги режима и сферы; описание со ссылками.
+ * При expandable=true показывает кнопку раскрытия/сворачивания.
+ */
+export const EventCard = ({
+  title,
+  time,
+  dateParts,
+  date,
+  mode,
+  modeLabel,
+  sphere,
+  subtitle,
+  description,
+  descriptionParts,
+  expandable,
+  defaultExpanded = false,
+  className,
+  ...rest
+}: EventCardProps) => {
+  const [expanded, setExpanded] = useState(defaultExpanded);
+  const isExpanded = !expandable || expanded;
+
+  return (
     <article className={[styles.root, className].filter(Boolean).join(' ')} {...rest}>
       <div className={styles.content}>
         <h2 className={styles.title}>{title}</h2>
-
-        <div className={styles.body}>
-          {hasMeta && (
-            <div className={styles.meta}>
-              <EventCardDate time={time} dateParts={dateParts} date={date} />
-              {(resolvedModeLabel != null || sphere != null) && (
-                <div className={styles.tags}>
-                  {resolvedModeLabel != null && (
-                    <span className={[styles.tag, styles.tagMode].join(' ')}>{resolvedModeLabel}</span>
-                  )}
-                  {sphere != null && (
-                    <span className={[styles.tag, styles.tagSphere].join(' ')}>{sphere}</span>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
-
-          {subtitle != null && <p className={styles.subtitle}>{subtitle}</p>}
-          {resolvedDescription != null && <p className={styles.description}>{resolvedDescription}</p>}
-        </div>
+        <EventCardBody
+          time={time}
+          dateParts={dateParts}
+          date={date}
+          mode={mode}
+          modeLabel={modeLabel}
+          sphere={sphere}
+          subtitle={subtitle}
+          description={description}
+          descriptionParts={descriptionParts}
+          expanded={isExpanded}
+        />
+        {expandable && (
+          <button
+            type="button"
+            className={styles.toggleBtn}
+            onClick={() => setExpanded((e) => !e)}
+            aria-label={expanded ? 'Свернуть' : 'Развернуть'}
+            aria-expanded={expanded}
+          >
+            {expanded ? <IconChevronUp30x20PxColor width={30} height={21} /> : <IconChevronDown30x20PxColor width={30} height={21} />}
+          </button>
+        )}
       </div>
     </article>
   );

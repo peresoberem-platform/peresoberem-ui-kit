@@ -2,6 +2,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 
 import { TopButton } from '../buttons/TopButton';
 import { CardActionRoundButton } from '../icon-buttons/CardActionRoundButton';
+import { CloseCircleButton } from '../icon-buttons/CloseCircleButton';
 import { Select, type DropdownItem } from '../select';
 
 import { HeaderLogo } from './HeaderLogo';
@@ -27,7 +28,9 @@ export type HeaderProps = {
   logoLabel?: string;
   createProblemLabel?: string;
   loginLabel?: string;
-  moreMenuLabel?: string;
+  menuButtonLabel?: string;
+  /** Слот для кнопки/аватара пользователя на мобилке (между «создать» и «меню») */
+  userElement?: ReactNode;
   onCreateProblem?: () => void;
   onLogin?: () => void;
   onMoreMenu?: () => void;
@@ -80,7 +83,7 @@ const renderMenuLink = (item: HeaderMenuItem, dropdownVariant: 'full' | 'short')
 };
 
 /**
- * Шапка платформы (Figma: Top Menu Full 5142:21387 — desktop, Short 5151:51001 — mobile).
+ * Шапка платформы (Figma: Top Menu Full 5142:21387 — desktop, Short 5198:89035 — mobile).
  */
 export const Header = ({
   variant = 'full',
@@ -88,7 +91,8 @@ export const Header = ({
   logoLabel = 'пересоберём',
   createProblemLabel = 'Создай проблему',
   loginLabel = 'Войти',
-  moreMenuLabel = '...',
+  menuButtonLabel = 'Меню',
+  userElement,
   onCreateProblem,
   onLogin,
   onMoreMenu,
@@ -97,8 +101,7 @@ export const Header = ({
   ...rest
 }: HeaderProps) => {
   const isShort = variant === 'short';
-  const visibleItems = isShort ? menuItems.slice(0, 1) : menuItems;
-  const overflowItems = toDropdownItems(menuItems.slice(1));
+  const overflowItems = toDropdownItems(menuItems);
 
   return (
     <header
@@ -107,39 +110,61 @@ export const Header = ({
     >
       <HeaderLogo variant={isShort ? 'short' : 'full'} label={logoLabel} />
 
-      <div className={styles.main}>
-        <nav className={styles.nav} aria-label="Основное меню">
-          {visibleItems.map((item) => renderMenuLink(item, 'full'))}
-          {isShort &&
-            (overflowItems.length > 0 ? (
-              <Select variant="short" items={overflowItems} onOpenChange={(open) => open && onMoreMenu?.()}>
-                <HeaderMenuLink aria-label="Ещё">{moreMenuLabel}</HeaderMenuLink>
-              </Select>
-            ) : (
-              <HeaderMenuLink onClick={onMoreMenu} aria-label="Ещё">
-                {moreMenuLabel}
-              </HeaderMenuLink>
-            ))}
-        </nav>
-
-        <div className={styles.actions}>
-          {isShort ? (
-            <CardActionRoundButton
-              icon="createLine"
-              variant="white"
-              aria-label={createProblemLabel}
-              onClick={onCreateProblem}
-            />
+      {isShort ? (
+        <>
+          <CardActionRoundButton
+            icon="createLine"
+            variant="white"
+            aria-label={createProblemLabel}
+            onClick={onCreateProblem}
+          />
+          {userElement ?? (
+            <TopButton variant="yellow" onClick={onLogin}>
+              {loginLabel}
+            </TopButton>
+          )}
+          {overflowItems.length > 0 ? (
+            <Select
+              variant="burger"
+              items={overflowItems}
+              onOpenChange={(open) => open && onMoreMenu?.()}
+              renderFooter={(close) => (
+                <>
+                  <HeaderLogo variant="short" aria-label="" aria-hidden />
+                  <CloseCircleButton onClick={close} />
+                </>
+              )}
+            >
+              <CardActionRoundButton
+                icon="menuLine"
+                variant="emerald"
+                aria-label={menuButtonLabel}
+              />
+            </Select>
           ) : (
+            <CardActionRoundButton
+              icon="menuLine"
+              variant="emerald"
+              aria-label={menuButtonLabel}
+              onClick={onMoreMenu}
+            />
+          )}
+        </>
+      ) : (
+        <div className={styles.main}>
+          <nav className={styles.nav} aria-label="Основное меню">
+            {menuItems.map((item) => renderMenuLink(item, 'full'))}
+          </nav>
+          <div className={styles.actions}>
             <TopButton variant="white" onClick={onCreateProblem}>
               {createProblemLabel}
             </TopButton>
-          )}
-          <TopButton variant="yellow" onClick={onLogin}>
-            {loginLabel}
-          </TopButton>
+            <TopButton variant="yellow" onClick={onLogin}>
+              {loginLabel}
+            </TopButton>
+          </div>
         </div>
-      </div>
+      )}
 
       <CardActionRoundButton
         icon="rollUpLine"

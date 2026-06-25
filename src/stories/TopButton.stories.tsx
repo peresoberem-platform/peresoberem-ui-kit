@@ -38,6 +38,7 @@ export const Pair: Story = {
     <div style={{ display: 'flex', gap: 5, padding: 16, background: 'var(--color-expert-element)' }}>
       <TopButton variant="white">Создай проблему</TopButton>
       <TopButton variant="yellow">Войти</TopButton>
+      <TopButton variant="emerald">Регистрация</TopButton>
     </div>
   ),
 };

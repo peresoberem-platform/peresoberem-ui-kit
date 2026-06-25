@@ -1,48 +1,39 @@
-import React from 'react';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import styles from './AnswerButton.module.css';
 
-type AnswerButtonBackground = 'white' | 'color';
-type AnswerButtonState = 'base' | 'hover' | 'locked';
-type AnswerButtonType = 'ok' | 'no' | 'skip' | 'all';
-type AnswerButtonSize = 'big' | 'medium' | 'small';
+export type AnswerButtonBackground = 'white' | 'color';
+export type AnswerButtonVariant = 'ok' | 'no' | 'skip' | 'all';
+export type AnswerButtonSize = 'big' | 'medium' | 'small';
 
-export interface AnswerButtonProps {
+export interface AnswerButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   background?: AnswerButtonBackground;
-  state?: AnswerButtonState;
-  variant?: AnswerButtonType;
+  variant?: AnswerButtonVariant;
   size?: AnswerButtonSize;
-  label: string;
-  className?: string;
-  onClick?: () => void;
+  children: ReactNode;
 }
 
-export const AnswerButton: React.FC<AnswerButtonProps> = ({
+export const AnswerButton = ({
   background = 'white',
-  state = 'base',
   variant = 'ok',
   size = 'medium',
-  label,
+  children,
   className,
-  onClick,
-}) => {
-  const isLocked = state === 'locked';
-  const variantKey = isLocked ? `${background}-locked` : `${background}-${variant}`;
+  disabled,
+  type = 'button',
+  ...rest
+}: AnswerButtonProps) => {
+  const variantKey = disabled ? `${background}-locked` : `${background}-${variant}`;
 
   return (
     <button
-      type="button"
-      className={[
-        styles.button,
-        styles[`size-${size}`],
-        styles[variantKey],
-        isLocked && styles.locked,
-        className,
-      ]
+      type={type}
+      className={[styles.button, styles[`size-${size}`], styles[variantKey], className]
         .filter(Boolean)
         .join(' ')}
-      onClick={onClick}
+      disabled={disabled}
+      {...rest}
     >
-      {label}
+      {children}
     </button>
   );
 };

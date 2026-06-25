@@ -141,11 +141,12 @@ export const ModalWindow = ({
               key={`${button.label}-${index}`}
               size="small"
               variant={button.variant ?? 'ok'}
-              label={button.label}
               className={styles.actionButton}
               onClick={button.onClick}
-              state={button.disabled ? 'locked' : 'base'}
-            />
+              disabled={button.disabled}
+            >
+              {button.label}
+            </AnswerButton>
           ))}
         </div>
       )}

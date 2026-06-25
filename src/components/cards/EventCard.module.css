@@ -119,3 +119,16 @@
 .descriptionLink:hover {
   text-decoration: underline;
 }
+
+.toggleBtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-self: center;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  line-height: 0;
+}

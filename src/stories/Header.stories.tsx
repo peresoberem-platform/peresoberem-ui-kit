@@ -27,6 +27,7 @@ export const Desktop: Story = {
 };
 
 export const Mobile: Story = {
+  name: 'Mobile (5198:89035)',
   args: {
     variant: 'short',
   },

@@ -13,9 +13,10 @@
 }
 
 .rootShort {
-  padding: 5px 20px;
+  padding: 5px 10px;
 }
 
+/* Десктоп: nav + actions */
 .main {
   display: flex;
   flex: 1 1 auto;
@@ -43,14 +44,4 @@
 .scrollTop {
   border: 1.5px solid var(--color-white-base);
   flex-shrink: 0;
-}
-
-@media (max-width: 767px) {
-  .rootShort {
-    padding-inline: 10px;
-  }
-
-  .nav {
-    gap: 10px;
-  }
 }

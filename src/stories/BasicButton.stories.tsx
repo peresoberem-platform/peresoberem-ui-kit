@@ -1,4 +1,4 @@
-﻿import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { BasicButton } from '../components';
 
 const meta: Meta<typeof BasicButton> = {
@@ -7,50 +7,30 @@ const meta: Meta<typeof BasicButton> = {
   argTypes: {
     variant: {
       control: 'radio',
-      options: ['main', 'light', 'white', 'black', 'grey', 'locked'],
-    },
-    state: {
-      control: 'radio',
-      options: ['base', 'hover'],
+      options: ['main', 'light', 'white', 'black', 'grey'],
     },
     size: {
       control: 'radio',
       options: ['40x18', '30x18', '30x15', '25x15'],
     },
-    disabled: {
-      control: 'boolean',
-    },
+    disabled: { control: 'boolean' },
   },
   args: {
-    label: 'Кнопка',
+    children: 'Кнопка',
     variant: 'main',
-    state: 'base',
     size: '40x18',
     disabled: false,
   },
 };
 
 export default meta;
-
 type Story = StoryObj<typeof BasicButton>;
 
-export const MainBase: Story = {};
+export const Main: Story = {};
 
-export const MainHover: Story = {
-  args: {
-    state: 'hover',
-  },
-};
+export const Light: Story = { args: { variant: 'light' } };
+export const White: Story = { args: { variant: 'white' } };
+export const Black: Story = { args: { variant: 'black' } };
+export const Grey: Story = { args: { variant: 'grey' } };
 
-export const Locked: Story = {
-  args: {
-    variant: 'locked',
-  },
-};
-
-export const Disabled: Story = {
-  args: {
-    disabled: true,
-  },
-};
-
+export const Disabled: Story = { args: { disabled: true } };

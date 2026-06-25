@@ -1,4 +1,4 @@
-﻿import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { PrincepsButton } from '../components';
 
 const meta: Meta<typeof PrincepsButton> = {
@@ -9,71 +9,39 @@ const meta: Meta<typeof PrincepsButton> = {
       control: 'radio',
       options: ['main', 'attr', 'solution', 'half'],
     },
-    state: {
-      control: 'radio',
-      options: ['base', 'hover', 'locked'],
-    },
     size: {
       control: 'radio',
       options: ['40x24', '35x18', '30x15', '25x12'],
     },
-    disabled: {
-      control: 'boolean',
-    },
+    disabled: { control: 'boolean' },
   },
   args: {
-    label: 'Опубликовать проблему',
+    children: 'Опубликовать проблему',
     variant: 'main',
-    state: 'base',
     size: '40x24',
     disabled: false,
   },
 };
 
 export default meta;
-
 type Story = StoryObj<typeof PrincepsButton>;
 
-export const MainBase40: Story = {};
+export const MainL: Story = {};
 
-export const MainHover40: Story = {
-  args: { state: 'hover' },
+export const MainDisabled: Story = { args: { disabled: true } };
+
+export const AttrS: Story = {
+  args: { variant: 'attr', children: 'Добавить атрибуты', size: '30x15' },
 };
 
-export const MainLocked40: Story = {
-  args: { state: 'locked' },
+export const SolutionS: Story = {
+  args: { variant: 'solution', children: 'Добавить решение', size: '30x15' },
 };
 
-export const AttrBase30: Story = {
-  args: {
-    variant: 'attr',
-    label: 'Добавить атрибуты',
-    size: '30x15',
-  },
+export const HalfXS: Story = {
+  args: { variant: 'half', children: 'Прислать', size: '25x12' },
 };
 
-export const SolutionHover30: Story = {
-  args: {
-    variant: 'solution',
-    label: 'Добавить решение',
-    size: '30x15',
-    state: 'hover',
-  },
-};
-
-export const HalfBase25: Story = {
-  args: {
-    variant: 'half',
-    label: 'Прислать',
-    size: '25x12',
-  },
-};
-
-export const HalfLocked25: Story = {
-  args: {
-    variant: 'half',
-    label: 'Прислать',
-    size: '25x12',
-    state: 'locked',
-  },
+export const HalfDisabled: Story = {
+  args: { variant: 'half', children: 'Прислать', size: '25x12', disabled: true },
 };

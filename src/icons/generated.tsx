@@ -293,3 +293,9 @@ export const IconVector1 = createIcon('IconVector1', SvgImport95);
 import SvgImport96 from './svg/Vector.svg?react';
 export const IconVector = createIcon('IconVector', SvgImport96);
 
+import SvgImport97 from './svg/Name=Chevron Up, Size=30х20 px, Type=Color.svg?react';
+export const IconChevronUp30x20PxColor = createIcon('IconChevronUp30x20PxColor', SvgImport97);
+
+import SvgImport98 from './svg/Name=Chevron Down, Size=30х20 px, Type=Color.svg?react';
+export const IconChevronDown30x20PxColor = createIcon('IconChevronDown30x20PxColor', SvgImport98);
+

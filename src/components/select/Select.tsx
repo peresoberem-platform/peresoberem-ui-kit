@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { cloneElement, isValidElement, useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import { Dropdown, type DropdownItem, type DropdownVariant } from './Dropdown';
@@ -18,6 +18,8 @@ export type SelectProps = {
   children: ReactElement<TriggerProps>;
   className?: string;
   panelClassName?: string;
+  /** Render-prop для нижней строки бургер-меню: логотип + кнопка закрытия */
+  renderFooter?: (close: () => void) => ReactNode;
   onOpenChange?: (open: boolean) => void;
 };
 
@@ -30,6 +32,7 @@ export const Select = ({
   children,
   className,
   panelClassName,
+  renderFooter,
   onOpenChange,
 }: SelectProps) => {
   const [open, setOpen] = useState(false);
@@ -55,6 +58,22 @@ export const Select = ({
       return;
     }
 
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        close();
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [open, close]);
+
+  // Для не-бургер вариантов — закрытие по клику снаружи
+  useEffect(() => {
+    if (!open || variant === 'burger') {
+      return;
+    }
+
     const onPointerDown = (event: PointerEvent) => {
       if (rootRef.current?.contains(event.target as Node)) {
         return;
@@ -62,20 +81,9 @@ export const Select = ({
       close();
     };
 
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        close();
-      }
-    };
-
     document.addEventListener('pointerdown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [open, close]);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [open, close, variant]);
 
   const resolvedItems = items.map((item) => ({
     ...item,
@@ -99,6 +107,14 @@ export const Select = ({
       })
     : children;
 
+  const panelClass = [
+    styles.panel,
+    variant === 'burger' ? styles.panelBurger : null,
+    panelClassName,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
     <div ref={rootRef} className={[styles.root, className].filter(Boolean).join(' ')}>
       {trigger}
@@ -107,7 +123,8 @@ export const Select = ({
           id={panelId}
           variant={variant}
           items={resolvedItems}
-          className={[styles.panel, panelClassName].filter(Boolean).join(' ')}
+          footer={renderFooter?.(close)}
+          className={panelClass}
         />
       )}
     </div>

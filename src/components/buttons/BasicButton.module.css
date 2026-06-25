@@ -38,11 +38,7 @@
   border-radius: 8px;
 }
 
-.hover {
-  box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25);
-}
-
-/* варианты сверху вниз: main, light, white, black, grey, locked */
+/* варианты сверху вниз: main, light, white, black, grey */
 .main {
   background-color: #FCD757;
   color: #101820;
@@ -88,19 +84,12 @@
   box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.5);
 }
 
-.locked {
+.button:disabled {
   pointer-events: none;
   background-color: transparent;
   color: #888787;
   border-color: #888787;
   box-shadow: none;
-}
-
-.locked:hover {
-  box-shadow: none;
-}
-
-.disabled {
-  opacity: 0.6;
+  cursor: not-allowed;
 }
 

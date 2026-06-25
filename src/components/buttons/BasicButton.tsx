@@ -1,48 +1,30 @@
-import React from 'react';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import styles from './BasicButton.module.css';
 
-type BasicButtonVariant = 'main' | 'light' | 'white' | 'black' | 'grey' | 'locked';
-type BasicButtonState = 'base' | 'hover';
-type BasicButtonSize = '40x18' | '30x18' | '30x15' | '25x15';
+export type BasicButtonVariant = 'main' | 'light' | 'white' | 'black' | 'grey';
+export type BasicButtonSize = '40x18' | '30x18' | '30x15' | '25x15';
 
-export interface BasicButtonProps {
+export interface BasicButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   variant?: BasicButtonVariant;
-  state?: BasicButtonState;
   size?: BasicButtonSize;
-  label: string;
-  className?: string;
-  disabled?: boolean;
-  onClick?: () => void;
+  children: ReactNode;
 }
 
-export const BasicButton: React.FC<BasicButtonProps> = ({
+export const BasicButton = ({
   variant = 'main',
-  state = 'base',
   size = '40x18',
-  label,
+  children,
   className,
-  disabled,
-  onClick,
-}) => {
-  const isLocked = variant === 'locked' || disabled;
-  return (
-    <button
-      type="button"
-      className={[
-        styles.button,
-        styles[`size-${size}`],
-        styles[variant],
-        state === 'hover' && styles.hover,
-        isLocked && styles.locked,
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
-      onClick={onClick}
-      disabled={disabled}
-    >
-      {label}
-    </button>
-  );
-};
-
+  type = 'button',
+  ...rest
+}: BasicButtonProps) => (
+  <button
+    type={type}
+    className={[styles.button, styles[`size-${size}`], styles[variant], className]
+      .filter(Boolean)
+      .join(' ')}
+    {...rest}
+  >
+    {children}
+  </button>
+);
