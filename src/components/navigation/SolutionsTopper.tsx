@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { clsx } from 'clsx';
 import type { HTMLAttributes } from 'react';
 
 import { ControlPanelIcon } from '../icon-buttons/ControlPanelIcon';
@@ -60,7 +61,7 @@ export const SolutionsTopper = ({
   };
 
   return (
-    <div className={[styles.root, className].filter(Boolean).join(' ')} {...rest}>
+    <div className={clsx(styles.root, className)} {...rest}>
       <div className={styles.tabs}>
         <div className={styles.tabProblem}>{problemLabel}</div>
 

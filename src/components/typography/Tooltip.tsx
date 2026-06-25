@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { clsx } from 'clsx';
 import { forwardRef } from 'react';
 
 import styles from './Tooltip.module.css';
@@ -33,7 +34,7 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(function Tooltip
     );
 
   return (
-    <div ref={ref} className={[styles.root, className].filter(Boolean).join(' ')} role={role} {...rest}>
+    <div ref={ref} className={clsx(styles.root, className)} role={role} {...rest}>
       {arrow === 'top' && arrowEl}
       <div className={styles.body}>
         <div className={styles.content}>{children}</div>

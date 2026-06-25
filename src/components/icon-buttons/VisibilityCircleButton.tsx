@@ -1,4 +1,5 @@
-﻿import { IconNoVisibly40PxLine, IconVisibly40PxLine } from '../../icons';
+﻿import { clsx } from 'clsx';
+import { IconNoVisibly40PxLine, IconVisibly40PxLine } from '../../icons';
 
 import styles from './VisibilityCircleButton.module.css';
 
@@ -32,7 +33,7 @@ export const VisibilityCircleButton = ({
   return (
     <button
       type="button"
-      className={[styles.root, className].filter(Boolean).join(' ')}
+      className={clsx(styles.root, className)}
       disabled={disabled}
       title={title}
       aria-label={ariaLabel ?? defaultLabel}

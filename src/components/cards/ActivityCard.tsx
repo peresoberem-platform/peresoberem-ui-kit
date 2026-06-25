@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { clsx } from 'clsx';
 
 import { EventCardBody, type EventCardProps } from './EventCard';
 import eventStyles from './EventCard.module.css';
@@ -51,7 +52,7 @@ export const ActivityCard = ({
   const showMedia = variant === 'placeholder' || showImage || image != null;
 
   return (
-    <article className={[styles.root, className].filter(Boolean).join(' ')} {...rest}>
+    <article className={clsx(styles.root, className)} {...rest}>
       <div className={styles.inner}>
         <div className={styles.main}>
           <div className={styles.content}>

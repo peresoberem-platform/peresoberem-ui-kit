@@ -1,4 +1,5 @@
-﻿import { IconArrowBack40PxLine } from '../../icons';
+﻿import { clsx } from 'clsx';
+import { IconArrowBack40PxLine } from '../../icons';
 
 import styles from './ArrowBackCircleButton.module.css';
 
@@ -46,7 +47,7 @@ export const ArrowBackCircleButton = ({
   return (
     <button
       type="button"
-      className={[styles.root, variantClass[variant][tone], className].filter(Boolean).join(' ')}
+      className={clsx(styles.root, variantClass[variant][tone], className)}
       disabled={disabled}
       title={title}
       aria-label={ariaLabel}

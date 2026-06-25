@@ -1,13 +1,15 @@
-﻿import { IconClose40PxLine } from '../../icons';
+﻿import { clsx } from 'clsx';
+import { IconClose40PxLine } from '../../icons';
 
 import styles from './CloseCircleButton.module.css';
 
-/** `default` — светлый фон; `touched` — жёлтый (макет 4752:18453). */
-export type CloseCircleButtonVariant = 'default' | 'touched';
+/** `default` — светлый фон; `touched` — жёлтый (макет 4752:18453); `white` — белый круг для тёмного фона. */
+export type CloseCircleButtonVariant = 'default' | 'touched' | 'white';
 
-const variantClass: Record<CloseCircleButtonVariant, string> = {
-  default: styles.default,
+const variantClass: Record<CloseCircleButtonVariant, string | undefined> = {
+  default: undefined,
   touched: styles.touched,
+  white: styles.white,
 };
 
 export interface CloseCircleButtonProps {
@@ -34,7 +36,7 @@ export const CloseCircleButton = ({
   return (
     <button
       type="button"
-      className={[styles.root, variantClass[variant], className].filter(Boolean).join(' ')}
+      className={clsx(styles.root, variantClass[variant], className)}
       disabled={disabled}
       title={title}
       aria-label={ariaLabel}

@@ -1,4 +1,5 @@
 import type { ReactElement, ReactNode } from 'react';
+import { clsx } from 'clsx';
 import { cloneElement, isValidElement, useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import { Dropdown, type DropdownItem, type DropdownVariant } from './Dropdown';
@@ -116,7 +117,7 @@ export const Select = ({
     .join(' ');
 
   return (
-    <div ref={rootRef} className={[styles.root, className].filter(Boolean).join(' ')}>
+    <div ref={rootRef} className={clsx(styles.root, className)}>
       {trigger}
       {open && (
         <Dropdown

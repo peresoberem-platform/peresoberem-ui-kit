@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import styles from './Colors.module.css';
@@ -127,7 +128,7 @@ function ColorSwatch({ label, token, code, onDark }: ColorItem) {
   return (
     <div className={styles.swatch}>
       <div
-        className={[styles.sample, onDark && styles.sampleOnDark].filter(Boolean).join(' ')}
+        className={clsx(styles.sample, onDark && styles.sampleOnDark)}
         style={{ backgroundColor: `var(${token})` }}
         aria-hidden
       />

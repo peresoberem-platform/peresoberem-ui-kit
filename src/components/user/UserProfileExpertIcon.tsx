@@ -1,4 +1,5 @@
-﻿import { IconExpert40PxLine } from '../../icons';
+﻿import { clsx } from 'clsx';
+import { IconExpert40PxLine } from '../../icons';
 
 import styles from './UserProfileExpertIcon.module.css';
 
@@ -16,7 +17,7 @@ export interface UserProfileExpertIconProps {
 
 export const UserProfileExpertIcon = ({ variant = 'default', className }: UserProfileExpertIconProps) => {
   return (
-    <span className={[styles.root, variantClass[variant], className].filter(Boolean).join(' ')} aria-hidden>
+    <span className={clsx(styles.root, variantClass[variant], className)} aria-hidden>
       <span className={styles.glyph}>
         <IconExpert40PxLine width={30} height={30} />
       </span>

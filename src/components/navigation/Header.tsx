@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { clsx } from 'clsx';
 
 import { TopButton } from '../buttons/TopButton';
 import { CardActionRoundButton } from '../icon-buttons/CardActionRoundButton';
@@ -105,7 +106,7 @@ export const Header = ({
 
   return (
     <header
-      className={[styles.root, isShort ? styles.rootShort : styles.rootFull, className].filter(Boolean).join(' ')}
+      className={clsx(styles.root, isShort ? styles.rootShort : styles.rootFull, className)}
       {...rest}
     >
       <HeaderLogo variant={isShort ? 'short' : 'full'} label={logoLabel} />
@@ -131,7 +132,7 @@ export const Header = ({
               renderFooter={(close) => (
                 <>
                   <HeaderLogo variant="short" aria-label="" aria-hidden />
-                  <CloseCircleButton onClick={close} />
+                  <CloseCircleButton variant="white" onClick={close} />
                 </>
               )}
             >

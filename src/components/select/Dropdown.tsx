@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { clsx } from 'clsx';
 
 import { Text } from '../typography/Text';
 
@@ -43,7 +44,7 @@ export const Dropdown = ({
 
   return (
     <nav
-      className={[styles.root, rootClass, className].filter(Boolean).join(' ')}
+      className={clsx(styles.root, rootClass, className)}
       aria-label={ariaLabel}
       {...rest}
     >

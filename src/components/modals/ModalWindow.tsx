@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { clsx } from 'clsx';
 
 import { AnswerButton, type AnswerButtonProps } from '../buttons/AnswerButton';
 import { Text } from '../typography/Text';
@@ -120,10 +121,10 @@ export const ModalWindow = ({
   role = 'dialog',
 }: ModalWindowProps) => {
   const useWrap = buttonsWrap ?? buttons.length >= 3;
-  const actionsClass = [styles.actions, useWrap && styles.actionsWrap].filter(Boolean).join(' ');
+  const actionsClass = clsx(styles.actions, useWrap && styles.actionsWrap);
 
   return (
-    <div className={[styles.root, className].filter(Boolean).join(' ')} role={role}>
+    <div className={clsx(styles.root, className)} role={role}>
       <ModalWindowContent
         text={text}
         title={title}

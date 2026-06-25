@@ -1,4 +1,5 @@
-﻿import { IconComments20PxLine, IconDoublelike20PxLine, IconEdit20PxLine, IconFavorite20PxColor, IconFavorite20PxLine, IconLike20PxLine } from '../../icons';
+﻿import { clsx } from 'clsx';
+import { IconComments20PxLine, IconDoublelike20PxLine, IconEdit20PxLine, IconFavorite20PxColor, IconFavorite20PxLine, IconLike20PxLine } from '../../icons';
 
 import styles from './CardActionIconButton.module.css';
 
@@ -40,7 +41,7 @@ export const CardActionIconButton = ({
   return (
     <button
       type="button"
-      className={[styles.root, stateClass, className].filter(Boolean).join(' ')}
+      className={clsx(styles.root, stateClass, className)}
       disabled={disabled}
       title={title}
       aria-label={ariaLabel ?? type}

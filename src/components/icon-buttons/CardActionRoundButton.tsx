@@ -1,4 +1,5 @@
-﻿import type { ButtonHTMLAttributes } from 'react';
+﻿import { clsx } from 'clsx';
+import type { ButtonHTMLAttributes } from 'react';
 import { IconCreate40PxLine, IconCreate40PxStroke, IconHamburger40PxLine, IconHamburger40PxStroke, IconRollUp40PxLine, IconRollUp40PxStroke } from '../../icons';
 
 import styles from './CardActionRoundButton.module.css';
@@ -70,7 +71,7 @@ export const CardActionRoundButton = ({
   return (
     <button
       type="button"
-      className={[styles.root, variantClass[variant], useTouched ? styles.touched : '', className].filter(Boolean).join(' ')}
+      className={clsx(styles.root, variantClass[variant], useTouched ? styles.touched : '', className)}
       disabled={isDisabled}
       title={title}
       aria-label={ariaLabel ?? icon}
@@ -79,7 +80,7 @@ export const CardActionRoundButton = ({
       aria-controls={ariaControls}
       onClick={onClick}
     >
-      <span className={[styles.glyph, isDown ? styles.rotate180 : ''].filter(Boolean).join(' ')}>
+      <span className={clsx(styles.glyph, isDown ? styles.rotate180 : '')}>
         <Icon width={40} height={40} aria-hidden />
       </span>
     </button>

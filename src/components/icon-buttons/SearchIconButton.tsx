@@ -1,4 +1,5 @@
-﻿import { IconSeach40PxLine } from '../../icons';
+﻿import { clsx } from 'clsx';
+import { IconSeach40PxLine } from '../../icons';
 
 import styles from './IconCircleButton.module.css';
 
@@ -44,7 +45,7 @@ export const SearchIconButton = ({
   return (
     <button
       type="button"
-      className={[styles.button, variantClass[variant], className].filter(Boolean).join(' ')}
+      className={clsx(styles.button, variantClass[variant], className)}
       disabled={disabled}
       title={title}
       aria-label={ariaLabel}

@@ -53,6 +53,12 @@
   background-color: var(--color-problem-base);
 }
 
+.white {
+  background: transparent;
+  color: var(--color-white-base);
+  border: 1.5px solid var(--color-white-base);
+}
+
 .glyph {
   position: relative;
   z-index: 1;

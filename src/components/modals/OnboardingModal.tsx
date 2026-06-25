@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { clsx } from 'clsx';
 
 import { AnswerButton } from '../buttons/AnswerButton';
 import { CloseCircleButton } from '../icon-buttons/CloseCircleButton';
@@ -62,7 +63,7 @@ export const OnboardingModal = ({
 
   return (
     <div
-      className={[styles.root, variantClass, className].filter(Boolean).join(' ')}
+      className={clsx(styles.root, variantClass, className)}
       role={role}
       aria-modal="true"
     >

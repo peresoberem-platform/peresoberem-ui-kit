@@ -1,4 +1,5 @@
-﻿import type { ComponentType } from 'react';
+﻿import { clsx } from 'clsx';
+import type { ComponentType } from 'react';
 
 import type { IconProps } from '../../icons';
 import {
@@ -115,7 +116,7 @@ export const PlusCategoryButton = ({
   return (
     <button
       type="button"
-      className={[styles.root, typeClass[resolved], className].filter(Boolean).join(' ')}
+      className={clsx(styles.root, typeClass[resolved], className)}
       style={{ width: side, height: side, minWidth: side, minHeight: side }}
       disabled={disabled}
       title={title}

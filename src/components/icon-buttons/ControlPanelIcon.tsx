@@ -1,4 +1,5 @@
-﻿import type { ComponentType } from 'react';
+﻿import { clsx } from 'clsx';
+import type { ComponentType } from 'react';
 
 import type { IconProps } from '../../icons';
 import {
@@ -60,7 +61,7 @@ export const ControlPanelIcon = ({
   return (
     <button
       type="button"
-      className={[styles.root, stateClass[state], toneClass[resolvedTone], className].filter(Boolean).join(' ')}
+      className={clsx(styles.root, stateClass[state], toneClass[resolvedTone], className)}
       disabled={isDisabled}
       aria-label={name}
       onClick={onClick}

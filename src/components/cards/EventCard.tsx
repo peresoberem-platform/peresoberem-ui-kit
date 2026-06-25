@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { clsx } from 'clsx';
 import type { HTMLAttributes, ReactNode } from 'react';
 
-import { IconChevronUp30x20PxColor, IconChevronDown30x20PxColor } from '../../icons';
+import { Icon } from '../../icons';
 import styles from './EventCard.module.css';
 
 export type EventCardMode = 'online' | 'offline';
@@ -177,7 +178,7 @@ export const EventCard = ({
   const isExpanded = !expandable || expanded;
 
   return (
-    <article className={[styles.root, className].filter(Boolean).join(' ')} {...rest}>
+    <article className={clsx(styles.root, className)} {...rest}>
       <div className={styles.content}>
         <h2 className={styles.title}>{title}</h2>
         <EventCardBody
@@ -200,7 +201,7 @@ export const EventCard = ({
             aria-label={expanded ? 'Свернуть' : 'Развернуть'}
             aria-expanded={expanded}
           >
-            {expanded ? <IconChevronUp30x20PxColor width={30} height={21} /> : <IconChevronDown30x20PxColor width={30} height={21} />}
+            {expanded ? <Icon.ChevronUp /> : <Icon.ChevronDown />}
           </button>
         )}
       </div>

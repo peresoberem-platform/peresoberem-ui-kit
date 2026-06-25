@@ -1,4 +1,5 @@
-﻿import type { ComponentType } from 'react';
+﻿import { clsx } from 'clsx';
+import type { ComponentType } from 'react';
 
 import type { IconProps } from '../../icons';
 import { IconFiltrs40PxLine, IconProfile40PxLine, IconSetting40PxLine } from '../../icons';
@@ -46,7 +47,7 @@ export const UserProfileActionButton = ({
   return (
     <button
       type="button"
-      className={[styles.root, variantClass[variant], className].filter(Boolean).join(' ')}
+      className={clsx(styles.root, variantClass[variant], className)}
       disabled={isDisabled}
       title={title}
       aria-label={ariaLabel ?? icon}

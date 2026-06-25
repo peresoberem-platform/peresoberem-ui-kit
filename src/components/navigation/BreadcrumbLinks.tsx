@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { clsx } from 'clsx';
 
 import styles from './BreadcrumbLinks.module.css';
 
@@ -25,7 +26,7 @@ export const BreadcrumbLinks = ({
   ...rest
 }: BreadcrumbLinksProps) => {
   return (
-    <nav className={[styles.root, className].filter(Boolean).join(' ')} aria-label="Breadcrumb" {...rest}>
+    <nav className={clsx(styles.root, className)} aria-label="Breadcrumb" {...rest}>
       {items.map((item, index) => {
         const isLast = index === items.length - 1;
 

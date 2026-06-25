@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { clsx } from 'clsx';
 
 import { IconArrowDown20x10PxFull } from '../../icons';
 import { Text } from '../typography/Text';
@@ -49,7 +50,7 @@ export const HeaderMenuLink = ({
   if (href != null) {
     return (
       <a
-        className={[styles.root, className].filter(Boolean).join(' ')}
+        className={clsx(styles.root, className)}
         href={href}
         onClick={onClick}
         aria-label={ariaLabel}
@@ -65,7 +66,7 @@ export const HeaderMenuLink = ({
   return (
     <button
       type="button"
-      className={[styles.root, className].filter(Boolean).join(' ')}
+      className={clsx(styles.root, className)}
       onClick={onClick}
       aria-label={ariaLabel}
       aria-expanded={ariaExpanded}

@@ -1,4 +1,5 @@
-﻿import type { ComponentType } from 'react';
+﻿import { clsx } from 'clsx';
+import type { ComponentType } from 'react';
 
 import type { IconProps } from '../../icons';
 import {
@@ -65,7 +66,7 @@ export const TextFormatButton = ({
   return (
     <button
       type="button"
-      className={[styles.root, stateClass[state], className].filter(Boolean).join(' ')}
+      className={clsx(styles.root, stateClass[state], className)}
       disabled={disabled}
       title={title}
       aria-label={label}

@@ -1,4 +1,5 @@
-﻿import {
+﻿import { clsx } from 'clsx';
+import {
   IconNotification20PxFull,
   IconNotification40PxFull,
   IconNotification40PxLine,
@@ -66,7 +67,7 @@ export const NotificationIconButton = ({
   return (
     <button
       type="button"
-      className={[styles.button, variantClass[variant], className].filter(Boolean).join(' ')}
+      className={clsx(styles.button, variantClass[variant], className)}
       disabled={disabled}
       title={title}
       aria-label={ariaLabel}

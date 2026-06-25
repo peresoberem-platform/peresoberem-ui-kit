@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import { IconExpert40PxLine } from '../../icons';
 
 import styles from './HeaderLogo.module.css';
@@ -23,14 +24,14 @@ export const HeaderLogo = ({
 }: HeaderLogoProps) => {
   if (variant === 'full') {
     return (
-      <div className={[styles.full, className].filter(Boolean).join(' ')} role="img" aria-label={ariaLabel}>
+      <div className={clsx(styles.full, className)} role="img" aria-label={ariaLabel}>
         <span className={styles.wordmark}>{label}</span>
       </div>
     );
   }
 
   return (
-    <div className={[styles.short, className].filter(Boolean).join(' ')} role="img" aria-label={ariaLabel}>
+    <div className={clsx(styles.short, className)} role="img" aria-label={ariaLabel}>
       <span className={styles.glyph}>
         <IconExpert40PxLine width={30} height={30} aria-hidden />
       </span>
