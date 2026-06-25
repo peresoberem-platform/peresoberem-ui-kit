@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import React from 'react';
 import styles from './ProfileCategoryButton.module.css';
 
@@ -30,13 +31,7 @@ export const ProfileCategoryButton: React.FC<ProfileCategoryButtonProps> = ({
   return (
     <button
       type="button"
-      className={[
-        styles.button,
-        styles[visualState],
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      className={clsx(styles.button, styles[visualState], className)}
       onClick={onClick}
       disabled={isNonInteractive}
     >

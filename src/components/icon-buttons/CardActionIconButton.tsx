@@ -48,13 +48,7 @@ export const CardActionIconButton = ({
       onClick={onClick}
     >
       <span
-        className={[
-          styles.glyph,
-          isFavoriteTouched && styles.glyphNative,
-          type === 'dislike' ? styles.dislikeGlyph : '',
-        ]
-          .filter(Boolean)
-          .join(' ')}
+        className={clsx(styles.glyph, isFavoriteTouched && styles.glyphNative, type === 'dislike' && styles.dislikeGlyph)}
       >
         {type === 'favorite' ? (
           <FavoriteIcon width={20} height={20} aria-hidden />

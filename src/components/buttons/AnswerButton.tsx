@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import styles from './AnswerButton.module.css';
 
@@ -27,9 +28,7 @@ export const AnswerButton = ({
   return (
     <button
       type={type}
-      className={[styles.button, styles[`size-${size}`], styles[variantKey], className]
-        .filter(Boolean)
-        .join(' ')}
+      className={clsx(styles.button, styles[`size-${size}`], styles[variantKey], className)}
       disabled={disabled}
       {...rest}
     >

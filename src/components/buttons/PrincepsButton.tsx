@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import styles from './PrincepsButton.module.css';
 
@@ -20,15 +21,7 @@ export const PrincepsButton = ({
 }: PrincepsButtonProps) => (
   <button
     type={type}
-    className={[
-      styles.button,
-      styles[`size-${size}`],
-      variant === 'half' ? styles[`widthHalf-${size}`] : styles[`widthFull-${size}`],
-      styles[variant],
-      className,
-    ]
-      .filter(Boolean)
-      .join(' ')}
+    className={clsx(styles.button, styles[`size-${size}`], variant === 'half' ? styles[`widthHalf-${size}`] : styles[`widthFull-${size}`], styles[variant], className)}
     {...rest}
   >
     {children}

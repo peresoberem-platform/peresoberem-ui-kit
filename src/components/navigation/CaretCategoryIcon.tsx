@@ -1,4 +1,5 @@
-﻿import { IconArrowDown20x10PxFull } from '../../icons';
+﻿import { clsx } from 'clsx';
+import { IconArrowDown20x10PxFull } from '../../icons';
 
 import styles from './CaretCategoryIcon.module.css';
 
@@ -79,18 +80,11 @@ export const CaretCategoryIcon = ({
   'aria-label': ariaLabel,
   'aria-hidden': ariaHidden,
 }: CaretCategoryIconProps) => {
-  const rootMods = [
-    styles.root,
-    toneClass[category],
-    variant === 'circle' ? styles.rootCircle : styles.rootPlain,
-    className,
-  ].filter(Boolean);
-
   const hideFromA11y = ariaHidden ?? !ariaLabel;
 
   return (
     <span
-      className={rootMods.join(" ")}
+      className={clsx(styles.root, toneClass[category], variant === 'circle' ? styles.rootCircle : styles.rootPlain, className)}
       role={ariaLabel ? "img" : undefined}
       aria-label={ariaLabel}
       aria-hidden={hideFromA11y ? true : undefined}

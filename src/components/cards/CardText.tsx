@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
 
@@ -86,15 +87,7 @@ export const CardText = forwardRef<HTMLElement, CardTextProps>(function CardText
   return (
     <Component
       ref={ref as never}
-      className={[
-        styles.root,
-        variantClass[variant],
-        alignClass[resolvedAlign],
-        lineClamp !== undefined ? styles.lineClamp : '',
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      className={clsx(styles.root, variantClass[variant], alignClass[resolvedAlign], lineClamp !== undefined && styles.lineClamp, className)}
       style={clampStyle}
       {...rest}
     >

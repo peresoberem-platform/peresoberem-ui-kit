@@ -73,9 +73,7 @@ export const SolutionsTopper = ({
               <button
                 key={solution.id}
                 type="button"
-                className={[styles.solutionTab, isActive && styles.solutionTabActive]
-                  .filter(Boolean)
-                  .join(' ')}
+                className={clsx(styles.solutionTab, isActive && styles.solutionTabActive)}
                 aria-current={isActive ? 'true' : undefined}
                 onClick={() => handleSelect(solution, index)}
               >

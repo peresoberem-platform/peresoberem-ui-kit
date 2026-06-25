@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import type { AnchorHTMLAttributes, ElementType, HTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
 
@@ -109,17 +110,7 @@ export const Text = forwardRef<HTMLElement, TextProps>(function Text(
   return (
     <Component
       ref={ref as never}
-      className={[
-        styles.root,
-        variantClass[variant],
-        isModal && styles.fullWidth,
-        !isTitleUp && alignClass[resolvedAlign],
-        variant === 'modalTitle' && wrap && styles.modalTitleWrap,
-        lineClamp !== undefined ? styles.lineClamp : '',
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      className={clsx(styles.root, variantClass[variant], isModal && styles.fullWidth, !isTitleUp && alignClass[resolvedAlign], variant === 'modalTitle' && wrap && styles.modalTitleWrap, lineClamp !== undefined && styles.lineClamp, className)}
       style={clampStyle}
       {...rest}
     >

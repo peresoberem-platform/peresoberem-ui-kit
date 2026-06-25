@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 import styles from "./TopButton.module.css";
@@ -23,17 +24,7 @@ export const TopButton = ({
   return (
     <button
       type={type}
-      className={[
-        styles.root,
-        variant === "yellow"
-          ? styles.yellow
-          : variant === "emerald"
-            ? styles.emerald
-            : styles.white,
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={clsx(styles.root, variant === "yellow" ? styles.yellow : variant === "emerald" ? styles.emerald : styles.white, className)}
       {...rest}
     >
       {children}

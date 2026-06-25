@@ -108,13 +108,7 @@ export const Select = ({
       })
     : children;
 
-  const panelClass = [
-    styles.panel,
-    variant === 'burger' ? styles.panelBurger : null,
-    panelClassName,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const panelClass = clsx(styles.panel, variant === 'burger' && styles.panelBurger, panelClassName);
 
   return (
     <div ref={rootRef} className={clsx(styles.root, className)}>

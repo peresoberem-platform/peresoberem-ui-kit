@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import styles from './ControlPanelSphere.module.css';
 import type { CaretCategory } from '../navigation/CaretCategoryIcon';
 
@@ -82,16 +83,7 @@ export const ControlPanelSphere = ({
 
   return (
     <div
-      className={[
-        styles.root,
-        isFull ? styles.sizeFull : styles.sizeSmall,
-        stateClass[state],
-        typeClass[type],
-        isInteractive ? styles.interactive : '',
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      className={clsx(styles.root, isFull ? styles.sizeFull : styles.sizeSmall, stateClass[state], typeClass[type], isInteractive && styles.interactive, className)}
     >
       <span className={styles.dot} aria-hidden />
       {showText ? <span className={styles.label}>{text}</span> : null}

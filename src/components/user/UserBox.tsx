@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import type { HTMLAttributes, ReactNode } from 'react';
 
 import { CardActionIconButton, type CardActionIconState } from '../icon-buttons/CardActionIconButton';
@@ -51,16 +52,7 @@ export const UserBox = ({
   const showAction = actionType != null;
   const isHighlight = tone !== 'default';
 
-  const rootClassName = [
-    styles.root,
-    tone === 'problem' ? styles.toneProblem : '',
-    tone === 'solution' ? styles.toneSolution : '',
-    variant === 'list' ? styles.variantList : '',
-    isHighlight ? styles.highlight : '',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+  const rootClassName = clsx(styles.root, tone === 'problem' && styles.toneProblem, tone === 'solution' && styles.toneSolution, variant === 'list' && styles.variantList, isHighlight && styles.highlight, className);
 
   return (
     <div className={rootClassName} {...rest}>
