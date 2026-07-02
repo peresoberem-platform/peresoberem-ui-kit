@@ -51,9 +51,9 @@ export const Dropdown = ({
       <div className={styles.items}>
         {items.map((item) => {
           const label = (
-            <Text variant="linksMenu" as="span" className={styles.label}>
+            <Text.Service.LinksMenu as="span" className={styles.label}>
               {item.label}
-            </Text>
+            </Text.Service.LinksMenu>
           );
 
           if (item.href != null) {

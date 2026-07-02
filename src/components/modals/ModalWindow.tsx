@@ -70,13 +70,13 @@ function ModalWindowContent({
 
     return (
       <div className={styles.content}>
-        {text != null && <Text variant="modalBody">{text}</Text>}
+        {text != null && <Text.Modal.Body>{text}</Text.Modal.Body>}
         {title != null && (
-          <Text variant="modalTitle" wrap>
+          <Text.Modal.Title wrap>
             {title}
-          </Text>
+          </Text.Modal.Title>
         )}
-        {textAfter != null && <Text variant="modalBody">{textAfter}</Text>}
+        {textAfter != null && <Text.Modal.Body>{textAfter}</Text.Modal.Body>}
       </div>
     );
   }
@@ -85,21 +85,21 @@ function ModalWindowContent({
     if (text == null) return null;
     return (
       <div className={styles.content}>
-        <Text variant="modalBody">{text}</Text>
+        <Text.Modal.Body>{text}</Text.Modal.Body>
       </div>
     );
   }
 
   return (
     <div className={[styles.content, styles.contentGroup].join(' ')}>
-      {text != null && <Text variant="modalBody">{text}</Text>}
-      {title != null && <Text variant="modalTitle">{title}</Text>}
+      {text != null && <Text.Modal.Body>{text}</Text.Modal.Body>}
+      {title != null && <Text.Modal.Title>{title}</Text.Modal.Title>}
       {link != null && (
-        <Text variant="link" href={link.href} target={link.target ?? '_blank'} rel={link.rel ?? 'noopener noreferrer'}>
+        <Text.Service.Link href={link.href} target={link.target ?? '_blank'} rel={link.rel ?? 'noopener noreferrer'}>
           {link.label ?? link.href}
-        </Text>
+        </Text.Service.Link>
       )}
-      {suffix != null && <Text variant="modalTitle">{suffix}</Text>}
+      {suffix != null && <Text.Modal.Title>{suffix}</Text.Modal.Title>}
     </div>
   );
 }

@@ -196,12 +196,12 @@ export const EventCard = ({
         {expandable && (
           <button
             type="button"
-            className={styles.toggleBtn}
+            className={clsx(styles.toggleBtn, expanded && styles.toggleBtnExpanded)}
             onClick={() => setExpanded((e) => !e)}
             aria-label={expanded ? 'Свернуть' : 'Развернуть'}
             aria-expanded={expanded}
           >
-            {expanded ? <Icon.ChevronUp /> : <Icon.ChevronDown />}
+            <Icon.ChevronDown />
           </button>
         )}
       </div>

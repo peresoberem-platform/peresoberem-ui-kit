@@ -2,7 +2,11 @@ import { clsx } from 'clsx';
 import type { AnchorHTMLAttributes, ElementType, HTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
 
+import { CardText, type CardTextProps, type CardTextVariant } from '../cards/CardText';
+
 import styles from './Text.module.css';
+
+// ─── Service Text internals ───────────────────────────────────────────────────
 
 export type TextVariant =
   | 'titleBase'
@@ -75,11 +79,11 @@ const alignClass: Record<TextAlign, string> = {
   center: styles.alignCenter,
 };
 
-export type TextProps = {
+export type ServiceTextProps = {
   variant: TextVariant;
   as?: ElementType;
   align?: TextAlign;
-  /** Для `modalTitle` — перенос длинных строк */
+  /** Перенос строк для `modalTitle` */
   wrap?: boolean;
   className?: string;
   children?: ReactNode;
@@ -89,11 +93,7 @@ export type TextProps = {
   rel?: AnchorHTMLAttributes<HTMLAnchorElement>['rel'];
 } & Omit<HTMLAttributes<HTMLElement>, 'color'>;
 
-/**
- * Сервисная типографика и текст модалок (Figma: Servise + Modal windows).
- * Текст карточек — отдельный компонент `CardText`.
- */
-export const Text = forwardRef<HTMLElement, TextProps>(function Text(
+const ServiceText = forwardRef<HTMLElement, ServiceTextProps>(function ServiceText(
   { variant, as, align, wrap, className, children, lineClamp, style, ...rest },
   ref,
 ) {
@@ -110,7 +110,15 @@ export const Text = forwardRef<HTMLElement, TextProps>(function Text(
   return (
     <Component
       ref={ref as never}
-      className={clsx(styles.root, variantClass[variant], isModal && styles.fullWidth, !isTitleUp && alignClass[resolvedAlign], variant === 'modalTitle' && wrap && styles.modalTitleWrap, lineClamp !== undefined && styles.lineClamp, className)}
+      className={clsx(
+        styles.root,
+        variantClass[variant],
+        isModal && styles.fullWidth,
+        !isTitleUp && alignClass[resolvedAlign],
+        variant === 'modalTitle' && wrap && styles.modalTitleWrap,
+        lineClamp !== undefined && styles.lineClamp,
+        className,
+      )}
       style={clampStyle}
       {...rest}
     >
@@ -118,3 +126,69 @@ export const Text = forwardRef<HTMLElement, TextProps>(function Text(
     </Component>
   );
 });
+
+// ─── Factories ────────────────────────────────────────────────────────────────
+
+type ServiceLeafProps = Omit<ServiceTextProps, 'variant'>;
+type ContentsLeafProps = Omit<CardTextProps, 'variant'>;
+
+function makeService(variant: TextVariant, displayName: string) {
+  const Comp = forwardRef<HTMLElement, ServiceLeafProps>((props, ref) => (
+    <ServiceText ref={ref} variant={variant} {...props} />
+  ));
+  Comp.displayName = displayName;
+  return Comp;
+}
+
+function makeContents(variant: CardTextVariant, displayName: string) {
+  const Comp = forwardRef<HTMLElement, ContentsLeafProps>((props, ref) => (
+    <CardText ref={ref} variant={variant} {...props} />
+  ));
+  Comp.displayName = displayName;
+  return Comp;
+}
+
+// ─── Text namespace ───────────────────────────────────────────────────────────
+
+export const Text = {
+  Contents: {
+    Title: {
+      L: makeContents('titleL', 'Text.Contents.Title.L'),
+      M: makeContents('titleM', 'Text.Contents.Title.M'),
+      S: makeContents('titleS', 'Text.Contents.Title.S'),
+    },
+    Text: {
+      Problem:        makeContents('textProblem',        'Text.Contents.Text.Problem'),
+      ProblemCompact: makeContents('textProblemCompact', 'Text.Contents.Text.ProblemCompact'),
+      Attribute:      makeContents('textAttribute',      'Text.Contents.Text.Attribute'),
+    },
+    Variant:     makeContents('variant',          'Text.Contents.Variant'),
+    Placeholder: {
+      Light: makeContents('placeholderLight', 'Text.Contents.Placeholder.Light'),
+      Bold:  makeContents('placeholderBold',  'Text.Contents.Placeholder.Bold'),
+    },
+  },
+
+  Service: {
+    Title: {
+      Base:   makeService('titleBase',   'Text.Service.Title.Base'),
+      Accent: makeService('titleAccent', 'Text.Service.Title.Accent'),
+      Up:     makeService('titleUp',     'Text.Service.Title.Up'),
+    },
+    Text:        makeService('text',        'Text.Service.Text'),
+    Notes:       makeService('notes',       'Text.Service.Notes'),
+    UserProfile: makeService('userProfile', 'Text.Service.UserProfile'),
+    Date:        makeService('date',        'Text.Service.Date'),
+    Link:        makeService('link',        'Text.Service.Link'),
+    LinksMenu:   makeService('linksMenu',   'Text.Service.LinksMenu'),
+  },
+
+  Modal: {
+    Body:  makeService('modalBody',  'Text.Modal.Body'),
+    Title: makeService('modalTitle', 'Text.Modal.Title'),
+  },
+};
+
+// ─── Re-exports for backward compatibility ────────────────────────────────────
+
+export { CardText, type CardTextProps, type CardTextVariant } from '../cards/CardText';

@@ -44,7 +44,7 @@ const figmaDefaults = {
     },
     { type: 'text' as const, value: ' по эффективным стратегиям решения.' },
   ],
-  actionLabel: 'Результаты',
+  actionLabel: 'Регистрация',
   imageSrc: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=680&q=80',
   imageAlt: 'Онлайн-встреча',
 };
@@ -64,6 +64,15 @@ export const Placeholder: Story = {
     variant: 'placeholder',
     imageSrc: undefined,
   },
+};
+
+export const Medium720: Story = {
+  name: 'Medium 720px',
+  render: () => (
+    <div style={{ width: 720, minHeight: 520 }}>
+      <ActivityCard {...figmaDefaults} variant="image" />
+    </div>
+  ),
 };
 
 export const BothVariants: Story = {

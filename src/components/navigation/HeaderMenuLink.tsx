@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { clsx } from 'clsx';
 
 import { IconArrowDown20x10PxFull } from '../../icons';
-import { Text } from '../typography/Text';
+import { Text } from '../typography';
 
 import styles from './HeaderMenuLink.module.css';
 
@@ -36,9 +36,9 @@ export const HeaderMenuLink = ({
 }: HeaderMenuLinkProps) => {
   const content = (
     <>
-      <Text variant="linksMenu" as="span" className={styles.label}>
+      <Text.Service.LinksMenu as="span" className={styles.label}>
         {children}
-      </Text>
+      </Text.Service.LinksMenu>
       {showDropdown && (
         <span className={styles.caret} aria-hidden>
           <IconArrowDown20x10PxFull width={20} height={10} />

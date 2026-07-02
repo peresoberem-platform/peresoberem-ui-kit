@@ -32,7 +32,7 @@ export const ActivityCard = ({
   imageSrc,
   imageAlt = '',
   image,
-  actionLabel = 'Результаты',
+  actionLabel = 'Регистрация',
   onAction,
   actionDisabled,
   title,
