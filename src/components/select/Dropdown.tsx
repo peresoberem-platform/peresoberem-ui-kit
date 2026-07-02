@@ -1,6 +1,8 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { useState } from 'react';
 import { clsx } from 'clsx';
 
+import { Icon } from '../../icons';
 import { Text } from '../typography/Text';
 
 import styles from './Dropdown.module.css';
@@ -12,6 +14,8 @@ export type DropdownItem = {
   label: ReactNode;
   href?: string;
   onClick?: () => void;
+  /** Вложенные пункты — раскрываются inline в burger-варианте */
+  items?: DropdownItem[];
 };
 
 export type DropdownProps = {
@@ -35,12 +39,71 @@ export const Dropdown = ({
   'aria-label': ariaLabel = 'Меню',
   ...rest
 }: DropdownProps) => {
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
+
+  const toggleExpanded = (id: string) =>
+    setExpandedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
   const rootClass =
     variant === 'short'
       ? styles.rootShort
       : variant === 'burger'
         ? styles.rootBurger
         : styles.rootFull;
+
+  const renderItem = (item: DropdownItem, isSubItem = false) => {
+    const label = (
+      <Text.Service.LinksMenu as="span" className={styles.label}>
+        {item.label}
+      </Text.Service.LinksMenu>
+    );
+
+    const hasSubItems = variant === 'burger' && item.items != null && item.items.length > 0;
+
+    if (hasSubItems) {
+      const isExpanded = expandedIds.has(item.id);
+      return (
+        <div key={item.id} className={styles.itemGroup}>
+          <button
+            type="button"
+            className={clsx(styles.item, styles.itemExpandable)}
+            onClick={() => toggleExpanded(item.id)}
+          >
+            {label}
+            <span className={clsx(styles.expandIcon, isExpanded && styles.expandIconOpen)} aria-hidden>
+              <Icon.ArrowDown variant="full" />
+            </span>
+          </button>
+          {isExpanded && (
+            <div className={styles.subItems}>
+              {item.items!.map((sub) => renderItem(sub, true))}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const itemClass = clsx(styles.item, isSubItem && styles.subItem);
+
+    if (item.href != null) {
+      return (
+        <a key={item.id} className={itemClass} href={item.href} onClick={item.onClick}>
+          {label}
+        </a>
+      );
+    }
+
+    return (
+      <button key={item.id} type="button" className={itemClass} onClick={item.onClick}>
+        {label}
+      </button>
+    );
+  };
 
   return (
     <nav
@@ -49,27 +112,7 @@ export const Dropdown = ({
       {...rest}
     >
       <div className={styles.items}>
-        {items.map((item) => {
-          const label = (
-            <Text.Service.LinksMenu as="span" className={styles.label}>
-              {item.label}
-            </Text.Service.LinksMenu>
-          );
-
-          if (item.href != null) {
-            return (
-              <a key={item.id} className={styles.item} href={item.href} onClick={item.onClick}>
-                {label}
-              </a>
-            );
-          }
-
-          return (
-            <button key={item.id} type="button" className={styles.item} onClick={item.onClick}>
-              {label}
-            </button>
-          );
-        })}
+        {items.map((item) => renderItem(item))}
       </div>
 
       {footer != null && <div className={styles.burgerFooter}>{footer}</div>}

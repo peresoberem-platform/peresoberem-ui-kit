@@ -299,3 +299,6 @@ export const IconChevronUp30x20PxColor = createIcon('IconChevronUp30x20PxColor',
 import SvgImport98 from './svg/Name=Chevron Down, Size=30х20 px, Type=Color.svg?react';
 export const IconChevronDown30x20PxColor = createIcon('IconChevronDown30x20PxColor', SvgImport98);
 
+import SvgImport99 from './svg/Logo.svg?react';
+export const IconLogo = createIcon('IconLogo', SvgImport99);
+

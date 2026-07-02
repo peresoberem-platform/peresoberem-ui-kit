@@ -86,13 +86,16 @@ export const Select = ({
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [open, close, variant]);
 
-  const resolvedItems = items.map((item) => ({
-    ...item,
-    onClick: () => {
-      item.onClick?.();
-      close();
-    },
-  }));
+  const wrapItems = (list: typeof items): typeof items =>
+    list.map((item) => ({
+      ...item,
+      items: item.items ? wrapItems(item.items) : undefined,
+      onClick: item.items?.length
+        ? item.onClick
+        : () => { item.onClick?.(); close(); },
+    }));
+
+  const resolvedItems = wrapItems(items);
 
   const trigger = isValidElement(children)
     ? cloneElement(children, {

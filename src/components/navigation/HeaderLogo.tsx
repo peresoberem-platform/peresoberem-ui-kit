@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { IconExpert40PxLine } from '../../icons';
+import { Icon } from '../../icons';
 
 import styles from './HeaderLogo.module.css';
 
@@ -25,6 +25,7 @@ export const HeaderLogo = ({
   if (variant === 'full') {
     return (
       <div className={clsx(styles.full, className)} role="img" aria-label={ariaLabel}>
+        <Icon.Logo aria-hidden />
         <span className={styles.wordmark}>{label}</span>
       </div>
     );
@@ -32,9 +33,7 @@ export const HeaderLogo = ({
 
   return (
     <div className={clsx(styles.short, className)} role="img" aria-label={ariaLabel}>
-      <span className={styles.glyph}>
-        <IconExpert40PxLine width={30} height={30} aria-hidden />
-      </span>
+      <Icon.Logo aria-hidden />
     </div>
   );
 };

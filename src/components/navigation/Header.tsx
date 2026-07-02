@@ -53,11 +53,12 @@ const defaultMenuItems: HeaderMenuItem[] = Array.from({ length: 4 }, (_, index) 
 }));
 
 const toDropdownItems = (items: HeaderMenuItem[]): DropdownItem[] =>
-  items.map(({ id, label, href, onClick }) => ({
+  items.map(({ id, label, href, onClick, dropdownItems }) => ({
     id,
     label,
     href,
     onClick,
+    items: dropdownItems ? toDropdownItems(dropdownItems) : undefined,
   }));
 
 const renderMenuLink = (item: HeaderMenuItem, dropdownVariant: 'full' | 'short') => {

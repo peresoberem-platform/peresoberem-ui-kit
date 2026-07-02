@@ -30,6 +30,21 @@ export const Mobile: Story = {
   name: 'Mobile (5198:89035)',
   args: {
     variant: 'short',
+    menuItems: [
+      {
+        id: 'problems',
+        label: 'Проблемы',
+        showDropdown: true,
+        dropdownItems: [
+          { id: 'problems-all',    label: 'Все проблемы',    href: '#' },
+          { id: 'problems-my',     label: 'Мои проблемы',    href: '#' },
+          { id: 'problems-expert', label: 'Экспертам',       href: '#' },
+        ],
+      },
+      { id: 'events',   label: 'Мероприятия', href: '#' },
+      { id: 'experts',  label: 'Эксперты',    href: '#' },
+      { id: 'about',    label: 'О проекте',   href: '#' },
+    ],
   },
   parameters: {
     viewport: { defaultViewport: 'mobile1' },
