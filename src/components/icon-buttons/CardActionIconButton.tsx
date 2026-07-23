@@ -1,14 +1,14 @@
-﻿import { clsx } from 'clsx';
+import { clsx } from 'clsx';
 import { IconComments20PxLine, IconDoublelike20PxLine, IconEdit20PxLine, IconFavorite20PxColor, IconFavorite20PxLine, IconLike20PxLine } from '../../icons';
 
 import styles from './CardActionIconButton.module.css';
 
-export type CardActionIconType = 'favorite' | 'like' | 'dislike' | 'doubleLike' | 'comments' | 'edit';
-export type CardActionIconState = 'base' | 'hover' | 'touched';
+export type CardActionIconId = 'favorite' | 'like' | 'dislike' | 'doubleLike' | 'comments' | 'edit';
+export type CardActionIconVariant = 'base' | 'hover' | 'touched';
 
 export interface CardActionIconButtonProps {
-  type: CardActionIconType;
-  state?: CardActionIconState;
+  icon: CardActionIconId;
+  variant?: CardActionIconVariant;
   className?: string;
   disabled?: boolean;
   title?: string;
@@ -16,47 +16,47 @@ export interface CardActionIconButtonProps {
   onClick?: () => void;
 }
 
-function resolveTouchedClass(type: CardActionIconType): string {
-  if (type === 'favorite') return styles.stateTouchedTransparent;
-  if (type === 'comments') return styles.stateTouchedYellow;
-  if (type === 'edit') return styles.stateHover;
+function resolveTouchedClass(icon: CardActionIconId): string {
+  if (icon === 'favorite') return styles.stateTouchedTransparent;
+  if (icon === 'comments') return styles.stateTouchedYellow;
+  if (icon === 'edit') return styles.stateHover;
   return styles.stateTouchedDark;
 }
 
 export const CardActionIconButton = ({
-  type,
-  state = 'base',
+  icon,
+  variant = 'base',
   className,
   disabled,
   title,
   'aria-label': ariaLabel,
   onClick,
 }: CardActionIconButtonProps) => {
-  const stateClass =
-    state === 'hover' ? styles.stateHover : state === 'touched' ? resolveTouchedClass(type) : styles.stateBase;
+  const variantClass =
+    variant === 'hover' ? styles.stateHover : variant === 'touched' ? resolveTouchedClass(icon) : styles.stateBase;
 
-  const isFavoriteTouched = type === 'favorite' && state === 'touched';
+  const isFavoriteTouched = icon === 'favorite' && variant === 'touched';
   const FavoriteIcon = isFavoriteTouched ? IconFavorite20PxColor : IconFavorite20PxLine;
 
   return (
     <button
       type="button"
-      className={clsx(styles.root, stateClass, className)}
+      className={clsx(styles.root, variantClass, className)}
       disabled={disabled}
       title={title}
-      aria-label={ariaLabel ?? type}
+      aria-label={ariaLabel ?? icon}
       onClick={onClick}
     >
       <span
-        className={clsx(styles.glyph, isFavoriteTouched && styles.glyphNative, type === 'dislike' && styles.dislikeGlyph)}
+        className={clsx(styles.glyph, isFavoriteTouched && styles.glyphNative, icon === 'dislike' && styles.dislikeGlyph)}
       >
-        {type === 'favorite' ? (
+        {icon === 'favorite' ? (
           <FavoriteIcon width={20} height={20} aria-hidden />
-        ) : type === 'like' || type === 'dislike' ? (
+        ) : icon === 'like' || icon === 'dislike' ? (
           <IconLike20PxLine width={20} height={20} aria-hidden />
-        ) : type === 'doubleLike' ? (
+        ) : icon === 'doubleLike' ? (
           <IconDoublelike20PxLine width={20} height={20} aria-hidden />
-        ) : type === 'comments' ? (
+        ) : icon === 'comments' ? (
           <IconComments20PxLine width={20} height={20} aria-hidden />
         ) : (
           <IconEdit20PxLine width={20} height={20} aria-hidden />

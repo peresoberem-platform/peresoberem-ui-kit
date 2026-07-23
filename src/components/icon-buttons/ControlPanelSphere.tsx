@@ -2,21 +2,21 @@ import { clsx } from 'clsx';
 import styles from './ControlPanelSphere.module.css';
 import type { CaretCategory } from '../navigation/CaretCategoryIcon';
 
-export type ControlPanelSphereState =
+export type ControlPanelSphereVariant =
   | 'active'
   | 'hover'
-  | 'disactive'
-  | 'disactiveHover'
+  | 'inactive'
+  | 'inactiveHover'
   | 'canceled';
 export type ControlPanelSphereSize = 'small' | 'full';
-export type ControlPanelSphereType =
+export type ControlPanelSphereCategory =
   | CaretCategory
   | 'if'
   | 'positive'
   | 'famousSolutions'
   | 'risks';
 
-export const CONTROL_PANEL_SPHERE_TYPES: ControlPanelSphereType[] = [
+export const CONTROL_PANEL_SPHERE_TYPES: ControlPanelSphereCategory[] = [
   'problem',
   'subjects',
   'after',
@@ -36,22 +36,22 @@ export const CONTROL_PANEL_SPHERE_TYPES: ControlPanelSphereType[] = [
 ];
 
 export interface ControlPanelSphereProps {
-  state?: ControlPanelSphereState;
+  variant?: ControlPanelSphereVariant;
   size?: ControlPanelSphereSize;
-  type?: ControlPanelSphereType;
+  category?: ControlPanelSphereCategory;
   text?: string;
   className?: string;
 }
 
-const stateClass: Record<ControlPanelSphereState, string> = {
+const variantClass: Record<ControlPanelSphereVariant, string> = {
   active: styles.stateActive,
   hover: styles.stateHover,
-  disactive: styles.stateDisactive,
-  disactiveHover: styles.stateDisactiveHover,
+  inactive: styles.stateInactive,
+  inactiveHover: styles.stateInactiveHover,
   canceled: styles.stateCanceled,
 };
 
-const typeClass: Record<ControlPanelSphereType, string> = {
+const categoryClass: Record<ControlPanelSphereCategory, string> = {
   problem: styles.typeProblem,
   subjects: styles.typeSubjects,
   after: styles.typeAfter,
@@ -71,22 +71,21 @@ const typeClass: Record<ControlPanelSphereType, string> = {
 };
 
 export const ControlPanelSphere = ({
-  state = 'active',
+  variant = 'active',
   size = 'full',
-  type = 'problem',
+  category = 'problem',
   text = 'Все сферы',
   className,
 }: ControlPanelSphereProps) => {
   const isFull = size === 'full';
-  const showText = isFull;
-  const isInteractive = state !== 'canceled';
+  const isInteractive = variant !== 'canceled';
 
   return (
     <div
-      className={clsx(styles.root, isFull ? styles.sizeFull : styles.sizeSmall, stateClass[state], typeClass[type], isInteractive && styles.interactive, className)}
+      className={clsx(styles.root, isFull ? styles.sizeFull : styles.sizeSmall, variantClass[variant], categoryClass[category], isInteractive && styles.interactive, className)}
     >
       <span className={styles.dot} aria-hidden />
-      {showText ? <span className={styles.label}>{text}</span> : null}
+      {isFull ? <span className={styles.label}>{text}</span> : null}
     </div>
   );
 };

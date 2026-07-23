@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationDir": "dist"
+  },
+  "exclude": [
+    "src/stories",
+    "src/**/*.stories.*",
+    "src/App.tsx",
+    "src/main.tsx"
+  ]
+}

@@ -1,4 +1,4 @@
-﻿import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { ControlPanelSphere } from '../components';
 import { CONTROL_PANEL_SPHERE_TYPES } from '../components/icon-buttons/ControlPanelSphere';
@@ -10,13 +10,13 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     size: { control: 'inline-radio', options: ['small', 'full'] },
-    type: {
+    category: {
       control: 'select',
       options: CONTROL_PANEL_SPHERE_TYPES,
     },
-    state: {
+    variant: {
       control: 'select',
-      options: ['active', 'hover', 'disactive', 'disactiveHover', 'canceled'],
+      options: ['active', 'hover', 'inactive', 'inactiveHover', 'canceled'],
     },
   },
 } satisfies Meta<typeof ControlPanelSphere>;
@@ -27,8 +27,8 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   args: {
     size: 'full',
-    state: 'active',
-    type: 'problem',
+    variant: 'active',
+    category: 'problem',
     text: 'Все сферы',
   },
 };
@@ -37,25 +37,25 @@ export const AllStates: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 10 }}>
       <div style={{ display: 'flex', gap: 10 }}>
-        <ControlPanelSphere size="full" state="active" text="Все сферы" />
-        <ControlPanelSphere size="full" state="hover" text="Все сферы" />
-        <ControlPanelSphere size="full" state="disactive" text="Все сферы" />
-        <ControlPanelSphere size="full" state="disactiveHover" text="Субъекты" />
-        <ControlPanelSphere size="full" state="canceled" text="Субъекты" />
+        <ControlPanelSphere size="full" variant="active" text="Все сферы" />
+        <ControlPanelSphere size="full" variant="hover" text="Все сферы" />
+        <ControlPanelSphere size="full" variant="inactive" text="Все сферы" />
+        <ControlPanelSphere size="full" variant="inactiveHover" text="Субъекты" />
+        <ControlPanelSphere size="full" variant="canceled" text="Субъекты" />
       </div>
       <div style={{ display: 'flex', gap: 10 }}>
-        <ControlPanelSphere size="small" state="active" />
-        <ControlPanelSphere size="small" state="hover" />
-        <ControlPanelSphere size="small" state="disactive" />
-        <ControlPanelSphere size="small" state="disactiveHover" />
-        <ControlPanelSphere size="small" state="canceled" />
+        <ControlPanelSphere size="small" variant="active" />
+        <ControlPanelSphere size="small" variant="hover" />
+        <ControlPanelSphere size="small" variant="inactive" />
+        <ControlPanelSphere size="small" variant="inactiveHover" />
+        <ControlPanelSphere size="small" variant="canceled" />
       </div>
       <div style={{ display: 'flex', gap: 10 }}>
-        <ControlPanelSphere size="small" state="active" type="problem" />
-        <ControlPanelSphere size="small" state="active" type="subjects" />
-        <ControlPanelSphere size="small" state="active" type="rules" />
-        <ControlPanelSphere size="small" state="active" type="opposite" />
-        <ControlPanelSphere size="small" state="active" type="result" />
+        <ControlPanelSphere size="small" variant="active" category="problem" />
+        <ControlPanelSphere size="small" variant="active" category="subjects" />
+        <ControlPanelSphere size="small" variant="active" category="rules" />
+        <ControlPanelSphere size="small" variant="active" category="opposite" />
+        <ControlPanelSphere size="small" variant="active" category="result" />
       </div>
     </div>
   ),

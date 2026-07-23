@@ -4,7 +4,7 @@ import styles from './AnswerButton.module.css';
 
 export type AnswerButtonBackground = 'white' | 'color';
 export type AnswerButtonVariant = 'ok' | 'no' | 'skip' | 'all';
-export type AnswerButtonSize = 'big' | 'medium' | 'small';
+export type AnswerButtonSize = 'l' | 'm' | 's';
 
 export interface AnswerButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   background?: AnswerButtonBackground;
@@ -16,7 +16,7 @@ export interface AnswerButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonE
 export const AnswerButton = ({
   background = 'white',
   variant = 'ok',
-  size = 'medium',
+  size = 'm',
   children,
   className,
   disabled,

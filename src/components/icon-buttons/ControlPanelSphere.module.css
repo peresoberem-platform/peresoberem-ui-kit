@@ -46,11 +46,11 @@
   background: var(--color-general-white-25);
 }
 
-.stateDisactive {
+.stateInactive {
   background: #ffffff;
 }
 
-.stateDisactiveHover {
+.stateInactiveHover {
   background: var(--color-general-white-25);
 }
 
@@ -63,8 +63,8 @@
   background: var(--sphere-tone);
 }
 
-.stateDisactive .dot,
-.stateDisactiveHover .dot {
+.stateInactive .dot,
+.stateInactiveHover .dot {
   background: var(--color-element-default);
 }
 
@@ -75,13 +75,13 @@
 
 .stateActive .label,
 .stateHover .label,
-.stateDisactive .label {
+.stateInactive .label {
   font-weight: 300;
   letter-spacing: 0;
   color: var(--color-bg-main);
 }
 
-.stateDisactiveHover .label,
+.stateInactiveHover .label,
 .stateCanceled .label {
   font-weight: 400;
   letter-spacing: -0.12px;
@@ -97,7 +97,7 @@
   box-shadow: none;
 }
 
-.stateDisactive.interactive:hover .label {
+.stateInactive.interactive:hover .label {
   font-weight: 400;
   letter-spacing: -0.12px;
   color: var(--color-gray-base);

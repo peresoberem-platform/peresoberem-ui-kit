@@ -1,4 +1,4 @@
-﻿import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { ControlPanelIcon, type ControlPanelIconName } from '../components';
 
@@ -9,7 +9,7 @@ const iconNames: ControlPanelIconName[] = [
   'offline',
   'instruction',
 ];
-const states = ['base', 'disactive'] as const;
+const variants = ['base', 'inactive'] as const;
 
 const meta = {
   title: 'IconButtons/ControlPanelIcon',
@@ -17,8 +17,8 @@ const meta = {
   parameters: { layout: 'padded' },
   tags: ['autodocs'],
   argTypes: {
-    name: { control: 'select', options: iconNames },
-    state: { control: 'select', options: states },
+    icon: { control: 'select', options: iconNames },
+    variant: { control: 'select', options: variants },
     tone: { control: 'select', options: ['default', 'inactive'] },
   },
 } satisfies Meta<typeof ControlPanelIcon>;
@@ -28,8 +28,8 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   args: {
-    name: 'tipsOn',
-    state: 'base',
+    icon: 'tipsOn',
+    variant: 'base',
     tone: 'default',
   },
 };
@@ -37,8 +37,8 @@ export const Playground: Story = {
 export const AllStates: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', gap: 12 }}>
-      {iconNames.flatMap((name) =>
-        states.map((state) => <ControlPanelIcon key={`${name}-${state}`} name={name} state={state} />),
+      {iconNames.flatMap((icon) =>
+        variants.map((variant) => <ControlPanelIcon key={`${icon}-${variant}`} icon={icon} variant={variant} />),
       )}
     </div>
   ),

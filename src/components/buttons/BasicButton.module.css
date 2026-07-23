@@ -12,26 +12,26 @@
 }
 
 /* размеры из Figma: (height x font-size) */
-.size-40x18 {
+.size-xl {
   height: 40px;
   font-size: 18px;
 }
 
-.size-30x18 {
+.size-l {
   height: 30px;
   font-size: 18px;
   padding: 0 16px;
   border-radius: 8px;
 }
 
-.size-30x15 {
+.size-m {
   height: 30px;
   font-size: 15px;
   padding: 0 16px;
   border-radius: 8px;
 }
 
-.size-25x15 {
+.size-s {
   height: 25px;
   font-size: 15px;
   padding: 0 14px;

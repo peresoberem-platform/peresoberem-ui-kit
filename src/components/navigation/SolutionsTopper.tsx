@@ -87,19 +87,19 @@ export const SolutionsTopper = ({
       {showIconPanel && (
         <div className={styles.iconPanel}>
           <ControlPanelIcon
-            name="instruction"
+            icon="instruction"
             className={styles.iconInstruction}
             onClick={onInstructionClick}
             aria-label="Инструкция"
           />
           <ControlPanelIcon
-            name="online"
+            icon="online"
             className={styles.iconOnline}
             onClick={onOnlineClick}
             aria-label="Онлайн"
           />
           <ControlPanelIcon
-            name="tipsOn"
+            icon="tipsOn"
             className={styles.iconTips}
             onClick={onTipsClick}
             aria-label="Подсказки"

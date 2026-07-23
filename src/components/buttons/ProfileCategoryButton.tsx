@@ -1,9 +1,7 @@
 import { clsx } from 'clsx';
-import React from 'react';
 import styles from './ProfileCategoryButton.module.css';
 
-/** Соответствует макету Button / Profile category (не путать с Basic / Princeps). */
-export type ProfileCategoryButtonState =
+export type ProfileCategoryButtonVariant =
   | 'active'
   | 'inactive'
   | 'hover'
@@ -12,26 +10,26 @@ export type ProfileCategoryButtonState =
 
 export interface ProfileCategoryButtonProps {
   label: string;
-  state?: ProfileCategoryButtonState;
+  variant?: ProfileCategoryButtonVariant;
   className?: string;
   disabled?: boolean;
   onClick?: () => void;
 }
 
-export const ProfileCategoryButton: React.FC<ProfileCategoryButtonProps> = ({
+export const ProfileCategoryButton = ({
   label,
-  state = 'active',
+  variant = 'active',
   className,
   disabled,
   onClick,
-}) => {
-  const isNonInteractive = state === 'locked' || disabled;
-  const visualState = disabled ? 'locked' : state;
+}: ProfileCategoryButtonProps) => {
+  const isNonInteractive = variant === 'locked' || disabled;
+  const visualVariant = disabled ? 'locked' : variant;
 
   return (
     <button
       type="button"
-      className={clsx(styles.button, styles[visualState], className)}
+      className={clsx(styles.button, styles[visualVariant], className)}
       onClick={onClick}
       disabled={isNonInteractive}
     >

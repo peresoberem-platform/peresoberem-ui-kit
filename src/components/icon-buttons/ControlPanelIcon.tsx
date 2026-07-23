@@ -1,4 +1,4 @@
-﻿import { clsx } from 'clsx';
+import { clsx } from 'clsx';
 import type { ComponentType } from 'react';
 
 import type { IconProps } from '../../icons';
@@ -18,7 +18,7 @@ export type ControlPanelIconName =
   | 'online'
   | 'offline'
   | 'instruction';
-export type ControlPanelIconState = 'base' | 'disactive';
+export type ControlPanelIconVariant = 'base' | 'inactive';
 export type ControlPanelIconTone = 'default' | 'inactive';
 
 const iconComponent: Record<ControlPanelIconName, ComponentType<IconProps>> = {
@@ -29,9 +29,9 @@ const iconComponent: Record<ControlPanelIconName, ComponentType<IconProps>> = {
   instruction: IconInstruction20PxLine,
 };
 
-const stateClass: Record<ControlPanelIconState, string> = {
+const variantClass: Record<ControlPanelIconVariant, string> = {
   base: styles.stateBase,
-  disactive: styles.stateDisactive,
+  inactive: styles.stateInactive,
 };
 
 const toneClass: Record<ControlPanelIconTone, string> = {
@@ -40,30 +40,30 @@ const toneClass: Record<ControlPanelIconTone, string> = {
 };
 
 export interface ControlPanelIconProps {
-  name: ControlPanelIconName;
-  state?: ControlPanelIconState;
+  icon: ControlPanelIconName;
+  variant?: ControlPanelIconVariant;
   tone?: ControlPanelIconTone;
   className?: string;
   onClick?: () => void;
 }
 
 export const ControlPanelIcon = ({
-  name,
-  state = 'base',
+  icon,
+  variant = 'base',
   tone = 'default',
   className,
   onClick,
 }: ControlPanelIconProps) => {
-  const Icon = iconComponent[name];
-  const resolvedTone = state === 'disactive' ? 'inactive' : tone;
-  const isDisabled = state === 'disactive';
+  const Icon = iconComponent[icon];
+  const resolvedTone = variant === 'inactive' ? 'inactive' : tone;
+  const isDisabled = variant === 'inactive';
 
   return (
     <button
       type="button"
-      className={clsx(styles.root, stateClass[state], toneClass[resolvedTone], className)}
+      className={clsx(styles.root, variantClass[variant], toneClass[resolvedTone], className)}
       disabled={isDisabled}
-      aria-label={name}
+      aria-label={icon}
       onClick={onClick}
     >
       <span className={styles.glyph}>

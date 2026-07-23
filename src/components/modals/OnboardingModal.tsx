@@ -94,16 +94,16 @@ export const OnboardingModal = ({
 
       {isContent ? (
         <div className={styles.actionsSingle}>
-          <AnswerButton background="color" variant="ok" size="big" onClick={onOk}>
+          <AnswerButton background="color" variant="ok" size="l" onClick={onOk}>
             {okLabel}
           </AnswerButton>
         </div>
       ) : (
         <div className={styles.actions}>
-          <AnswerButton background="color" variant="no" size="big" onClick={onNo}>
+          <AnswerButton background="color" variant="no" size="l" onClick={onNo}>
             {noLabel}
           </AnswerButton>
-          <AnswerButton background="color" variant="ok" size="big" onClick={onYes}>
+          <AnswerButton background="color" variant="ok" size="l" onClick={onYes}>
             {yesLabel}
           </AnswerButton>
         </div>

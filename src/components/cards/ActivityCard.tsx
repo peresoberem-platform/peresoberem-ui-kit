@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 
 import { EventCardBody, type EventCardProps } from './EventCard';
-import eventStyles from './EventCard.module.css';
 
 import styles from './ActivityCard.module.css';
 import { TopButton } from '../buttons';
@@ -56,7 +55,7 @@ export const ActivityCard = ({
       <div className={styles.inner}>
         <div className={styles.main}>
           <div className={styles.content}>
-            <h2 className={eventStyles.title}>{title}</h2>
+            <h2 className={styles.title}>{title}</h2>
             <EventCardBody
               time={time}
               dateParts={dateParts}

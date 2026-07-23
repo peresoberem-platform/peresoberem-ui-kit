@@ -140,7 +140,7 @@ export const ModalWindow = ({
           {buttons.map((button, index) => (
             <AnswerButton
               key={`${button.label}-${index}`}
-              size="small"
+              size="s"
               variant={button.variant ?? 'ok'}
               className={styles.actionButton}
               onClick={button.onClick}

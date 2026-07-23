@@ -11,14 +11,14 @@ const meta: Meta<typeof PrincepsButton> = {
     },
     size: {
       control: 'radio',
-      options: ['40x24', '35x18', '30x15', '25x12'],
+      options: ['xl', 'l', 'm', 's'],
     },
     disabled: { control: 'boolean' },
   },
   args: {
     children: 'Опубликовать проблему',
     variant: 'main',
-    size: '40x24',
+    size: 'xl',
     disabled: false,
   },
 };
@@ -31,17 +31,17 @@ export const MainL: Story = {};
 export const MainDisabled: Story = { args: { disabled: true } };
 
 export const AttrS: Story = {
-  args: { variant: 'attr', children: 'Добавить атрибуты', size: '30x15' },
+  args: { variant: 'attr', children: 'Добавить атрибуты', size: 'm' },
 };
 
 export const SolutionS: Story = {
-  args: { variant: 'solution', children: 'Добавить решение', size: '30x15' },
+  args: { variant: 'solution', children: 'Добавить решение', size: 'm' },
 };
 
 export const HalfXS: Story = {
-  args: { variant: 'half', children: 'Прислать', size: '25x12' },
+  args: { variant: 'half', children: 'Прислать', size: 's' },
 };
 
 export const HalfDisabled: Story = {
-  args: { variant: 'half', children: 'Прислать', size: '25x12', disabled: true },
+  args: { variant: 'half', children: 'Прислать', size: 's', disabled: true },
 };

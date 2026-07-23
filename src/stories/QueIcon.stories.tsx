@@ -1,4 +1,4 @@
-﻿import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { QueIcon } from '../components';
 
@@ -8,8 +8,8 @@ const meta = {
   parameters: { layout: 'padded' },
   tags: ['autodocs'],
   argTypes: {
-    type: { control: 'inline-radio', options: ['line', 'stroke'] },
-    state: { control: 'inline-radio', options: ['base', 'disactive'] },
+    icon: { control: 'inline-radio', options: ['line', 'stroke'] },
+    variant: { control: 'inline-radio', options: ['base', 'inactive'] },
   },
 } satisfies Meta<typeof QueIcon>;
 
@@ -18,18 +18,18 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   args: {
-    type: 'line',
-    state: 'base',
+    icon: 'line',
+    variant: 'base',
   },
 };
 
 export const Variants: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 12 }}>
-      <QueIcon type="line" state="base" />
-      <QueIcon type="stroke" state="base" />
-      <QueIcon type="line" state="disactive" />
-      <QueIcon type="stroke" state="disactive" />
+      <QueIcon icon="line" variant="base" />
+      <QueIcon icon="stroke" variant="base" />
+      <QueIcon icon="line" variant="inactive" />
+      <QueIcon icon="stroke" variant="inactive" />
     </div>
   ),
 };

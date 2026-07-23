@@ -1,18 +1,18 @@
-﻿import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { ProfileCategoryButton } from '../components';
 
 const meta: Meta<typeof ProfileCategoryButton> = {
   title: 'Buttons/ProfileCategoryButton',
   component: ProfileCategoryButton,
   argTypes: {
-    state: {
+    variant: {
       control: 'radio',
       options: ['active', 'inactive', 'hover', 'inactiveHover', 'locked'],
     },
   },
   args: {
     label: 'Последствия',
-    state: 'active',
+    variant: 'active',
   },
 };
 
@@ -23,19 +23,19 @@ type Story = StoryObj<typeof ProfileCategoryButton>;
 export const Active: Story = {};
 
 export const Inactive: Story = {
-  args: { state: 'inactive' },
+  args: { variant: 'inactive' },
 };
 
 export const Hover: Story = {
-  args: { state: 'hover' },
+  args: { variant: 'hover' },
 };
 
 export const InactiveHover: Story = {
-  args: { state: 'inactiveHover' },
+  args: { variant: 'inactiveHover' },
 };
 
 export const Locked: Story = {
-  args: { state: 'locked' },
+  args: { variant: 'locked' },
 };
 
 export const RowExample: Story = {
@@ -48,11 +48,11 @@ export const RowExample: Story = {
         alignItems: 'center',
       }}
     >
-      <ProfileCategoryButton label="Избранное" state="active" />
-      <ProfileCategoryButton label="Достижения" state="inactive" />
-      <ProfileCategoryButton label="Мои публикации" state="hover" />
-      <ProfileCategoryButton label="Уведомления" state="inactiveHover" />
-      <ProfileCategoryButton label="Безопасность" state="locked" />
+      <ProfileCategoryButton label="Избранное" variant="active" />
+      <ProfileCategoryButton label="Достижения" variant="inactive" />
+      <ProfileCategoryButton label="Мои публикации" variant="hover" />
+      <ProfileCategoryButton label="Уведомления" variant="inactiveHover" />
+      <ProfileCategoryButton label="Безопасность" variant="locked" />
     </div>
   ),
 };

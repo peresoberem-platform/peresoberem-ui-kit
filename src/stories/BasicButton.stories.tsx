@@ -11,14 +11,14 @@ const meta: Meta<typeof BasicButton> = {
     },
     size: {
       control: 'radio',
-      options: ['40x18', '30x18', '30x15', '25x15'],
+      options: ['xl', 'l', 'm', 's'],
     },
     disabled: { control: 'boolean' },
   },
   args: {
     children: 'Кнопка',
     variant: 'main',
-    size: '40x18',
+    size: 'xl',
     disabled: false,
   },
 };

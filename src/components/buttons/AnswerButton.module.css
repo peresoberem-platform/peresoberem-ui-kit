@@ -13,17 +13,17 @@
   }
 
   /* sizes */
-  .size-big {
+  .size-l {
     height: 40px;
     font-size: 24px;
   }
 
-  .size-medium {
+  .size-m {
     height: 40px;
     font-size: 18px;
   }
 
-  .size-small {
+  .size-s {
     height: 30px;
     font-size: 15px;
     padding: 0 16px;

@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import styles from './PrincepsButton.module.css';
 
 export type PrincepsButtonVariant = 'main' | 'attr' | 'solution' | 'half';
-export type PrincepsButtonSize = '40x24' | '35x18' | '30x15' | '25x12';
+export type PrincepsButtonSize = 'xl' | 'l' | 'm' | 's';
 
 export interface PrincepsButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   variant?: PrincepsButtonVariant;
@@ -13,7 +13,7 @@ export interface PrincepsButtonProps extends Omit<ButtonHTMLAttributes<HTMLButto
 
 export const PrincepsButton = ({
   variant = 'main',
-  size = '40x24',
+  size = 'xl',
   children,
   className,
   type = 'button',

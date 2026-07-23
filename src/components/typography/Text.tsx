@@ -19,7 +19,9 @@ export type TextVariant =
   | 'modalBody'
   | 'modalTitle'
   | 'link'
-  | 'linksMenu';
+  | 'linksMenu'
+  | 'pageTitlesBase'
+  | 'pageTitlesLight';
 
 export const TEXT_VARIANTS: TextVariant[] = [
   'titleBase',
@@ -33,6 +35,8 @@ export const TEXT_VARIANTS: TextVariant[] = [
   'modalTitle',
   'link',
   'linksMenu',
+  'pageTitlesBase',
+  'pageTitlesLight',
 ];
 
 export type TextAlign = 'start' | 'center';
@@ -49,6 +53,8 @@ const variantClass: Record<TextVariant, string> = {
   modalTitle: styles.modalTitle,
   link: styles.link,
   linksMenu: styles.linksMenu,
+  pageTitlesBase: styles.pageTitlesBase,
+  pageTitlesLight: styles.pageTitlesLight,
 };
 
 const defaultAlign: Record<TextVariant, TextAlign> = {
@@ -63,6 +69,8 @@ const defaultAlign: Record<TextVariant, TextAlign> = {
   modalTitle: 'center',
   link: 'center',
   linksMenu: 'start',
+  pageTitlesBase: 'start',
+  pageTitlesLight: 'start',
 };
 
 const defaultAs: Partial<Record<TextVariant, ElementType>> = {
@@ -186,6 +194,11 @@ export const Text = {
   Modal: {
     Body:  makeService('modalBody',  'Text.Modal.Body'),
     Title: makeService('modalTitle', 'Text.Modal.Title'),
+  },
+
+  PageTitles: {
+    Base:  makeService('pageTitlesBase',  'Text.PageTitles.Base'),
+    Light: makeService('pageTitlesLight', 'Text.PageTitles.Light'),
   },
 };
 

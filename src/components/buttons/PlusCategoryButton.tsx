@@ -44,7 +44,7 @@ export const PLUS_CATEGORY_TYPES: PlusCategoryType[] = [
   'result',
 ];
 
-export type PlusCategoryButtonSize = 'small' | 'medium' | 'super';
+export type PlusCategoryButtonSize = 's' | 'm' | 'l';
 
 /** `filled` — Type=Full; `outlined` — Type=Stroke (контур и плюс одного цвета категории, без заливки центра). */
 export type PlusCategoryButtonVariant = 'filled' | 'outlined';
@@ -74,14 +74,14 @@ const sizeConfig: Record<
   Record<PlusCategoryButtonSize, { side: number; Icon: PlusGlyph }>
 > = {
   filled: {
-    small: { side: 20, Icon: IconPlus20PxFull },
-    medium: { side: 40, Icon: IconPlus40PxFull },
-    super: { side: 80, Icon: IconPlus80PxFull },
+    s: { side: 20, Icon: IconPlus20PxFull },
+    m: { side: 40, Icon: IconPlus40PxFull },
+    l: { side: 80, Icon: IconPlus80PxFull },
   },
   outlined: {
-    small: { side: 20, Icon: IconPlus20PxStroke },
-    medium: { side: 40, Icon: IconPlus40PxStroke },
-    super: { side: 80, Icon: IconPlus80PxStroke },
+    s: { side: 20, Icon: IconPlus20PxStroke },
+    m: { side: 40, Icon: IconPlus40PxStroke },
+    l: { side: 80, Icon: IconPlus80PxStroke },
   },
 };
 
@@ -102,7 +102,7 @@ export interface PlusCategoryButtonProps {
  */
 export const PlusCategoryButton = ({
   category = 'subjects',
-  size = 'medium',
+  size = 'm',
   variant = 'filled',
   className,
   disabled,

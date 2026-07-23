@@ -1,9 +1,9 @@
-﻿import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { CardActionIconButton, type CardActionIconType } from '../components';
+import { CardActionIconButton, type CardActionIconId } from '../components';
 
-const iconTypes: CardActionIconType[] = ['favorite', 'like', 'dislike', 'doubleLike', 'comments', 'edit'];
-const states = ['base', 'hover', 'touched'] as const;
+const iconIds: CardActionIconId[] = ['favorite', 'like', 'dislike', 'doubleLike', 'comments', 'edit'];
+const variants = ['base', 'hover', 'touched'] as const;
 
 const meta = {
   title: 'IconButtons/CardActionIconButton',
@@ -11,8 +11,8 @@ const meta = {
   parameters: { layout: 'padded' },
   tags: ['autodocs'],
   argTypes: {
-    type: { control: 'select', options: iconTypes },
-    state: { control: 'select', options: states },
+    icon: { control: 'select', options: iconIds },
+    variant: { control: 'select', options: variants },
   },
 } satisfies Meta<typeof CardActionIconButton>;
 
@@ -21,16 +21,16 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   args: {
-    type: 'favorite',
-    state: 'base',
+    icon: 'favorite',
+    variant: 'base',
   },
 };
 
 export const AllIcons: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', gap: 12 }}>
-      {iconTypes.flatMap((type) =>
-        states.map((state) => <CardActionIconButton key={`${type}-${state}`} type={type} state={state} />),
+      {iconIds.flatMap((icon) =>
+        variants.map((variant) => <CardActionIconButton key={`${icon}-${variant}`} icon={icon} variant={variant} />),
       )}
     </div>
   ),

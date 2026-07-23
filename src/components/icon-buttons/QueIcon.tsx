@@ -1,4 +1,4 @@
-﻿import { clsx } from 'clsx';
+import { clsx } from 'clsx';
 import type { ComponentType } from 'react';
 
 import type { IconProps } from '../../icons';
@@ -6,39 +6,39 @@ import { IconQue40PxLine, IconQue40PxStroke } from '../../icons';
 
 import styles from './QueIcon.module.css';
 
-export type QueIconType = 'line' | 'stroke';
-export type QueIconState = 'base' | 'disactive';
+export type QueIconStyle = 'line' | 'stroke';
+export type QueIconVariant = 'base' | 'inactive';
 
-const iconComponent: Record<QueIconType, ComponentType<IconProps>> = {
+const iconComponent: Record<QueIconStyle, ComponentType<IconProps>> = {
   line: IconQue40PxLine,
   stroke: IconQue40PxStroke,
 };
 
-const stateClass: Record<QueIconState, string> = {
+const variantClass: Record<QueIconVariant, string> = {
   base: styles.stateBase,
-  disactive: styles.stateDisactive,
+  inactive: styles.stateInactive,
 };
 
 export interface QueIconProps {
-  type?: QueIconType;
-  state?: QueIconState;
+  icon?: QueIconStyle;
+  variant?: QueIconVariant;
   className?: string;
   onClick?: () => void;
 }
 
 export const QueIcon = ({
-  type = 'line',
-  state = 'base',
+  icon = 'line',
+  variant = 'base',
   className,
   onClick,
 }: QueIconProps) => {
-  const Icon = iconComponent[type];
-  const isDisabled = state === 'disactive';
+  const Icon = iconComponent[icon];
+  const isDisabled = variant === 'inactive';
 
   return (
     <button
       type="button"
-      className={clsx(styles.root, stateClass[state], className)}
+      className={clsx(styles.root, variantClass[variant], className)}
       disabled={isDisabled}
       aria-label="que"
       onClick={onClick}

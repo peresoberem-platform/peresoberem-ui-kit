@@ -1,4 +1,4 @@
-﻿import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { ProfileActionIcon } from '../components';
 
@@ -8,8 +8,8 @@ const meta = {
   parameters: { layout: 'padded' },
   tags: ['autodocs'],
   argTypes: {
-    name: { control: 'inline-radio', options: ['profile', 'logOut'] },
-    state: { control: 'inline-radio', options: ['base', 'disactive'] },
+    icon: { control: 'inline-radio', options: ['profile', 'logOut'] },
+    variant: { control: 'inline-radio', options: ['base', 'inactive'] },
   },
 } satisfies Meta<typeof ProfileActionIcon>;
 
@@ -18,18 +18,18 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   args: {
-    name: 'profile',
-    state: 'base',
+    icon: 'profile',
+    variant: 'base',
   },
 };
 
 export const AllStates: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, max-content)', gap: 12 }}>
-      <ProfileActionIcon name="profile" state="base" />
-      <ProfileActionIcon name="logOut" state="base" />
-      <ProfileActionIcon name="profile" state="disactive" />
-      <ProfileActionIcon name="logOut" state="disactive" />
+      <ProfileActionIcon icon="profile" variant="base" />
+      <ProfileActionIcon icon="logOut" variant="base" />
+      <ProfileActionIcon icon="profile" variant="inactive" />
+      <ProfileActionIcon icon="logOut" variant="inactive" />
     </div>
   ),
 };

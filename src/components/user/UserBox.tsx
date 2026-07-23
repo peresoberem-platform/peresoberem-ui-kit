@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import type { HTMLAttributes, ReactNode } from 'react';
 
-import { CardActionIconButton, type CardActionIconState } from '../icon-buttons/CardActionIconButton';
+import { CardActionIconButton, type CardActionIconVariant } from '../icon-buttons/CardActionIconButton';
 import { UserProfileExpertIcon, type UserProfileExpertIconVariant } from './UserProfileExpertIcon';
 
 import styles from './UserBox.module.css';
@@ -23,7 +23,7 @@ export interface UserBoxProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chil
   tone?: UserBoxTone;
   variant?: UserBoxVariant;
   actionType?: UserBoxActionType;
-  actionState?: CardActionIconState;
+  actionState?: CardActionIconVariant;
   onActionClick?: () => void;
   actionAriaLabel?: string;
   avatarVariant?: UserProfileExpertIconVariant;
@@ -86,8 +86,8 @@ export const UserBox = ({
 
       {showAction && (
         <CardActionIconButton
-          type={actionType}
-          state={actionState}
+          icon={actionType}
+          variant={actionState}
           onClick={onActionClick}
           aria-label={actionAriaLabel ?? actionType}
         />

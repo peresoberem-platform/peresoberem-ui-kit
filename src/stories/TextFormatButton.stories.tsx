@@ -1,4 +1,4 @@
-﻿import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { TextFormatButton, type TextFormatButtonIcon } from '../components';
 
@@ -11,7 +11,7 @@ const meta = {
   tags: ['autodocs'],
   argTypes: {
     icon: { control: 'select', options: icons },
-    state: { control: 'select', options: ['default', 'inactive', 'active'] },
+    variant: { control: 'select', options: ['default', 'inactive', 'active'] },
   },
 } satisfies Meta<typeof TextFormatButton>;
 
@@ -21,7 +21,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   args: {
     icon: 'bold',
-    state: 'default',
+    variant: 'default',
   },
 };
 
@@ -29,13 +29,13 @@ export const AllButtons: Story = {
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, max-content)', gap: 12, alignItems: 'center' }}>
       {icons.map((icon) => (
-        <TextFormatButton key={`${icon}-default`} icon={icon} state="default" />
+        <TextFormatButton key={`${icon}-default`} icon={icon} variant="default" />
       ))}
       {icons.map((icon) => (
-        <TextFormatButton key={`${icon}-inactive`} icon={icon} state="inactive" />
+        <TextFormatButton key={`${icon}-inactive`} icon={icon} variant="inactive" />
       ))}
       {icons.map((icon) => (
-        <TextFormatButton key={`${icon}-active`} icon={icon} state="active" />
+        <TextFormatButton key={`${icon}-active`} icon={icon} variant="active" />
       ))}
     </div>
   ),

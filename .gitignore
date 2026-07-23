@@ -13,6 +13,8 @@ dist-ssr
 storybook-static
 *.local
 
+.npmrc
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

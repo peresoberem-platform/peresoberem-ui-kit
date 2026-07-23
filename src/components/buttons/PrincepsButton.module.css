@@ -12,7 +12,7 @@
 }
 
 /* —— размеры (высота × кегль из Figma) —— */
-.size-40x24 {
+.size-xl {
   height: 40px;
   padding: 0 20px;
   border-radius: 10px;
@@ -20,7 +20,7 @@
   line-height: 24px;
 }
 
-.size-35x18 {
+.size-l {
   height: 35px;
   padding: 0 10px;
   border-radius: 5px;
@@ -28,7 +28,7 @@
   line-height: 18px;
 }
 
-.size-30x15 {
+.size-m {
   height: 30px;
   padding: 0 10px;
   border-radius: 5px;
@@ -36,7 +36,7 @@
   line-height: 18px;
 }
 
-.size-25x12 {
+.size-s {
   height: 25px;
   padding: 0 10px;
   border-radius: 5px;
@@ -45,35 +45,35 @@
 }
 
 /* —— ширины: «полная» (main / attr / solution) и «half» —— */
-.widthFull-40x24 {
+.widthFull-xl {
   min-width: 340px;
 }
 
-.widthHalf-40x24 {
+.widthHalf-xl {
   min-width: 260px;
 }
 
-.widthFull-35x18 {
+.widthFull-l {
   min-width: 260px;
 }
 
-.widthHalf-35x18 {
+.widthHalf-l {
   min-width: 180px;
 }
 
-.widthFull-30x15 {
+.widthFull-m {
   min-width: 220px;
 }
 
-.widthHalf-30x15 {
+.widthHalf-m {
   min-width: 160px;
 }
 
-.widthFull-25x12 {
+.widthFull-s {
   min-width: 180px;
 }
 
-.widthHalf-25x12 {
+.widthHalf-s {
   min-width: 135px;
 }
 

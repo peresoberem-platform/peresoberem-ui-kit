@@ -1,4 +1,4 @@
-﻿import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { fn } from 'storybook/test';
 
@@ -11,7 +11,7 @@ import {
 } from '../components';
 
 const categories: PlusCategoryTypeInput[] = PLUS_CATEGORY_TYPES;
-const sizes: PlusCategoryButtonSize[] = ['small', 'medium', 'super'];
+const sizes: PlusCategoryButtonSize[] = ['s', 'm', 'l'];
 const variants: PlusCategoryButtonVariant[] = ['filled', 'outlined'];
 
 const meta = {
@@ -33,7 +33,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   args: {
     category: 'subjects',
-    size: 'medium',
+    size: 'm',
     variant: 'filled',
   },
 };
@@ -66,7 +66,7 @@ export const OutlinedByCategory: Story = {
     >
       {categories.map((cat) => (
         <div key={cat} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <PlusCategoryButton category={cat} size="medium" variant="outlined" onClick={fn()} />
+          <PlusCategoryButton category={cat} size="m" variant="outlined" onClick={fn()} />
           <span style={{ fontSize: 12, color: '#444' }}>{cat}</span>
         </div>
       ))}
@@ -78,7 +78,7 @@ export const OutlinedByCategory: Story = {
 export const Disabled: Story = {
   args: {
     category: 'subjects',
-    size: 'super',
+    size: 'l',
     disabled: true,
   },
 };

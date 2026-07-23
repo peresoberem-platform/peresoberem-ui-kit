@@ -1,4 +1,4 @@
-﻿import { clsx } from 'clsx';
+import { clsx } from 'clsx';
 import type { ComponentType } from 'react';
 
 import type { IconProps } from '../../icons';
@@ -12,9 +12,9 @@ import {
 import styles from './TextFormatButton.module.css';
 
 export type TextFormatButtonIcon = 'title' | 'bold' | 'italic' | 'bullet' | 'link' | 'numbered';
-export type TextFormatButtonState = 'default' | 'inactive' | 'active';
+export type TextFormatButtonVariant = 'default' | 'inactive' | 'active';
 
-const stateClass: Record<TextFormatButtonState, string> = {
+const variantClass: Record<TextFormatButtonVariant, string> = {
   default: '',
   inactive: styles.stateInactive,
   active: styles.stateActive,
@@ -43,7 +43,7 @@ function NumberedListGlyph() {
 
 export interface TextFormatButtonProps {
   icon: TextFormatButtonIcon;
-  state?: TextFormatButtonState;
+  variant?: TextFormatButtonVariant;
   className?: string;
   disabled?: boolean;
   title?: string;
@@ -53,7 +53,7 @@ export interface TextFormatButtonProps {
 
 export const TextFormatButton = ({
   icon,
-  state = 'default',
+  variant = 'default',
   className,
   disabled,
   title,
@@ -66,7 +66,7 @@ export const TextFormatButton = ({
   return (
     <button
       type="button"
-      className={clsx(styles.root, stateClass[state], className)}
+      className={clsx(styles.root, variantClass[variant], className)}
       disabled={disabled}
       title={title}
       aria-label={label}

@@ -1,5 +1,4 @@
 ﻿import { clsx } from 'clsx';
-import { IconArrowDown20x10PxFull } from '../../icons';
 
 import styles from './CaretCategoryIcon.module.css';
 
