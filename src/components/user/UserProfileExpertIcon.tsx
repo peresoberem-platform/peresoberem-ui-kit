@@ -1,5 +1,5 @@
 ﻿import { clsx } from 'clsx';
-import { IconExpert40PxLine } from '../../icons';
+import { Icon } from '../../icons';
 
 import styles from './UserProfileExpertIcon.module.css';
 
@@ -19,7 +19,7 @@ export const UserProfileExpertIcon = ({ variant = 'default', className }: UserPr
   return (
     <span className={clsx(styles.root, variantClass[variant], className)} aria-hidden>
       <span className={styles.glyph}>
-        <IconExpert40PxLine width={30} height={30} />
+        <Icon.Expert size={20} />
       </span>
     </span>
   );

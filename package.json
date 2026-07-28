@@ -15,6 +15,10 @@
   "files": [
     "dist"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/peresoberem-platform/peresoberem-ui-kit.git"
+  },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },

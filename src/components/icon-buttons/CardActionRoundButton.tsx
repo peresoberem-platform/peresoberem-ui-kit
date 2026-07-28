@@ -1,6 +1,7 @@
 ﻿import { clsx } from 'clsx';
-import type { ButtonHTMLAttributes } from 'react';
+import type { ButtonHTMLAttributes, ComponentType } from 'react';
 import { IconCreate40PxLine, IconCreate40PxStroke, IconHamburger40PxLine, IconHamburger40PxStroke, IconRollUp40PxLine, IconRollUp40PxStroke } from '../../icons';
+import type { IconProps } from '../../icons';
 
 import styles from './CardActionRoundButton.module.css';
 
@@ -15,6 +16,17 @@ export type CardActionRoundButtonIcon =
   | 'rollDownStroke';
 
 export type CardActionRoundButtonVariant = 'white' | 'emerald' | 'gray';
+
+const iconComponent: Record<CardActionRoundButtonIcon, ComponentType<IconProps>> = {
+  createLine:    IconCreate40PxLine,
+  createStroke:  IconCreate40PxStroke,
+  menuLine:      IconHamburger40PxLine,
+  menuStroke:    IconHamburger40PxStroke,
+  rollUpLine:    IconRollUp40PxLine,
+  rollUpStroke:  IconRollUp40PxStroke,
+  rollDownLine:  IconRollUp40PxLine,
+  rollDownStroke: IconRollUp40PxStroke,
+};
 
 const variantClass: Record<CardActionRoundButtonVariant, string> = {
   white: styles.white,
@@ -54,19 +66,7 @@ export const CardActionRoundButton = ({
   const isDisabled = disabled ?? variant === 'gray';
   const useTouched = touched && !isDisabled;
   const isDown = icon === 'rollDownLine' || icon === 'rollDownStroke';
-
-  const Icon =
-    icon === 'createLine'
-      ? IconCreate40PxLine
-      : icon === 'createStroke'
-        ? IconCreate40PxStroke
-        : icon === 'menuLine'
-          ? IconHamburger40PxLine
-          : icon === 'menuStroke'
-            ? IconHamburger40PxStroke
-            : icon === 'rollUpLine' || icon === 'rollDownLine'
-              ? IconRollUp40PxLine
-              : IconRollUp40PxStroke;
+  const IconComponent = iconComponent[icon];
 
   return (
     <button
@@ -81,7 +81,7 @@ export const CardActionRoundButton = ({
       onClick={onClick}
     >
       <span className={clsx(styles.glyph, isDown ? styles.rotate180 : '')}>
-        <Icon width={40} height={40} aria-hidden />
+        <IconComponent width={40} height={40} aria-hidden />
       </span>
     </button>
   );

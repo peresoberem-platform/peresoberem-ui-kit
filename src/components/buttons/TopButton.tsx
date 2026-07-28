@@ -14,6 +14,12 @@ export type TopButtonProps = {
 /**
  * Кнопка шапки (Figma: Top Button — Top White / Top Yellow).
  */
+const variantClass: Record<TopButtonVariant, string> = {
+  white: styles.white,
+  yellow: styles.yellow,
+  emerald: styles.emerald,
+};
+
 export const TopButton = ({
   variant = "white",
   children,
@@ -24,7 +30,7 @@ export const TopButton = ({
   return (
     <button
       type={type}
-      className={clsx(styles.root, variant === "yellow" ? styles.yellow : variant === "emerald" ? styles.emerald : styles.white, className)}
+      className={clsx(styles.root, variantClass[variant], className)}
       {...rest}
     >
       {children}
