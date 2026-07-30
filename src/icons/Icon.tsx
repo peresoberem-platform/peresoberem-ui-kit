@@ -11,6 +11,7 @@ import {
   IconChoose20PxStroke,
   IconClose20PxFull, IconClose20PxLine, IconClose40PxFull, IconClose40PxLine,
   IconComments20PxLine,
+  IconKnock20PxLine,
   IconCreate20PxLine, IconCreate40PxLine, IconCreate40PxStroke,
   IconCutPoint10PxFull,
   IconDislike20PxLine,
@@ -215,6 +216,10 @@ export const Icon = {
     '20-line': e(IconItalic20PxLine, 20),
     '40-line': e(IconItalic40PxLine, 40),
   }, '40-line'),
+
+  Knock: makeIcon({
+    '20-line': e(IconKnock20PxLine, 20),
+  }, '20-line'),
 
   Like: makeIcon({
     '20-line': e(IconLike20PxLine, 20),

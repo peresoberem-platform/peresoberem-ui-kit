@@ -20,8 +20,11 @@ export type TextVariant =
   | 'modalTitle'
   | 'link'
   | 'linksMenu'
+  | 'linksAccent'
+  | 'linksTitle'
   | 'pageTitlesBase'
-  | 'pageTitlesLight';
+  | 'pageTitlesLight'
+  | 'buttonsBasicS';
 
 export const TEXT_VARIANTS: TextVariant[] = [
   'titleBase',
@@ -35,8 +38,11 @@ export const TEXT_VARIANTS: TextVariant[] = [
   'modalTitle',
   'link',
   'linksMenu',
+  'linksAccent',
+  'linksTitle',
   'pageTitlesBase',
   'pageTitlesLight',
+  'buttonsBasicS',
 ];
 
 export type TextAlign = 'start' | 'center';
@@ -53,8 +59,11 @@ const variantClass: Record<TextVariant, string> = {
   modalTitle: styles.modalTitle,
   link: styles.link,
   linksMenu: styles.linksMenu,
+  linksAccent: styles.linksAccent,
+  linksTitle: styles.linksTitle,
   pageTitlesBase: styles.pageTitlesBase,
   pageTitlesLight: styles.pageTitlesLight,
+  buttonsBasicS: styles.buttonsBasicS,
 };
 
 const defaultAlign: Record<TextVariant, TextAlign> = {
@@ -69,8 +78,11 @@ const defaultAlign: Record<TextVariant, TextAlign> = {
   modalTitle: 'center',
   link: 'center',
   linksMenu: 'start',
+  linksAccent: 'center',
+  linksTitle: 'center',
   pageTitlesBase: 'start',
   pageTitlesLight: 'start',
+  buttonsBasicS: 'start',
 };
 
 const defaultAs: Partial<Record<TextVariant, ElementType>> = {
@@ -187,8 +199,8 @@ export const Text = {
     Notes:       makeService('notes',       'Text.Service.Notes'),
     UserProfile: makeService('userProfile', 'Text.Service.UserProfile'),
     Date:        makeService('date',        'Text.Service.Date'),
-    Link:        makeService('link',        'Text.Service.Link'),
-    LinksMenu:   makeService('linksMenu',   'Text.Service.LinksMenu'),
+    Link:      makeService('link',      'Text.Service.Link'),
+    LinksMenu: makeService('linksMenu', 'Text.Service.LinksMenu'),
   },
 
   Modal: {
@@ -199,6 +211,17 @@ export const Text = {
   PageTitles: {
     Base:  makeService('pageTitlesBase',  'Text.PageTitles.Base'),
     Light: makeService('pageTitlesLight', 'Text.PageTitles.Light'),
+  },
+
+  Links: {
+    Accent: makeService('linksAccent', 'Text.Links.Accent'),
+    Title:  makeService('linksTitle',  'Text.Links.Title'),
+  },
+
+  Buttons: {
+    Basic: {
+      S: makeService('buttonsBasicS', 'Text.Buttons.Basic.S'),
+    },
   },
 };
 

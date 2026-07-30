@@ -116,6 +116,22 @@
   text-decoration: underline;
 }
 
+/* —— Links / Accent —— */
+
+.linksAccent {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--Color-General-Blue-Base, #22AAE0);
+}
+
+.linksTitle {
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 20px;
+  color: var(--Color-General-Blue-Base, #22AAE0);
+}
+
 /* —— Links / Menu (шапка) —— */
 
 .linksMenu {
@@ -139,6 +155,17 @@
     font-size: 18px;
     line-height: 20px;
   }
+}
+
+/* —— Buttons —— */
+
+.buttonsBasicS {
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--Color-General-Black-Base, #101820);
+  leading-trim: both;
+  text-edge: cap;
 }
 
 /* —— Page Titles —— */

@@ -1,0 +1,177 @@
+/* —— Общее —— */
+
+.white {
+  color: #fff !important;
+}
+
+.black {
+  color: var(--color-bg-main, #101820) !important;
+}
+
+.dot {
+  color: var(--color-bg-main, #101820);
+  margin: 0 2px;
+}
+
+.dotWhite {
+  color: #fff;
+  margin: 0 2px;
+}
+
+/* —— Pattern A: like / favorite / knock / comment / news —— */
+
+.lineCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  background: var(--color-general-white, #fff);
+  border-radius: 10px;
+  box-shadow: 0 0 4px 0 rgba(16, 24, 32, 0.15);
+}
+
+.lineIcon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--color-bg-main, #101820);
+}
+
+.lineText {
+  margin: 0;
+  font-family: var(--font-card);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-bg-main, #101820);
+}
+
+.titleLink {
+  text-decoration: none;
+}
+
+.titleLink:hover {
+  text-decoration: underline;
+}
+
+/* —— Pattern B: аватар + колонка контента —— */
+
+.avatarRow {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.divider {
+  width: 40px;
+  height: 1px;
+  background: var(--Color-General-Grey-Light, #E6E6E6);
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.avatarPlaceholder {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-gray-base, #8C8C8C);
+  flex-shrink: 0;
+}
+
+.platformLogo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.headerMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.headerName {
+  font-family: var(--font-card);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-bg-main, #101820);
+}
+
+.headerSecondary {
+  font-family: var(--font-card);
+  font-weight: 200;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-bg-main, #101820);
+}
+
+/* —— Pattern B: тело —— */
+
+.body {
+  margin: 0;
+  font-family: var(--font-card);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-bg-main, #101820);
+  white-space: pre-wrap;
+}
+
+.warning {
+  color: var(--color-warning-main, #E05122) !important;
+}
+
+.ruleLink {
+  text-decoration: none;
+}
+
+.ruleLink:hover {
+  text-decoration: underline;
+}
+
+/* —— Moderate —— */
+
+.moderateCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.moderateError {
+  background: var(--color-gray-base, #8C8C8C);
+}
+
+.moderateOffence {
+  background: var(--color-warning-main, #E05122);
+}
+
+/* —— Contact / Platform —— */
+
+.richCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  background: var(--color-general-white, #fff);
+  border-radius: 10px;
+  box-shadow: 0 0 4px 0 rgba(16, 24, 32, 0.15);
+}
