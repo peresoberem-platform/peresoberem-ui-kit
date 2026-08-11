@@ -4,6 +4,8 @@ import {
   EventCard,
   EVENT_CARD_MODES,
   eventCardDescriptionLink,
+  mapEventToCardProps,
+  type EventApiList,
 } from '../components';
 
 import storyStyles from './EventCard.stories.module.css';
@@ -119,4 +121,67 @@ export const ExpandedByDefault: Story = {
     expandable: true,
     defaultExpanded: true,
   },
+};
+
+/** Ответ бэкенда: длинный текст без пробелов + пустые поля отчёта. */
+const apiResponse: EventApiList = {
+  count: 2,
+  totalPages: 1,
+  page: 1,
+  pageSize: 20,
+  results: [
+    {
+      id: 1,
+      title: 'ы'.repeat(84),
+      datetime: '2026-07-30T13:55:59+03:00',
+      timezone: 'UTC+3',
+      format: 'online',
+      sphere: { id: 1, title: 'Городская среда' },
+      announcementDescription: 'ы'.repeat(560),
+      reportShortDescription: '',
+      reportAdditionalDescription: '',
+    },
+    {
+      id: 2,
+      title: 'Круглый стол по благоустройству дворов',
+      datetime: '2026-03-05T19:00:00+03:00',
+      timezone: 'UTC+3',
+      format: 'offline',
+      sphere: { id: 2, title: 'Городская среда' },
+      announcementDescription:
+        'Обсудим, как жители могут влиять на программу благоустройства и какие форматы участия работают лучше всего.',
+      reportShortDescription: 'Итоги встречи: 12 предложений принято в работу.',
+      reportAdditionalDescription:
+        'Подробный отчёт со списком инициатив и ответственных подразделений, а также сроки реализации.',
+    },
+  ],
+};
+
+export const FromApi: Story = {
+  name: 'API — событие целиком',
+  render: () => <EventCard event={apiResponse.results[0]} />,
+};
+
+export const FromApiReport: Story = {
+  name: 'API — отчёт (eventContent="report")',
+  render: () => <EventCard event={apiResponse.results[1]} eventContent="report" expandable defaultExpanded />,
+};
+
+export const FromApiList: Story = {
+  name: 'API — список results[]',
+  render: () => (
+    <div className={storyStyles.grid}>
+      {apiResponse.results.map((event) => (
+        <EventCard key={event.id} event={event} expandable />
+      ))}
+    </div>
+  ),
+};
+
+export const FromApiWithOverrides: Story = {
+  name: 'API — с переопределением пропсов',
+  render: () => (
+    // явные пропсы приоритетнее данных из event
+    <EventCard {...mapEventToCardProps(apiResponse.results[1])} sphere="After" modeLabel="Гибрид" />
+  ),
 };

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 
-import { EventCardBody, type EventCardProps } from './EventCard';
+import { EventCardBody, withEventData, type EventCardProps } from './EventCard';
 
 import styles from './ActivityCard.module.css';
 import { TopButton } from '../buttons';
@@ -26,27 +26,30 @@ export type ActivityCardProps = {
  * Карточка мероприятия (Figma: Проба сайта — 1076:13697, 1074:13584).
  * Шире 700px — изображение справа; 700px и уже — без изображения.
  */
-export const ActivityCard = ({
-  variant = 'image',
-  imageSrc,
-  imageAlt = '',
-  image,
-  actionLabel = 'Регистрация',
-  onAction,
-  actionDisabled,
-  title,
-  time,
-  dateParts,
-  date,
-  mode,
-  modeLabel,
-  sphere,
-  subtitle,
-  description,
-  descriptionParts,
-  className,
-  ...rest
-}: ActivityCardProps) => {
+export const ActivityCard = (props: ActivityCardProps) => {
+  const {
+    variant = 'image',
+    imageSrc,
+    imageAlt = '',
+    image,
+    actionLabel = 'Регистрация',
+    onAction,
+    actionDisabled,
+    title,
+    time,
+    dateParts,
+    date,
+    timezone,
+    mode,
+    modeLabel,
+    sphere,
+    subtitle,
+    description,
+    descriptionParts,
+    className,
+    ...rest
+  } = withEventData(props);
+
   const showImage = variant === 'image' && (image != null || imageSrc != null);
   const showMedia = variant === 'placeholder' || showImage || image != null;
 
@@ -60,6 +63,7 @@ export const ActivityCard = ({
               time={time}
               dateParts={dateParts}
               date={date}
+              timezone={timezone}
               mode={mode}
               modeLabel={modeLabel}
               sphere={sphere}

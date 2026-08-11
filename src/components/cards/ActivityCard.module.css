@@ -1,10 +1,13 @@
 .title {
   margin: 0;
+  max-width: 100%;
   font-weight: 500;
   font-size: 18px;
   line-height: 22px;
   text-transform: uppercase;
+  /* тексты из API бывают без пробелов — рвём в любом месте, иначе карточку распирает */
   word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .root {

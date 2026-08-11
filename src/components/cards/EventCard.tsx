@@ -3,6 +3,7 @@ import { clsx } from 'clsx';
 import type { HTMLAttributes, ReactNode } from 'react';
 
 import { Icon } from '../../icons';
+import { mapEventToCardProps, type EventApiItem, type EventCardContent } from './eventData';
 import styles from './EventCard.module.css';
 
 export type EventCardMode = 'online' | 'offline';
@@ -19,14 +20,16 @@ export type EventCardDescriptionPart =
   | { type: 'link'; value: string; href: string; target?: string; rel?: string };
 
 export type EventCardProps = {
-  /** Заголовок карточки (uppercase в стиле) */
-  title: ReactNode;
+  /** Заголовок карточки (uppercase в стиле); обязателен, если не передан `event` */
+  title?: ReactNode;
   /** Время, напр. «19.00» */
   time?: ReactNode;
   /** Части даты с gap 5px: день, месяц, год */
   dateParts?: ReactNode[];
   /** Полностью свой блок даты вместо time + dateParts */
   date?: ReactNode;
+  /** Подпись таймзоны рядом с датой, напр. «UTC+3» */
+  timezone?: ReactNode;
   mode?: EventCardMode;
   /** Подпись тега режима; по умолчанию Онлайн / Оффлайн */
   modeLabel?: string;
@@ -40,8 +43,32 @@ export type EventCardProps = {
   expandable?: boolean;
   /** Начальное состояние при expandable=true (по умолчанию false — свёрнуто) */
   defaultExpanded?: boolean;
+  /** Событие из API — заполняет пропсы карточки; явно переданные пропсы приоритетнее */
+  event?: EventApiItem;
+  /** Какие тексты события брать: анонс (по умолчанию) или отчёт */
+  eventContent?: EventCardContent;
   className?: string;
 } & Omit<HTMLAttributes<HTMLElement>, 'title'>;
+
+const dropUndefined = <T extends object>(props: T): Partial<T> =>
+  Object.fromEntries(Object.entries(props).filter(([, value]) => value !== undefined)) as Partial<T>;
+
+/**
+ * Подставляет данные из `event` там, где явные пропсы не заданы,
+ * и убирает `event` / `eventContent` из пропсов, уходящих в DOM.
+ */
+export function withEventData<P extends EventCardProps>(props: P): Omit<P, 'event' | 'eventContent'> {
+  const { event, eventContent, ...rest } = props;
+
+  if (event == null) {
+    return rest;
+  }
+
+  return {
+    ...(mapEventToCardProps(event, { content: eventContent }) as Partial<P>),
+    ...dropUndefined(rest),
+  } as Omit<P, 'event' | 'eventContent'>;
+}
 
 /** Класс для ссылок внутри `description` (если собираете вручную). */
 export const eventCardDescriptionLink = styles.descriptionLink;
@@ -68,12 +95,13 @@ function EventCardDate({
   time,
   dateParts,
   date,
-}: Pick<EventCardProps, 'time' | 'dateParts' | 'date'>) {
+  timezone,
+}: Pick<EventCardProps, 'time' | 'dateParts' | 'date' | 'timezone'>) {
   if (date != null) {
     return <div className={styles.date}>{date}</div>;
   }
 
-  if (time == null && (dateParts == null || dateParts.length === 0)) {
+  if (time == null && (dateParts == null || dateParts.length === 0) && timezone == null) {
     return null;
   }
 
@@ -87,6 +115,7 @@ function EventCardDate({
           ))}
         </span>
       )}
+      {timezone != null && <span className={styles.timezone}>{timezone}</span>}
     </div>
   );
 }
@@ -96,6 +125,7 @@ export type EventCardBodyProps = Pick<
   | 'time'
   | 'dateParts'
   | 'date'
+  | 'timezone'
   | 'mode'
   | 'modeLabel'
   | 'sphere'
@@ -112,6 +142,7 @@ export const EventCardBody = ({
   time,
   dateParts,
   date,
+  timezone,
   mode,
   modeLabel,
   sphere,
@@ -120,7 +151,7 @@ export const EventCardBody = ({
   descriptionParts,
   expanded = true,
 }: EventCardBodyProps) => {
-  const resolvedModeLabel = mode != null ? (modeLabel ?? MODE_LABEL[mode]) : null;
+  const resolvedModeLabel = modeLabel ?? (mode != null ? MODE_LABEL[mode] : null);
   const resolvedDescription =
     description ?? (descriptionParts != null ? renderEventCardDescription(descriptionParts) : null);
 
@@ -128,6 +159,7 @@ export const EventCardBody = ({
     date != null ||
     time != null ||
     (dateParts != null && dateParts.length > 0) ||
+    timezone != null ||
     resolvedModeLabel != null ||
     sphere != null;
 
@@ -135,7 +167,7 @@ export const EventCardBody = ({
     <div className={styles.body}>
       {hasMeta && (
         <div className={styles.meta}>
-          <EventCardDate time={time} dateParts={dateParts} date={date} />
+          <EventCardDate time={time} dateParts={dateParts} date={date} timezone={timezone} />
           {(resolvedModeLabel != null || sphere != null) && (
             <div className={styles.tags}>
               {resolvedModeLabel != null && (
@@ -158,22 +190,25 @@ export const EventCardBody = ({
  * Без кнопки «Результаты»; теги режима и сферы; описание со ссылками.
  * При expandable=true показывает кнопку раскрытия/сворачивания.
  */
-export const EventCard = ({
-  title,
-  time,
-  dateParts,
-  date,
-  mode,
-  modeLabel,
-  sphere,
-  subtitle,
-  description,
-  descriptionParts,
-  expandable,
-  defaultExpanded = false,
-  className,
-  ...rest
-}: EventCardProps) => {
+export const EventCard = (props: EventCardProps) => {
+  const {
+    title,
+    time,
+    dateParts,
+    date,
+    timezone,
+    mode,
+    modeLabel,
+    sphere,
+    subtitle,
+    description,
+    descriptionParts,
+    expandable = true,
+    defaultExpanded = false,
+    className,
+    ...rest
+  } = withEventData(props);
+
   const [expanded, setExpanded] = useState(defaultExpanded);
   const isExpanded = !expandable || expanded;
 
@@ -185,6 +220,7 @@ export const EventCard = ({
           time={time}
           dateParts={dateParts}
           date={date}
+          timezone={timezone}
           mode={mode}
           modeLabel={modeLabel}
           sphere={sphere}

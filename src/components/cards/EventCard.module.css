@@ -18,15 +18,19 @@
   align-items: flex-start;
   gap: 20px;
   width: 100%;
+  min-width: 0;
 }
 
 .title {
   margin: 0;
+  max-width: 100%;
   font-weight: 500;
   font-size: 18px;
   line-height: 22px;
   text-transform: uppercase;
+  /* тексты из API бывают без пробелов — рвём в любом месте, иначе карточку распирает */
   word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .body {
@@ -35,6 +39,7 @@
   align-items: flex-start;
   gap: 20px;
   width: 100%;
+  min-width: 0;
 }
 
 .meta {
@@ -42,6 +47,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
+  max-width: 100%;
 }
 
 .date {
@@ -62,16 +68,24 @@
   gap: 5px;
 }
 
+.timezone {
+  font-weight: 200;
+  font-size: 15px;
+  line-height: 22px;
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+  max-width: 100%;
 }
 
 .tag {
   display: inline-flex;
   align-items: center;
+  max-width: 100%;
   height: 20px;
   padding: 0 10px;
   border-radius: 10px;
@@ -80,6 +94,8 @@
   font-size: 15px;
   line-height: 12px;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tagMode {
@@ -102,7 +118,9 @@
   font-weight: 500;
   font-size: 18px;
   line-height: 22px;
+  max-width: 100%;
   word-break: break-word;
+  overflow-wrap: anywhere;
   animation: expandIn 220ms ease both;
 }
 
@@ -111,7 +129,9 @@
   font-weight: 200;
   font-size: 18px;
   line-height: 22px;
+  max-width: 100%;
   word-break: break-word;
+  overflow-wrap: anywhere;
   animation: expandIn 220ms ease 50ms both;
 }
 
