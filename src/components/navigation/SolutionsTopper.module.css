@@ -29,6 +29,22 @@
   white-space: nowrap;
 }
 
+/* Вкладка «Проблема» как кнопка — когда передан onProblemClick.
+   Сбрасываем то, что браузер навязывает button, чтобы вид совпал с div-вариантом. */
+.tabProblemInteractive {
+  margin: 0;
+  border: none;
+  font-family: inherit;
+  font-weight: 500;
+  color: inherit;
+  cursor: pointer;
+  transition: font-weight 0.12s ease;
+}
+
+.tabProblemInteractive:hover:not(:disabled) {
+  font-weight: 600;
+}
+
 .tabSolutions {
   display: inline-flex;
   align-items: flex-start;

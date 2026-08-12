@@ -21,6 +21,8 @@ export type SolutionsTopperProps = {
   /** Смена активного решения */
   onSolutionChange?: (solution: SolutionsTopperSolution, index: number) => void;
   problemLabel?: string;
+  /** Клик по вкладке «Проблема». Без обработчика вкладка остаётся неинтерактивной. */
+  onProblemClick?: () => void;
   solutionsLabel?: string;
   showIconPanel?: boolean;
   onInstructionClick?: () => void;
@@ -38,6 +40,7 @@ export const SolutionsTopper = ({
   defaultActiveSolutionId,
   onSolutionChange,
   problemLabel = 'Проблема',
+  onProblemClick,
   solutionsLabel = 'Решения',
   showIconPanel = true,
   onInstructionClick,
@@ -63,7 +66,17 @@ export const SolutionsTopper = ({
   return (
     <div className={clsx(styles.root, className)} {...rest}>
       <div className={styles.tabs}>
-        <div className={styles.tabProblem}>{problemLabel}</div>
+        {onProblemClick ? (
+          <button
+            type="button"
+            className={clsx(styles.tabProblem, styles.tabProblemInteractive)}
+            onClick={onProblemClick}
+          >
+            {problemLabel}
+          </button>
+        ) : (
+          <div className={styles.tabProblem}>{problemLabel}</div>
+        )}
 
         <div className={styles.tabSolutions}>
           <span className={styles.solutionsLabel}>{solutionsLabel}</span>
