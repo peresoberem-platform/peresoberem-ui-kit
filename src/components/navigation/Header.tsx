@@ -7,6 +7,7 @@ import { CloseCircleButton } from '../icon-buttons/CloseCircleButton';
 import { NotificationIconButton } from '../icon-buttons/NotificationIconButton';
 import { Select, type DropdownItem } from '../select';
 import { UserProfileExpertIcon } from '../user/UserProfileExpertIcon';
+import { Icon } from '../../icons';
 
 import { HeaderLogo } from './HeaderLogo';
 import { HeaderMenuLink } from './HeaderMenuLink';
@@ -40,8 +41,16 @@ export type HeaderProps = {
   userName?: string;
   notificationsLabel?: string;
   profileLabel?: string;
+  faqLabel?: string;
+  logoutLabel?: string;
+  /** Пункты дропдауна под аватаром. По умолчанию — «Профиль», «FAQ», «Выйти».
+   *  Пустой массив убирает дропдаун: аватар остаётся просто кнопкой. */
+  userMenuItems?: DropdownItem[];
   onNotificationsClick?: () => void;
   onAvatarClick?: () => void;
+  onProfileClick?: () => void;
+  onFaqClick?: () => void;
+  onLogout?: () => void;
   /** Слот для кнопки/аватара пользователя на мобилке (между «создать» и «меню») */
   userElement?: ReactNode;
   onCreateProblem?: () => void;
@@ -111,8 +120,14 @@ export const Header = ({
   userName,
   notificationsLabel = 'Уведомления',
   profileLabel = 'Профиль',
+  faqLabel = 'FAQ',
+  logoutLabel = 'Выйти',
+  userMenuItems,
   onNotificationsClick,
   onAvatarClick,
+  onProfileClick,
+  onFaqClick,
+  onLogout,
   userElement,
   onCreateProblem,
   onLogin,
@@ -124,6 +139,29 @@ export const Header = ({
   const isShort = variant === 'short';
   const overflowItems = toDropdownItems(menuItems);
 
+  const avatarButton = (
+    <button
+      type="button"
+      className={styles.avatar}
+      aria-label={userName ? `${profileLabel}: ${userName}` : profileLabel}
+      onClick={onAvatarClick}
+    >
+      {avatarUrl != null ? (
+        <img className={styles.avatarImage} src={avatarUrl} alt="" />
+      ) : (
+        <UserProfileExpertIcon />
+      )}
+    </button>
+  );
+
+  const resolvedUserMenu =
+    userMenuItems ??
+    ([
+      { id: 'profile', label: profileLabel, icon: <Icon.Profile size={20} />, onClick: onProfileClick },
+      { id: 'faq', label: faqLabel, icon: <Icon.Que size={20} />, onClick: onFaqClick },
+      { id: 'logout', label: logoutLabel, icon: <Icon.LogOut size={20} />, onClick: onLogout },
+    ] satisfies DropdownItem[]);
+
   // Авторизован — колокольчик и аватар, иначе кнопка входа.
   const userArea = isLoggedIn ? (
     <>
@@ -133,18 +171,13 @@ export const Header = ({
         aria-label={notificationsLabel}
         onClick={onNotificationsClick}
       />
-      <button
-        type="button"
-        className={styles.avatar}
-        aria-label={userName ? `${profileLabel}: ${userName}` : profileLabel}
-        onClick={onAvatarClick}
-      >
-        {avatarUrl != null ? (
-          <img className={styles.avatarImage} src={avatarUrl} alt="" />
-        ) : (
-          <UserProfileExpertIcon />
-        )}
-      </button>
+      {resolvedUserMenu.length > 0 ? (
+        <Select variant="short" items={resolvedUserMenu} panelClassName={styles.userMenu}>
+          {avatarButton}
+        </Select>
+      ) : (
+        avatarButton
+      )}
     </>
   ) : (
     <TopButton variant="yellow" onClick={onLogin}>

@@ -85,6 +85,15 @@
   display: block;
 }
 
+/* Аватар стоит у правого края шапки, поэтому панель прижимаем к нему справа,
+   иначе она уезжает за границу экрана.
+   Селектор удвоен намеренно: .panel из Select.module.css имеет ту же
+   специфичность, и без этого исход решал бы порядок правил в бандле. */
+.userMenu.userMenu {
+  left: auto;
+  right: 0;
+}
+
 .scrollTop {
   border: 1.5px solid var(--color-white-base);
   flex-shrink: 0;

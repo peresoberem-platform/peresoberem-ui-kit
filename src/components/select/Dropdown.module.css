@@ -60,6 +60,22 @@
   color: inherit;
 }
 
+/* Идёт после .item — иначе align-items из .item перебил бы центрирование.
+   Подпись выравниваем по центру иконки, а не по верху строки. */
+.itemWithIcon {
+  align-items: center;
+  gap: 10px;
+}
+
+.itemIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
 .label {
   word-break: break-word;
 }

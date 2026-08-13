@@ -14,6 +14,8 @@ export type DropdownItem = {
   label: ReactNode;
   href?: string;
   onClick?: () => void;
+  /** Иконка слева от подписи */
+  icon?: ReactNode;
   /** Вложенные пункты — раскрываются inline в burger-варианте */
   items?: DropdownItem[];
 };
@@ -58,9 +60,16 @@ export const Dropdown = ({
 
   const renderItem = (item: DropdownItem, isSubItem = false) => {
     const label = (
-      <Text.Service.LinksMenu as="span" className={styles.label}>
-        {item.label}
-      </Text.Service.LinksMenu>
+      <>
+        {item.icon != null && (
+          <span className={styles.itemIcon} aria-hidden>
+            {item.icon}
+          </span>
+        )}
+        <Text.Service.LinksMenu as="span" className={styles.label}>
+          {item.label}
+        </Text.Service.LinksMenu>
+      </>
     );
 
     const hasSubItems = variant === 'burger' && item.items != null && item.items.length > 0;
@@ -88,7 +97,11 @@ export const Dropdown = ({
       );
     }
 
-    const itemClass = clsx(styles.item, isSubItem && styles.subItem);
+    const itemClass = clsx(
+      styles.item,
+      isSubItem && styles.subItem,
+      item.icon != null && styles.itemWithIcon,
+    );
 
     if (item.href != null) {
       return (
