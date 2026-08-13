@@ -172,7 +172,12 @@ export const Header = ({
         onClick={onNotificationsClick}
       />
       {resolvedUserMenu.length > 0 ? (
-        <Select variant="short" items={resolvedUserMenu} panelClassName={styles.userMenu}>
+        <Select
+          variant="short"
+          items={resolvedUserMenu}
+          panelClassName={styles.userMenu}
+          underlineLabels={false}
+        >
           {avatarButton}
         </Select>
       ) : (

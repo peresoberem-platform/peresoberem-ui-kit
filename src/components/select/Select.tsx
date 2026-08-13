@@ -19,6 +19,8 @@ export type SelectProps = {
   children: ReactElement<TriggerProps>;
   className?: string;
   panelClassName?: string;
+  /** Подчёркивать подписи пунктов (по умолчанию да) */
+  underlineLabels?: boolean;
   /** Render-prop для нижней строки бургер-меню: логотип + кнопка закрытия */
   renderFooter?: (close: () => void) => ReactNode;
   onOpenChange?: (open: boolean) => void;
@@ -33,6 +35,7 @@ export const Select = ({
   children,
   className,
   panelClassName,
+  underlineLabels,
   renderFooter,
   onOpenChange,
 }: SelectProps) => {
@@ -122,6 +125,7 @@ export const Select = ({
           variant={variant}
           items={resolvedItems}
           footer={renderFooter?.(close)}
+          underlineLabels={underlineLabels}
           className={panelClass}
         />
       )}

@@ -26,6 +26,8 @@ export type DropdownProps = {
   items: DropdownItem[];
   /** Содержимое нижней строки (логотип + кнопка закрытия для burger) */
   footer?: ReactNode;
+  /** Подчёркивать подписи пунктов (по умолчанию да, как у ссылок меню) */
+  underlineLabels?: boolean;
   className?: string;
   'aria-label'?: string;
 } & Omit<HTMLAttributes<HTMLElement>, 'children'>;
@@ -37,6 +39,7 @@ export const Dropdown = ({
   variant = 'full',
   items,
   footer,
+  underlineLabels = true,
   className,
   'aria-label': ariaLabel = 'Меню',
   ...rest
@@ -66,7 +69,10 @@ export const Dropdown = ({
             {item.icon}
           </span>
         )}
-        <Text.Service.LinksMenu as="span" className={styles.label}>
+        <Text.Service.LinksMenu
+          as="span"
+          className={clsx(styles.label, !underlineLabels && styles.labelPlain)}
+        >
           {item.label}
         </Text.Service.LinksMenu>
       </>
