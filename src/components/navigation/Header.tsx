@@ -4,7 +4,9 @@ import { clsx } from 'clsx';
 import { TopButton } from '../buttons/TopButton';
 import { CardActionRoundButton } from '../icon-buttons/CardActionRoundButton';
 import { CloseCircleButton } from '../icon-buttons/CloseCircleButton';
+import { NotificationIconButton } from '../icon-buttons/NotificationIconButton';
 import { Select, type DropdownItem } from '../select';
+import { UserProfileExpertIcon } from '../user/UserProfileExpertIcon';
 
 import { HeaderLogo } from './HeaderLogo';
 import { HeaderMenuLink } from './HeaderMenuLink';
@@ -30,6 +32,16 @@ export type HeaderProps = {
   createProblemLabel?: string;
   loginLabel?: string;
   menuButtonLabel?: string;
+  /** Пользователь авторизован: вместо кнопки «Войти» — колокольчик и аватар */
+  isLoggedIn?: boolean;
+  /** Ссылка на аватар; без неё показывается дефолтный глиф */
+  avatarUrl?: string;
+  /** Имя пользователя — идёт в aria-label аватара */
+  userName?: string;
+  notificationsLabel?: string;
+  profileLabel?: string;
+  onNotificationsClick?: () => void;
+  onAvatarClick?: () => void;
   /** Слот для кнопки/аватара пользователя на мобилке (между «создать» и «меню») */
   userElement?: ReactNode;
   onCreateProblem?: () => void;
@@ -94,6 +106,13 @@ export const Header = ({
   createProblemLabel = 'Создай проблему',
   loginLabel = 'Войти',
   menuButtonLabel = 'Меню',
+  isLoggedIn = false,
+  avatarUrl,
+  userName,
+  notificationsLabel = 'Уведомления',
+  profileLabel = 'Профиль',
+  onNotificationsClick,
+  onAvatarClick,
   userElement,
   onCreateProblem,
   onLogin,
@@ -104,6 +123,34 @@ export const Header = ({
 }: HeaderProps) => {
   const isShort = variant === 'short';
   const overflowItems = toDropdownItems(menuItems);
+
+  // Авторизован — колокольчик и аватар, иначе кнопка входа.
+  const userArea = isLoggedIn ? (
+    <>
+      <NotificationIconButton
+        variant="emerald40Filled"
+        className={styles.notifications}
+        aria-label={notificationsLabel}
+        onClick={onNotificationsClick}
+      />
+      <button
+        type="button"
+        className={styles.avatar}
+        aria-label={userName ? `${profileLabel}: ${userName}` : profileLabel}
+        onClick={onAvatarClick}
+      >
+        {avatarUrl != null ? (
+          <img className={styles.avatarImage} src={avatarUrl} alt="" />
+        ) : (
+          <UserProfileExpertIcon />
+        )}
+      </button>
+    </>
+  ) : (
+    <TopButton variant="yellow" onClick={onLogin}>
+      {loginLabel}
+    </TopButton>
+  );
 
   return (
     <header
@@ -120,11 +167,7 @@ export const Header = ({
             aria-label={createProblemLabel}
             onClick={onCreateProblem}
           />
-          {userElement ?? (
-            <TopButton variant="yellow" onClick={onLogin}>
-              {loginLabel}
-            </TopButton>
-          )}
+          {userElement ?? userArea}
           {overflowItems.length > 0 ? (
             <Select
               variant="burger"
@@ -161,9 +204,7 @@ export const Header = ({
             <TopButton variant="white" onClick={onCreateProblem}>
               {createProblemLabel}
             </TopButton>
-            <TopButton variant="yellow" onClick={onLogin}>
-              {loginLabel}
-            </TopButton>
+            {userArea}
           </div>
         </div>
       )}

@@ -51,6 +51,26 @@ export const Mobile: Story = {
   },
 };
 
+export const LoggedIn: Story = {
+  name: 'Авторизован — колокольчик и аватар',
+  args: {
+    variant: 'full',
+    isLoggedIn: true,
+    userName: 'Мария Иванова',
+    avatarUrl:
+      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop',
+  },
+};
+
+export const LoggedInNoAvatar: Story = {
+  name: 'Авторизован без аватара (дефолтный глиф)',
+  args: {
+    variant: 'full',
+    isLoggedIn: true,
+    userName: 'Мария Иванова',
+  },
+};
+
 export const BothVariants: Story = {
   render: () => (
     <div style={{ display: 'grid', gap: 24 }}>
