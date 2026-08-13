@@ -41,6 +41,10 @@ export interface ControlPanelSphereProps {
   category?: ControlPanelSphereCategory;
   text?: string;
   className?: string;
+  /** С обработчиком чип рендерится кнопкой; без него — неинтерактивным div */
+  onClick?: () => void;
+  disabled?: boolean;
+  title?: string;
 }
 
 const variantClass: Record<ControlPanelSphereVariant, string> = {
@@ -76,16 +80,41 @@ export const ControlPanelSphere = ({
   category = 'problem',
   text = 'Все сферы',
   className,
+  onClick,
+  disabled,
+  title,
 }: ControlPanelSphereProps) => {
   const isFull = size === 'full';
   const isInteractive = variant !== 'canceled';
 
-  return (
-    <div
-      className={clsx(styles.root, isFull ? styles.sizeFull : styles.sizeSmall, variantClass[variant], categoryClass[category], isInteractive && styles.interactive, className)}
-    >
+  const rootClass = clsx(
+    styles.root,
+    isFull ? styles.sizeFull : styles.sizeSmall,
+    variantClass[variant],
+    categoryClass[category],
+    isInteractive && styles.interactive,
+    onClick != null && styles.button,
+    className,
+  );
+
+  const content = (
+    <>
       <span className={styles.dot} aria-hidden />
       {isFull ? <span className={styles.label}>{text}</span> : null}
+    </>
+  );
+
+  if (onClick != null) {
+    return (
+      <button type="button" className={rootClass} onClick={onClick} disabled={disabled} title={title}>
+        {content}
+      </button>
+    );
+  }
+
+  return (
+    <div className={rootClass} title={title}>
+      {content}
     </div>
   );
 };

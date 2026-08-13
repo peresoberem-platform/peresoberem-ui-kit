@@ -166,3 +166,19 @@
 .typeRisks {
   --sphere-tone: var(--color-after-base);
 }
+
+/* Чип как кнопка — когда передан onClick. Сбрасываем то, что навязывает
+   button, чтобы вид совпал с div-вариантом. */
+.button {
+  margin: 0;
+  border: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
