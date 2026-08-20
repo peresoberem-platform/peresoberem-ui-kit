@@ -93,6 +93,52 @@ function makeIcon(map: IconMap, defaultKey: string) {
   };
 }
 
+const ArrowDownIcon = makeIcon({
+  '20-stroke':   e(IconArrowDown20PxStroke,   20),
+  '20x10-color': e(IconArrowDown20x10PxColor, 20, 10),
+  '20x10-full':  e(IconArrowDown20x10PxFull,  20, 10),
+  '20x10-line':  e(IconArrowDown20x10PxLine,  20, 10),
+  '30-full':     e(IconArrowDown30PxFull,     30),
+}, '30-full');
+
+const ArrowLeftIcon = makeIcon({
+  '10x20-color': e(IconArrowLeft10x20PxColor, 10, 20),
+  '10x20-full':  e(IconArrowLeft10x20PxFull,  10, 20),
+  '10x20-line':  e(IconArrowLeft10x20PxLine,  10, 20),
+  '20-stroke':   e(IconArrowLeft20PxStroke,   20),
+  '30-full':     e(IconArrowLeft30PxFull,     30),
+}, '30-full');
+
+const ArrowRightIcon = makeIcon({
+  '10x20-color': e(IconArrowRight10x20PxColor, 10, 20),
+  '10x20-full':  e(IconArrowRight10x20PxFull,  10, 20),
+  '10x20-line':  e(IconArrowRight10x20PxLine,  10, 20),
+  '20-stroke':   e(IconArrowRight20PxStroke,   20),
+  '30-full':     e(IconArrowRight30PxFull,     30),
+}, '30-full');
+
+const ArrowUpIcon = makeIcon({
+  '20-stroke':   e(IconArrowUp20PxStroke,   20),
+  '20x10-color': e(IconArrowUp20x10PxColor, 20, 10),
+  '20x10-full':  e(IconArrowUp20x10PxFull,  20, 10),
+  '20x10-line':  e(IconArrowUp20x10PxLine,  20, 10),
+  '30-full':     e(IconArrowUp30PxFull,     30),
+}, '30-full');
+
+export type ArrowDirection = 'up' | 'down' | 'left' | 'right';
+
+const arrowByDirection: Record<ArrowDirection, ReturnType<typeof makeIcon>> = {
+  up: ArrowUpIcon,
+  down: ArrowDownIcon,
+  left: ArrowLeftIcon,
+  right: ArrowRightIcon,
+};
+
+export type ArrowIconProps = IconComponentProps & {
+  /** Направление отдельным пропом вместо четырёх разных имён иконки */
+  direction?: ArrowDirection;
+};
+
 // ─── Icon namespace ───────────────────────────────────────────────────────────
 
 export const Icon = {
@@ -103,37 +149,25 @@ export const Icon = {
     '40-stroke': e(IconArrowBack40PxStroke, 40),
   }, '30-line'),
 
-  ArrowDown: makeIcon({
-    '20-stroke':   e(IconArrowDown20PxStroke,   20),
-    '20x10-color': e(IconArrowDown20x10PxColor, 20, 10),
-    '20x10-full':  e(IconArrowDown20x10PxFull,  20, 10),
-    '20x10-line':  e(IconArrowDown20x10PxLine,  20, 10),
-    '30-full':     e(IconArrowDown30PxFull,     30),
-  }, '30-full'),
+  /**
+   * Стрелка с направлением отдельным пропом: <Icon.Arrow direction="up" />.
+   * Общие для всех четырёх направлений варианты — '20-stroke' и '30-full';
+   * остальные различаются пропорциями ('20x10-*' по вертикали,
+   * '10x20-*' по горизонтали), их задавать вместе с direction нельзя.
+   */
+  Arrow: ({ direction = 'down', ...rest }: ArrowIconProps) => {
+    const ArrowIcon = arrowByDirection[direction];
 
-  ArrowLeft: makeIcon({
-    '10x20-color': e(IconArrowLeft10x20PxColor, 10, 20),
-    '10x20-full':  e(IconArrowLeft10x20PxFull,  10, 20),
-    '10x20-line':  e(IconArrowLeft10x20PxLine,  10, 20),
-    '20-stroke':   e(IconArrowLeft20PxStroke,   20),
-    '30-full':     e(IconArrowLeft30PxFull,     30),
-  }, '30-full'),
+    return <ArrowIcon {...rest} />;
+  },
 
-  ArrowRight: makeIcon({
-    '10x20-color': e(IconArrowRight10x20PxColor, 10, 20),
-    '10x20-full':  e(IconArrowRight10x20PxFull,  10, 20),
-    '10x20-line':  e(IconArrowRight10x20PxLine,  10, 20),
-    '20-stroke':   e(IconArrowRight20PxStroke,   20),
-    '30-full':     e(IconArrowRight30PxFull,     30),
-  }, '30-full'),
+  ArrowDown: ArrowDownIcon,
 
-  ArrowUp: makeIcon({
-    '20-stroke':   e(IconArrowUp20PxStroke,   20),
-    '20x10-color': e(IconArrowUp20x10PxColor, 20, 10),
-    '20x10-full':  e(IconArrowUp20x10PxFull,  20, 10),
-    '20x10-line':  e(IconArrowUp20x10PxLine,  20, 10),
-    '30-full':     e(IconArrowUp30PxFull,     30),
-  }, '30-full'),
+  ArrowLeft: ArrowLeftIcon,
+
+  ArrowRight: ArrowRightIcon,
+
+  ArrowUp: ArrowUpIcon,
 
   Bold: makeIcon({
     '20-line': e(IconBold20PxLine, 20),
