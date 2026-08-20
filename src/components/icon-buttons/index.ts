@@ -1,7 +1,6 @@
 export * from './NotificationIconButton';
 export * from './SearchIconButton';
 export * from './ArrowBackCircleButton';
-export * from './ArrowCircleButton';
 export * from './CloseCircleButton';
 export * from './VisibilityCircleButton';
 export * from './CardActionIconButton';
