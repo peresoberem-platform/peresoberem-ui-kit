@@ -92,8 +92,14 @@
   font-weight: 400;
 }
 
+/* Активное решение: чёрный текст, без заливки, чёрная рамка.
+   border задаём целиком — в .solutionTab он обнулён и переопределён
+   только сверху (border-top), иначе рамка вышла бы неполной. */
 .solutionTabActive {
   font-weight: 500;
+  background-color: transparent;
+  border: 1.5px solid var(--color-general-black-base);
+  color: var(--color-general-black-base);
 }
 
 .solutionTab:disabled {
