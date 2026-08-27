@@ -65,3 +65,14 @@ export const WithoutIcons: Story = {
     defaultActiveSolutionId: '2',
   },
 };
+
+/** С выбранным решением блок решений уходит в самое начало. */
+export const SolutionsFirst: Story = {
+  args: {
+    solutions: demoSolutions,
+    showIconPanel: false,
+    activeSolutionId: '2',
+    solutionsFirst: true,
+    onProblemClick: () => undefined,
+  },
+};

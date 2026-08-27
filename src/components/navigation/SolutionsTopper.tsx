@@ -24,6 +24,8 @@ export type SolutionsTopperProps = {
   /** Клик по вкладке «Проблема». Без обработчика вкладка остаётся неинтерактивной. */
   onProblemClick?: () => void;
   solutionsLabel?: string;
+  /** Блок решений встаёт первым, вкладка «Проблема» уходит вправо */
+  solutionsFirst?: boolean;
   showIconPanel?: boolean;
   onInstructionClick?: () => void;
   onOnlineClick?: () => void;
@@ -42,6 +44,7 @@ export const SolutionsTopper = ({
   problemLabel = 'Проблема',
   onProblemClick,
   solutionsLabel = 'Решения',
+  solutionsFirst = false,
   showIconPanel = true,
   onInstructionClick,
   onOnlineClick,
@@ -63,38 +66,54 @@ export const SolutionsTopper = ({
     onSolutionChange?.(solution, index);
   };
 
+  const problemTab = onProblemClick ? (
+    <button
+      type="button"
+      className={clsx(styles.tabProblem, styles.tabProblemInteractive)}
+      onClick={onProblemClick}
+    >
+      {problemLabel}
+    </button>
+  ) : (
+    <div className={styles.tabProblem}>{problemLabel}</div>
+  );
+
+  const solutionsTab = (
+    <div className={styles.tabSolutions}>
+      <span className={styles.solutionsLabel}>{solutionsLabel}</span>
+      {solutions.map((solution, index) => {
+        const isActive = solution.id === activeSolutionId;
+        return (
+          <button
+            key={solution.id}
+            type="button"
+            className={clsx(styles.solutionTab, isActive && styles.solutionTabActive)}
+            aria-current={isActive ? 'true' : undefined}
+            onClick={() => handleSelect(solution, index)}
+          >
+            {solution.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  // Порядок меняем в разметке, а не через CSS order: иначе порядок обхода
+  // с клавиатуры разошёлся бы с тем, что видно на экране.
   return (
     <div className={clsx(styles.root, className)} {...rest}>
       <div className={styles.tabs}>
-        {onProblemClick ? (
-          <button
-            type="button"
-            className={clsx(styles.tabProblem, styles.tabProblemInteractive)}
-            onClick={onProblemClick}
-          >
-            {problemLabel}
-          </button>
+        {solutionsFirst ? (
+          <>
+            {solutionsTab}
+            {problemTab}
+          </>
         ) : (
-          <div className={styles.tabProblem}>{problemLabel}</div>
+          <>
+            {problemTab}
+            {solutionsTab}
+          </>
         )}
-
-        <div className={styles.tabSolutions}>
-          <span className={styles.solutionsLabel}>{solutionsLabel}</span>
-          {solutions.map((solution, index) => {
-            const isActive = solution.id === activeSolutionId;
-            return (
-              <button
-                key={solution.id}
-                type="button"
-                className={clsx(styles.solutionTab, isActive && styles.solutionTabActive)}
-                aria-current={isActive ? 'true' : undefined}
-                onClick={() => handleSelect(solution, index)}
-              >
-                {solution.label}
-              </button>
-            );
-          })}
-        </div>
       </div>
 
       {showIconPanel && (
