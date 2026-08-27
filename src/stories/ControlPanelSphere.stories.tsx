@@ -16,7 +16,7 @@ const meta = {
     },
     variant: {
       control: 'select',
-      options: ['active', 'hover', 'inactive', 'inactiveHover', 'canceled'],
+      options: ['active', 'hover', 'inactive', 'inactiveHover', 'canceled', 'empty'],
     },
   },
 } satisfies Meta<typeof ControlPanelSphere>;
@@ -42,6 +42,7 @@ export const AllStates: Story = {
         <ControlPanelSphere size="full" variant="inactive" text="Все сферы" />
         <ControlPanelSphere size="full" variant="inactiveHover" text="Субъекты" />
         <ControlPanelSphere size="full" variant="canceled" text="Субъекты" />
+        <ControlPanelSphere size="full" variant="empty" text="Субъекты" />
       </div>
       <div style={{ display: 'flex', gap: 10 }}>
         <ControlPanelSphere size="small" variant="active" />
@@ -49,6 +50,7 @@ export const AllStates: Story = {
         <ControlPanelSphere size="small" variant="inactive" />
         <ControlPanelSphere size="small" variant="inactiveHover" />
         <ControlPanelSphere size="small" variant="canceled" />
+        <ControlPanelSphere size="small" variant="empty" />
       </div>
       <div style={{ display: 'flex', gap: 10 }}>
         <ControlPanelSphere size="small" variant="active" category="problem" />

@@ -58,6 +58,12 @@
   background: var(--color-element-default);
 }
 
+/* Empty (Figma: 5314:36534) — сущности за чипом нет: серый фон, белая точка.
+   Подпись при этом обычная, как у активного, а не приглушённая, как у canceled. */
+.stateEmpty {
+  background: var(--color-element-default);
+}
+
 .stateActive .dot,
 .stateHover .dot {
   background: var(--sphere-tone);
@@ -73,9 +79,14 @@
   border: 1px solid var(--color-gray-base);
 }
 
+.stateEmpty .dot {
+  background: var(--color-white-base);
+}
+
 .stateActive .label,
 .stateHover .label,
-.stateInactive .label {
+.stateInactive .label,
+.stateEmpty .label {
   font-weight: 300;
   letter-spacing: 0;
   color: var(--color-bg-main);

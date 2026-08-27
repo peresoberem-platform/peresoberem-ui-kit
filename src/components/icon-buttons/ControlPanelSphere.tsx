@@ -7,7 +7,8 @@ export type ControlPanelSphereVariant =
   | 'hover'
   | 'inactive'
   | 'inactiveHover'
-  | 'canceled';
+  | 'canceled'
+  | 'empty';
 export type ControlPanelSphereSize = 'small' | 'full';
 export type ControlPanelSphereCategory =
   | CaretCategory
@@ -53,6 +54,7 @@ const variantClass: Record<ControlPanelSphereVariant, string> = {
   inactive: styles.stateInactive,
   inactiveHover: styles.stateInactiveHover,
   canceled: styles.stateCanceled,
+  empty: styles.stateEmpty,
 };
 
 const categoryClass: Record<ControlPanelSphereCategory, string> = {
