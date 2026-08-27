@@ -1,5 +1,6 @@
 import { clsx } from 'clsx';
 import type { HTMLAttributes, ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { CardFooterStat } from '../cards/CardFooterStat';
 import { Text } from '../typography';
@@ -18,8 +19,12 @@ export interface CommentProps extends Omit<HTMLAttributes<HTMLElement>, 'childre
   onEditClick?: () => void;
   editAriaLabel?: string;
   text: ReactNode;
-  /** Обрезать текст до N строк */
-  lineClamp?: number;
+  /** Обрезать текст до N строк. `null` — не обрезать */
+  lineClamp?: number | null;
+  /** Подпись под обрезанным текстом */
+  readMoreLabel?: ReactNode;
+  /** С обработчиком подпись становится кнопкой, без него — обычным текстом */
+  onReadMoreClick?: () => void;
   likeCount?: number;
   doubleLikeCount?: number;
   dislikeCount?: number;
@@ -46,7 +51,9 @@ export const Comment = ({
   onEditClick,
   editAriaLabel = 'Редактировать',
   text,
-  lineClamp,
+  lineClamp = 6,
+  readMoreLabel = '(читать дальше)',
+  onReadMoreClick,
   likeCount = 0,
   doubleLikeCount = 0,
   dislikeCount = 0,
@@ -61,6 +68,29 @@ export const Comment = ({
   className,
   ...rest
 }: CommentProps) => {
+  const textRef = useRef<HTMLElement>(null);
+  const [isTruncated, setIsTruncated] = useState(false);
+
+  // Подпись нужна только когда текст правда не поместился. У обрезанного
+  // блока clientHeight зафиксирован высотой lineClamp строк, поэтому смену
+  // самого текста ResizeObserver не увидит — отсюда text в зависимостях.
+  useEffect(() => {
+    const node = textRef.current;
+
+    if (node == null || lineClamp == null) return;
+
+    // Дробные высоты строк дают расхождение в доли пикселя — берём запас.
+    const measure = () => setIsTruncated(node.scrollHeight > node.clientHeight + 1);
+
+    measure();
+
+    const observer = new ResizeObserver(measure);
+
+    observer.observe(node);
+
+    return () => observer.disconnect();
+  }, [lineClamp, text]);
+
   return (
     <article className={clsx(styles.root, className)} {...rest}>
       <UserBox
@@ -73,9 +103,23 @@ export const Comment = ({
         actionAriaLabel={editAriaLabel}
       />
 
-      <Text.Contents.Text.ProblemCompact className={styles.text} lineClamp={lineClamp}>
+      <Text.Contents.Text.ProblemCompact
+        ref={textRef}
+        className={styles.text}
+        lineClamp={lineClamp ?? undefined}
+      >
         {text}
       </Text.Contents.Text.ProblemCompact>
+
+      {lineClamp != null &&
+        isTruncated &&
+        (onReadMoreClick != null ? (
+          <button type="button" className={styles.readMore} onClick={onReadMoreClick}>
+            <Text.Links.Accent as="span">{readMoreLabel}</Text.Links.Accent>
+          </button>
+        ) : (
+          <Text.Links.Accent as="span">{readMoreLabel}</Text.Links.Accent>
+        ))}
 
       <div className={styles.bottom}>
         <div className={styles.stats}>

@@ -46,6 +46,30 @@ export const Editable: Story = {
   },
 };
 
+/** По умолчанию текст обрезан шестью строками, под ним — «(читать дальше)». */
+export const ReadMore: Story = {
+  args: {
+    ...Playground.args,
+    onReadMoreClick: () => {},
+  },
+};
+
+/** Короткий текст помещается целиком — подписи нет. */
+export const Short: Story = {
+  args: {
+    ...Playground.args,
+    text: 'Согласен, тут добавить нечего.',
+  },
+};
+
+/** Без обрезки. */
+export const Full: Story = {
+  args: {
+    ...Playground.args,
+    lineClamp: null,
+  },
+};
+
 export const Clamped: Story = {
   args: {
     ...Playground.args,
