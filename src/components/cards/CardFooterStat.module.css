@@ -1,0 +1,26 @@
+/* Счётчик реакции карточки — Figma: Card Footer Components 4997:49369 */
+
+.root {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+.button {
+  cursor: pointer;
+}
+
+.comments {
+  justify-content: flex-end;
+}
+
+.icon {
+  display: block;
+  flex-shrink: 0;
+}

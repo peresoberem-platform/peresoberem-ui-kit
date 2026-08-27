@@ -3,6 +3,7 @@ export * from './icon-buttons';
 export * from './cards';
 export * from './filter';
 export * from './notifications';
+export * from './comments';
 export * from './modals';
 export * from './typography';
 export * from './navigation';

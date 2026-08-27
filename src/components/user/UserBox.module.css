@@ -95,3 +95,10 @@
 .linkButton:hover {
   text-decoration: underline;
 }
+
+/* Компактный размер — Figma: UserBox state=Cut (6132:110174) */
+.sizeS .userName {
+  font-weight: 300;
+  font-size: 12px;
+  line-height: 14px;
+}
