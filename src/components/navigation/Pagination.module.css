@@ -1,0 +1,77 @@
+.root {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-card);
+  color: var(--color-bg-main);
+}
+
+/* Стрелка — уже готовый круглый глиф (Icon.Arrow, Type=Stroke), поэтому
+   у кнопки своей формы нет: она нужна только ради клика и доступности. */
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.arrow svg,
+.arrow svg path {
+  fill: currentColor;
+}
+
+.arrow:disabled {
+  color: var(--color-gray-base);
+  cursor: not-allowed;
+}
+
+.page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0 5px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 18px;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.page:hover:not(:disabled) {
+  background: var(--color-element-default);
+}
+
+.pageCurrent {
+  background: var(--color-problem-base);
+}
+
+.pageCurrent:hover {
+  background: var(--color-problem-base);
+}
+
+/* Схлопнутые страницы: не кнопка, кликать нечего. */
+.gap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 18px;
+}
