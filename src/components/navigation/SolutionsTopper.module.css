@@ -15,7 +15,10 @@
   min-width: 0;
 }
 
+/* position + z-index нужны, чтобы во время рокировки одна вкладка прошла
+   под другой: на месте они не перекрываются, а в полёте — да. */
 .tabProblem {
+  position: relative;
   display: inline-flex;
   align-items: center;
   padding: 5px 10px 10px 20px;
@@ -46,6 +49,7 @@
 }
 
 .tabSolutions {
+  position: relative;
   display: inline-flex;
   align-items: flex-start;
   flex-wrap: wrap;

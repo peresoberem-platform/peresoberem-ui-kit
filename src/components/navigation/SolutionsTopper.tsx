@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { clsx } from 'clsx';
 import type { HTMLAttributes } from 'react';
 
 import { ControlPanelIcon } from '../icon-buttons/ControlPanelIcon';
 
 import styles from './SolutionsTopper.module.css';
+
+const SWAP_DURATION_MS = 260;
 
 export type SolutionsTopperSolution = {
   id: string;
@@ -56,6 +58,61 @@ export const SolutionsTopper = ({
     () => defaultActiveSolutionId ?? solutions[0]?.id ?? '',
   );
 
+  const problemRef = useRef<HTMLElement | null>(null);
+  const solutionsRef = useRef<HTMLElement | null>(null);
+  const offsets = useRef(new Map<HTMLElement, number>());
+  const lastOrder = useRef(solutionsFirst);
+
+  // FLIP: порядок вкладок меняется в разметке мгновенно, а разницу положений
+  // отыгрываем трансформом. Нужен именно layout-эффект — иначе кадр со сменой
+  // порядка успеет отрисоваться до старта анимации, и будет виден рывок.
+  useLayoutEffect(() => {
+    const nodes = [problemRef.current, solutionsRef.current].filter(
+      (node): node is HTMLElement => node != null,
+    );
+
+    // offsetLeft, а не getBoundingClientRect: он не зависит от прокрутки,
+    // иначе скролл страницы выглядел бы как смена порядка.
+    const shifts = nodes.map((node) => {
+      const previous = offsets.current.get(node);
+      const current = node.offsetLeft;
+
+      offsets.current.set(node, current);
+
+      return { node, shift: previous === undefined ? 0 : previous - current };
+    });
+
+    const orderChanged = lastOrder.current !== solutionsFirst;
+
+    lastOrder.current = solutionsFirst;
+
+    // Двигаем только на смене порядка: переносы строк и подгрузку решений
+    // анимировать не надо.
+    if (!orderChanged) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    shifts.forEach(({ node, shift }) => {
+      if (shift === 0) return;
+
+      // shift < 0 — вкладка едет вправо, она и уходит под встречную.
+      node.style.zIndex = shift > 0 ? '1' : '0';
+      node.style.transition = 'none';
+      node.style.transform = `translateX(${shift}px)`;
+    });
+
+    // Принудительный reflow, чтобы стартовое смещение применилось до того,
+    // как включится переход.
+    void nodes[0]?.offsetWidth;
+
+    shifts.forEach(({ node, shift }) => {
+      if (shift === 0) return;
+
+      node.style.transition = `transform ${SWAP_DURATION_MS}ms ease`;
+      node.style.transform = '';
+    });
+  });
+
   const isControlled = activeSolutionIdProp !== undefined;
   const activeSolutionId = isControlled ? activeSolutionIdProp : internalActiveId;
 
@@ -69,17 +126,32 @@ export const SolutionsTopper = ({
   const problemTab = onProblemClick ? (
     <button
       type="button"
+      ref={(node) => {
+        problemRef.current = node;
+      }}
       className={clsx(styles.tabProblem, styles.tabProblemInteractive)}
       onClick={onProblemClick}
     >
       {problemLabel}
     </button>
   ) : (
-    <div className={styles.tabProblem}>{problemLabel}</div>
+    <div
+      ref={(node) => {
+        problemRef.current = node;
+      }}
+      className={styles.tabProblem}
+    >
+      {problemLabel}
+    </div>
   );
 
   const solutionsTab = (
-    <div className={styles.tabSolutions}>
+    <div
+      ref={(node) => {
+        solutionsRef.current = node;
+      }}
+      className={styles.tabSolutions}
+    >
       <span className={styles.solutionsLabel}>{solutionsLabel}</span>
       {solutions.map((solution, index) => {
         const isActive = solution.id === activeSolutionId;

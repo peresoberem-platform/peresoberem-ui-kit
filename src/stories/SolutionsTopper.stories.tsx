@@ -66,6 +66,33 @@ export const WithoutIcons: Story = {
   },
 };
 
+/**
+ * Как это работает на странице кейса: клик по решению уводит блок решений
+ * влево, вкладка «Проблема» уезжает вправо под ним; клик по «Проблеме»
+ * возвращает всё обратно.
+ */
+export const Swap: Story = {
+  args: { solutions: demoSolutions, showIconPanel: false },
+  render: function SwapStory(args) {
+    const [activeId, setActiveId] = useState('');
+
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 900 }}>
+        <SolutionsTopper
+          {...args}
+          activeSolutionId={activeId}
+          solutionsFirst={activeId !== ''}
+          onSolutionChange={(solution) => setActiveId(solution.id)}
+          onProblemClick={() => setActiveId('')}
+        />
+        <p style={{ margin: 0, fontFamily: 'var(--font-card)', fontSize: 15 }}>
+          {activeId === '' ? 'Открыта проблема' : `Открыто решение: ${activeId}`}
+        </p>
+      </div>
+    );
+  },
+};
+
 /** С выбранным решением блок решений уходит в самое начало. */
 export const SolutionsFirst: Story = {
   args: {
