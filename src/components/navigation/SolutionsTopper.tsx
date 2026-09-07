@@ -123,8 +123,12 @@ export const SolutionsTopper = ({
     onSolutionChange?.(solution, index);
   };
 
+  // key обязателен: без него React сопоставляет вкладки по позиции, при смене
+  // порядка видит на месте кнопки div и пересоздаёт оба узла. Тогда FLIP теряет
+  // прошлые координаты — они хранятся по самому DOM-узлу — и анимации нет.
   const problemTab = onProblemClick ? (
     <button
+      key="problem"
       type="button"
       ref={(node) => {
         problemRef.current = node;
@@ -136,6 +140,7 @@ export const SolutionsTopper = ({
     </button>
   ) : (
     <div
+      key="problem"
       ref={(node) => {
         problemRef.current = node;
       }}
@@ -147,6 +152,7 @@ export const SolutionsTopper = ({
 
   const solutionsTab = (
     <div
+      key="solutions"
       ref={(node) => {
         solutionsRef.current = node;
       }}
@@ -175,17 +181,7 @@ export const SolutionsTopper = ({
   return (
     <div className={clsx(styles.root, className)} {...rest}>
       <div className={styles.tabs}>
-        {solutionsFirst ? (
-          <>
-            {solutionsTab}
-            {problemTab}
-          </>
-        ) : (
-          <>
-            {problemTab}
-            {solutionsTab}
-          </>
-        )}
+        {solutionsFirst ? [solutionsTab, problemTab] : [problemTab, solutionsTab]}
       </div>
 
       {showIconPanel && (

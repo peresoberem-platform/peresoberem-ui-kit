@@ -1,5 +1,6 @@
 ﻿import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, within } from 'storybook/test';
 
 import {
   SolutionsTopper,
@@ -90,6 +91,34 @@ export const Swap: Story = {
         </p>
       </div>
     );
+  },
+  play: async ({ canvasElement, step }) => {
+    const canvas = within(canvasElement);
+    const problemTab = canvas.getByRole('button', { name: 'Проблема' });
+    const tabs = problemTab.parentElement as HTMLElement;
+
+    await step('изначально «Проблема» стоит первой', async () => {
+      await expect(tabs.firstElementChild).toBe(problemTab);
+    });
+
+    await userEvent.click(canvas.getByRole('button', { name: demoSolutions[1].label }));
+
+    await step('порядок сменился', async () => {
+      await expect(tabs.firstElementChild).not.toBe(problemTab);
+    });
+
+    await step('узлы переставлены, а не пересозданы', async () => {
+      // Главное в этой проверке: тот же самый DOM-узел. Без ключей React
+      // сопоставлял вкладки по позиции и пересоздавал их, из-за чего FLIP
+      // терял прошлые координаты и анимации не было.
+      await expect(canvas.getByRole('button', { name: 'Проблема' })).toBe(problemTab);
+    });
+
+    await step('анимация запущена', async () => {
+      await expect(problemTab.style.transition).toContain('transform');
+      // Уезжающая вправо вкладка уходит под встречную.
+      await expect(problemTab.style.zIndex).toBe('0');
+    });
   },
 };
 
