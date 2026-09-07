@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { BasicButton } from '../components';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Button } from '../components';
 
-const meta: Meta<typeof BasicButton> = {
-  title: 'Buttons/BasicButton',
-  component: BasicButton,
+const meta: Meta<typeof Button> = {
+  title: 'Buttons/Button',
+  component: Button,
   argTypes: {
     variant: {
       control: 'radio',
@@ -24,7 +24,7 @@ const meta: Meta<typeof BasicButton> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof BasicButton>;
+type Story = StoryObj<typeof Button>;
 
 export const Main: Story = {};
 

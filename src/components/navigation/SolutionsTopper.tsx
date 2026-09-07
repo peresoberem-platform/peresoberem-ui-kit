@@ -63,16 +63,14 @@ export const SolutionsTopper = ({
   const offsets = useRef(new Map<HTMLElement, number>());
   const lastOrder = useRef(solutionsFirst);
 
-  // FLIP: порядок вкладок меняется в разметке мгновенно, а разницу положений
-  // отыгрываем трансформом. Нужен именно layout-эффект — иначе кадр со сменой
-  // порядка успеет отрисоваться до старта анимации, и будет виден рывок.
+  // FLIP: порядок меняется мгновенно, разницу положений отыгрываем трансформом.
+  // Эффект именно layout — иначе переставленный кадр успеет отрисоваться.
   useLayoutEffect(() => {
     const nodes = [problemRef.current, solutionsRef.current].filter(
       (node): node is HTMLElement => node != null,
     );
 
-    // offsetLeft, а не getBoundingClientRect: он не зависит от прокрутки,
-    // иначе скролл страницы выглядел бы как смена порядка.
+    // offsetLeft, а не getBoundingClientRect: не зависит от прокрутки.
     const shifts = nodes.map((node) => {
       const previous = offsets.current.get(node);
       const current = node.offsetLeft;
@@ -86,8 +84,7 @@ export const SolutionsTopper = ({
 
     lastOrder.current = solutionsFirst;
 
-    // Двигаем только на смене порядка: переносы строк и подгрузку решений
-    // анимировать не надо.
+    // Переносы строк и подгрузку решений анимировать не надо.
     if (!orderChanged) return;
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -95,14 +92,13 @@ export const SolutionsTopper = ({
     shifts.forEach(({ node, shift }) => {
       if (shift === 0) return;
 
-      // shift < 0 — вкладка едет вправо, она и уходит под встречную.
+      // Едущая вправо (shift < 0) уходит под встречную.
       node.style.zIndex = shift > 0 ? '1' : '0';
       node.style.transition = 'none';
       node.style.transform = `translateX(${shift}px)`;
     });
 
-    // Принудительный reflow, чтобы стартовое смещение применилось до того,
-    // как включится переход.
+    // Reflow, чтобы стартовое смещение применилось до включения перехода.
     void nodes[0]?.offsetWidth;
 
     shifts.forEach(({ node, shift }) => {
@@ -123,9 +119,8 @@ export const SolutionsTopper = ({
     onSolutionChange?.(solution, index);
   };
 
-  // key обязателен: без него React сопоставляет вкладки по позиции, при смене
-  // порядка видит на месте кнопки div и пересоздаёт оба узла. Тогда FLIP теряет
-  // прошлые координаты — они хранятся по самому DOM-узлу — и анимации нет.
+  // Без key React сопоставит вкладки по позиции и пересоздаст узлы, а FLIP
+  // хранит прошлые координаты по самому узлу — анимации не будет.
   const problemTab = onProblemClick ? (
     <button
       key="problem"
@@ -176,8 +171,8 @@ export const SolutionsTopper = ({
     </div>
   );
 
-  // Порядок меняем в разметке, а не через CSS order: иначе порядок обхода
-  // с клавиатуры разошёлся бы с тем, что видно на экране.
+  // Порядок в разметке, а не через CSS order: иначе обход с клавиатуры
+  // разошёлся бы с тем, что на экране.
   return (
     <div className={clsx(styles.root, className)} {...rest}>
       <div className={styles.tabs}>

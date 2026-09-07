@@ -1,4 +1,4 @@
-export * from './BasicButton';
+export * from './Button';
 export * from './AnswerButton';
 export * from './PrincepsButton';
 export * from './PlusCategoryButton';

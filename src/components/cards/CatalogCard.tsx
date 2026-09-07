@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import type { HTMLAttributes, ReactNode } from 'react';
 
-import { BasicButton } from '../buttons';
+import { Button } from '../buttons';
 import { Text } from '../typography';
 import { UserBox } from '../user/UserBox';
 import type { UserProfileExpertIconVariant } from '../user/UserProfileExpertIcon';
@@ -70,7 +70,7 @@ export const CatalogCard = ({
           <CardFooterStat type="comments" count={commentCount} onClick={onCommentsClick} />
         </div>
 
-        <BasicButton
+        <Button
           className={styles.action}
           variant="main"
           size="l"
@@ -78,7 +78,7 @@ export const CatalogCard = ({
           onClick={onActionClick}
         >
           {actionLabel}
-        </BasicButton>
+        </Button>
       </div>
     </article>
   );
