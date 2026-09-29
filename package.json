@@ -1,5 +1,5 @@
 {
-  "name": "@peresoberem-platform/ui-kit",
+  "name": "peresoberem-ui-kit",
   "version": "0.3.0",
   "license": "MIT",
   "type": "module",
@@ -20,9 +20,6 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/peresoberem-platform/peresoberem-ui-kit.git"
-  },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
     "dev": "vite",

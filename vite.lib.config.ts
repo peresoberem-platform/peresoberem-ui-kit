@@ -10,6 +10,9 @@ const dirname = typeof __dirname !== 'undefined'
   : path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
+  // В библиотеку public/ копировать не надо: оттуда в dist приезжал vite.svg,
+  // нужный только dev-приложению и Storybook.
+  publicDir: false,
   plugins: [
     react(),
     svgr({
