@@ -32,8 +32,13 @@ export type EventApiList = {
   results: EventApiItem[];
 };
 
-/** Какие тексты события показывать: анонс или отчёт. */
-export type EventCardContent = 'announcement' | 'report';
+/**
+ * Что за событие показывает карточка: предстоящее (анонс) или прошедшее (отчёт).
+ * Определяет и тексты, и внешний вид — см. EventCard.
+ */
+export type EventCardKind = 'announcement' | 'report';
+
+export const EVENT_CARD_KINDS: EventCardKind[] = ['announcement', 'report'];
 
 const MONTHS_GENITIVE = [
   'января',
@@ -148,8 +153,8 @@ const MODE_BY_FORMAT: Record<string, EventCardMode> = {
   offline: 'offline',
 };
 
-const CONTENT_BY_VARIANT: Record<
-  EventCardContent,
+const CONTENT_BY_KIND: Record<
+  EventCardKind,
   (event: EventApiItem) => { subtitle?: string; description?: string }
 > = {
   announcement: (event) => ({
@@ -163,7 +168,7 @@ const CONTENT_BY_VARIANT: Record<
 
 export type MapEventToCardPropsOptions = {
   /** `announcement` (по умолчанию) — анонс; `report` — краткое описание + доп. описание отчёта */
-  content?: EventCardContent;
+  kind?: EventCardKind;
   /** Показывать подпись таймзоны рядом с датой (по умолчанию true) */
   showTimezone?: boolean;
 };
@@ -179,7 +184,7 @@ export type MappedEventCardProps = Pick<
  */
 export function mapEventToCardProps(
   event: EventApiItem,
-  { content = 'announcement', showTimezone = true }: MapEventToCardPropsOptions = {},
+  { kind = 'announcement', showTimezone = true }: MapEventToCardPropsOptions = {},
 ): MappedEventCardProps {
   const datetime = formatEventDateTime(event.datetime, event.timezone);
   const format = text(event.format);
@@ -194,6 +199,6 @@ export function mapEventToCardProps(
     // неизвестный формат («hybrid» и т.п.) показываем как есть
     modeLabel: mode == null ? format : undefined,
     sphere: text(event.sphere?.title),
-    ...CONTENT_BY_VARIANT[content](event),
+    ...CONTENT_BY_KIND[kind](event),
   };
 }

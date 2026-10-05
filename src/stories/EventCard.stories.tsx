@@ -1,7 +1,8 @@
-﻿import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
   EventCard,
+  EVENT_CARD_KINDS,
   EVENT_CARD_MODES,
   eventCardDescriptionLink,
   mapEventToCardProps,
@@ -23,7 +24,9 @@ const meta = {
   ],
   tags: ['autodocs'],
   argTypes: {
+    kind: { control: 'radio', options: EVENT_CARD_KINDS },
     mode: { control: 'radio', options: EVENT_CARD_MODES },
+    media: { control: 'radio', options: ['image', 'placeholder'] },
   },
 } satisfies Meta<typeof EventCard>;
 
@@ -52,16 +55,24 @@ const figmaDefaults = {
   ],
 };
 
+const illustration =
+  'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=680&q=80';
+
 export const Playground: Story = {
-  args: figmaDefaults,
+  args: { ...figmaDefaults, kind: 'report' },
 };
 
-export const Default: Story = {
-  args: figmaDefaults,
+// ─── kind="report" — прошедшее событие ───────────────────────────────────────
+
+export const Report: Story = {
+  name: 'Отчёт — плитка 340px',
+  args: { ...figmaDefaults, kind: 'report' },
 };
 
-export const OfflineWithSphere: Story = {
+export const ReportOffline: Story = {
+  name: 'Отчёт — оффлайн со сферой',
   args: {
+    kind: 'report',
     title: 'Оффлайн-встреча в центре',
     time: '14.30',
     dateParts: ['12', 'апреля', '2025'],
@@ -72,15 +83,24 @@ export const OfflineWithSphere: Story = {
   },
 };
 
+export const ReportExpanded: Story = {
+  name: 'Отчёт — раскрыт',
+  args: { ...figmaDefaults, kind: 'report', expandable: true, defaultExpanded: true },
+};
+
 export const DescriptionWithLinks: Story = {
+  name: 'Отчёт — ссылки в описании',
+  args: { ...figmaDefaults, kind: 'report' },
   render: () => (
     <EventCard
+      kind="report"
       title="Событие со ссылками"
       time="10.00"
       dateParts={['1', 'июня', '2025']}
       mode="online"
       sphere="Rules"
       subtitle="Подзаголовок"
+      defaultExpanded
       description={
         <>
           Текст с{' '}
@@ -98,30 +118,52 @@ export const DescriptionWithLinks: Story = {
   ),
 };
 
-export const DescriptionParts: Story = {
+// ─── kind="announcement" — предстоящее событие ───────────────────────────────
+
+export const Announcement: Story = {
+  name: 'Анонс — с иллюстрацией',
   args: {
     ...figmaDefaults,
-    description: undefined,
-    descriptionParts: figmaDefaults.descriptionParts,
+    kind: 'announcement',
+    media: 'image',
+    imageSrc: illustration,
+    imageAlt: 'Онлайн-встреча',
+    actionLabel: 'Регистрация',
   },
 };
 
-export const Collapsed: Story = {
-  name: 'Expandable — collapsed (default)',
+export const AnnouncementPlaceholder: Story = {
+  name: 'Анонс — без иллюстрации',
   args: {
     ...figmaDefaults,
-    expandable: true,
+    kind: 'announcement',
+    media: 'placeholder',
+    actionLabel: 'Регистрация',
   },
 };
 
-export const ExpandedByDefault: Story = {
-  name: 'Expandable — expanded',
-  args: {
-    ...figmaDefaults,
-    expandable: true,
-    defaultExpanded: true,
-  },
+export const AnnouncementWidths: Story = {
+  name: 'Анонс — узкий и широкий контейнер',
+  args: { ...figmaDefaults, kind: 'announcement' },
+  render: (args) => (
+    <div style={{ display: 'grid', gap: 32 }}>
+      <div style={{ maxWidth: 600, width: '100%' }}>
+        <p style={{ margin: '0 0 12px', fontFamily: 'var(--font-card)' }}>
+          ≤700px — без иллюстрации
+        </p>
+        <EventCard {...args} imageSrc={illustration} />
+      </div>
+      <div style={{ maxWidth: 900, width: '100%' }}>
+        <p style={{ margin: '0 0 12px', fontFamily: 'var(--font-card)' }}>
+          &gt;700px — иллюстрация справа
+        </p>
+        <EventCard {...args} imageSrc={illustration} />
+      </div>
+    </div>
+  ),
 };
+
+// ─── данные из API ───────────────────────────────────────────────────────────
 
 /** Ответ бэкенда: длинный текст без пробелов + пустые поля отчёта. */
 const apiResponse: EventApiList = {
@@ -157,22 +199,27 @@ const apiResponse: EventApiList = {
   ],
 };
 
-export const FromApi: Story = {
-  name: 'API — событие целиком',
-  render: () => <EventCard event={apiResponse.results[0]} />,
+export const FromApiAnnouncement: Story = {
+  name: 'API — анонс',
+  args: { kind: 'announcement' },
+  render: () => (
+    <EventCard kind="announcement" event={apiResponse.results[1]} imageSrc={illustration} />
+  ),
 };
 
 export const FromApiReport: Story = {
-  name: 'API — отчёт (eventContent="report")',
-  render: () => <EventCard event={apiResponse.results[1]} eventContent="report" expandable defaultExpanded />,
+  name: 'API — отчёт',
+  args: { kind: 'report' },
+  render: () => <EventCard kind="report" event={apiResponse.results[1]} defaultExpanded />,
 };
 
 export const FromApiList: Story = {
   name: 'API — список results[]',
+  args: { kind: 'report' },
   render: () => (
     <div className={storyStyles.grid}>
       {apiResponse.results.map((event) => (
-        <EventCard key={event.id} event={event} expandable />
+        <EventCard key={event.id} kind="report" event={event} />
       ))}
     </div>
   ),
@@ -180,8 +227,14 @@ export const FromApiList: Story = {
 
 export const FromApiWithOverrides: Story = {
   name: 'API — с переопределением пропсов',
+  args: { kind: 'report' },
   render: () => (
     // явные пропсы приоритетнее данных из event
-    <EventCard {...mapEventToCardProps(apiResponse.results[1])} sphere="After" modeLabel="Гибрид" />
+    <EventCard
+      kind="report"
+      {...mapEventToCardProps(apiResponse.results[1], { kind: 'report' })}
+      sphere="After"
+      modeLabel="Гибрид"
+    />
   ),
 };
