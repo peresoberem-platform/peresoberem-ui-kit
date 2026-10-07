@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import styles from './ProfileCategoryButton.module.css';
+import styles from './ProfileCategoryButton.module.scss';
 
 export type ProfileCategoryButtonVariant =
   | 'active'

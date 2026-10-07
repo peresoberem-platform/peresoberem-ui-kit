@@ -1,7 +1,7 @@
 ﻿import { clsx } from 'clsx';
 import { IconSeach40PxLine } from '../../icons';
 
-import styles from './IconCircleButton.module.css';
+import styles from './IconCircleButton.module.scss';
 
 /**
  * Поиск (лупа), те же стили круга 40px, что и у колокольчика.

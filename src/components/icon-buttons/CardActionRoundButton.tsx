@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, ComponentType } from 'react';
 import { IconCreate40PxLine, IconCreate40PxStroke, IconHamburger40PxLine, IconHamburger40PxStroke, IconRollUp40PxLine, IconRollUp40PxStroke } from '../../icons';
 import type { IconProps } from '../../icons';
 
-import styles from './CardActionRoundButton.module.css';
+import styles from './CardActionRoundButton.module.scss';
 
 export type CardActionRoundButtonIcon =
   | 'createLine'

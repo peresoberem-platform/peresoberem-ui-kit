@@ -2,7 +2,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { forwardRef } from 'react';
 
-import styles from './Tooltip.module.css';
+import styles from './Tooltip.module.scss';
 
 export type TooltipArrow = 'top' | 'bottom' | 'none';
 

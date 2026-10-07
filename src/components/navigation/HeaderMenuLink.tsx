@@ -4,7 +4,7 @@ import { clsx } from 'clsx';
 import { Icon } from '../../icons';
 import { Text } from '../typography';
 
-import styles from './HeaderMenuLink.module.css';
+import styles from './HeaderMenuLink.module.scss';
 
 type HeaderMenuLinkA11yProps = Pick<
   ButtonHTMLAttributes<HTMLButtonElement>,

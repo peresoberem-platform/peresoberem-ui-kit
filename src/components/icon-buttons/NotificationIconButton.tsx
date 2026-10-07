@@ -5,7 +5,7 @@ import {
   IconNotification40PxLine,
 } from '../../icons';
 
-import styles from './IconCircleButton.module.css';
+import styles from './IconCircleButton.module.scss';
 
 /**
  * Девять визуальных вариантов из Figma (file j4t44GAv6poVXMHwkF4VNt), node-id по порядку ссылок:

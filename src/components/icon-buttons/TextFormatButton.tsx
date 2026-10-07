@@ -9,7 +9,7 @@ import {
   IconLink40PxLine,
 } from '../../icons';
 
-import styles from './TextFormatButton.module.css';
+import styles from './TextFormatButton.module.scss';
 
 export type TextFormatButtonIcon = 'title' | 'bold' | 'italic' | 'bullet' | 'link' | 'numbered';
 export type TextFormatButtonVariant = 'default' | 'inactive' | 'active';

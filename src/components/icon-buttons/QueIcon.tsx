@@ -4,7 +4,7 @@ import type { ComponentType } from 'react';
 import type { IconProps } from '../../icons';
 import { IconQue40PxLine, IconQue40PxStroke } from '../../icons';
 
-import styles from './QueIcon.module.css';
+import styles from './QueIcon.module.scss';
 
 export type QueIconStyle = 'line' | 'stroke';
 export type QueIconVariant = 'base' | 'inactive';

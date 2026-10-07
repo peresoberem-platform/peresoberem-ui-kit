@@ -1,7 +1,7 @@
 ﻿import { clsx } from 'clsx';
 import { IconClose40PxLine } from '../../icons';
 
-import styles from './CloseCircleButton.module.css';
+import styles from './CloseCircleButton.module.scss';
 
 /** `default` — светлый фон; `touched` — жёлтый (макет 4752:18453); `white` — белый круг для тёмного фона. */
 export type CloseCircleButtonVariant = 'default' | 'touched' | 'white';

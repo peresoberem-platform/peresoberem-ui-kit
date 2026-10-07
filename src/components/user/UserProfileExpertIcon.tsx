@@ -1,7 +1,7 @@
 ﻿import { clsx } from 'clsx';
 import { Icon } from '../../icons';
 
-import styles from './UserProfileExpertIcon.module.css';
+import styles from './UserProfileExpertIcon.module.scss';
 
 export type UserProfileExpertIconVariant = 'default' | 'anotherColor';
 export type UserProfileExpertIconSize = 'm' | 's';

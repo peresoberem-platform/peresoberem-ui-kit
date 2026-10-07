@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import styles from './Colors.module.css';
+import styles from './Colors.module.scss';
 
 type ColorItem = {
   /** Подпись в UI */

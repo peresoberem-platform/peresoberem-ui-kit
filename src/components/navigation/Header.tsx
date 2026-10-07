@@ -12,7 +12,7 @@ import { Icon } from '../../icons';
 import { HeaderLogo } from './HeaderLogo';
 import { HeaderMenuLink } from './HeaderMenuLink';
 
-import styles from './Header.module.css';
+import styles from './Header.module.scss';
 
 export type HeaderVariant = 'full' | 'short';
 

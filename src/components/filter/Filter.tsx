@@ -4,7 +4,7 @@ import { clsx } from 'clsx';
 import { Text } from '../typography/Text';
 import { Icon } from '../../icons/Icon';
 
-import styles from './Filter.module.css';
+import styles from './Filter.module.scss';
 
 export interface FilterItem {
   id: string;

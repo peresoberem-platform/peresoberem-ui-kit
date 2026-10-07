@@ -4,7 +4,7 @@ import { cloneElement, isValidElement, useCallback, useEffect, useId, useRef, us
 
 import { Dropdown, type DropdownItem, type DropdownVariant } from './Dropdown';
 
-import styles from './Select.module.css';
+import styles from './Select.module.scss';
 
 type TriggerProps = {
   onClick?: (event: React.MouseEvent) => void;

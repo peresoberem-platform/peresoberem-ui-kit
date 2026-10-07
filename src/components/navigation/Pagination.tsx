@@ -3,7 +3,7 @@ import type { HTMLAttributes } from 'react';
 
 import { Icon } from '../../icons';
 
-import styles from './Pagination.module.css';
+import styles from './Pagination.module.scss';
 
 type PageItem = number | 'gap';
 

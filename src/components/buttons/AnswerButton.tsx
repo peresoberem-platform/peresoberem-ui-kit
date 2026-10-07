@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import styles from './AnswerButton.module.css';
+import styles from './AnswerButton.module.scss';
 
 export type AnswerButtonBackground = 'white' | 'color';
 export type AnswerButtonVariant = 'ok' | 'no' | 'skip' | 'all';

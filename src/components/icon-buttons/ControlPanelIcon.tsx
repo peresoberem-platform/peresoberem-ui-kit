@@ -10,7 +10,7 @@ import {
   IconTipsOn20PxLine,
 } from '../../icons';
 
-import styles from './ControlPanelIcon.module.css';
+import styles from './ControlPanelIcon.module.scss';
 
 export type ControlPanelIconName =
   | 'tipsOn'

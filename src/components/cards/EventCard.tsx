@@ -5,7 +5,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { Icon } from '../../icons';
 import { TopButton } from '../buttons';
 import { mapEventToCardProps, type EventApiItem, type EventCardKind } from './eventData';
-import styles from './EventCard.module.css';
+import styles from './EventCard.module.scss';
 
 export type EventCardMode = 'online' | 'offline';
 

@@ -4,7 +4,7 @@ import type { ComponentType } from 'react';
 import type { IconProps } from '../../icons';
 import { IconLogOut20PxLine, IconProfile20PxLine } from '../../icons';
 
-import styles from './ProfileActionIcon.module.css';
+import styles from './ProfileActionIcon.module.scss';
 
 export type ProfileActionIconName = 'profile' | 'logOut';
 export type ProfileActionIconVariant = 'base' | 'inactive';

@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import styles from './PrincepsButton.module.css';
+import styles from './PrincepsButton.module.scss';
 
 export type PrincepsButtonVariant = 'main' | 'attr' | 'solution' | 'half';
 export type PrincepsButtonSize = 'xl' | 'l' | 'm' | 's';

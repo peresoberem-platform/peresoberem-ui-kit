@@ -1,7 +1,7 @@
 ﻿import { clsx } from 'clsx';
 import { IconArrowBack40PxLine } from '../../icons';
 
-import styles from './ArrowBackCircleButton.module.css';
+import styles from './ArrowBackCircleButton.module.scss';
 
 export type ArrowBackCircleTone = 'emerald' | 'yellow';
 

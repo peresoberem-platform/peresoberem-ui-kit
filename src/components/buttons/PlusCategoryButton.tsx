@@ -11,7 +11,7 @@ import {
   IconPlus80PxStroke,
 } from '../../icons';
 
-import styles from './PlusCategoryButton.module.css';
+import styles from './PlusCategoryButton.module.scss';
 
 /** Категории из `index.css`: Subjects → Result (`--color-*-base`). */
 export type PlusCategoryType =

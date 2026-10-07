@@ -4,7 +4,7 @@ import { clsx } from 'clsx';
 import { AnswerButton, type AnswerButtonProps } from '../buttons/AnswerButton';
 import { Text } from '../typography/Text';
 
-import styles from './ModalWindow.module.css';
+import styles from './ModalWindow.module.scss';
 
 export type ModalWindowButtonVariant = AnswerButtonProps['variant'];
 

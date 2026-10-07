@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { clsx } from 'clsx';
 
-import styles from './BreadcrumbLinks.module.css';
+import styles from './BreadcrumbLinks.module.scss';
 
 export type BreadcrumbLinkItem = {
   id: string;

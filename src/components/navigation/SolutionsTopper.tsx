@@ -4,7 +4,7 @@ import type { HTMLAttributes } from 'react';
 
 import { ControlPanelIcon } from '../icon-buttons/ControlPanelIcon';
 
-import styles from './SolutionsTopper.module.css';
+import styles from './SolutionsTopper.module.scss';
 
 const SWAP_DURATION_MS = 260;
 

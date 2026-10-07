@@ -3,7 +3,7 @@ import { clsx } from 'clsx';
 
 import { Icon } from '../../icons';
 
-import styles from './Notification.module.css';
+import styles from './Notification.module.scss';
 import { Text } from '../typography';
 
 export type NotificationType =

@@ -8,7 +8,7 @@ import type { UserProfileExpertIconVariant } from '../user/UserProfileExpertIcon
 
 import { CardFooterStat } from './CardFooterStat';
 
-import styles from './CatalogCard.module.css';
+import styles from './CatalogCard.module.scss';
 
 export interface CatalogCardProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'title'> {
   userName: ReactNode;

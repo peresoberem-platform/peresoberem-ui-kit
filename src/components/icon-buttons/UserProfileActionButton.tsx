@@ -10,7 +10,7 @@ import {
   IconSetting40PxLine,
 } from '../../icons';
 
-import styles from './UserProfileActionButton.module.css';
+import styles from './UserProfileActionButton.module.scss';
 
 export type UserProfileActionButtonIcon =
   | 'settings'

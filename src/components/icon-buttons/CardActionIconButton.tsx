@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { IconComments20PxLine, IconDoublelike20PxLine, IconEdit20PxLine, IconFavorite20PxColor, IconFavorite20PxLine, IconLike20PxLine } from '../../icons';
 
-import styles from './CardActionIconButton.module.css';
+import styles from './CardActionIconButton.module.scss';
 
 export type CardActionIconId = 'favorite' | 'like' | 'dislike' | 'doubleLike' | 'comments' | 'edit';
 export type CardActionIconVariant = 'base' | 'hover' | 'touched';

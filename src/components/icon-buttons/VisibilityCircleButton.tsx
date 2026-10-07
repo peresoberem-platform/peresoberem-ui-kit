@@ -1,7 +1,7 @@
 ﻿import { clsx } from 'clsx';
 import { IconNoVisibly40PxLine, IconVisibly40PxLine } from '../../icons';
 
-import styles from './VisibilityCircleButton.module.css';
+import styles from './VisibilityCircleButton.module.scss';
 
 export interface VisibilityCircleButtonProps {
   /** `true` — глаз открыт (Visibly), `false` — перечёркнут (No visibly) */

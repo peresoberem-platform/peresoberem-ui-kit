@@ -7,7 +7,7 @@ import { Text } from '../typography';
 import { UserBox } from '../user/UserBox';
 import type { UserProfileExpertIconVariant } from '../user/UserProfileExpertIcon';
 
-import styles from './Comment.module.css';
+import styles from './Comment.module.scss';
 
 export interface CommentProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
   userName: ReactNode;

@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import styles from './ControlPanelSphere.module.css';
+import styles from './ControlPanelSphere.module.scss';
 import type { CaretCategory } from '../navigation/CaretCategoryIcon';
 
 export type ControlPanelSphereVariant =

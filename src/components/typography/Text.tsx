@@ -4,7 +4,7 @@ import { forwardRef } from 'react';
 
 import { CardText, type CardTextProps, type CardTextVariant } from '../cards/CardText';
 
-import styles from './Text.module.css';
+import styles from './Text.module.scss';
 
 // ─── Service Text internals ───────────────────────────────────────────────────
 

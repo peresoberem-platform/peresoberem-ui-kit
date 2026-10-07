@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Tooltip, TOOLTIP_ARROWS, type TooltipArrow } from '../components';
 
-import demoStyles from './TooltipHoverDemo.module.css';
+import demoStyles from './TooltipHoverDemo.module.scss';
 
 type TooltipHoverAnchorProps = {
   arrow: TooltipArrow;

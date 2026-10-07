@@ -3,7 +3,7 @@ import { clsx } from 'clsx';
 import { Text } from '../typography/Text';
 import { Icon } from '../../icons/Icon';
 
-import styles from './FilterClear.module.css';
+import styles from './FilterClear.module.scss';
 
 export interface FilterClearProps {
   label: string;

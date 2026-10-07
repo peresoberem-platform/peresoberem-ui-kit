@@ -4,7 +4,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { CardActionIconButton, type CardActionIconVariant } from '../icon-buttons/CardActionIconButton';
 import { UserProfileExpertIcon, type UserProfileExpertIconSize, type UserProfileExpertIconVariant } from './UserProfileExpertIcon';
 
-import styles from './UserBox.module.css';
+import styles from './UserBox.module.scss';
 
 export type UserBoxTone = 'default' | 'problem' | 'solution';
 export type UserBoxVariant = 'default' | 'inprocess' | 'list';

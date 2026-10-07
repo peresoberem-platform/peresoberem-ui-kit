@@ -1,6 +1,6 @@
 ﻿import { clsx } from 'clsx';
 
-import styles from './CaretCategoryIcon.module.css';
+import styles from './CaretCategoryIcon.module.scss';
 
 export type CaretDirection = 'up' | 'down' | 'left' | 'right';
 

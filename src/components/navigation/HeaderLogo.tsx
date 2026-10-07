@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { Icon } from '../../icons';
 
-import styles from './HeaderLogo.module.css';
+import styles from './HeaderLogo.module.scss';
 
 export type HeaderLogoVariant = 'full' | 'short';
 

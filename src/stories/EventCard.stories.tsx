@@ -9,7 +9,7 @@ import {
   type EventApiList,
 } from '../components';
 
-import storyStyles from './EventCard.stories.module.css';
+import storyStyles from './EventCard.stories.module.scss';
 
 const meta = {
   title: 'Cards/EventCard',

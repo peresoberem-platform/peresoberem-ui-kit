@@ -5,7 +5,7 @@ import { clsx } from 'clsx';
 import { Icon } from '../../icons';
 import { Text } from '../typography/Text';
 
-import styles from './Dropdown.module.css';
+import styles from './Dropdown.module.scss';
 
 export type DropdownVariant = 'full' | 'short' | 'burger';
 

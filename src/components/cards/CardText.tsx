@@ -2,7 +2,7 @@ import { clsx } from 'clsx';
 import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
 
-import styles from './CardText.module.css';
+import styles from './CardText.module.scss';
 
 export type CardTextVariant =
   | 'titleL'

@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-import styles from "./TopButton.module.css";
+import styles from "./TopButton.module.scss";
 
 export type TopButtonVariant = "white" | "yellow" | "emerald";
 

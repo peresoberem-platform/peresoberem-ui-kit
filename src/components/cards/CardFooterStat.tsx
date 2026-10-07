@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { Icon } from '../../icons';
 import { Text } from '../typography';
 
-import styles from './CardFooterStat.module.css';
+import styles from './CardFooterStat.module.scss';
 
 export type CardFooterStatType = 'like' | 'doubleLike' | 'dislike' | 'comments';
 

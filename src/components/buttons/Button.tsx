@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import styles from './Button.module.css';
+import styles from './Button.module.scss';
 
 export type ButtonVariant = 'main' | 'light' | 'white' | 'black' | 'grey';
 export type ButtonSize = 'xl' | 'l' | 'm' | 's';

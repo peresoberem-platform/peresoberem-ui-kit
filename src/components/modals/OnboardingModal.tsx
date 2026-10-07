@@ -4,7 +4,7 @@ import { clsx } from 'clsx';
 import { AnswerButton } from '../buttons/AnswerButton';
 import { CloseCircleButton } from '../icon-buttons/CloseCircleButton';
 
-import styles from './OnboardingModal.module.css';
+import styles from './OnboardingModal.module.scss';
 
 export type OnboardingModalVariant = 'content' | 'complete';
 
