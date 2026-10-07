@@ -1,4 +1,4 @@
-# peresoberem-ui-kit
+# @peresoberem-platform/ui-kit
 
 Библиотека React-компонентов платформы [«Пересоберём»](https://peresoberem.org) —
 карточки кейсов и мероприятий, кнопки, панели характеристик, модальные окна,
@@ -10,7 +10,7 @@
 ## Установка
 
 ```bash
-npm i peresoberem-ui-kit
+npm i @peresoberem-platform/ui-kit
 ```
 
 React 18 или новее — в peer-зависимостях, ставится на стороне приложения.
@@ -21,13 +21,13 @@ React 18 или новее — в peer-зависимостях, ставитс�
 раз в точке входа:
 
 ```tsx
-import "peresoberem-ui-kit/style.css";
+import "@peresoberem-platform/ui-kit/style.css";
 ```
 
 Дальше компоненты берутся из корня пакета:
 
 ```tsx
-import { Button, EventCard, Icon } from "peresoberem-ui-kit";
+import { Button, EventCard, Icon } from "@peresoberem-platform/ui-kit";
 
 export const Example = () => (
   <>
