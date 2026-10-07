@@ -1,15 +1,6 @@
 ﻿import { clsx } from 'clsx';
-import type { ComponentType } from 'react';
 
-import type { IconProps } from '../../icons';
-import {
-  IconPlus20PxFull,
-  IconPlus20PxStroke,
-  IconPlus40PxFull,
-  IconPlus40PxStroke,
-  IconPlus80PxFull,
-  IconPlus80PxStroke,
-} from '../../icons';
+import { Icon, type IconVariant } from '../../icons';
 
 import styles from './PlusCategoryButton.module.scss';
 
@@ -49,8 +40,6 @@ export type PlusCategoryButtonSize = 's' | 'm' | 'l';
 /** `filled` — Type=Full; `outlined` — Type=Stroke (контур и плюс одного цвета категории, без заливки центра). */
 export type PlusCategoryButtonVariant = 'filled' | 'outlined';
 
-type PlusGlyph = ComponentType<IconProps>;
-
 function resolveCategory(category: PlusCategoryTypeInput): PlusCategoryType {
   return category === 'afterRisk' ? 'after' : category;
 }
@@ -69,20 +58,16 @@ const typeClass: Record<PlusCategoryType, string> = {
   result: styles.result,
 };
 
-const sizeConfig: Record<
-  PlusCategoryButtonVariant,
-  Record<PlusCategoryButtonSize, { side: number; Icon: PlusGlyph }>
-> = {
-  filled: {
-    s: { side: 20, Icon: IconPlus20PxFull },
-    m: { side: 40, Icon: IconPlus40PxFull },
-    l: { side: 80, Icon: IconPlus80PxFull },
-  },
-  outlined: {
-    s: { side: 20, Icon: IconPlus20PxStroke },
-    m: { side: 40, Icon: IconPlus40PxStroke },
-    l: { side: 80, Icon: IconPlus80PxStroke },
-  },
+/** Сторона кнопки совпадает с размером глифа: Plus есть в 20, 40 и 80. */
+const sideBySize: Record<PlusCategoryButtonSize, number> = {
+  s: 20,
+  m: 40,
+  l: 80,
+};
+
+const glyphVariant: Record<PlusCategoryButtonVariant, IconVariant> = {
+  filled: 'full',
+  outlined: 'stroke',
 };
 
 export interface PlusCategoryButtonProps {
@@ -111,7 +96,7 @@ export const PlusCategoryButton = ({
   onClick,
 }: PlusCategoryButtonProps) => {
   const resolved = resolveCategory(category);
-  const { side, Icon } = sizeConfig[variant][size];
+  const side = sideBySize[size];
 
   return (
     <button
@@ -124,7 +109,7 @@ export const PlusCategoryButton = ({
       onClick={onClick}
     >
       <span className={styles.glyph}>
-        <Icon width={side} height={side} aria-hidden />
+        <Icon.Plus size={side} variant={glyphVariant[variant]} aria-hidden />
       </span>
     </button>
   );
