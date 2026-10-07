@@ -1,13 +1,7 @@
 import { clsx } from 'clsx';
 import type { ComponentType } from 'react';
 
-import type { IconProps } from '../../icons';
-import {
-  IconBold40PxLine,
-  IconBullit40PxLine,
-  IconItalic40PxLine,
-  IconLink40PxLine,
-} from '../../icons';
+import { Icon, type IconComponentProps } from '../../icons';
 
 import styles from './TextFormatButton.module.scss';
 
@@ -20,11 +14,12 @@ const variantClass: Record<TextFormatButtonVariant, string> = {
   active: styles.stateActive,
 };
 
-const iconComponents: Partial<Record<TextFormatButtonIcon, ComponentType<IconProps>>> = {
-  bold: IconBold40PxLine,
-  italic: IconItalic40PxLine,
-  bullet: IconBullit40PxLine,
-  link: IconLink40PxLine,
+/** title и numbered рисуются ниже вручную — в ките таких глифов нет. */
+const glyphByIcon: Partial<Record<TextFormatButtonIcon, ComponentType<IconComponentProps>>> = {
+  bold: Icon.Bold,
+  italic: Icon.Italic,
+  bullet: Icon.Bullit,
+  link: Icon.Link,
 };
 
 function NumberedListGlyph() {
@@ -60,7 +55,7 @@ export const TextFormatButton = ({
   'aria-label': ariaLabel,
   onClick,
 }: TextFormatButtonProps) => {
-  const Icon = iconComponents[icon];
+  const Glyph = glyphByIcon[icon];
   const label = ariaLabel ?? icon;
 
   return (
@@ -78,7 +73,7 @@ export const TextFormatButton = ({
         ) : icon === 'numbered' ? (
           <NumberedListGlyph />
         ) : (
-          Icon && <Icon width="100%" height="100%" aria-hidden />
+          Glyph && <Glyph size={40} variant="line" width="100%" height="100%" aria-hidden />
         )}
       </span>
     </button>

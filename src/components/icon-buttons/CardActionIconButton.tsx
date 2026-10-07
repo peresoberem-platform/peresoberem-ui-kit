@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { IconComments20PxLine, IconDoublelike20PxLine, IconEdit20PxLine, IconFavorite20PxColor, IconFavorite20PxLine, IconLike20PxLine } from '../../icons';
+import { Icon } from '../../icons';
 
 import styles from './CardActionIconButton.module.scss';
 
@@ -36,7 +36,6 @@ export const CardActionIconButton = ({
     variant === 'hover' ? styles.stateHover : variant === 'touched' ? resolveTouchedClass(icon) : styles.stateBase;
 
   const isFavoriteTouched = icon === 'favorite' && variant === 'touched';
-  const FavoriteIcon = isFavoriteTouched ? IconFavorite20PxColor : IconFavorite20PxLine;
 
   return (
     <button
@@ -51,15 +50,15 @@ export const CardActionIconButton = ({
         className={clsx(styles.glyph, isFavoriteTouched && styles.glyphNative, icon === 'dislike' && styles.dislikeGlyph)}
       >
         {icon === 'favorite' ? (
-          <FavoriteIcon width={20} height={20} aria-hidden />
+          <Icon.Favorite size={20} variant={isFavoriteTouched ? 'color' : 'line'} aria-hidden />
         ) : icon === 'like' || icon === 'dislike' ? (
-          <IconLike20PxLine width={20} height={20} aria-hidden />
+          <Icon.Like size={20} variant="line" aria-hidden />
         ) : icon === 'doubleLike' ? (
-          <IconDoublelike20PxLine width={20} height={20} aria-hidden />
+          <Icon.Doublelike size={20} variant="line" aria-hidden />
         ) : icon === 'comments' ? (
-          <IconComments20PxLine width={20} height={20} aria-hidden />
+          <Icon.Comments size={20} variant="line" aria-hidden />
         ) : (
-          <IconEdit20PxLine width={20} height={20} aria-hidden />
+          <Icon.Edit size={20} variant="line" aria-hidden />
         )}
       </span>
     </button>

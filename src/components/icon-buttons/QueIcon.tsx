@@ -1,18 +1,10 @@
 import { clsx } from 'clsx';
-import type { ComponentType } from 'react';
-
-import type { IconProps } from '../../icons';
-import { IconQue40PxLine, IconQue40PxStroke } from '../../icons';
+import { Icon } from '../../icons';
 
 import styles from './QueIcon.module.scss';
 
 export type QueIconStyle = 'line' | 'stroke';
 export type QueIconVariant = 'base' | 'inactive';
-
-const iconComponent: Record<QueIconStyle, ComponentType<IconProps>> = {
-  line: IconQue40PxLine,
-  stroke: IconQue40PxStroke,
-};
 
 const variantClass: Record<QueIconVariant, string> = {
   base: styles.stateBase,
@@ -32,7 +24,6 @@ export const QueIcon = ({
   className,
   onClick,
 }: QueIconProps) => {
-  const Icon = iconComponent[icon];
   const isDisabled = variant === 'inactive';
 
   return (
@@ -44,7 +35,7 @@ export const QueIcon = ({
       onClick={onClick}
     >
       <span className={styles.glyph}>
-        <Icon width={40} height={40} aria-hidden />
+        <Icon.Que size={40} variant={icon} aria-hidden />
       </span>
     </button>
   );

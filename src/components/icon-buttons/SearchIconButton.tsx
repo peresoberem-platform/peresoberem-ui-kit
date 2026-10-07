@@ -1,5 +1,5 @@
 ﻿import { clsx } from 'clsx';
-import { IconSeach40PxLine } from '../../icons';
+import { Icon } from '../../icons';
 
 import styles from './IconCircleButton.module.scss';
 
@@ -52,7 +52,7 @@ export const SearchIconButton = ({
       onClick={onClick}
     >
       <span className={styles.icon}>
-        <IconSeach40PxLine size={iconSize} aria-hidden />
+        <Icon.Search size={40} variant="line" width={iconSize} height={iconSize} aria-hidden />
       </span>
     </button>
   );

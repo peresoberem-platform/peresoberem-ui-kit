@@ -1,18 +1,10 @@
 import { clsx } from 'clsx';
-import type { ComponentType } from 'react';
-
-import type { IconProps } from '../../icons';
-import { IconLogOut20PxLine, IconProfile20PxLine } from '../../icons';
+import { Icon } from '../../icons';
 
 import styles from './ProfileActionIcon.module.scss';
 
 export type ProfileActionIconName = 'profile' | 'logOut';
 export type ProfileActionIconVariant = 'base' | 'inactive';
-
-const iconComponent: Record<ProfileActionIconName, ComponentType<IconProps>> = {
-  profile: IconProfile20PxLine,
-  logOut: IconLogOut20PxLine,
-};
 
 const variantClass: Record<ProfileActionIconVariant, string> = {
   base: styles.stateBase,
@@ -32,7 +24,7 @@ export const ProfileActionIcon = ({
   className,
   onClick,
 }: ProfileActionIconProps) => {
-  const Icon = iconComponent[icon];
+  const Glyph = icon === 'profile' ? Icon.Profile : Icon.LogOut;
   const isDisabled = variant === 'inactive';
 
   return (
@@ -44,7 +36,7 @@ export const ProfileActionIcon = ({
       onClick={onClick}
     >
       <span className={styles.glyph}>
-        <Icon width={20} height={20} aria-hidden />
+        <Glyph size={20} variant="line" aria-hidden />
       </span>
     </button>
   );

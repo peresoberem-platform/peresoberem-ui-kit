@@ -1,9 +1,5 @@
 ﻿import { clsx } from 'clsx';
-import {
-  IconNotification20PxFull,
-  IconNotification40PxFull,
-  IconNotification40PxLine,
-} from '../../icons';
+import { Icon } from '../../icons';
 
 import styles from './IconCircleButton.module.scss';
 
@@ -75,11 +71,11 @@ export const NotificationIconButton = ({
     >
       <span className={styles.icon}>
         {isSmall ? (
-          <IconNotification20PxFull size={20} aria-hidden />
+          <Icon.Notification size={20} variant="full" aria-hidden />
         ) : useLineIcon ? (
-          <IconNotification40PxLine size={34} aria-hidden />
+          <Icon.Notification size={40} variant="line" width={34} height={34} aria-hidden />
         ) : (
-          <IconNotification40PxFull size={36} aria-hidden />
+          <Icon.Notification size={40} variant="full" width={36} height={36} aria-hidden />
         )}
       </span>
     </button>

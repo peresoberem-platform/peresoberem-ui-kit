@@ -1,7 +1,6 @@
 ﻿import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes, ComponentType } from 'react';
-import { IconCreate40PxLine, IconCreate40PxStroke, IconHamburger40PxLine, IconHamburger40PxStroke, IconRollUp40PxLine, IconRollUp40PxStroke } from '../../icons';
-import type { IconProps } from '../../icons';
+import { Icon, type IconComponentProps, type IconVariant } from '../../icons';
 
 import styles from './CardActionRoundButton.module.scss';
 
@@ -17,16 +16,20 @@ export type CardActionRoundButtonIcon =
 
 export type CardActionRoundButtonVariant = 'white' | 'emerald' | 'gray';
 
-const iconComponent: Record<CardActionRoundButtonIcon, ComponentType<IconProps>> = {
-  createLine:    IconCreate40PxLine,
-  createStroke:  IconCreate40PxStroke,
-  menuLine:      IconHamburger40PxLine,
-  menuStroke:    IconHamburger40PxStroke,
-  rollUpLine:    IconRollUp40PxLine,
-  rollUpStroke:  IconRollUp40PxStroke,
-  rollDownLine:  IconRollUp40PxLine,
-  rollDownStroke: IconRollUp40PxStroke,
+/** rollDown — тот же глиф, что rollUp: разворот делает CSS. */
+const glyphByIcon: Record<CardActionRoundButtonIcon, ComponentType<IconComponentProps>> = {
+  createLine:     Icon.Create,
+  createStroke:   Icon.Create,
+  menuLine:       Icon.Hamburger,
+  menuStroke:     Icon.Hamburger,
+  rollUpLine:     Icon.RollUp,
+  rollUpStroke:   Icon.RollUp,
+  rollDownLine:   Icon.RollUp,
+  rollDownStroke: Icon.RollUp,
 };
+
+const variantOf = (icon: CardActionRoundButtonIcon): IconVariant =>
+  icon.endsWith('Stroke') ? 'stroke' : 'line';
 
 const variantClass: Record<CardActionRoundButtonVariant, string> = {
   white: styles.white,
@@ -66,7 +69,7 @@ export const CardActionRoundButton = ({
   const isDisabled = disabled ?? variant === 'gray';
   const useTouched = touched && !isDisabled;
   const isDown = icon === 'rollDownLine' || icon === 'rollDownStroke';
-  const IconComponent = iconComponent[icon];
+  const Glyph = glyphByIcon[icon];
 
   return (
     <button
@@ -81,7 +84,7 @@ export const CardActionRoundButton = ({
       onClick={onClick}
     >
       <span className={clsx(styles.glyph, isDown ? styles.rotate180 : '')}>
-        <IconComponent width={40} height={40} aria-hidden />
+        <Glyph size={40} variant={variantOf(icon)} aria-hidden />
       </span>
     </button>
   );

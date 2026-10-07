@@ -72,16 +72,60 @@ function toSizeStr(size: IconSize): string {
   return Array.isArray(size) ? `${size[0]}x${size[1]}` : `${size}`;
 }
 
+const warned = new Set<string>();
+
+/**
+ * Промах по размеру или начертанию раньше проходил незаметно: подставлялась
+ * запись по умолчанию, то есть другой глиф и другие габариты, без единого
+ * признака в типах. Предупреждаем один раз на сочетание и только в деве —
+ * в собранный пакет это не попадает.
+ */
+function warnMiss(map: IconMap, defaultKey: string, requested: string): void {
+  if (!import.meta.env.DEV) return;
+
+  const name = (map[defaultKey]?.Svg as { displayName?: string })?.displayName ?? 'Icon';
+  const seen = `${name}:${requested}`;
+
+  if (warned.has(seen)) return;
+
+  warned.add(seen);
+
+  console.warn(
+    `[ui-kit] ${name}: нет сочетания "${requested}". ` +
+      `Есть: ${Object.keys(map).join(', ')}. ` +
+      `Отрисован "${defaultKey}" — размер не совпадёт с запрошенным.`,
+  );
+}
+
 function findEntry(map: IconMap, defaultKey: string, size?: IconSize, variant?: IconVariant): Entry {
   if (size != null && variant != null) {
-    return map[`${toSizeStr(size)}-${variant}`] ?? map[defaultKey];
+    const key = `${toSizeStr(size)}-${variant}`;
+    const hit = map[key];
+
+    if (hit) return hit;
+
+    warnMiss(map, defaultKey, key);
+
+    return map[defaultKey];
   }
   if (size != null) {
     const s = toSizeStr(size);
-    return Object.entries(map).find(([k]) => k.startsWith(`${s}-`))?.[1] ?? map[defaultKey];
+    const hit = Object.entries(map).find(([k]) => k.startsWith(`${s}-`))?.[1];
+
+    if (hit) return hit;
+
+    warnMiss(map, defaultKey, `${s}-*`);
+
+    return map[defaultKey];
   }
   if (variant != null) {
-    return Object.entries(map).find(([k]) => k.endsWith(`-${variant}`))?.[1] ?? map[defaultKey];
+    const hit = Object.entries(map).find(([k]) => k.endsWith(`-${variant}`))?.[1];
+
+    if (hit) return hit;
+
+    warnMiss(map, defaultKey, `*-${variant}`);
+
+    return map[defaultKey];
   }
   return map[defaultKey];
 }
@@ -149,12 +193,6 @@ export const Icon = {
     '40-stroke': e(IconArrowBack40PxStroke, 40),
   }, '30-line'),
 
-  /**
-   * Стрелка с направлением отдельным пропом: <Icon.Arrow direction="up" />.
-   * Общие для всех четырёх направлений варианты — '20-stroke' и '30-full';
-   * остальные различаются пропорциями ('20x10-*' по вертикали,
-   * '10x20-*' по горизонтали), их задавать вместе с direction нельзя.
-   */
   Arrow: ({ direction = 'down', ...rest }: ArrowIconProps) => {
     const ArrowIcon = arrowByDirection[direction];
 

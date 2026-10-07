@@ -1,5 +1,5 @@
 ﻿import { clsx } from 'clsx';
-import { IconArrowBack40PxLine } from '../../icons';
+import { Icon } from '../../icons';
 
 import styles from './ArrowBackCircleButton.module.scss';
 
@@ -31,10 +31,6 @@ export interface ArrowBackCircleButtonProps {
   onClick?: () => void;
 }
 
-/**
- * Стрелка назад в круге 40px (`Name=Arrow Back, Size=40 px, Type=Line`).
- * `full` — только заливка. `stroke` — в покое то же без обводки; при нажатии (`:active`) — белый border (outlined).
- */
 export const ArrowBackCircleButton = ({
   tone = 'emerald',
   variant = 'full',
@@ -54,7 +50,7 @@ export const ArrowBackCircleButton = ({
       onClick={onClick}
     >
       <span className={styles.glyph}>
-        <IconArrowBack40PxLine width={40} height={40} aria-hidden />
+        <Icon.ArrowBack size={40} variant="line" aria-hidden />
       </span>
     </button>
   );

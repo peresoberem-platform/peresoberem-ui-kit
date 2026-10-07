@@ -1,5 +1,5 @@
 ﻿import { clsx } from 'clsx';
-import { IconNoVisibly40PxLine, IconVisibly40PxLine } from '../../icons';
+import { Icon } from '../../icons';
 
 import styles from './VisibilityCircleButton.module.scss';
 
@@ -27,7 +27,7 @@ export const VisibilityCircleButton = ({
   'aria-pressed': ariaPressed,
   onClick,
 }: VisibilityCircleButtonProps) => {
-  const Icon = visible ? IconVisibly40PxLine : IconNoVisibly40PxLine;
+  const Glyph = visible ? Icon.Visibly : Icon.NoVisibly;
   const defaultLabel = visible ? 'Скрыть' : 'Показать';
 
   return (
@@ -41,7 +41,7 @@ export const VisibilityCircleButton = ({
       onClick={onClick}
     >
       <span className={styles.glyph}>
-        <Icon width={40} height={40} aria-hidden />
+        <Glyph size={40} variant="line" aria-hidden />
       </span>
     </button>
   );

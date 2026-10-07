@@ -1,14 +1,7 @@
 import { clsx } from 'clsx';
 import type { ComponentType } from 'react';
 
-import type { IconProps } from '../../icons';
-import {
-  IconInstruction20PxLine,
-  IconOffline20PxLine,
-  IconOnline20PxLine,
-  IconTipsOff20PxLine,
-  IconTipsOn20PxLine,
-} from '../../icons';
+import { Icon, type IconComponentProps } from '../../icons';
 
 import styles from './ControlPanelIcon.module.scss';
 
@@ -21,12 +14,12 @@ export type ControlPanelIconName =
 export type ControlPanelIconVariant = 'base' | 'inactive';
 export type ControlPanelIconTone = 'default' | 'inactive';
 
-const iconComponent: Record<ControlPanelIconName, ComponentType<IconProps>> = {
-  tipsOn: IconTipsOn20PxLine,
-  tipsOff: IconTipsOff20PxLine,
-  online: IconOnline20PxLine,
-  offline: IconOffline20PxLine,
-  instruction: IconInstruction20PxLine,
+const glyphByIcon: Record<ControlPanelIconName, ComponentType<IconComponentProps>> = {
+  tipsOn: Icon.TipsOn,
+  tipsOff: Icon.TipsOff,
+  online: Icon.Online,
+  offline: Icon.Offline,
+  instruction: Icon.Instruction,
 };
 
 const variantClass: Record<ControlPanelIconVariant, string> = {
@@ -54,7 +47,7 @@ export const ControlPanelIcon = ({
   className,
   onClick,
 }: ControlPanelIconProps) => {
-  const Icon = iconComponent[icon];
+  const Glyph = glyphByIcon[icon];
   const resolvedTone = variant === 'inactive' ? 'inactive' : tone;
   const isDisabled = variant === 'inactive';
 
@@ -67,7 +60,7 @@ export const ControlPanelIcon = ({
       onClick={onClick}
     >
       <span className={styles.glyph}>
-        <Icon width={20} height={20} aria-hidden />
+        <Glyph size={20} variant="line" aria-hidden />
       </span>
     </button>
   );

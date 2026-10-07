@@ -1,5 +1,5 @@
 ﻿import { clsx } from 'clsx';
-import { IconClose40PxLine } from '../../icons';
+import { Icon } from '../../icons';
 
 import styles from './CloseCircleButton.module.scss';
 
@@ -43,7 +43,7 @@ export const CloseCircleButton = ({
       onClick={onClick}
     >
       <span className={styles.glyph}>
-        <IconClose40PxLine width={40} height={40} aria-hidden />
+        <Icon.Close size={40} variant="line" aria-hidden />
       </span>
     </button>
   );
