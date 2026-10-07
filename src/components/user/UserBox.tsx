@@ -23,19 +23,17 @@ export interface UserBoxProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chil
   date?: ReactNode;
   tone?: UserBoxTone;
   variant?: UserBoxVariant;
-  /** `m` — аватар 40px и имя 15/18 (по умолчанию); `s` — аватар 30px и имя 12/14 (Figma: state=Cut, 6132:110174) */
   size?: UserBoxSize;
   actionType?: UserBoxActionType;
   actionState?: CardActionIconVariant;
   onActionClick?: () => void;
   actionAriaLabel?: string;
   avatarVariant?: UserProfileExpertIconVariant;
+  avatarUrl?: string;
+  avatarAlt?: string;
   links?: UserBoxLink[];
 }
 
-/**
- * User box (Figma: 4907:18613 + 4915:49324 + 4915:49345 + 4915:49350).
- */
 export const UserBox = ({
   userName,
   date,
@@ -47,6 +45,8 @@ export const UserBox = ({
   onActionClick,
   actionAriaLabel,
   avatarVariant = 'default',
+  avatarUrl,
+  avatarAlt = '',
   links,
   className,
   ...rest
@@ -61,7 +61,11 @@ export const UserBox = ({
   return (
     <div className={rootClassName} {...rest}>
       <div className={styles.main}>
-        <UserProfileExpertIcon variant={avatarVariant} size={size} />
+        {avatarUrl != null ? (
+          <img className={styles.avatar} src={avatarUrl} alt={avatarAlt} />
+        ) : (
+          <UserProfileExpertIcon variant={avatarVariant} size={size} />
+        )}
 
         <div className={styles.textBox}>
           <p className={styles.userName}>{userName}</p>

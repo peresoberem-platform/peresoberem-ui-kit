@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from 'react';
 import { CardFooterStat } from '../cards/CardFooterStat';
 import { Text } from '../typography';
 import { UserBox } from '../user/UserBox';
-import type { UserProfileExpertIconVariant } from '../user/UserProfileExpertIcon';
 
 import styles from './Comment.module.scss';
 
@@ -13,7 +12,9 @@ export interface CommentProps extends Omit<HTMLAttributes<HTMLElement>, 'childre
   userName: ReactNode;
   /** Дата вида «День Месяц Год в Час:Минута» */
   date?: ReactNode;
-  avatarVariant?: UserProfileExpertIconVariant;
+  /** Ссылка на аватарку автора */
+  avatarUrl?: string;
+  avatarAlt?: string;
   /** Иконка редактирования справа от UserBox (Figma: 6303:128592 — Various=Own) */
   isEditable?: boolean;
   onEditClick?: () => void;
@@ -46,7 +47,8 @@ export interface CommentProps extends Omit<HTMLAttributes<HTMLElement>, 'childre
 export const Comment = ({
   userName,
   date,
-  avatarVariant,
+  avatarUrl,
+  avatarAlt,
   isEditable = false,
   onEditClick,
   editAriaLabel = 'Редактировать',
@@ -97,7 +99,8 @@ export const Comment = ({
         className={clsx(styles.user, isEditable && styles.userEditable)}
         userName={userName}
         date={date}
-        avatarVariant={avatarVariant}
+        avatarUrl={avatarUrl}
+        avatarAlt={avatarAlt}
         actionType={isEditable ? 'edit' : undefined}
         onActionClick={onEditClick}
         actionAriaLabel={editAriaLabel}

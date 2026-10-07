@@ -27,6 +27,16 @@ export const Playground: Story = {
   },
 };
 
+/** С фото автора вместо бейджа. */
+export const WithAvatar: Story = {
+  args: {
+    ...Playground.args,
+    avatarUrl:
+      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&h=80&q=80',
+    avatarAlt: 'Имя Пользователя',
+  },
+};
+
 export const Interactive: Story = {
   args: {
     ...Playground.args,
