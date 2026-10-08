@@ -4,7 +4,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 
 import { Icon } from '../../icons';
 import { TopButton } from '../buttons';
-import { mapEventToCardProps, type EventApiItem, type EventCardKind } from './eventData';
+import { mapEventToCardProps, type EventApiItem, type EventCardType } from './eventData';
 import styles from './EventCard.module.scss';
 
 export type EventCardMode = 'online' | 'offline';
@@ -26,10 +26,10 @@ export type EventCardDescriptionPart =
 export type EventCardProps = {
   /**
    * Что за событие. `announcement` — предстоящее: широкая жёлтая карточка
-   * с иллюстрацией и кнопкой записи. `report` — прошедшее: узкая белая плитка
+   * с иллюстрацией и кнопкой записи. `past` — прошедшее: узкая белая плитка
    * с итогами и раскрытием. Выбирает и тексты из `event`, и внешний вид.
    */
-  kind: EventCardKind;
+  type: EventCardType;
   /** Заголовок карточки (uppercase в стиле); обязателен, если не передан `event` */
   title?: ReactNode;
   /** Время, напр. «19.00» */
@@ -60,7 +60,7 @@ export type EventCardProps = {
   onAction?: () => void;
   actionDisabled?: boolean;
 
-  /** Только `report`: кнопка раскрытия; в свёрнутом виде прячет subtitle и description */
+  /** Только `past`: кнопка раскрытия; в свёрнутом виде прячет subtitle и description */
   expandable?: boolean;
   /** Начальное состояние при expandable=true (по умолчанию false — свёрнуто) */
   defaultExpanded?: boolean;
@@ -85,7 +85,7 @@ export function withEventData<P extends EventCardProps>(props: P): Omit<P, 'even
   }
 
   return {
-    ...(mapEventToCardProps(event, { kind: props.kind }) as Partial<P>),
+    ...(mapEventToCardProps(event, { type: props.type }) as Partial<P>),
     ...dropUndefined(rest),
   } as Omit<P, 'event'>;
 }
@@ -208,15 +208,15 @@ export const EventCardBody = ({
 /**
  * Карточка события — одна на оба состояния.
  *
- * `kind="announcement"` — предстоящее (Figma: Проба сайта 1076:13697, 1074:13584):
+ * `type="announcement"` — предстоящее (Figma: Проба сайта 1076:13697, 1074:13584):
  * широкая жёлтая карточка, шире 700px показывает иллюстрацию справа, снизу кнопка записи.
  *
- * `kind="report"` — прошедшее (Figma: Event 3448:108669): плитка 340px с итогами,
+ * `type="past"` — прошедшее (Figma: Event 3448:108669): плитка 340px с итогами,
  * по кнопке раскрываются подзаголовок и описание.
  */
 export const EventCard = (props: EventCardProps) => {
   const {
-    kind,
+    type,
     title,
     time,
     dateParts,
@@ -255,11 +255,11 @@ export const EventCard = (props: EventCardProps) => {
       subtitle={subtitle}
       description={description}
       descriptionParts={descriptionParts}
-      expanded={kind === 'announcement' || !expandable || expanded}
+      expanded={type === 'announcement' || !expandable || expanded}
     />
   );
 
-  if (kind === 'announcement') {
+  if (type === 'announcement') {
     const showImage = media === 'image' && (image != null || imageSrc != null);
     const showMedia = media === 'placeholder' || showImage || image != null;
 

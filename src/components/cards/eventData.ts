@@ -36,9 +36,9 @@ export type EventApiList = {
  * Что за событие показывает карточка: предстоящее (анонс) или прошедшее (отчёт).
  * Определяет и тексты, и внешний вид — см. EventCard.
  */
-export type EventCardKind = 'announcement' | 'report';
+export type EventCardType = 'announcement' | 'past';
 
-export const EVENT_CARD_KINDS: EventCardKind[] = ['announcement', 'report'];
+export const EVENT_CARD_TYPES: EventCardType[] = ['announcement', 'past'];
 
 const MONTHS_GENITIVE = [
   'января',
@@ -153,22 +153,22 @@ const MODE_BY_FORMAT: Record<string, EventCardMode> = {
   offline: 'offline',
 };
 
-const CONTENT_BY_KIND: Record<
-  EventCardKind,
+const CONTENT_BY_TYPE: Record<
+  EventCardType,
   (event: EventApiItem) => { subtitle?: string; description?: string }
 > = {
   announcement: (event) => ({
     description: text(event.announcementDescription),
   }),
-  report: (event) => ({
+  past: (event) => ({
     subtitle: text(event.reportShortDescription),
     description: text(event.reportAdditionalDescription) ?? text(event.announcementDescription),
   }),
 };
 
 export type MapEventToCardPropsOptions = {
-  /** `announcement` (по умолчанию) — анонс; `report` — краткое описание + доп. описание отчёта */
-  kind?: EventCardKind;
+  /** `announcement` (по умолчанию) — анонс; `past` — краткое описание + доп. описание отчёта */
+  type?: EventCardType;
   /** Показывать подпись таймзоны рядом с датой (по умолчанию true) */
   showTimezone?: boolean;
 };
@@ -184,7 +184,7 @@ export type MappedEventCardProps = Pick<
  */
 export function mapEventToCardProps(
   event: EventApiItem,
-  { kind = 'announcement', showTimezone = true }: MapEventToCardPropsOptions = {},
+  { type = 'announcement', showTimezone = true }: MapEventToCardPropsOptions = {},
 ): MappedEventCardProps {
   const datetime = formatEventDateTime(event.datetime, event.timezone);
   const format = text(event.format);
@@ -199,6 +199,6 @@ export function mapEventToCardProps(
     // неизвестный формат («hybrid» и т.п.) показываем как есть
     modeLabel: mode == null ? format : undefined,
     sphere: text(event.sphere?.title),
-    ...CONTENT_BY_KIND[kind](event),
+    ...CONTENT_BY_TYPE[type](event),
   };
 }

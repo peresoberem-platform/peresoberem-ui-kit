@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
   EventCard,
-  EVENT_CARD_KINDS,
+  EVENT_CARD_TYPES,
   EVENT_CARD_MODES,
   eventCardDescriptionLink,
   mapEventToCardProps,
@@ -24,7 +24,7 @@ const meta = {
   ],
   tags: ['autodocs'],
   argTypes: {
-    kind: { control: 'radio', options: EVENT_CARD_KINDS },
+    type: { control: 'radio', options: EVENT_CARD_TYPES },
     mode: { control: 'radio', options: EVENT_CARD_MODES },
     media: { control: 'radio', options: ['image', 'placeholder'] },
   },
@@ -59,20 +59,20 @@ const illustration =
   'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=680&q=80';
 
 export const Playground: Story = {
-  args: { ...figmaDefaults, kind: 'report' },
+  args: { ...figmaDefaults, type: 'past' },
 };
 
-// ─── kind="report" — прошедшее событие ───────────────────────────────────────
+// ─── type="past" — прошедшее событие ───────────────────────────────────────
 
 export const Report: Story = {
   name: 'Отчёт — плитка 340px',
-  args: { ...figmaDefaults, kind: 'report' },
+  args: { ...figmaDefaults, type: 'past' },
 };
 
 export const ReportOffline: Story = {
   name: 'Отчёт — оффлайн со сферой',
   args: {
-    kind: 'report',
+    type: 'past',
     title: 'Оффлайн-встреча в центре',
     time: '14.30',
     dateParts: ['12', 'апреля', '2025'],
@@ -85,15 +85,15 @@ export const ReportOffline: Story = {
 
 export const ReportExpanded: Story = {
   name: 'Отчёт — раскрыт',
-  args: { ...figmaDefaults, kind: 'report', expandable: true, defaultExpanded: true },
+  args: { ...figmaDefaults, type: 'past', expandable: true, defaultExpanded: true },
 };
 
 export const DescriptionWithLinks: Story = {
   name: 'Отчёт — ссылки в описании',
-  args: { ...figmaDefaults, kind: 'report' },
+  args: { ...figmaDefaults, type: 'past' },
   render: () => (
     <EventCard
-      kind="report"
+      type="past"
       title="Событие со ссылками"
       time="10.00"
       dateParts={['1', 'июня', '2025']}
@@ -118,13 +118,13 @@ export const DescriptionWithLinks: Story = {
   ),
 };
 
-// ─── kind="announcement" — предстоящее событие ───────────────────────────────
+// ─── type="announcement" — предстоящее событие ───────────────────────────────
 
 export const Announcement: Story = {
   name: 'Анонс — с иллюстрацией',
   args: {
     ...figmaDefaults,
-    kind: 'announcement',
+    type: 'announcement',
     media: 'image',
     imageSrc: illustration,
     imageAlt: 'Онлайн-встреча',
@@ -136,7 +136,7 @@ export const AnnouncementPlaceholder: Story = {
   name: 'Анонс — без иллюстрации',
   args: {
     ...figmaDefaults,
-    kind: 'announcement',
+    type: 'announcement',
     media: 'placeholder',
     actionLabel: 'Регистрация',
   },
@@ -144,7 +144,7 @@ export const AnnouncementPlaceholder: Story = {
 
 export const AnnouncementWidths: Story = {
   name: 'Анонс — узкий и широкий контейнер',
-  args: { ...figmaDefaults, kind: 'announcement' },
+  args: { ...figmaDefaults, type: 'announcement' },
   render: (args) => (
     <div style={{ display: 'grid', gap: 32 }}>
       <div style={{ maxWidth: 600, width: '100%' }}>
@@ -201,25 +201,25 @@ const apiResponse: EventApiList = {
 
 export const FromApiAnnouncement: Story = {
   name: 'API — анонс',
-  args: { kind: 'announcement' },
+  args: { type: 'announcement' },
   render: () => (
-    <EventCard kind="announcement" event={apiResponse.results[1]} imageSrc={illustration} />
+    <EventCard type="announcement" event={apiResponse.results[1]} imageSrc={illustration} />
   ),
 };
 
 export const FromApiReport: Story = {
   name: 'API — отчёт',
-  args: { kind: 'report' },
-  render: () => <EventCard kind="report" event={apiResponse.results[1]} defaultExpanded />,
+  args: { type: 'past' },
+  render: () => <EventCard type="past" event={apiResponse.results[1]} defaultExpanded />,
 };
 
 export const FromApiList: Story = {
   name: 'API — список results[]',
-  args: { kind: 'report' },
+  args: { type: 'past' },
   render: () => (
     <div className={storyStyles.grid}>
       {apiResponse.results.map((event) => (
-        <EventCard key={event.id} kind="report" event={event} />
+        <EventCard key={event.id} type="past" event={event} />
       ))}
     </div>
   ),
@@ -227,12 +227,12 @@ export const FromApiList: Story = {
 
 export const FromApiWithOverrides: Story = {
   name: 'API — с переопределением пропсов',
-  args: { kind: 'report' },
+  args: { type: 'past' },
   render: () => (
     // явные пропсы приоритетнее данных из event
     <EventCard
-      kind="report"
-      {...mapEventToCardProps(apiResponse.results[1], { kind: 'report' })}
+      type="past"
+      {...mapEventToCardProps(apiResponse.results[1], { type: 'past' })}
       sphere="After"
       modeLabel="Гибрид"
     />
