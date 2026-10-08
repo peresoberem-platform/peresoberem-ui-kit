@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { expect } from 'storybook/test';
+
 import { Comment } from '../components';
 
 const longText =
@@ -56,11 +58,35 @@ export const Editable: Story = {
   },
 };
 
-/** По умолчанию текст обрезан шестью строками, под ним — «(читать дальше)». */
+/**
+ * По умолчанию текст обрезан шестью строками, под ним — «(читать дальше)».
+ * Клик раскрывает текст и меняет подпись на «(свернуть)».
+ */
 export const ReadMore: Story = {
   args: {
     ...Playground.args,
-    onReadMoreClick: () => {},
+    // В широком вьюпорте текст укладывается в шесть строк и обрезки нет —
+    // зажимаем ширину до настоящей колонки комментариев.
+    style: { maxWidth: 400 },
+  },
+  play: async ({ canvas, userEvent }) => {
+    const toggle = await canvas.findByRole('button', { name: '(читать дальше)' });
+    const text = canvas.getByText(longText);
+
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(text.scrollHeight).toBeGreaterThan(text.clientHeight + 1);
+
+    await userEvent.click(toggle);
+
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(toggle).toHaveAccessibleName('(свернуть)');
+    // Раскрыто: обрезки больше нет, вся высота текста на экране.
+    await expect(text.scrollHeight).toBeLessThanOrEqual(text.clientHeight + 1);
+
+    await userEvent.click(toggle);
+
+    await expect(toggle).toHaveAccessibleName('(читать дальше)');
+    await expect(text.scrollHeight).toBeGreaterThan(text.clientHeight + 1);
   },
 };
 
@@ -69,6 +95,9 @@ export const Short: Story = {
   args: {
     ...Playground.args,
     text: 'Согласен, тут добавить нечего.',
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByRole('button', { name: '(читать дальше)' })).toBeNull();
   },
 };
 

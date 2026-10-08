@@ -10,22 +10,17 @@ import styles from './Comment.module.scss';
 
 export interface CommentProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
   userName: ReactNode;
-  /** Дата вида «День Месяц Год в Час:Минута» */
   date?: ReactNode;
-  /** Ссылка на аватарку автора */
   avatarUrl?: string;
   avatarAlt?: string;
-  /** Иконка редактирования справа от UserBox (Figma: 6303:128592 — Various=Own) */
   isEditable?: boolean;
   onEditClick?: () => void;
   editAriaLabel?: string;
   text: ReactNode;
-  /** Обрезать текст до N строк. `null` — не обрезать */
   lineClamp?: number | null;
-  /** Подпись под обрезанным текстом */
   readMoreLabel?: ReactNode;
-  /** С обработчиком подпись становится кнопкой, без него — обычным текстом */
-  onReadMoreClick?: () => void;
+  collapseLabel?: ReactNode;
+  defaultExpanded?: boolean;
   likeCount?: number;
   doubleLikeCount?: number;
   dislikeCount?: number;
@@ -36,14 +31,9 @@ export interface CommentProps extends Omit<HTMLAttributes<HTMLElement>, 'childre
   onCommentsClick?: () => void;
   replyLabel?: ReactNode;
   onReplyClick?: () => void;
-  /** Скрыть кнопку «Ответить» */
   hideReply?: boolean;
 }
 
-/**
- * Комментарий (Figma: 6303:128590 — State=Public, Various=Max;
- * 6303:128592 — с иконкой редактирования, `isEditable`).
- */
 export const Comment = ({
   userName,
   date,
@@ -55,7 +45,8 @@ export const Comment = ({
   text,
   lineClamp = 6,
   readMoreLabel = '(читать дальше)',
-  onReadMoreClick,
+  collapseLabel = '(свернуть)',
+  defaultExpanded = false,
   likeCount = 0,
   doubleLikeCount = 0,
   dislikeCount = 0,
@@ -72,16 +63,13 @@ export const Comment = ({
 }: CommentProps) => {
   const textRef = useRef<HTMLElement>(null);
   const [isTruncated, setIsTruncated] = useState(false);
+  const [expanded, setExpanded] = useState(defaultExpanded);
 
-  // Подпись нужна только когда текст правда не поместился. У обрезанного
-  // блока clientHeight зафиксирован высотой lineClamp строк, поэтому смену
-  // самого текста ResizeObserver не увидит — отсюда text в зависимостях.
   useEffect(() => {
     const node = textRef.current;
 
-    if (node == null || lineClamp == null) return;
+    if (node == null || lineClamp == null || expanded) return;
 
-    // Дробные высоты строк дают расхождение в доли пикселя — берём запас.
     const measure = () => setIsTruncated(node.scrollHeight > node.clientHeight + 1);
 
     measure();
@@ -91,7 +79,7 @@ export const Comment = ({
     observer.observe(node);
 
     return () => observer.disconnect();
-  }, [lineClamp, text]);
+  }, [lineClamp, text, expanded]);
 
   return (
     <article className={clsx(styles.root, className)} {...rest}>
@@ -109,20 +97,21 @@ export const Comment = ({
       <Text.Contents.Text.ProblemCompact
         ref={textRef}
         className={styles.text}
-        lineClamp={lineClamp ?? undefined}
+        lineClamp={expanded ? undefined : (lineClamp ?? undefined)}
       >
         {text}
       </Text.Contents.Text.ProblemCompact>
 
-      {lineClamp != null &&
-        isTruncated &&
-        (onReadMoreClick != null ? (
-          <button type="button" className={styles.readMore} onClick={onReadMoreClick}>
-            <Text.Links.Accent as="span">{readMoreLabel}</Text.Links.Accent>
-          </button>
-        ) : (
-          <Text.Links.Accent as="span">{readMoreLabel}</Text.Links.Accent>
-        ))}
+      {lineClamp != null && (isTruncated || expanded) && (
+        <button
+          type="button"
+          className={styles.readMore}
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          <Text.Links.Accent as="span">{expanded ? collapseLabel : readMoreLabel}</Text.Links.Accent>
+        </button>
+      )}
 
       <div className={styles.bottom}>
         <div className={styles.stats}>
