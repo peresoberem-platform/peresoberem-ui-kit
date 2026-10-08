@@ -42,7 +42,7 @@ import {
   IconTipsOn20PxColor, IconTipsOn20PxLine,
   IconTitle20PxLine,
   IconVisibly20PxLine, IconVisibly40PxLine,
-  IconChevronUp30x20PxColor, IconChevronDown30x20PxColor,
+  IconChevronUp30x20PxColor, IconChevronDown30x20PxColor, IconChevronUp50x30PxFull,
   IconLogo,
 } from './generated';
 
@@ -378,7 +378,10 @@ export const Icon = {
     '40-line': e(IconVisibly40PxLine, 40),
   }, '40-line'),
 
-  ChevronUp:   makeIcon({ '30x20-color': e(IconChevronUp30x20PxColor,   30, 20) }, '30x20-color'),
+  ChevronUp: makeIcon({
+    '30x20-color': e(IconChevronUp30x20PxColor, 30, 20),
+    '50x30-full':  e(IconChevronUp50x30PxFull,  50, 30),
+  }, '30x20-color'),
   ChevronDown: makeIcon({ '30x20-color': e(IconChevronDown30x20PxColor, 30, 20) }, '30x20-color'),
 
   Logo: makeIcon({ '45x40': e(IconLogo, 45, 40) }, '45x40'),

@@ -49,13 +49,6 @@
   line-height: 0;
 }
 
-/* У шеврона цвет вшит в SVG (#00957A) — генератор заменяет на currentColor
-   только чёрный. Перекрашиваем здесь. Прямой потомок: внутри есть <mask>
-   со своим белым path, его трогать нельзя. */
-.glyph :global(svg > path) {
-  fill: currentColor;
-}
-
 .up {
   transform: rotate(0deg);
 }

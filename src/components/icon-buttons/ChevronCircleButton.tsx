@@ -28,10 +28,6 @@ const ARIA_LABEL: Record<ChevronCircleDirection, string> = {
   left: 'Назад',
 };
 
-/** Ширина глифа внутри круга 80px; высота считается из пропорции 30×21. */
-const GLYPH_WIDTH = 36;
-const GLYPH_HEIGHT = 25;
-
 export interface ChevronCircleButtonProps {
   direction?: ChevronCircleDirection;
   tone?: ChevronCircleTone;
@@ -43,11 +39,10 @@ export interface ChevronCircleButtonProps {
 }
 
 /**
- * Круглая кнопка 80px с шевроном.
+ * Круглая кнопка 80px с шевроном (`Chevron Up, 50х30, Full`).
  *
- * Все четыре направления — один глиф `Chevron Up`, повёрнутый CSS: так они
- * заведомо одинаковы по толщине и посадке, чего не гарантируют отдельные
- * рисунки.
+ * Все четыре направления — один глиф, повёрнутый CSS: так они заведомо
+ * одинаковы по толщине и посадке, чего не гарантируют отдельные рисунки.
  */
 export const ChevronCircleButton = ({
   direction = 'up',
@@ -67,7 +62,7 @@ export const ChevronCircleButton = ({
     onClick={onClick}
   >
     <span className={clsx(styles.glyph, directionClass[direction])}>
-      <Icon.ChevronUp width={GLYPH_WIDTH} height={GLYPH_HEIGHT} aria-hidden />
+      <Icon.ChevronUp size={[50, 30]} variant="full" aria-hidden />
     </span>
   </button>
 );
