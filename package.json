@@ -1,6 +1,6 @@
 {
   "name": "@peresoberem-platform/ui-kit",
-  "version": "0.3.4",
+  "version": "0.4.1",
   "license": "MIT",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
