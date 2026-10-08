@@ -3,7 +3,7 @@ import { clsx } from 'clsx';
 import type { HTMLAttributes, ReactNode } from 'react';
 
 import { Icon } from '../../icons';
-import { TopButton } from '../buttons';
+import { Button } from '../buttons';
 import { mapEventToCardProps, type EventApiItem, type EventCardType } from './eventData';
 import styles from './EventCard.module.scss';
 
@@ -273,14 +273,14 @@ export const EventCard = (props: EventCardProps) => {
             </div>
 
             <div className={styles.announcementFooter}>
-              <TopButton
+              <Button
                 variant="emerald"
                 className={styles.announcementAction}
                 disabled={actionDisabled}
                 onClick={onAction}
               >
                 {actionLabel}
-              </TopButton>
+              </Button>
             </div>
           </div>
 

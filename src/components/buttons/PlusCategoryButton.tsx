@@ -4,7 +4,6 @@ import { Icon, type IconVariant } from '../../icons';
 
 import styles from './PlusCategoryButton.module.scss';
 
-/** Категории из `index.css`: Subjects → Result (`--color-*-base`). */
 export type PlusCategoryType =
   | 'subjects'
   | 'after'
@@ -18,7 +17,6 @@ export type PlusCategoryType =
   | 'costs'
   | 'result';
 
-/** Поддержка старого имени; внутри приводится к `after`. */
 export type PlusCategoryTypeInput = PlusCategoryType | 'afterRisk';
 
 export const PLUS_CATEGORY_TYPES: PlusCategoryType[] = [
@@ -37,7 +35,6 @@ export const PLUS_CATEGORY_TYPES: PlusCategoryType[] = [
 
 export type PlusCategoryButtonSize = 's' | 'm' | 'l';
 
-/** `filled` — Type=Full; `outlined` — Type=Stroke (контур и плюс одного цвета категории, без заливки центра). */
 export type PlusCategoryButtonVariant = 'filled' | 'outlined';
 
 function resolveCategory(category: PlusCategoryTypeInput): PlusCategoryType {
@@ -58,7 +55,6 @@ const typeClass: Record<PlusCategoryType, string> = {
   result: styles.result,
 };
 
-/** Сторона кнопки совпадает с размером глифа: Plus есть в 20, 40 и 80. */
 const sideBySize: Record<PlusCategoryButtonSize, number> = {
   s: 20,
   m: 40,
@@ -81,10 +77,6 @@ export interface PlusCategoryButtonProps {
   onClick?: () => void;
 }
 
-/**
- * Плюс из `Name=Plus, Size=* px` — Full (заливка) или Stroke (контур).
- * Цвет — `--color-<category>-base` в `index.css` (от subjects до result).
- */
 export const PlusCategoryButton = ({
   category = 'subjects',
   size = 'm',

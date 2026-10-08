@@ -1,5 +1,3 @@
-/* Кнопка «плюс» — --color-*-base из src/index.css (Subjects … Result) */
-
 .root {
   display: inline-flex;
   align-items: center;
@@ -75,7 +73,6 @@
   color: var(--color-result-base);
 }
 
-/* fill в SVG из файла → currentColor (и Full, и Stroke) */
 .glyph :global(svg path) {
   fill: currentColor;
 }

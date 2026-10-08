@@ -7,7 +7,7 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: 'radio',
-      options: ['main', 'light', 'white', 'black', 'grey'],
+      options: ['main', 'light', 'white', 'black', 'grey', 'emerald'],
     },
     size: {
       control: 'radio',
@@ -32,5 +32,6 @@ export const Light: Story = { args: { variant: 'light' } };
 export const White: Story = { args: { variant: 'white' } };
 export const Black: Story = { args: { variant: 'black' } };
 export const Grey: Story = { args: { variant: 'grey' } };
+export const Emerald: Story = { args: { variant: 'emerald' } };
 
 export const Disabled: Story = { args: { disabled: true } };
