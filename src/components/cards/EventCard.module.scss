@@ -223,8 +223,6 @@
   height: 60px;
 }
 
-/* На смартфонах кнопка ниже, кегль остаётся прежним. Брейкпоинт парный
-   к @media (min-width: 768px), которым пользуется остальной кит. */
 @media (max-width: 767px) {
   .announcementAction {
     height: 34px;
