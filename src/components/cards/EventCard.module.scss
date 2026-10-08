@@ -28,7 +28,6 @@
   font-size: 18px;
   line-height: 22px;
   text-transform: uppercase;
-  /* тексты из API бывают без пробелов — рвём в любом месте, иначе карточку распирает */
   word-break: break-word;
   overflow-wrap: anywhere;
 }
@@ -168,10 +167,6 @@
   transform: rotate(180deg);
 }
 
-/* ── type="announcement" — предстоящее событие ──────────────────────────
-   Широкая жёлтая карточка. Шире 700px контейнера — иллюстрация справа,
-   уже — без неё. Заголовок, мета и описание общие с плиткой отчёта. */
-
 .announcement {
   display: flex;
   flex-direction: column;
@@ -199,6 +194,7 @@
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
+  justify-content: space-between;
   align-items: stretch;
   min-width: 0;
 }
@@ -214,13 +210,26 @@
 }
 
 .announcementFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 20px;
   box-sizing: border-box;
 }
 
 .announcementAction {
   width: 100%;
-  min-width: 300px;
+  max-width: 300px;
+  height: 60px;
+}
+
+/* На смартфонах кнопка ниже, кегль остаётся прежним. Брейкпоинт парный
+   к @media (min-width: 768px), которым пользуется остальной кит. */
+@media (max-width: 767px) {
+  .announcementAction {
+    height: 34px;
+    font-size: 18px;
+  }
 }
 
 .announcementMedia {
