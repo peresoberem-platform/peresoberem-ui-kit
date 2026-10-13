@@ -6,8 +6,6 @@ import { CardText, type CardTextProps, type CardTextVariant } from '../cards/Car
 
 import styles from './Text.module.scss';
 
-// ─── Service Text internals ───────────────────────────────────────────────────
-
 export type TextVariant =
   | 'titleBase'
   | 'titleAccent'
@@ -103,7 +101,7 @@ export type ServiceTextProps = {
   variant: TextVariant;
   as?: ElementType;
   align?: TextAlign;
-  /** Перенос строк для `modalTitle` */
+
   wrap?: boolean;
   className?: string;
   children?: ReactNode;
@@ -147,8 +145,6 @@ const ServiceText = forwardRef<HTMLElement, ServiceTextProps>(function ServiceTe
   );
 });
 
-// ─── Factories ────────────────────────────────────────────────────────────────
-
 type ServiceLeafProps = Omit<ServiceTextProps, 'variant'>;
 type ContentsLeafProps = Omit<CardTextProps, 'variant'>;
 
@@ -167,8 +163,6 @@ function makeContents(variant: CardTextVariant, displayName: string) {
   Comp.displayName = displayName;
   return Comp;
 }
-
-// ─── Text namespace ───────────────────────────────────────────────────────────
 
 export const Text = {
   Contents: {
@@ -224,7 +218,5 @@ export const Text = {
     },
   },
 };
-
-// ─── Re-exports for backward compatibility ────────────────────────────────────
 
 export { CardText, type CardTextProps, type CardTextVariant } from '../cards/CardText';

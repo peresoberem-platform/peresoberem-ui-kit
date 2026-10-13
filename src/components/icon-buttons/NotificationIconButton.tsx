@@ -1,4 +1,4 @@
-﻿import { clsx } from 'clsx';
+import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes } from 'react';
 import { forwardRef } from 'react';
 
@@ -8,15 +8,6 @@ import { BaseIconButton } from './BaseIconButton';
 
 import styles from './IconCircleButton.module.scss';
 
-/**
- * Девять визуальных вариантов из Figma (file j4t44GAv6poVXMHwkF4VNt), node-id по порядку ссылок:
- * emerald40Filled 4747:168763, grey40Filled 168775, white40Outline 168769,
- * white40OutlineInset 168772, emerald40FilledInset 168766,
- * warning20Filled 168784, white20Glyph 168787, grey20Filled 168829, emerald20Filled 168781.
- *
- * Состояния в макете (подписи 4745:168733 … 168739): Base, Hover, Touched, TouchHover, Disactive, Other colors —
- * в коде: обычный вид, :hover, :active, :active:hover, :disabled, и вариант warning20Filled.
- */
 export type NotificationIconButtonVariant =
   | 'emerald40Filled'
   | 'grey40Filled'

@@ -4,13 +4,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import styles from './Colors.module.scss';
 
 type ColorItem = {
-  /** Подпись в UI */
   label: string;
-  /** CSS-переменная */
+
   token: string;
-  /** Значение для отображения (hex / rgba) */
+
   code: string;
-  /** Светлый свотч на белом фоне — для тёмных цветов обводка */
+
   onDark?: boolean;
 };
 
@@ -27,7 +26,6 @@ const SCALE_SUFFIX: Record<string, string> = {
   selected: 'Selected',
 };
 
-/** Группы из `src/index.css` */
 const COLOR_GROUPS: ColorGroup[] = [
   {
     title: 'Общие',

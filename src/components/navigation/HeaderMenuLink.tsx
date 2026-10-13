@@ -20,9 +20,6 @@ export type HeaderMenuLinkProps = {
   'aria-label'?: string;
 } & HeaderMenuLinkA11yProps;
 
-/**
- * Ссылка меню шапки (Figma: Menu Links — Main / Title list).
- */
 export const HeaderMenuLink = ({
   children,
   showDropdown = false,

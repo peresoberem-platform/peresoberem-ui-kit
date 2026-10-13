@@ -42,7 +42,7 @@ export interface ControlPanelSphereProps {
   category?: ControlPanelSphereCategory;
   text?: string;
   className?: string;
-  /** С обработчиком чип рендерится кнопкой; без него — неинтерактивным div */
+
   onClick?: () => void;
   disabled?: boolean;
   title?: string;

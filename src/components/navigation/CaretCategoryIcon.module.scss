@@ -1,5 +1,3 @@
-/* Стрелка-каретка (Arrow Down 20×10 Full): plain — цвет глифа; circle — круг 20px фоном тона, стрелка белая по центру */
-
 .root {
   display: inline-flex;
   align-items: center;
@@ -35,8 +33,6 @@
 .glyph :global(svg path) {
   fill: currentColor;
 }
-
-/* —— тона: все *-base из index.css —— */
 
 .toneProblem {
   --caret-tone: var(--color-problem-base);

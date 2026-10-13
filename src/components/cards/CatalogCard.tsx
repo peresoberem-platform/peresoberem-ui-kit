@@ -14,22 +14,19 @@ export interface CatalogCardProps extends Omit<HTMLAttributes<HTMLElement>, 'chi
   userName: ReactNode;
   avatarVariant?: UserProfileExpertIconVariant;
   title: ReactNode;
-  /** Обрезать заголовок до N строк */
+
   titleLineClamp?: number;
   likeCount?: number;
   commentCount?: number;
   onLikeClick?: () => void;
   onCommentsClick?: () => void;
-  /** Многоточие после реакций — есть скрытые реакции (Figma: 6135:147264) */
+
   hasMoreReactions?: boolean;
   actionLabel?: ReactNode;
   onActionClick?: () => void;
   actionDisabled?: boolean;
 }
 
-/**
- * Карточка каталога (Figma: 6135:147335 — Property 1=Mian).
- */
 export const CatalogCard = ({
   userName,
   avatarVariant,

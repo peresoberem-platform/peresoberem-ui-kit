@@ -3,8 +3,6 @@
   display: inline-block;
 }
 
-/* —— Trigger (pill) —— */
-
 .trigger {
   display: inline-flex;
   height: 20px;
@@ -23,11 +21,8 @@
 }
 
 .label {
-  /* Text.PageTitles.Base задаёт шрифт и цвет, переопределяем только выравнивание */
   text-align: start;
 }
-
-/* —— Selected badge —— */
 
 .badge {
   display: inline-flex;
@@ -43,8 +38,6 @@
   color: var(--color-white-base, #fff) !important;
   line-height: 1;
 }
-
-/* —— Arrow —— */
 
 .arrow {
   display: inline-flex;
@@ -63,8 +56,6 @@
   transform: rotate(180deg);
 }
 
-/* —— Dropdown —— */
-
 .dropdown {
   position: absolute;
   top: calc(100% + 4px);
@@ -82,8 +73,6 @@
   margin: 0;
   white-space: nowrap;
 }
-
-/* —— Option —— */
 
 .option {
   display: flex;

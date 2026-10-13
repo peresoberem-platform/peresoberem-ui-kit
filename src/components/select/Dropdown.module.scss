@@ -60,8 +60,6 @@
   color: inherit;
 }
 
-/* Идёт после .item — иначе align-items из .item перебил бы центрирование.
-   Подпись выравниваем по центру иконки, а не по верху строки. */
 .itemWithIcon {
   align-items: center;
   gap: 10px;
@@ -74,13 +72,10 @@
   flex-shrink: 0;
   width: 20px;
   height: 20px;
-  /* Иконки рисуются currentColor, а .item наследует цвет документа — без этого
-     на зелёной панели они выходят чёрными. */
+
   color: var(--color-white-base);
 }
 
-/* Селектор удвоен: подчёркивание приходит из класса Text.Service.LinksMenu,
-   он на том же элементе и с той же специфичностью. */
 .labelPlain.labelPlain {
   text-decoration: none;
 }

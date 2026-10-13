@@ -1,6 +1,5 @@
 @use '../../styles/button' as btn;
 
-/* Размер приходит инлайновым style из компонента — здесь только форма и цвет. */
 .root {
   @include btn.button-reset;
   @include btn.button-press(var(--shadow-press-strong));
@@ -9,7 +8,6 @@
   background: transparent;
   color: inherit;
 
-  // Обводка квадратная, хотя кнопка круглая: так она читается на мелком «плюсе».
   &:focus-visible {
     border-radius: 4px;
   }

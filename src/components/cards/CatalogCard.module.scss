@@ -1,5 +1,3 @@
-/* Карточка каталога — Figma: 6135:147335 (Property 1=Mian) */
-
 .root {
   display: flex;
   flex-direction: column;
@@ -49,15 +47,12 @@
   width: 100%;
 }
 
-/* «React» — реакции и многоточие идут вплотную (Figma: 6135:147274) */
 .react {
   display: flex;
   align-items: center;
   min-width: 0;
 }
 
-/* Кнопка в этом макете ниже и без капса, в отличие от базовой Button.
-   Класс продублирован, чтобы перебить Button.module.scss. */
 .action.action {
   height: 30px;
   padding: 0 20px;

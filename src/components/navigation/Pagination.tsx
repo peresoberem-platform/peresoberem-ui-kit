@@ -7,11 +7,6 @@ import styles from './Pagination.module.scss';
 
 type PageItem = number | 'gap';
 
-/**
- * Первая, последняя, текущая и её соседи; всё между ними схлопывается.
- * Разрыв ровно в одну страницу показываем номером — многоточие вместо
- * единственной страницы заняло бы столько же места, но кликнуть было бы нельзя.
- */
 function buildPages(page: number, totalPages: number, siblingCount: number): PageItem[] {
   const shown = new Set<number>([1, totalPages]);
 
@@ -36,21 +31,17 @@ function buildPages(page: number, totalPages: number, siblingCount: number): Pag
 }
 
 export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, 'onChange' | 'children'> {
-  /** Текущая страница, нумерация с единицы */
   page: number;
   totalPages: number;
   onPageChange?: (page: number) => void;
-  /** Сколько страниц показывать по обе стороны от текущей */
+
   siblingCount?: number;
   prevAriaLabel?: string;
   nextAriaLabel?: string;
-  /** Подпись для скринридера на всём блоке */
+
   'aria-label'?: string;
 }
 
-/**
- * Пагинация. Со `totalPages` меньше двух не рендерится: листать нечего.
- */
 export const Pagination = ({
   page,
   totalPages,

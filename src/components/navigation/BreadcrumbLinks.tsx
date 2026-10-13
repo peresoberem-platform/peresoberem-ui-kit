@@ -16,9 +16,6 @@ export type BreadcrumbLinksProps = {
   className?: string;
 } & Omit<HTMLAttributes<HTMLElement>, 'children'>;
 
-/**
- * Ссылки в формате breadcrumbs (Figma: 4914:49173).
- */
 export const BreadcrumbLinks = ({
   items,
   separator = '|',

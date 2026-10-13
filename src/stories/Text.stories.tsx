@@ -3,11 +3,6 @@ import type { ReactNode } from "react";
 
 import { Text } from "../components";
 
-/**
- * `Text` — не компонент, а пространство имён: листья вроде `Text.Service.Notes`
- * уже знают свой вариант. Поэтому в мете нет `component`, а истории —
- * каталоги, как у иконок.
- */
 const meta = {
   title: "Typography/Text",
   parameters: { layout: "padded" },
@@ -36,7 +31,6 @@ const Column = ({ children }: { children: ReactNode }) => (
   </div>
 );
 
-/** Тексты карточек. */
 export const Contents: Story = {
   render: () => (
     <Column>
@@ -83,7 +77,6 @@ export const Contents: Story = {
   ),
 };
 
-/** Служебные тексты интерфейса. */
 export const Service: Story = {
   render: () => (
     <Column>
@@ -120,14 +113,13 @@ export const Service: Story = {
       </Row>
       <Row label="Service / Link">
         <Text.Service.Link href="https://example.com">
-          https://example.com
+          https:
         </Text.Service.Link>
       </Row>
     </Column>
   ),
 };
 
-/** Белым по тёмному — как в шапке. */
 export const LinksMenu: Story = {
   render: () => (
     <div

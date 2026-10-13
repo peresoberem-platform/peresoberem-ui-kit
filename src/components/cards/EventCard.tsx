@@ -16,7 +16,6 @@ const MODE_LABEL: Record<EventCardMode, string> = {
   offline: 'Оффлайн',
 };
 
-/** Чем закрыть медиа-область анонса, если иллюстрации нет. */
 export type EventCardMedia = 'image' | 'placeholder';
 
 export type EventCardDescriptionPart =
@@ -24,48 +23,40 @@ export type EventCardDescriptionPart =
   | { type: 'link'; value: string; href: string; target?: string; rel?: string };
 
 export type EventCardProps = {
-  /**
-   * Что за событие. `announcement` — предстоящее: широкая жёлтая карточка
-   * с иллюстрацией и кнопкой записи. `past` — прошедшее: узкая белая плитка
-   * с итогами и раскрытием. Выбирает и тексты из `event`, и внешний вид.
-   */
   type: EventCardType;
-  /** Заголовок карточки (uppercase в стиле); обязателен, если не передан `event` */
+
   title?: ReactNode;
-  /** Время, напр. «19.00» */
+
   time?: ReactNode;
-  /** Части даты с gap 5px: день, месяц, год */
+
   dateParts?: ReactNode[];
-  /** Полностью свой блок даты вместо time + dateParts */
+
   date?: ReactNode;
-  /** Подпись таймзоны рядом с датой, напр. «UTC+3» */
+
   timezone?: ReactNode;
   mode?: EventCardMode;
-  /** Подпись тега режима; по умолчанию Онлайн / Оффлайн */
+
   modeLabel?: string;
-  /** Тег сферы (Subjects, After, …) */
+
   sphere?: ReactNode;
   subtitle?: ReactNode;
-  /** Описание; можно передать ReactNode со ссылками или `descriptionParts` */
+
   description?: ReactNode;
   descriptionParts?: EventCardDescriptionPart[];
 
-  /** Только `announcement`: `image` — с иллюстрацией, `placeholder` — пустая область */
   media?: EventCardMedia;
   imageSrc?: string;
   imageAlt?: string;
-  /** Свой блок вместо `imageSrc` / плейсхолдера */
+
   image?: ReactNode;
   actionLabel?: string;
   onAction?: () => void;
   actionDisabled?: boolean;
 
-  /** Только `past`: кнопка раскрытия; в свёрнутом виде прячет subtitle и description */
   expandable?: boolean;
-  /** Начальное состояние при expandable=true (по умолчанию false — свёрнуто) */
+
   defaultExpanded?: boolean;
 
-  /** Событие из API — заполняет пропсы карточки; явно переданные пропсы приоритетнее */
   event?: EventApiItem;
   className?: string;
 } & Omit<HTMLAttributes<HTMLElement>, 'title'>;
@@ -73,10 +64,6 @@ export type EventCardProps = {
 const dropUndefined = <T extends object>(props: T): Partial<T> =>
   Object.fromEntries(Object.entries(props).filter(([, value]) => value !== undefined)) as Partial<T>;
 
-/**
- * Подставляет данные из `event` там, где явные пропсы не заданы,
- * и убирает `event` из пропсов, уходящих в DOM.
- */
 export function withEventData<P extends EventCardProps>(props: P): Omit<P, 'event'> {
   const { event, ...rest } = props;
 
@@ -90,7 +77,6 @@ export function withEventData<P extends EventCardProps>(props: P): Omit<P, 'even
   } as Omit<P, 'event'>;
 }
 
-/** Класс для ссылок внутри `description` (если собираете вручную). */
 export const eventCardDescriptionLink = styles.descriptionLink;
 
 export function renderEventCardDescription(parts: EventCardDescriptionPart[]): ReactNode {
@@ -153,11 +139,9 @@ export type EventCardBodyProps = Pick<
   | 'description'
   | 'descriptionParts'
 > & {
-  /** Показывать subtitle и description (для режима expandable) */
   expanded?: boolean;
 };
 
-/** Мета, подзаголовок и описание карточки события. */
 export const EventCardBody = ({
   time,
   dateParts,
@@ -205,15 +189,6 @@ export const EventCardBody = ({
   );
 };
 
-/**
- * Карточка события — одна на оба состояния.
- *
- * `type="announcement"` — предстоящее (Figma: Проба сайта 1076:13697, 1074:13584):
- * широкая жёлтая карточка, шире 700px показывает иллюстрацию справа, снизу кнопка записи.
- *
- * `type="past"` — прошедшее (Figma: Event 3448:108669): плитка 340px с итогами,
- * по кнопке раскрываются подзаголовок и описание.
- */
 export const EventCard = (props: EventCardProps) => {
   const {
     type,

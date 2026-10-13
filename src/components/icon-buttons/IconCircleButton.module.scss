@@ -1,8 +1,5 @@
 @use '../../styles/button' as btn;
 
-/* Круглые кнопки-иконки 40/20px — цвета из :root в index.css.
-   Размер здесь не задаётся: его выбирает вариант (40 или 20). */
-
 .button {
   @include btn.button-reset;
 
@@ -17,8 +14,6 @@
 .icon :global(svg path) {
   fill: currentColor;
 }
-
-/* —— 40px (rounded 20) —— */
 
 .emerald40Filled {
   width: 40px;
@@ -67,8 +62,6 @@
   box-shadow: var(--shadow-press-strong);
 }
 
-/* —— 20px (rounded 10), блок «другие цвета» / компактные —— */
-
 .warning20Filled {
   width: 20px;
   height: 20px;
@@ -104,9 +97,6 @@
   color: var(--color-white-base);
   box-shadow: none;
 }
-
-/* —— Интерактив: Base / Hover / Touched (нажатие) ——
-   TouchHover = :active:hover; Disactive = :disabled */
 
 .emerald40Filled:hover:not(:disabled),
 .grey40Filled:hover:not(:disabled),

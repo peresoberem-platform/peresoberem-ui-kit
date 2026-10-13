@@ -1,7 +1,5 @@
 @use '../../styles/button' as btn;
 
-/* Круг 40px: full — заливка, без бордера. stroke — в покое как full (без бордера); при :active — белая обводка (outlined). */
-
 .root {
   @include btn.button-icon(40px);
   @include btn.button-press(var(--shadow-press-strong));
@@ -12,8 +10,6 @@
     var(--transition-press),
     border-color 0.12s ease;
 }
-
-/* —— full —— */
 
 .fullEmerald {
   border-color: transparent;
@@ -26,8 +22,6 @@
   background-color: var(--color-problem-base);
   color: var(--color-white-base);
 }
-
-/* —— stroke: дефолт без бордера; только при нажатии — outlined —— */
 
 .strokeEmerald {
   border-color: var(--color-white-base);

@@ -48,7 +48,6 @@ const files = fs.readdirSync(svgDir).filter((f) => f.endsWith('.svg')).sort();
 const used = new Map();
 const lines = [];
 lines.push('/* eslint-disable react-refresh/only-export-components */');
-lines.push('/** Сгенерировано: npm run icons:generate */');
 lines.push("import { createIcon } from './createIcon';");
 lines.push('');
 

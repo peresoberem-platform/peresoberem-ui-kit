@@ -26,32 +26,25 @@ export type HeaderMenuItem = {
 };
 
 export type HeaderProps = {
-  /** `full` — десктоп; `short` — мобильная версия */
   variant?: HeaderVariant;
   menuItems?: HeaderMenuItem[];
   logoLabel?: string;
   createProblemLabel?: string;
   loginLabel?: string;
   menuButtonLabel?: string;
-  /** Пользователь авторизован: вместо кнопки «Войти» — колокольчик и аватар */
   isLoggedIn?: boolean;
-  /** Ссылка на аватар; без неё показывается дефолтный глиф */
   avatarUrl?: string;
-  /** Имя пользователя — идёт в aria-label аватара */
   userName?: string;
   notificationsLabel?: string;
   profileLabel?: string;
   faqLabel?: string;
   logoutLabel?: string;
-  /** Пункты дропдауна под аватаром. По умолчанию — «Профиль», «FAQ», «Выйти».
-   *  Пустой массив убирает дропдаун: аватар остаётся просто кнопкой. */
   userMenuItems?: DropdownItem[];
   onNotificationsClick?: () => void;
   onAvatarClick?: () => void;
   onProfileClick?: () => void;
   onFaqClick?: () => void;
   onLogout?: () => void;
-  /** Слот для кнопки/аватара пользователя на мобилке (между «создать» и «меню») */
   userElement?: ReactNode;
   onCreateProblem?: () => void;
   onLogin?: () => void;
@@ -105,9 +98,6 @@ const renderMenuLink = (item: HeaderMenuItem, dropdownVariant: 'full' | 'short')
   );
 };
 
-/**
- * Шапка платформы (Figma: Top Menu Full 5142:21387 — desktop, Short 5198:89035 — mobile).
- */
 export const Header = ({
   variant = 'full',
   menuItems = defaultMenuItems,
@@ -162,7 +152,6 @@ export const Header = ({
       { id: 'logout', label: logoutLabel, icon: <Icon.LogOut size={20} />, onClick: onLogout },
     ] satisfies DropdownItem[]);
 
-  // Авторизован — колокольчик и аватар, иначе кнопка входа.
   const userArea = isLoggedIn ? (
     <>
       <NotificationIconButton

@@ -58,8 +58,6 @@
   background: var(--color-element-default);
 }
 
-/* Empty (Figma: 5314:36534) — сущности за чипом нет: серый фон, белая точка.
-   Подпись при этом обычная, как у активного, а не приглушённая, как у canceled. */
 .stateEmpty {
   background: var(--color-element-default);
 }
@@ -178,8 +176,6 @@
   --sphere-tone: var(--color-after-base);
 }
 
-/* Чип как кнопка — когда передан onClick. Сбрасываем то, что навязывает
-   button, чтобы вид совпал с div-вариантом. */
 .button {
   margin: 0;
   border: none;

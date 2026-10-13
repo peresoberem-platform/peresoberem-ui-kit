@@ -17,7 +17,7 @@ export type ModalWindowButton = {
 
 export type ModalWindowLink = {
   href: string;
-  /** Текст ссылки; по умолчанию — `href` */
+
   label?: string;
   target?: string;
   rel?: string;
@@ -25,23 +25,20 @@ export type ModalWindowLink = {
 
 export type ModalWindowProps = {
   className?: string;
-  /** Основной текст (light, по центру) */
+
   text?: ReactNode;
-  /** Выделенный заголовок между частями текста */
+
   title?: ReactNode;
-  /** Текст после заголовка (вариант «три текста») */
+
   textAfter?: ReactNode;
-  /** Суффикс внизу блока контента, напр. «?» */
+
   suffix?: ReactNode;
   link?: ModalWindowLink;
-  /** Кнопки действий; порядок в массиве = порядок в макете */
+
   buttons?: ModalWindowButton[];
-  /**
-   * Перенос кнопок (как в макете «Choose»).
-   * На экранах ≥768px включается автоматически при ≥3 кнопках.
-   */
+
   buttonsWrap?: boolean;
-  /** Произвольный контент вместо text/title/link */
+
   children?: ReactNode;
   role?: string;
 };
@@ -104,10 +101,6 @@ function ModalWindowContent({
   );
 }
 
-/**
- * Модальное окно (Figma: Modal windows).
- * Ширина по viewport: 160px (мобилка) → 260px (≥768px) → 340px (≥1280px).
- */
 export const ModalWindow = ({
   className,
   text,
@@ -155,7 +148,6 @@ export const ModalWindow = ({
   );
 };
 
-/** Пресеты из Figma для Storybook и быстрого старта */
 export const modalWindowPresets = {
   oneText: {
     text: (

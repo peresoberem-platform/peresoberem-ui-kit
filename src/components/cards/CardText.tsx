@@ -67,12 +67,8 @@ export type CardTextProps = {
   lineClamp?: number;
 } & Omit<HTMLAttributes<HTMLElement>, 'color'>;
 
-/** Выделение слова внутри `variant="textAttribute"` (Figma: 4612:86539). */
 export const cardTextAttributeEmphasis = styles.attributeEmphasis;
 
-/**
- * Текст карточек (Figma: Title L/M/S, Variant, Placeholder, Text/Problem, Text/Attribute).
- */
 export const CardText = forwardRef<HTMLElement, CardTextProps>(function CardText(
   { variant, as: Component = 'p', align, className, children, lineClamp, style, ...rest },
   ref,

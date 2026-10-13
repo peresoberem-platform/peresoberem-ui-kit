@@ -1,4 +1,4 @@
-﻿import type { ComponentType } from 'react';
+import type { ComponentType } from 'react';
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
@@ -66,7 +66,6 @@ type GalleryArgs = {
   galleryColor: string;
 };
 
-/** Все SVG из `src/icons/svg` (компоненты из `generated.tsx`). */
 export const AllFromSvgFolder: StoryObj<GalleryArgs> = {
   args: {
     gallerySize: 32,

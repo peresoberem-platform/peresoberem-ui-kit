@@ -29,7 +29,6 @@ export const Playground: Story = {
   },
 };
 
-/** С фото автора вместо бейджа. */
 export const WithAvatar: Story = {
   args: {
     ...Playground.args,
@@ -58,15 +57,10 @@ export const Editable: Story = {
   },
 };
 
-/**
- * По умолчанию текст обрезан шестью строками, под ним — «(читать дальше)».
- * Клик раскрывает текст и меняет подпись на «(свернуть)».
- */
 export const ReadMore: Story = {
   args: {
     ...Playground.args,
-    // В широком вьюпорте текст укладывается в шесть строк и обрезки нет —
-    // зажимаем ширину до настоящей колонки комментариев.
+
     style: { maxWidth: 400 },
   },
   play: async ({ canvas, userEvent }) => {
@@ -80,7 +74,7 @@ export const ReadMore: Story = {
 
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await expect(toggle).toHaveAccessibleName('(свернуть)');
-    // Раскрыто: обрезки больше нет, вся высота текста на экране.
+
     await expect(text.scrollHeight).toBeLessThanOrEqual(text.clientHeight + 1);
 
     await userEvent.click(toggle);
@@ -90,7 +84,6 @@ export const ReadMore: Story = {
   },
 };
 
-/** Короткий текст помещается целиком — подписи нет. */
 export const Short: Story = {
   args: {
     ...Playground.args,
@@ -101,7 +94,6 @@ export const Short: Story = {
   },
 };
 
-/** Без обрезки. */
 export const Full: Story = {
   args: {
     ...Playground.args,

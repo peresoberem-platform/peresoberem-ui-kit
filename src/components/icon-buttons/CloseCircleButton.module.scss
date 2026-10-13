@@ -1,7 +1,5 @@
 @use '../../styles/button' as btn;
 
-/* Круг 40px Close: default (4752:18397) и touched / жёлтый (4752:18453). Hover как у VisibilityCircleButton */
-
 .root {
   @include btn.button-icon(40px);
   @include btn.button-press(var(--shadow-press-strong));

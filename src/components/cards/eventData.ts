@@ -1,6 +1,5 @@
 import type { EventCardMode, EventCardProps } from './EventCard';
 
-/** Формат события из API; неизвестные значения показываются как есть. */
 export type EventApiFormat = 'online' | 'offline' | (string & {});
 
 export type EventApiSphere = {
@@ -8,13 +7,12 @@ export type EventApiSphere = {
   title: string;
 };
 
-/** Событие в том виде, в каком его отдаёт API (элемент `results[]`). */
 export type EventApiItem = {
   id: number;
   title: string;
-  /** ISO 8601 со смещением, напр. «2026-07-30T13:55:59+03:00» */
+
   datetime: string;
-  /** Подпись таймзоны, напр. «UTC+3» */
+
   timezone?: string | null;
   format?: EventApiFormat | null;
   sphere?: EventApiSphere | null;
@@ -23,7 +21,6 @@ export type EventApiItem = {
   reportAdditionalDescription?: string | null;
 };
 
-/** Пагинированный ответ со списком событий. */
 export type EventApiList = {
   count: number;
   totalPages: number;
@@ -32,10 +29,6 @@ export type EventApiList = {
   results: EventApiItem[];
 };
 
-/**
- * Что за событие показывает карточка: предстоящее (анонс) или прошедшее (отчёт).
- * Определяет и тексты, и внешний вид — см. EventCard.
- */
 export type EventCardType = 'announcement' | 'past';
 
 export const EVENT_CARD_TYPES: EventCardType[] = ['announcement', 'past'];
@@ -65,7 +58,6 @@ const text = (value?: string | null) => {
   return trimmed != null && trimmed !== '' ? trimmed : undefined;
 };
 
-/** «UTC+3» → 180 минут. Возвращает null, если подпись не распознана. */
 export function parseUtcOffsetMinutes(timezone?: string | null): number | null {
   const match = timezone != null ? UTC_OFFSET.exec(timezone.trim()) : null;
   if (match == null) {
@@ -78,10 +70,6 @@ export function parseUtcOffsetMinutes(timezone?: string | null): number | null {
 
 type WallClock = { year: number; month: number; day: number; hours: number; minutes: number };
 
-/**
- * Настенное время события. Если известна таймзона (`UTC±H`), момент пересчитывается
- * в неё; иначе берутся компоненты прямо из строки (т.е. смещение, записанное в ISO).
- */
 function toWallClock(datetime: string, offsetMinutes: number | null): WallClock | null {
   const ms = Date.parse(datetime);
 
@@ -122,13 +110,11 @@ function toWallClock(datetime: string, offsetMinutes: number | null): WallClock 
 }
 
 export type EventDateTimeParts = {
-  /** Время в формате карточки, напр. «13.55» */
   time: string;
-  /** День, месяц, год — под `dateParts` карточки */
+
   dateParts: [string, string, string];
 };
 
-/** Разбирает `datetime` из API в `time` + `dateParts` карточки. */
 export function formatEventDateTime(
   datetime: string,
   timezone?: string | null,
@@ -167,9 +153,8 @@ const CONTENT_BY_TYPE: Record<
 };
 
 export type MapEventToCardPropsOptions = {
-  /** `announcement` (по умолчанию) — анонс; `past` — краткое описание + доп. описание отчёта */
   type?: EventCardType;
-  /** Показывать подпись таймзоны рядом с датой (по умолчанию true) */
+
   showTimezone?: boolean;
 };
 
@@ -178,10 +163,6 @@ export type MappedEventCardProps = Pick<
   'title' | 'time' | 'dateParts' | 'timezone' | 'mode' | 'modeLabel' | 'sphere' | 'subtitle' | 'description'
 >;
 
-/**
- * Приводит событие из API к пропсам карточки.
- * `<EventCard {...mapEventToCardProps(item)} />` либо просто `<EventCard event={item} />`.
- */
 export function mapEventToCardProps(
   event: EventApiItem,
   { type = 'announcement', showTimezone = true }: MapEventToCardPropsOptions = {},
@@ -196,7 +177,7 @@ export function mapEventToCardProps(
     dateParts: datetime?.dateParts,
     timezone: showTimezone ? text(event.timezone) : undefined,
     mode,
-    // неизвестный формат («hybrid» и т.п.) показываем как есть
+
     modeLabel: mode == null ? format : undefined,
     sphere: text(event.sphere?.title),
     ...CONTENT_BY_TYPE[type](event),

@@ -19,8 +19,6 @@ const moderateUser = { name: 'Имя Пользователя', avatar: '' };
 const ACTION_TEXT = 'оценивает ваш комментарий/проблему/характеристику';
 const TITLE = 'Заголовок и ссылка';
 
-// —— Pattern A ——
-
 export const LikeOneUser: Story = {
   args: { type: 'like', users: [user1], actionText: ACTION_TEXT, title: TITLE, titleHref: '#' },
 };
@@ -55,8 +53,6 @@ export const News: Story = {
   },
 };
 
-// —— Moderate ——
-
 const MODERATE_BODY = `Уважаемый Имя пользователя !
 Вы нарушили правила площадки Заголовок правила и вам выносится предупреждение.
 Это первое предупреждение. Три предупреждения приводят к бану на сайте. Подробнее о правилах нашей площадки читайте здесь:`;
@@ -87,8 +83,6 @@ export const ModerateOffence: Story = {
   },
 };
 
-// —— Contact ——
-
 export const Contact: Story = {
   args: {
     type: 'contact',
@@ -98,8 +92,6 @@ export const Contact: Story = {
     body: 'Имя Пользователя предлагает пообщаться вне платформы и оставляет свои контакты.\nЕсли хотите продолжить общение, можете написать этому человеку напрямую или отправить свой контакт в ответ.',
   },
 };
-
-// —— Platform ——
 
 const PLATFORM_BODY = 'Текст оповещения от платформы. Здесь может быть любая важная информация для пользователя.';
 
@@ -113,8 +105,6 @@ export const Platform: Story = {
     body: PLATFORM_BODY,
   },
 };
-
-// —— Все типы рядом ——
 
 export const AllTypes: Story = {
   render: () => (

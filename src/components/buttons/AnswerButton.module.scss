@@ -6,7 +6,6 @@
   padding: 0 var(--space-4);
 }
 
-/* sizes */
 .size-l {
   height: 40px;
   font-size: 24px;
@@ -24,7 +23,6 @@
   border-radius: 8px;
 }
 
-/* background="white" */
 .white-ok {
   @include btn.button-press;
 
@@ -42,7 +40,6 @@
 .white-skip {
   @include btn.button-press;
 
-  // См. PrincepsButton: токен --color-solution-light сломан дублем в :root.
   background-color: #b7eaff;
   color: var(--color-bg-main);
 }
@@ -53,7 +50,6 @@
   color: var(--color-gray-base);
 }
 
-/* background="color" */
 .color-ok {
   @include btn.button-press;
 

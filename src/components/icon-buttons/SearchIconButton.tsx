@@ -1,4 +1,4 @@
-﻿import { clsx } from 'clsx';
+import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes } from 'react';
 import { forwardRef } from 'react';
 
@@ -8,10 +8,6 @@ import { BaseIconButton } from './BaseIconButton';
 
 import styles from './IconCircleButton.module.scss';
 
-/**
- * Поиск (лупа), те же стили круга 40px, что и у колокольчика.
- * Figma j4t44GAv6poVXMHwkF4VNt: 168800, 168804, 168808, 168812, 168816.
- */
 export type SearchIconButtonVariant =
   | 'emerald40Filled'
   | 'emerald40FilledInset'

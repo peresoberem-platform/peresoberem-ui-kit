@@ -1,4 +1,4 @@
-﻿import { clsx } from 'clsx';
+import { clsx } from 'clsx';
 import { Icon } from '../../icons';
 
 import styles from './UserProfileExpertIcon.module.scss';
@@ -13,7 +13,7 @@ const variantClass: Record<UserProfileExpertIconVariant, string> = {
 
 export interface UserProfileExpertIconProps {
   variant?: UserProfileExpertIconVariant;
-  /** `m` — 40px (по умолчанию), `s` — 30px (Figma: UserBox state=Cut, 6132:143054) */
+
   size?: UserProfileExpertIconSize;
   className?: string;
 }

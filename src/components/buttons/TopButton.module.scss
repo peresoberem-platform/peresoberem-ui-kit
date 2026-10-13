@@ -1,6 +1,5 @@
 @use '../../styles/button' as btn;
 
-// button-text не подходит: эта кнопка не в верхнем регистре и легче по начертанию.
 .root {
   @include btn.button-reset;
   @include btn.button-press;

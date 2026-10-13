@@ -1,10 +1,9 @@
-﻿import { clsx } from 'clsx';
+import { clsx } from 'clsx';
 
 import styles from './CaretCategoryIcon.module.scss';
 
 export type CaretDirection = 'up' | 'down' | 'left' | 'right';
 
-/** Все базовые тона из `index.css` (`--color-*-base` + problem). */
 export type CaretCategory =
   | 'problem'
   | 'subjects'
@@ -67,10 +66,6 @@ export interface CaretCategoryIconProps {
   'aria-hidden'?: boolean;
 }
 
-/**
- * Каретка из `Name=Arrow Down, Size=20х10 px, Type=Full.svg` (4754:19105).
- * `plain` — заливка стрелки цветом тона; `circle` — круг **20px** цветом тона, белая стрелка по центру (глиф чуть меньше, чтобы не упиралась в край).
- */
 export const CaretCategoryIcon = ({
   direction = 'right',
   category = 'subjects',

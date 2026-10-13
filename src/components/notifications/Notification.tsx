@@ -26,32 +26,25 @@ export interface NotificationUser {
 export interface NotificationProps {
   type: NotificationType;
 
-  // like | favorite | knock | comment | news
   users?: NotificationUser[];
   extraCount?: number;
   actionText?: string;
   title?: string;
   titleHref?: string;
 
-  // moderate | contact — шапка
   karma?: string;
   date?: string;
 
-  // moderate | contact | platform — тело
   body?: string;
 
-  // moderate
   variant?: NotificationModerateVariant;
   ruleTitle?: string;
   ruleHref?: string;
 
-  // platform
   platformLogo?: ReactNode;
 
   className?: string;
 }
-
-// —— Pattern A иконки ————————————————————————————
 
 const TYPE_ICON: Record<
   'like' | 'favorite' | 'knock' | 'comment' | 'news',
@@ -63,8 +56,6 @@ const TYPE_ICON: Record<
   comment:  <Icon.Comments variant="line" size={20} />,
   news:     <Icon.Favorite variant="line" size={20} />,
 };
-
-// —— Рендер пользователей ————————————————————————
 
 function renderUsers(users: NotificationUser[], extraCount?: number): ReactNode {
   if (users.length === 0) return null;
@@ -90,16 +81,12 @@ function renderUsers(users: NotificationUser[], extraCount?: number): ReactNode 
   return <Text.Contents.Title.S as="span">{users[0].name}</Text.Contents.Title.S>;
 }
 
-// —— Аватар ——————————————————————————————————————
-
 function Avatar({ user }: { user: NotificationUser }) {
   if (user.avatar) {
     return <img src={user.avatar} alt={user.name} className={styles.avatar} />;
   }
   return <span className={styles.avatarPlaceholder} aria-hidden />;
 }
-
-// —— Компонент ———————————————————————————————————
 
 export const Notification = ({
   type,
@@ -117,8 +104,6 @@ export const Notification = ({
   platformLogo,
   className,
 }: NotificationProps) => {
-
-  // Pattern A: like / favorite / knock / comment / news
   if (type !== 'moderate' && type !== 'contact' && type !== 'platform') {
     return (
       <div className={clsx(styles.lineCard, className)}>
@@ -145,7 +130,6 @@ export const Notification = ({
     );
   }
 
-  // Pattern B: moderate
   if (type === 'moderate') {
     const isOffence = variant === 'offence';
     const user = users[0];
@@ -182,7 +166,6 @@ export const Notification = ({
     );
   }
 
-  // Pattern B: contact
   if (type === 'contact') {
     const user = users[0];
     return (
@@ -208,7 +191,6 @@ export const Notification = ({
     );
   }
 
-  // Pattern B: platform
   const platformUser = users[0];
   return (
     <div className={clsx(styles.richCard, className)}>

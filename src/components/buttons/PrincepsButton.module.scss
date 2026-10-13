@@ -5,11 +5,10 @@
   @include btn.button-disabled-outline;
 
   position: relative;
-  // Рамка толще базовой — у Princeps она заметна в неактивном состоянии.
+
   border-width: 1.5px;
 }
 
-/* —— размеры (высота × кегль из Figma) —— */
 .size-xl {
   height: 40px;
   padding: 0 var(--space-4);
@@ -42,7 +41,6 @@
   line-height: 15px;
 }
 
-/* —— ширины: «полная» (main / attr / solution) и «half» —— */
 .widthFull-xl {
   min-width: 340px;
 }
@@ -75,7 +73,6 @@
   min-width: 135px;
 }
 
-/* —— варианты заливки —— */
 .main {
   @include btn.button-press;
 
@@ -86,8 +83,6 @@
 .attr {
   @include btn.button-press;
 
-  // Литерал намеренно: --color-solution-light объявлен в :root дважды
-  // и отдаёт зелёный #E2F9D5, а не этот голубой.
   background-color: #b7eaff;
   color: var(--color-bg-main);
 }

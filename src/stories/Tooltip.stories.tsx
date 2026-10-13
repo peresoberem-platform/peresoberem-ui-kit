@@ -1,4 +1,4 @@
-﻿import { useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Tooltip, TOOLTIP_ARROWS, type TooltipArrow } from '../components';
@@ -11,7 +11,6 @@ type TooltipHoverAnchorProps = {
   children: ReactNode;
 };
 
-/** Якорь + показ `Tooltip` при hover и focus */
 function TooltipHoverAnchor({ arrow, label = 'Наведите курсор', children }: TooltipHoverAnchorProps) {
   const [visible, setVisible] = useState(false);
 

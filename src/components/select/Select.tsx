@@ -19,16 +19,13 @@ export type SelectProps = {
   children: ReactElement<TriggerProps>;
   className?: string;
   panelClassName?: string;
-  /** Подчёркивать подписи пунктов (по умолчанию да) */
+
   underlineLabels?: boolean;
-  /** Render-prop для нижней строки бургер-меню: логотип + кнопка закрытия */
+
   renderFooter?: (close: () => void) => ReactNode;
   onOpenChange?: (open: boolean) => void;
 };
 
-/**
- * Обёртка-триггер для {@link Dropdown}: открытие по клику, закрытие по Escape и клику снаружи.
- */
 export const Select = ({
   variant = 'full',
   items,
@@ -72,7 +69,6 @@ export const Select = ({
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [open, close]);
 
-  // Для не-бургер вариантов — закрытие по клику снаружи
   useEffect(() => {
     if (!open || variant === 'burger') {
       return;

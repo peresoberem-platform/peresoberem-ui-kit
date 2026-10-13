@@ -1,11 +1,10 @@
 import type { ComponentType, SVGProps } from 'react';
 
 export type IconProps = Omit<SVGProps<SVGSVGElement>, 'width' | 'height'> & {
-  /** Сторона квадрата, если не заданы отдельно width и height */
   size?: number | string;
   width?: number | string;
   height?: number | string;
-  /** Пробрасывается в style.color (работает с currentColor в SVG) */
+
   color?: string;
 };
 

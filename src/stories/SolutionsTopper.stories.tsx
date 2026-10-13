@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 
@@ -67,11 +67,6 @@ export const WithoutIcons: Story = {
   },
 };
 
-/**
- * Как это работает на странице кейса: клик по решению уводит блок решений
- * влево, вкладка «Проблема» уезжает вправо под ним; клик по «Проблеме»
- * возвращает всё обратно.
- */
 export const Swap: Story = {
   args: { solutions: demoSolutions, showIconPanel: false },
   render: function SwapStory(args) {
@@ -108,21 +103,17 @@ export const Swap: Story = {
     });
 
     await step('узлы переставлены, а не пересозданы', async () => {
-      // Главное в этой проверке: тот же самый DOM-узел. Без ключей React
-      // сопоставлял вкладки по позиции и пересоздавал их, из-за чего FLIP
-      // терял прошлые координаты и анимации не было.
       await expect(canvas.getByRole('button', { name: 'Проблема' })).toBe(problemTab);
     });
 
     await step('анимация запущена', async () => {
       await expect(problemTab.style.transition).toContain('transform');
-      // Уезжающая вправо вкладка уходит под встречную.
+
       await expect(problemTab.style.zIndex).toBe('0');
     });
   },
 };
 
-/** С выбранным решением блок решений уходит в самое начало. */
 export const SolutionsFirst: Story = {
   args: {
     solutions: demoSolutions,

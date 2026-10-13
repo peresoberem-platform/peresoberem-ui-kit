@@ -46,8 +46,6 @@ import {
   IconLogo,
 } from './generated';
 
-// ─── types ────────────────────────────────────────────────────────────────────
-
 export type IconSize = number | [number, number];
 export type IconVariant = 'line' | 'stroke' | 'full' | 'color';
 
@@ -57,8 +55,6 @@ export type IconComponentProps = Omit<SVGProps<SVGSVGElement>, 'width' | 'height
   width?: number | string;
   height?: number | string;
 };
-
-// ─── internals ────────────────────────────────────────────────────────────────
 
 type SvgC = ComponentType<SVGProps<SVGSVGElement>>;
 type Entry = { Svg: SvgC; w: number; h: number };
@@ -74,12 +70,6 @@ function toSizeStr(size: IconSize): string {
 
 const warned = new Set<string>();
 
-/**
- * Промах по размеру или начертанию раньше проходил незаметно: подставлялась
- * запись по умолчанию, то есть другой глиф и другие габариты, без единого
- * признака в типах. Предупреждаем один раз на сочетание и только в деве —
- * в собранный пакет это не попадает.
- */
 function warnMiss(map: IconMap, defaultKey: string, requested: string): void {
   if (!import.meta.env.DEV) return;
 
@@ -179,11 +169,8 @@ const arrowByDirection: Record<ArrowDirection, ReturnType<typeof makeIcon>> = {
 };
 
 export type ArrowIconProps = IconComponentProps & {
-  /** Направление отдельным пропом вместо четырёх разных имён иконки */
   direction?: ArrowDirection;
 };
-
-// ─── Icon namespace ───────────────────────────────────────────────────────────
 
 export const Icon = {
   ArrowBack: makeIcon({

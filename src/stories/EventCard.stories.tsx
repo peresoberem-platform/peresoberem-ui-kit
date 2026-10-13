@@ -62,8 +62,6 @@ export const Playground: Story = {
   args: { ...figmaDefaults, type: 'past' },
 };
 
-// ─── type="past" — прошедшее событие ───────────────────────────────────────
-
 export const Report: Story = {
   name: 'Отчёт — плитка 340px',
   args: { ...figmaDefaults, type: 'past' },
@@ -118,8 +116,6 @@ export const DescriptionWithLinks: Story = {
   ),
 };
 
-// ─── type="announcement" — предстоящее событие ───────────────────────────────
-
 export const Announcement: Story = {
   name: 'Анонс — с иллюстрацией',
   args: {
@@ -163,9 +159,6 @@ export const AnnouncementWidths: Story = {
   ),
 };
 
-// ─── данные из API ───────────────────────────────────────────────────────────
-
-/** Ответ бэкенда: длинный текст без пробелов + пустые поля отчёта. */
 const apiResponse: EventApiList = {
   count: 2,
   totalPages: 1,
@@ -229,7 +222,7 @@ export const FromApiWithOverrides: Story = {
   name: 'API — с переопределением пропсов',
   args: { type: 'past' },
   render: () => (
-    // явные пропсы приоритетнее данных из event
+
     <EventCard
       type="past"
       {...mapEventToCardProps(apiResponse.results[1], { type: 'past' })}

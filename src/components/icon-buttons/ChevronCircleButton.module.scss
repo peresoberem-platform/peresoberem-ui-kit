@@ -1,8 +1,5 @@
 @use '../../styles/button' as btn;
 
-/* Круг 80px с шевроном. Два прочтения: emerald — зелёный круг и белый шеврон,
-   white — наоборот. Направление задаётся поворотом одного глифа. */
-
 .root {
   @include btn.button-icon(80px);
   @include btn.button-press(var(--shadow-press-strong));

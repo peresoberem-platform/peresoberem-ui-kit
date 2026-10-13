@@ -6,8 +6,6 @@
   color: var(--color-bg-main);
 }
 
-/* Стрелка — уже готовый круглый глиф (Icon.Arrow, Type=Stroke), поэтому
-   у кнопки своей формы нет: она нужна только ради клика и доступности. */
 .arrow {
   display: inline-flex;
   align-items: center;
@@ -64,7 +62,6 @@
   background: var(--color-problem-base);
 }
 
-/* Схлопнутые страницы: не кнопка, кликать нечего. */
 .gap {
   display: inline-flex;
   align-items: center;

@@ -21,17 +21,14 @@
   pointer-events: none;
 }
 
-/* стрелка сверху — подсказка под якорем */
 .tooltipBelow {
   top: calc(100% - 8px);
 }
 
-/* без стрелки — чуть больше зазор */
 .tooltipBelowNone {
   top: calc(100% + 8px);
 }
 
-/* стрелка снизу — подсказка над якорем */
 .tooltipAbove {
   bottom: calc(100% + 8px);
 }

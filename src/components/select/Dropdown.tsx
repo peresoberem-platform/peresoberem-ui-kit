@@ -14,27 +14,23 @@ export type DropdownItem = {
   label: ReactNode;
   href?: string;
   onClick?: () => void;
-  /** Иконка слева от подписи */
+
   icon?: ReactNode;
-  /** Вложенные пункты — раскрываются inline в burger-варианте */
+
   items?: DropdownItem[];
 };
 
 export type DropdownProps = {
-  /** `full` — компактная панель; `short` — вертикальный список; `burger` — полноэкранное мобильное меню */
   variant?: DropdownVariant;
   items: DropdownItem[];
-  /** Содержимое нижней строки (логотип + кнопка закрытия для burger) */
+
   footer?: ReactNode;
-  /** Подчёркивать подписи пунктов (по умолчанию да, как у ссылок меню) */
+
   underlineLabels?: boolean;
   className?: string;
   'aria-label'?: string;
 } & Omit<HTMLAttributes<HTMLElement>, 'children'>;
 
-/**
- * Панель выпадающего списка (Figma: MenuList Emerald).
- */
 export const Dropdown = ({
   variant = 'full',
   items,

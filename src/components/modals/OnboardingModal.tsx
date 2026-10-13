@@ -11,17 +11,16 @@ export type OnboardingModalVariant = 'content' | 'complete';
 export const ONBOARDING_MODAL_VARIANTS: OnboardingModalVariant[] = ['content', 'complete'];
 
 export type OnboardingModalProps = {
-  /** `content` — шаг с текстом/медиа и «Ок»; `complete` — выход из онбординга (Нет / Да) */
   variant: OnboardingModalVariant;
   className?: string;
-  /** Только для `content` */
+
   title?: ReactNode;
   description?: ReactNode;
-  /** Картинка или произвольный блок под текстом */
+
   media?: ReactNode;
-  /** Только для `complete` */
+
   message?: ReactNode;
-  /** Произвольный контент вместо title/description/media или message */
+
   children?: ReactNode;
   onClose?: () => void;
   onOk?: () => void;
@@ -30,14 +29,11 @@ export type OnboardingModalProps = {
   okLabel?: string;
   noLabel?: string;
   yesLabel?: string;
-  /** Показать крестик (по умолчанию только у `content`) */
+
   showClose?: boolean;
   role?: string;
 };
 
-/**
- * Модалка онбординга (Figma: Onboarding, 4895:19812 / 4895:19813).
- */
 export const OnboardingModal = ({
   variant,
   className,

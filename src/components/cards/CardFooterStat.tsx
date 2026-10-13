@@ -25,16 +25,12 @@ const statLabel: Record<CardFooterStatType, string> = {
 export interface CardFooterStatProps {
   type: CardFooterStatType;
   count: number;
-  /** Подпись для скринридера вместо стандартной */
+
   label?: string;
   onClick?: () => void;
   className?: string;
 }
 
-/**
- * Счётчик реакции карточки (Figma: 4997:49369).
- * У `comments` счётчик стоит перед иконкой, у остальных — после.
- */
 export const CardFooterStat = ({ type, count, label, onClick, className }: CardFooterStatProps) => {
   const ariaLabel = `${label ?? statLabel[type]}: ${count}`;
   const isComments = type === 'comments';

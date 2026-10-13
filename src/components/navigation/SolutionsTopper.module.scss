@@ -15,8 +15,6 @@
   min-width: 0;
 }
 
-/* position + z-index нужны, чтобы во время рокировки одна вкладка прошла
-   под другой: на месте они не перекрываются, а в полёте — да. */
 .tabProblem {
   position: relative;
   display: inline-flex;
@@ -32,8 +30,6 @@
   white-space: nowrap;
 }
 
-/* Вкладка «Проблема» как кнопка — когда передан onProblemClick.
-   Сбрасываем то, что браузер навязывает button, чтобы вид совпал с div-вариантом. */
 .tabProblemInteractive {
   margin: 0;
   border: none;
@@ -96,9 +92,6 @@
   font-weight: 400;
 }
 
-/* Активное решение: чёрный текст, без заливки, чёрная рамка.
-   border задаём целиком — в .solutionTab он обнулён и переопределён
-   только сверху (border-top), иначе рамка вышла бы неполной. */
 .solutionTabActive {
   font-weight: 500;
   background-color: transparent;

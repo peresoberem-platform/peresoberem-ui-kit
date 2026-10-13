@@ -9,7 +9,6 @@
     background-color 0.12s ease,
     color 0.12s ease;
 
-  // Кнопка всего 20px — обводка на 2px от края сливалась бы с соседними.
   &:focus-visible {
     outline-offset: 1px;
   }

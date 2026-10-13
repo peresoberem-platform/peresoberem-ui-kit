@@ -22,7 +22,6 @@ export const Playground: Story = {
   args: { direction: 'up', tone: 'emerald' },
 };
 
-/** Оба прочтения во всех четырёх направлениях. */
 export const AllStates: Story = {
   args: { direction: 'up' },
   render: () => (

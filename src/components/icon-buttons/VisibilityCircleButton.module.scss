@@ -1,7 +1,5 @@
 @use '../../styles/button' as btn;
 
-/* Круг 40px: видимость (Visibly / No visibly), hover как у других круглых иконок — inset-тень + лёгкий слой */
-
 .root {
   @include btn.button-icon(40px);
   @include btn.button-press(var(--shadow-press-strong));
@@ -20,7 +18,6 @@
   opacity: 1;
 }
 
-/* слой как в Figma (white-25%) поверх фона при hover */
 .root::after {
   content: '';
   position: absolute;

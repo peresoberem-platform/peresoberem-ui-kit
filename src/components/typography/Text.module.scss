@@ -1,5 +1,3 @@
-/* Text — Servise + Modal */
-
 .root {
   margin: 0;
   font-family: var(--font-card);
@@ -16,8 +14,6 @@
 .fullWidth {
   width: 100%;
 }
-
-/* —— Servise —— */
 
 .titleBase {
   font-weight: 500;
@@ -79,8 +75,6 @@
   white-space: nowrap;
 }
 
-/* —— Modal (Contents / Text, Title, Link) —— */
-
 .modalBody {
   font-weight: 300;
   font-size: 15px;
@@ -116,8 +110,6 @@
   text-decoration: underline;
 }
 
-/* —— Links / Accent —— */
-
 .linksAccent {
   font-weight: 500;
   font-size: 15px;
@@ -131,8 +123,6 @@
   line-height: 20px;
   color: var(--Color-General-Blue-Base, #22AAE0);
 }
-
-/* —— Links / Menu (шапка) —— */
 
 .linksMenu {
   display: inline;
@@ -157,8 +147,6 @@
   }
 }
 
-/* —— Buttons —— */
-
 .buttonsBasicS {
   font-weight: 400;
   font-size: 15px;
@@ -167,8 +155,6 @@
   leading-trim: both;
   text-edge: cap;
 }
-
-/* —— Page Titles —— */
 
 .pageTitlesBase {
   font-style: italic;

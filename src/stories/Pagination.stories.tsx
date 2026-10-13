@@ -31,7 +31,6 @@ export const Interactive: Story = {
   },
 };
 
-/** Первая и последняя страницы: соответствующая стрелка выключена. */
 export const Edges: Story = {
   args: { page: 1, totalPages: 20 },
   render: (args) => (
@@ -42,7 +41,6 @@ export const Edges: Story = {
   ),
 };
 
-/** Страниц мало — всё помещается без многоточий. */
 export const Short: Story = {
   args: {
     page: 2,
@@ -50,7 +48,6 @@ export const Short: Story = {
   },
 };
 
-/** Разрыв ровно в одну страницу показываем номером, а не многоточием. */
 export const SinglePageGap: Story = {
   args: {
     page: 4,
