@@ -1,5 +1,10 @@
-﻿import { clsx } from 'clsx';
+import { clsx } from 'clsx';
+import type { ButtonHTMLAttributes } from 'react';
+import { forwardRef } from 'react';
+
 import { Icon } from '../../icons';
+
+import { BaseIconButton } from './BaseIconButton';
 
 import styles from './ArrowBackCircleButton.module.scss';
 
@@ -21,37 +26,26 @@ const variantClass: Record<
   },
 };
 
-export interface ArrowBackCircleButtonProps {
+export interface ArrowBackCircleButtonProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   tone?: ArrowBackCircleTone;
   variant?: ArrowBackCircleVariant;
-  className?: string;
-  disabled?: boolean;
-  title?: string;
-  'aria-label'?: string;
-  onClick?: () => void;
 }
 
-export const ArrowBackCircleButton = ({
-  tone = 'emerald',
-  variant = 'full',
-  className,
-  disabled,
-  title,
-  'aria-label': ariaLabel = 'Назад',
-  onClick,
-}: ArrowBackCircleButtonProps) => {
-  return (
-    <button
-      type="button"
-      className={clsx(styles.root, variantClass[variant][tone], className)}
-      disabled={disabled}
-      title={title}
-      aria-label={ariaLabel}
-      onClick={onClick}
-    >
-      <span className={styles.glyph}>
-        <Icon.ArrowBack size={40} variant="line" aria-hidden />
-      </span>
-    </button>
-  );
-};
+export const ArrowBackCircleButton = forwardRef<HTMLButtonElement, ArrowBackCircleButtonProps>(
+  function ArrowBackCircleButton(
+    { tone = 'emerald', variant = 'full', className, 'aria-label': ariaLabel = 'Назад', ...rest },
+    ref,
+  ) {
+    return (
+      <BaseIconButton
+        ref={ref}
+        className={clsx(styles.root, variantClass[variant][tone], className)}
+        aria-label={ariaLabel}
+        glyphClassName={styles.glyph}
+        glyph={<Icon.ArrowBack size={40} variant="line" />}
+        {...rest}
+      />
+    );
+  },
+);

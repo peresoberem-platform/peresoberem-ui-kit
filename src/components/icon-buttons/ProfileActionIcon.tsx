@@ -1,5 +1,10 @@
 import { clsx } from 'clsx';
+import type { ButtonHTMLAttributes } from 'react';
+import { forwardRef } from 'react';
+
 import { Icon } from '../../icons';
+
+import { BaseIconButton } from './BaseIconButton';
 
 import styles from './ProfileActionIcon.module.scss';
 
@@ -11,33 +16,29 @@ const variantClass: Record<ProfileActionIconVariant, string> = {
   inactive: styles.stateInactive,
 };
 
-export interface ProfileActionIconProps {
+export interface ProfileActionIconProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   icon: ProfileActionIconName;
   variant?: ProfileActionIconVariant;
-  className?: string;
-  onClick?: () => void;
 }
 
-export const ProfileActionIcon = ({
-  icon,
-  variant = 'base',
-  className,
-  onClick,
-}: ProfileActionIconProps) => {
-  const Glyph = icon === 'profile' ? Icon.Profile : Icon.LogOut;
-  const isDisabled = variant === 'inactive';
+export const ProfileActionIcon = forwardRef<HTMLButtonElement, ProfileActionIconProps>(
+  function ProfileActionIcon(
+    { icon, variant = 'base', className, disabled, 'aria-label': ariaLabel, ...rest },
+    ref,
+  ) {
+    const Glyph = icon === 'profile' ? Icon.Profile : Icon.LogOut;
 
-  return (
-    <button
-      type="button"
-      className={clsx(styles.root, variantClass[variant], className)}
-      disabled={isDisabled}
-      aria-label={icon}
-      onClick={onClick}
-    >
-      <span className={styles.glyph}>
-        <Glyph size={20} variant="line" aria-hidden />
-      </span>
-    </button>
-  );
-};
+    return (
+      <BaseIconButton
+        ref={ref}
+        className={clsx(styles.root, variantClass[variant], className)}
+        disabled={disabled ?? variant === 'inactive'}
+        aria-label={ariaLabel ?? icon}
+        glyphClassName={styles.glyph}
+        glyph={<Glyph size={20} variant="line" />}
+        {...rest}
+      />
+    );
+  },
+);

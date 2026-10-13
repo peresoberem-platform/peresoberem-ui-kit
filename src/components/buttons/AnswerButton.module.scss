@@ -1,65 +1,87 @@
-/* AnswerButton.module.scss */
+@use '../../styles/button' as btn;
+
 .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 20px;
-    border-radius: 10px;
-    font-weight: 500;
-    text-transform: uppercase;
-    border: 1px solid transparent;
-    transition: box-shadow 0.2s;
-    cursor: pointer;
-  }
+  @include btn.button-text;
 
-  /* sizes */
-  .size-l {
-    height: 40px;
-    font-size: 24px;
-  }
+  padding: 0 var(--space-4);
+}
 
-  .size-m {
-    height: 40px;
-    font-size: 18px;
-  }
+/* sizes */
+.size-l {
+  height: 40px;
+  font-size: 24px;
+}
 
-  .size-s {
-    height: 30px;
-    font-size: 15px;
-    padding: 0 16px;
-    border-radius: 8px;
-  }
+.size-m {
+  height: 40px;
+  font-size: 18px;
+}
 
-  /* background="white" */
-  .white-ok   { background-color: #FFF2CB; color: #101820; }
-  .white-no   { background-color: #E6E6E6; color: #101820; }
-  .white-skip { background-color: #B7EAFF; color: #101820; }
-  
-  .white-ok:hover   { box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25); }
-  .white-no:hover   { box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25); }
-  .white-skip:hover { box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25); }
-  
-  .white-locked {
-    background-color: #FFFFFF;
-    color: #888787;
-    border-color: #888787;
-  }
-  
-  .color-ok   { background-color: #FFFFFF; color: #101820; }
-  .color-no   { background-color: #101820; color: #FFFFFF; }
-  .color-skip { background-color: #888787; color: #FFFFFF; }
-  
-  .color-ok:hover   { box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25); }
-  .color-no:hover   { box-shadow: inset 0px 2px 2px rgba(255, 255, 255, 0.5); }
-  .color-skip:hover { box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.5); }
-  
-  .color-locked {
-    background-color: transparent;
-    color: white;
-    border-color: white;
-  }
-  
-  .button:disabled {
-    pointer-events: none;
-    cursor: not-allowed;
-  }
+.size-s {
+  height: 30px;
+  font-size: 15px;
+  padding: 0 16px;
+  border-radius: 8px;
+}
+
+/* background="white" */
+.white-ok {
+  @include btn.button-press;
+
+  background-color: var(--color-problem-element);
+  color: var(--color-bg-main);
+}
+
+.white-no {
+  @include btn.button-press;
+
+  background-color: var(--color-element-default);
+  color: var(--color-bg-main);
+}
+
+.white-skip {
+  @include btn.button-press;
+
+  // См. PrincepsButton: токен --color-solution-light сломан дублем в :root.
+  background-color: #b7eaff;
+  color: var(--color-bg-main);
+}
+
+.white-locked {
+  background-color: var(--color-white-base);
+  border-color: var(--color-gray-base);
+  color: var(--color-gray-base);
+}
+
+/* background="color" */
+.color-ok {
+  @include btn.button-press;
+
+  background-color: var(--color-white-base);
+  color: var(--color-bg-main);
+}
+
+.color-no {
+  @include btn.button-press(var(--shadow-press-on-dark));
+
+  background-color: var(--color-bg-main);
+  color: var(--color-white-base);
+}
+
+.color-skip {
+  @include btn.button-press(var(--shadow-press-on-grey));
+
+  background-color: var(--color-gray-base);
+  color: var(--color-white-base);
+}
+
+.color-locked {
+  background-color: transparent;
+  border-color: var(--color-white-base);
+  color: var(--color-white-base);
+}
+
+.button:disabled {
+  pointer-events: none;
+  cursor: not-allowed;
+}

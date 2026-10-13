@@ -85,7 +85,25 @@
 
   /* Result */
   --color-result-base:        #FF7A4A;
-  --color-result-selected:    #FFBCA4; /* Выбранная карточка */
+  --color-result-selected:    #FFBCA4; 
+
+  --shadow-press:             inset 0 2px 2px var(--color-general-black-25);
+  --shadow-press-strong:      inset 0 4px 4px var(--color-general-black-25);
+  --shadow-press-on-dark:     inset 0 2px 2px rgba(255, 255, 255, 0.5);
+  --shadow-press-on-grey:     inset 0 2px 2px rgba(16, 24, 32, 0.5);
+
+  --transition-press:         box-shadow 0.15s ease;
+
+  --radius-base:              10px;
+  --radius-large:             20px;
+  --radius-circle:            50%;
+
+  /* Сетка отступов — шаг 5px */
+  --space-1: 5px;
+  --space-2: 10px;
+  --space-3: 15px;
+  --space-4: 20px;
+  --space-6: 30px;
 }
 
 

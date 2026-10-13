@@ -1,19 +1,20 @@
 import { clsx } from 'clsx';
+import type { ButtonHTMLAttributes } from 'react';
+import { forwardRef } from 'react';
+
 import { Icon } from '../../icons';
+
+import { BaseIconButton } from './BaseIconButton';
 
 import styles from './CardActionIconButton.module.scss';
 
 export type CardActionIconId = 'favorite' | 'like' | 'dislike' | 'doubleLike' | 'comments' | 'edit';
 export type CardActionIconVariant = 'base' | 'hover' | 'touched';
 
-export interface CardActionIconButtonProps {
+export interface CardActionIconButtonProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   icon: CardActionIconId;
   variant?: CardActionIconVariant;
-  className?: string;
-  disabled?: boolean;
-  title?: string;
-  'aria-label'?: string;
-  onClick?: () => void;
 }
 
 function resolveTouchedClass(icon: CardActionIconId): string {
@@ -23,44 +24,45 @@ function resolveTouchedClass(icon: CardActionIconId): string {
   return styles.stateTouchedDark;
 }
 
-export const CardActionIconButton = ({
-  icon,
-  variant = 'base',
-  className,
-  disabled,
-  title,
-  'aria-label': ariaLabel,
-  onClick,
-}: CardActionIconButtonProps) => {
-  const variantClass =
-    variant === 'hover' ? styles.stateHover : variant === 'touched' ? resolveTouchedClass(icon) : styles.stateBase;
+export const CardActionIconButton = forwardRef<HTMLButtonElement, CardActionIconButtonProps>(
+  function CardActionIconButton(
+    { icon, variant = 'base', className, 'aria-label': ariaLabel, ...rest },
+    ref,
+  ) {
+    const variantClass =
+      variant === 'hover'
+        ? styles.stateHover
+        : variant === 'touched'
+          ? resolveTouchedClass(icon)
+          : styles.stateBase;
 
-  const isFavoriteTouched = icon === 'favorite' && variant === 'touched';
+    const isFavoriteTouched = icon === 'favorite' && variant === 'touched';
 
-  return (
-    <button
-      type="button"
-      className={clsx(styles.root, variantClass, className)}
-      disabled={disabled}
-      title={title}
-      aria-label={ariaLabel ?? icon}
-      onClick={onClick}
-    >
-      <span
-        className={clsx(styles.glyph, isFavoriteTouched && styles.glyphNative, icon === 'dislike' && styles.dislikeGlyph)}
-      >
-        {icon === 'favorite' ? (
-          <Icon.Favorite size={20} variant={isFavoriteTouched ? 'color' : 'line'} aria-hidden />
-        ) : icon === 'like' || icon === 'dislike' ? (
-          <Icon.Like size={20} variant="line" aria-hidden />
-        ) : icon === 'doubleLike' ? (
-          <Icon.Doublelike size={20} variant="line" aria-hidden />
-        ) : icon === 'comments' ? (
-          <Icon.Comments size={20} variant="line" aria-hidden />
-        ) : (
-          <Icon.Edit size={20} variant="line" aria-hidden />
+    return (
+      <BaseIconButton
+        ref={ref}
+        className={clsx(styles.root, variantClass, className)}
+        aria-label={ariaLabel ?? icon}
+        glyphClassName={clsx(
+          styles.glyph,
+          isFavoriteTouched && styles.glyphNative,
+          icon === 'dislike' && styles.dislikeGlyph,
         )}
-      </span>
-    </button>
-  );
-};
+        glyph={
+          icon === 'favorite' ? (
+            <Icon.Favorite size={20} variant={isFavoriteTouched ? 'color' : 'line'} />
+          ) : icon === 'like' || icon === 'dislike' ? (
+            <Icon.Like size={20} variant="line" />
+          ) : icon === 'doubleLike' ? (
+            <Icon.Doublelike size={20} variant="line" />
+          ) : icon === 'comments' ? (
+            <Icon.Comments size={20} variant="line" />
+          ) : (
+            <Icon.Edit size={20} variant="line" />
+          )
+        }
+        {...rest}
+      />
+    );
+  },
+);

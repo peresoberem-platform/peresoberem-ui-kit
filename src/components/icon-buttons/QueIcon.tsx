@@ -1,5 +1,10 @@
 import { clsx } from 'clsx';
+import type { ButtonHTMLAttributes } from 'react';
+import { forwardRef } from 'react';
+
 import { Icon } from '../../icons';
+
+import { BaseIconButton } from './BaseIconButton';
 
 import styles from './QueIcon.module.scss';
 
@@ -11,32 +16,24 @@ const variantClass: Record<QueIconVariant, string> = {
   inactive: styles.stateInactive,
 };
 
-export interface QueIconProps {
+export interface QueIconProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   icon?: QueIconStyle;
   variant?: QueIconVariant;
-  className?: string;
-  onClick?: () => void;
 }
 
-export const QueIcon = ({
-  icon = 'line',
-  variant = 'base',
-  className,
-  onClick,
-}: QueIconProps) => {
-  const isDisabled = variant === 'inactive';
-
+export const QueIcon = forwardRef<HTMLButtonElement, QueIconProps>(function QueIcon(
+  { icon = 'line', variant = 'base', className, disabled, 'aria-label': ariaLabel = 'que', ...rest },
+  ref,
+) {
   return (
-    <button
-      type="button"
+    <BaseIconButton
+      ref={ref}
       className={clsx(styles.root, variantClass[variant], className)}
-      disabled={isDisabled}
-      aria-label="que"
-      onClick={onClick}
-    >
-      <span className={styles.glyph}>
-        <Icon.Que size={40} variant={icon} aria-hidden />
-      </span>
-    </button>
+      disabled={disabled ?? variant === 'inactive'}
+      aria-label={ariaLabel}
+      glyphClassName={styles.glyph}
+      glyph={<Icon.Que size={40} variant={icon} />}
+      {...rest}
+    />
   );
-};
+});

@@ -1,32 +1,24 @@
+@use '../../styles/button' as btn;
+
 .root {
-  width: 20px;
-  height: 20px;
-  min-width: 20px;
-  min-height: 20px;
-  border: none;
-  border-radius: 5px;
-  padding: 0;
-  margin: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  @include btn.button-icon(20px, 5px);
+
   background: transparent;
   color: var(--color-bg-main);
-  cursor: pointer;
   transition:
     background-color 0.12s ease,
     color 0.12s ease;
-}
 
-.root:focus-visible {
-  outline: 2px solid var(--color-expert-element);
-  outline-offset: 1px;
-}
+  // Кнопка всего 20px — обводка на 2px от края сливалась бы с соседними.
+  &:focus-visible {
+    outline-offset: 1px;
+  }
 
-.root:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  background-color: transparent;
+  &:disabled {
+    background-color: transparent;
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
 }
 
 .stateBase {
@@ -39,7 +31,7 @@
 
 .stateTouchedDark {
   background: var(--color-bg-main);
-  color: #ffffff;
+  color: var(--color-white-base);
 }
 
 .stateTouchedYellow {
@@ -54,9 +46,6 @@
 .glyph {
   width: 20px;
   height: 20px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .glyph:not(.glyphNative) :global(svg),

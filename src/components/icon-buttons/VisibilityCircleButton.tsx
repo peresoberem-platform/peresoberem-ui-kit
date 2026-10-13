@@ -1,48 +1,36 @@
-﻿import { clsx } from 'clsx';
+import { clsx } from 'clsx';
+import type { ButtonHTMLAttributes } from 'react';
+import { forwardRef } from 'react';
+
 import { Icon } from '../../icons';
+
+import { BaseIconButton } from './BaseIconButton';
 
 import styles from './VisibilityCircleButton.module.scss';
 
-export interface VisibilityCircleButtonProps {
-  /** `true` — глаз открыт (Visibly), `false` — перечёркнут (No visibly) */
+export interface VisibilityCircleButtonProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   visible?: boolean;
-  className?: string;
-  disabled?: boolean;
-  title?: string;
-  'aria-label'?: string;
-  'aria-pressed'?: boolean | 'true' | 'false' | 'mixed';
-  onClick?: () => void;
 }
 
-/**
- * Круглая кнопка видимости 40px — `Name=Visibly` / `No visibly`, Type=Line.
- * Hover: inset `--color-general-black-25` + слой `--color-general-white-25` (макет 4753:18978 … 19013).
- */
-export const VisibilityCircleButton = ({
-  visible = true,
-  className,
-  disabled,
-  title,
-  'aria-label': ariaLabel,
-  'aria-pressed': ariaPressed,
-  onClick,
-}: VisibilityCircleButtonProps) => {
-  const Glyph = visible ? Icon.Visibly : Icon.NoVisibly;
-  const defaultLabel = visible ? 'Скрыть' : 'Показать';
+export const VisibilityCircleButton = forwardRef<HTMLButtonElement, VisibilityCircleButtonProps>(
+  function VisibilityCircleButton(
+    { visible = true, className, 'aria-label': ariaLabel, 'aria-pressed': ariaPressed, ...rest },
+    ref,
+  ) {
+    const Glyph = visible ? Icon.Visibly : Icon.NoVisibly;
+    const defaultLabel = visible ? 'Скрыть' : 'Показать';
 
-  return (
-    <button
-      type="button"
-      className={clsx(styles.root, className)}
-      disabled={disabled}
-      title={title}
-      aria-label={ariaLabel ?? defaultLabel}
-      aria-pressed={ariaPressed ?? visible}
-      onClick={onClick}
-    >
-      <span className={styles.glyph}>
-        <Glyph size={40} variant="line" aria-hidden />
-      </span>
-    </button>
-  );
-};
+    return (
+      <BaseIconButton
+        ref={ref}
+        className={clsx(styles.root, className)}
+        aria-label={ariaLabel ?? defaultLabel}
+        aria-pressed={ariaPressed ?? visible}
+        glyphClassName={styles.glyph}
+        glyph={<Glyph size={40} variant="line" />}
+        {...rest}
+      />
+    );
+  },
+);

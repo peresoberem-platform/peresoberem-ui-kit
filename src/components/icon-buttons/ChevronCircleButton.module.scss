@@ -1,52 +1,26 @@
+@use '../../styles/button' as btn;
+
 /* Круг 80px с шевроном. Два прочтения: emerald — зелёный круг и белый шеврон,
    white — наоборот. Направление задаётся поворотом одного глифа. */
 
 .root {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 80px;
-  height: 80px;
-  min-width: 80px;
-  min-height: 80px;
-  padding: 0;
-  margin: 0;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: box-shadow 0.15s ease;
-}
+  @include btn.button-icon(80px);
+  @include btn.button-press(var(--shadow-press-strong));
 
-.root:focus-visible {
-  outline: 2px solid var(--color-expert-element);
-  outline-offset: 2px;
-}
-
-.root:hover:not(:disabled) {
-  box-shadow: 0 4px 4px 0 var(--color-general-black-25, rgba(16, 24, 32, 0.25)) inset;
-}
-
-.root:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
 }
 
 .toneEmerald {
   background-color: var(--color-expert-element);
-  color: #ffffff;
+  color: var(--color-white-base);
 }
 
 .toneWhite {
   background-color: var(--color-white-base);
   color: var(--color-expert-element);
-}
-
-.glyph {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 0;
 }
 
 .up {

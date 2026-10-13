@@ -1,5 +1,10 @@
 ﻿import { clsx } from 'clsx';
+import type { ButtonHTMLAttributes } from 'react';
+import { forwardRef } from 'react';
+
 import { Icon } from '../../icons';
+
+import { BaseIconButton } from './BaseIconButton';
 
 import styles from './IconCircleButton.module.scss';
 
@@ -35,49 +40,41 @@ const variantClass: Record<NotificationIconButtonVariant, string> = {
   emerald20Filled: styles.emerald20Filled,
 };
 
-export interface NotificationIconButtonProps {
+export interface NotificationIconButtonProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   variant?: NotificationIconButtonVariant;
-  className?: string;
-  disabled?: boolean;
-  title?: string;
-  'aria-label'?: string;
-  onClick?: () => void;
 }
 
-export const NotificationIconButton = ({
-  variant = 'emerald40Filled',
-  className,
-  disabled,
-  title,
-  'aria-label': ariaLabel = 'Уведомления',
-  onClick,
-}: NotificationIconButtonProps) => {
-  const isSmall =
-    variant === 'warning20Filled' ||
-    variant === 'white20Glyph' ||
-    variant === 'grey20Filled' ||
-    variant === 'emerald20Filled';
+export const NotificationIconButton = forwardRef<HTMLButtonElement, NotificationIconButtonProps>(
+  function NotificationIconButton(
+    { variant = 'emerald40Filled', className, 'aria-label': ariaLabel = 'Уведомления', ...rest },
+    ref,
+  ) {
+    const isSmall =
+      variant === 'warning20Filled' ||
+      variant === 'white20Glyph' ||
+      variant === 'grey20Filled' ||
+      variant === 'emerald20Filled';
 
-  const useLineIcon = variant === 'white40Outline' || variant === 'white40OutlineInset';
+    const useLineIcon = variant === 'white40Outline' || variant === 'white40OutlineInset';
 
-  return (
-    <button
-      type="button"
-      className={clsx(styles.button, variantClass[variant], className)}
-      disabled={disabled}
-      title={title}
-      aria-label={ariaLabel}
-      onClick={onClick}
-    >
-      <span className={styles.icon}>
-        {isSmall ? (
-          <Icon.Notification size={20} variant="full" aria-hidden />
-        ) : useLineIcon ? (
-          <Icon.Notification size={40} variant="line" width={34} height={34} aria-hidden />
-        ) : (
-          <Icon.Notification size={40} variant="full" width={36} height={36} aria-hidden />
-        )}
-      </span>
-    </button>
-  );
-};
+    return (
+      <BaseIconButton
+        ref={ref}
+        className={clsx(styles.button, variantClass[variant], className)}
+        aria-label={ariaLabel}
+        glyphClassName={styles.icon}
+        glyph={
+          isSmall ? (
+            <Icon.Notification size={20} variant="full" />
+          ) : useLineIcon ? (
+            <Icon.Notification size={40} variant="line" width={34} height={34} />
+          ) : (
+            <Icon.Notification size={40} variant="full" width={36} height={36} />
+          )
+        }
+        {...rest}
+      />
+    );
+  },
+);

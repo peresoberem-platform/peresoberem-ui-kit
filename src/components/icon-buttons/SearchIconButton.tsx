@@ -1,5 +1,10 @@
 ﻿import { clsx } from 'clsx';
+import type { ButtonHTMLAttributes } from 'react';
+import { forwardRef } from 'react';
+
 import { Icon } from '../../icons';
+
+import { BaseIconButton } from './BaseIconButton';
 
 import styles from './IconCircleButton.module.scss';
 
@@ -22,38 +27,28 @@ const variantClass: Record<SearchIconButtonVariant, string> = {
   grey40Filled: styles.grey40Filled,
 };
 
-export interface SearchIconButtonProps {
+export interface SearchIconButtonProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   variant?: SearchIconButtonVariant;
-  className?: string;
-  disabled?: boolean;
-  title?: string;
-  'aria-label'?: string;
-  onClick?: () => void;
 }
 
-export const SearchIconButton = ({
-  variant = 'emerald40Filled',
-  className,
-  disabled,
-  title,
-  'aria-label': ariaLabel = 'Поиск',
-  onClick,
-}: SearchIconButtonProps) => {
-  const useOutlineSizing = variant === 'white40Outline' || variant === 'white40OutlineInset';
-  const iconSize = useOutlineSizing ? 34 : 36;
+export const SearchIconButton = forwardRef<HTMLButtonElement, SearchIconButtonProps>(
+  function SearchIconButton(
+    { variant = 'emerald40Filled', className, 'aria-label': ariaLabel = 'Поиск', ...rest },
+    ref,
+  ) {
+    const useOutlineSizing = variant === 'white40Outline' || variant === 'white40OutlineInset';
+    const iconSize = useOutlineSizing ? 34 : 36;
 
-  return (
-    <button
-      type="button"
-      className={clsx(styles.button, variantClass[variant], className)}
-      disabled={disabled}
-      title={title}
-      aria-label={ariaLabel}
-      onClick={onClick}
-    >
-      <span className={styles.icon}>
-        <Icon.Search size={40} variant="line" width={iconSize} height={iconSize} aria-hidden />
-      </span>
-    </button>
-  );
-};
+    return (
+      <BaseIconButton
+        ref={ref}
+        className={clsx(styles.button, variantClass[variant], className)}
+        aria-label={ariaLabel}
+        glyphClassName={styles.icon}
+        glyph={<Icon.Search size={40} variant="line" width={iconSize} height={iconSize} />}
+        {...rest}
+      />
+    );
+  },
+);

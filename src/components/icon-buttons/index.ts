@@ -1,3 +1,4 @@
+export * from './BaseIconButton';
 export * from './NotificationIconButton';
 export * from './SearchIconButton';
 export * from './ArrowBackCircleButton';

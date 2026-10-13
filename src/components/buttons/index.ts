@@ -1,3 +1,4 @@
+export * from './BaseButton';
 export * from './Button';
 export * from './AnswerButton';
 export * from './PrincepsButton';

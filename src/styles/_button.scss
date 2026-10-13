@@ -1,0 +1,84 @@
+// Общая основа кнопок кита.
+//
+// Миксины, а не общий класс: CSS-модули попадают в бандл в порядке импорта,
+// и при общем классе переопределение из конкретной кнопки могло бы проиграть
+// по порядку. Миксин подставляется прямо в её правило — вопрос приоритета
+// не возникает.
+//
+
+// Сброс, общий для обеих семей.
+@mixin button-reset {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: var(--transition-press);
+
+  &:focus-visible {
+    outline: 2px solid var(--color-expert-element);
+    outline-offset: 2px;
+  }
+}
+
+// Текстовая кнопка: ширина от содержимого, прозрачная рамка держит
+// геометрию для вариантов, которые на :disabled рамку показывают.
+@mixin button-text {
+  @include button-reset;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-base);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+// Иконочная кнопка: фиксированный квадрат под глиф.
+@mixin button-icon($size, $radius: var(--radius-circle)) {
+  @include button-reset;
+
+  width: $size;
+  height: $size;
+  min-width: $size;
+  min-height: $size;
+  border-radius: $radius;
+}
+
+// Обёртка глифа. Line-height 0 убирает лишнюю высоту строки вокруг svg.
+@mixin button-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+// Погашение по нажатию. Вариант задаёт свою тень через $shadow.
+@mixin button-press($shadow: var(--shadow-press)) {
+  &:hover:not(:disabled) {
+    box-shadow: $shadow;
+  }
+}
+
+// Неактивное состояние «контур вместо заливки» — его делят Button
+// и PrincepsButton. AnswerButton гасится иначе, своими -locked классами.
+@mixin button-disabled-outline {
+  &:disabled {
+    pointer-events: none;
+    border-color: var(--color-gray-base);
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--color-gray-base);
+    cursor: not-allowed;
+  }
+}
+
+// Неактивное состояние «приглушить» — его делят круглые иконочные кнопки.
+@mixin button-disabled-fade {
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}

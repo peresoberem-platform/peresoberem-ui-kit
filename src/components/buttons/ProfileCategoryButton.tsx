@@ -1,4 +1,9 @@
 import { clsx } from 'clsx';
+import type { ButtonHTMLAttributes } from 'react';
+import { forwardRef } from 'react';
+
+import { BaseButton } from './BaseButton';
+
 import styles from './ProfileCategoryButton.module.scss';
 
 export type ProfileCategoryButtonVariant =
@@ -8,32 +13,26 @@ export type ProfileCategoryButtonVariant =
   | 'inactiveHover'
   | 'locked';
 
-export interface ProfileCategoryButtonProps {
+export interface ProfileCategoryButtonProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   label: string;
   variant?: ProfileCategoryButtonVariant;
-  className?: string;
-  disabled?: boolean;
-  onClick?: () => void;
 }
 
-export const ProfileCategoryButton = ({
-  label,
-  variant = 'active',
-  className,
-  disabled,
-  onClick,
-}: ProfileCategoryButtonProps) => {
-  const isNonInteractive = variant === 'locked' || disabled;
-  const visualVariant = disabled ? 'locked' : variant;
+export const ProfileCategoryButton = forwardRef<HTMLButtonElement, ProfileCategoryButtonProps>(
+  function ProfileCategoryButton({ label, variant = 'active', className, disabled, ...rest }, ref) {
+    const isNonInteractive = variant === 'locked' || disabled;
+    const visualVariant = disabled ? 'locked' : variant;
 
-  return (
-    <button
-      type="button"
-      className={clsx(styles.button, styles[visualVariant], className)}
-      onClick={onClick}
-      disabled={isNonInteractive}
-    >
-      {label}
-    </button>
-  );
-};
+    return (
+      <BaseButton
+        ref={ref}
+        className={clsx(styles.button, styles[visualVariant], className)}
+        disabled={isNonInteractive}
+        {...rest}
+      >
+        {label}
+      </BaseButton>
+    );
+  },
+);

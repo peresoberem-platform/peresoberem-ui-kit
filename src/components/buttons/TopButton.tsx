@@ -1,39 +1,31 @@
 import { clsx } from 'clsx';
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { forwardRef } from 'react';
 
-import styles from "./TopButton.module.scss";
+import { BaseButton } from './BaseButton';
 
-export type TopButtonVariant = "white" | "yellow" | "emerald";
+import styles from './TopButton.module.scss';
+
+export type TopButtonVariant = 'white' | 'yellow' | 'emerald';
 
 export type TopButtonProps = {
   variant?: TopButtonVariant;
   children?: ReactNode;
-  className?: string;
-} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children">;
+} & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'>;
 
-/**
- * Кнопка шапки (Figma: Top Button — Top White / Top Yellow).
- */
 const variantClass: Record<TopButtonVariant, string> = {
   white: styles.white,
   yellow: styles.yellow,
   emerald: styles.emerald,
 };
 
-export const TopButton = ({
-  variant = "white",
-  children,
-  className,
-  type = "button",
-  ...rest
-}: TopButtonProps) => {
+export const TopButton = forwardRef<HTMLButtonElement, TopButtonProps>(function TopButton(
+  { variant = 'white', children, className, ...rest },
+  ref,
+) {
   return (
-    <button
-      type={type}
-      className={clsx(styles.root, variantClass[variant], className)}
-      {...rest}
-    >
+    <BaseButton ref={ref} className={clsx(styles.root, variantClass[variant], className)} {...rest}>
       {children}
-    </button>
+    </BaseButton>
   );
-};
+});

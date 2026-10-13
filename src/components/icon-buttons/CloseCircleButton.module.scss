@@ -1,33 +1,19 @@
+@use '../../styles/button' as btn;
+
 /* Круг 40px Close: default (4752:18397) и touched / жёлтый (4752:18453). Hover как у VisibilityCircleButton */
 
 .root {
+  @include btn.button-icon(40px);
+  @include btn.button-press(var(--shadow-press-strong));
+  @include btn.button-disabled-fade;
+
   position: relative;
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  margin: 0;
-  border-radius: 50%;
   overflow: hidden;
-  cursor: pointer;
   color: var(--color-bg-main);
-  box-shadow: none;
   transition:
-    box-shadow 0.15s ease,
+    var(--transition-press),
     background-color 0.15s ease,
     opacity 0.15s ease;
-}
-
-.root:focus-visible {
-  outline: 2px solid var(--color-expert-element);
-  outline-offset: 2px;
-}
-
-.root:hover:not(:disabled) {
-  box-shadow: 0 4px 4px 0 var(--color-general-black-25, rgba(16, 24, 32, 0.25)) inset;
 }
 
 .root:hover:not(:disabled)::after {
@@ -38,15 +24,10 @@
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-circle);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.15s ease;
-}
-
-.root:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
 }
 
 .touched {
@@ -62,7 +43,6 @@
 .glyph {
   position: relative;
   z-index: 1;
-  display: inline-flex;
 }
 
 .glyph :global(svg path) {

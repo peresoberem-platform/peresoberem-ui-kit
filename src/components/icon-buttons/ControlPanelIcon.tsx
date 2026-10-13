@@ -1,7 +1,10 @@
 import { clsx } from 'clsx';
-import type { ComponentType } from 'react';
+import type { ButtonHTMLAttributes, ComponentType } from 'react';
+import { forwardRef } from 'react';
 
 import { Icon, type IconComponentProps } from '../../icons';
+
+import { BaseIconButton } from './BaseIconButton';
 
 import styles from './ControlPanelIcon.module.scss';
 
@@ -32,36 +35,31 @@ const toneClass: Record<ControlPanelIconTone, string> = {
   inactive: styles.toneInactive,
 };
 
-export interface ControlPanelIconProps {
+export interface ControlPanelIconProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   icon: ControlPanelIconName;
   variant?: ControlPanelIconVariant;
   tone?: ControlPanelIconTone;
-  className?: string;
-  onClick?: () => void;
 }
 
-export const ControlPanelIcon = ({
-  icon,
-  variant = 'base',
-  tone = 'default',
-  className,
-  onClick,
-}: ControlPanelIconProps) => {
-  const Glyph = glyphByIcon[icon];
-  const resolvedTone = variant === 'inactive' ? 'inactive' : tone;
-  const isDisabled = variant === 'inactive';
+export const ControlPanelIcon = forwardRef<HTMLButtonElement, ControlPanelIconProps>(
+  function ControlPanelIcon(
+    { icon, variant = 'base', tone = 'default', className, disabled, 'aria-label': ariaLabel, ...rest },
+    ref,
+  ) {
+    const Glyph = glyphByIcon[icon];
+    const resolvedTone = variant === 'inactive' ? 'inactive' : tone;
 
-  return (
-    <button
-      type="button"
-      className={clsx(styles.root, variantClass[variant], toneClass[resolvedTone], className)}
-      disabled={isDisabled}
-      aria-label={icon}
-      onClick={onClick}
-    >
-      <span className={styles.glyph}>
-        <Glyph size={20} variant="line" aria-hidden />
-      </span>
-    </button>
-  );
-};
+    return (
+      <BaseIconButton
+        ref={ref}
+        className={clsx(styles.root, variantClass[variant], toneClass[resolvedTone], className)}
+        disabled={disabled ?? variant === 'inactive'}
+        aria-label={ariaLabel ?? icon}
+        glyphClassName={styles.glyph}
+        glyph={<Glyph size={20} variant="line" />}
+        {...rest}
+      />
+    );
+  },
+);

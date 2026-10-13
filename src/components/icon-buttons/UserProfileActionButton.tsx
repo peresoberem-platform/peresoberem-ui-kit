@@ -1,7 +1,10 @@
-﻿import { clsx } from 'clsx';
-import type { ComponentType } from 'react';
+import { clsx } from 'clsx';
+import type { ButtonHTMLAttributes, ComponentType } from 'react';
+import { forwardRef } from 'react';
 
 import { Icon, type IconComponentProps } from '../../icons';
+
+import { BaseIconButton } from './BaseIconButton';
 
 import styles from './UserProfileActionButton.module.scss';
 
@@ -28,40 +31,30 @@ const variantClass: Record<UserProfileActionButtonVariant, string> = {
   disabled: styles.gray,
 };
 
-export interface UserProfileActionButtonProps {
+export interface UserProfileActionButtonProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   icon: UserProfileActionButtonIcon;
   variant?: UserProfileActionButtonVariant;
-  className?: string;
-  disabled?: boolean;
-  title?: string;
-  'aria-label'?: string;
-  onClick?: () => void;
 }
 
-export const UserProfileActionButton = ({
-  icon,
-  variant = 'yellow',
-  className,
-  disabled,
-  title,
-  'aria-label': ariaLabel,
-  onClick,
-}: UserProfileActionButtonProps) => {
+export const UserProfileActionButton = forwardRef<
+  HTMLButtonElement,
+  UserProfileActionButtonProps
+>(function UserProfileActionButton(
+  { icon, variant = 'yellow', className, disabled, 'aria-label': ariaLabel, ...rest },
+  ref,
+) {
   const Glyph = glyphByIcon[icon];
-  const isDisabled = disabled ?? variant === 'disabled';
 
   return (
-    <button
-      type="button"
+    <BaseIconButton
+      ref={ref}
       className={clsx(styles.root, variantClass[variant], className)}
-      disabled={isDisabled}
-      title={title}
+      disabled={disabled ?? variant === 'disabled'}
       aria-label={ariaLabel ?? icon}
-      onClick={onClick}
-    >
-      <span className={styles.glyph}>
-        <Glyph size={40} variant="line" width={30} height={30} aria-hidden />
-      </span>
-    </button>
+      glyphClassName={styles.glyph}
+      glyph={<Glyph size={40} variant="line" width={30} height={30} />}
+      {...rest}
+    />
   );
-};
+});

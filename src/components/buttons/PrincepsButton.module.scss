@@ -1,28 +1,26 @@
+@use '../../styles/button' as btn;
+
 .button {
+  @include btn.button-text;
+  @include btn.button-disabled-outline;
+
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  font-weight: 500;
-  text-transform: uppercase;
-  border: 1.5px solid transparent;
-  cursor: pointer;
-  transition: box-shadow 0.2s;
+  // Рамка толще базовой — у Princeps она заметна в неактивном состоянии.
+  border-width: 1.5px;
 }
 
 /* —— размеры (высота × кегль из Figma) —— */
 .size-xl {
   height: 40px;
-  padding: 0 20px;
-  border-radius: 10px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-base);
   font-size: 24px;
   line-height: 24px;
 }
 
 .size-l {
   height: 35px;
-  padding: 0 10px;
+  padding: 0 var(--space-2);
   border-radius: 5px;
   font-size: 18px;
   line-height: 18px;
@@ -30,7 +28,7 @@
 
 .size-m {
   height: 30px;
-  padding: 0 10px;
+  padding: 0 var(--space-2);
   border-radius: 5px;
   font-size: 15px;
   line-height: 18px;
@@ -38,7 +36,7 @@
 
 .size-s {
   height: 25px;
-  padding: 0 10px;
+  padding: 0 var(--space-2);
   border-radius: 5px;
   font-size: 12px;
   line-height: 15px;
@@ -79,37 +77,31 @@
 
 /* —— варианты заливки —— */
 .main {
-  background-color: #fcd757;
-  color: #101820;
+  @include btn.button-press;
+
+  background-color: var(--color-problem-main);
+  color: var(--color-bg-main);
 }
 
 .attr {
+  @include btn.button-press;
+
+  // Литерал намеренно: --color-solution-light объявлен в :root дважды
+  // и отдаёт зелёный #E2F9D5, а не этот голубой.
   background-color: #b7eaff;
-  color: #101820;
+  color: var(--color-bg-main);
 }
 
 .solution {
-  background-color: #22aae0;
-  color: #101820;
+  @include btn.button-press;
+
+  background-color: var(--color-solution-bg);
+  color: var(--color-bg-main);
 }
 
 .half {
-  background-color: #fcd757;
-  color: #101820;
-}
+  @include btn.button-press;
 
-.main:hover:not(:disabled),
-.attr:hover:not(:disabled),
-.solution:hover:not(:disabled),
-.half:hover:not(:disabled) {
-  box-shadow: inset 0px 2px 2px rgba(16, 24, 32, 0.25);
-}
-
-.button:disabled {
-  pointer-events: none;
-  background-color: transparent;
-  color: #888787;
-  border-color: #888787;
-  box-shadow: none;
-  cursor: not-allowed;
+  background-color: var(--color-problem-main);
+  color: var(--color-bg-main);
 }

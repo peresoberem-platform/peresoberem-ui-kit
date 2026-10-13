@@ -1,6 +1,9 @@
 ﻿import { clsx } from 'clsx';
+import type { ButtonHTMLAttributes } from 'react';
+import { forwardRef } from 'react';
 
 import { Icon, type IconVariant } from '../../icons';
+import { BaseIconButton } from '../icon-buttons/BaseIconButton';
 
 import styles from './PlusCategoryButton.module.scss';
 
@@ -66,43 +69,39 @@ const glyphVariant: Record<PlusCategoryButtonVariant, IconVariant> = {
   outlined: 'stroke',
 };
 
-export interface PlusCategoryButtonProps {
+export interface PlusCategoryButtonProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   category?: PlusCategoryTypeInput;
   size?: PlusCategoryButtonSize;
   variant?: PlusCategoryButtonVariant;
-  className?: string;
-  disabled?: boolean;
-  title?: string;
-  'aria-label'?: string;
-  onClick?: () => void;
 }
 
-export const PlusCategoryButton = ({
-  category = 'subjects',
-  size = 'm',
-  variant = 'filled',
-  className,
-  disabled,
-  title,
-  'aria-label': ariaLabel = 'Добавить',
-  onClick,
-}: PlusCategoryButtonProps) => {
-  const resolved = resolveCategory(category);
-  const side = sideBySize[size];
+export const PlusCategoryButton = forwardRef<HTMLButtonElement, PlusCategoryButtonProps>(
+  function PlusCategoryButton(
+    {
+      category = 'subjects',
+      size = 'm',
+      variant = 'filled',
+      className,
+      style,
+      'aria-label': ariaLabel = 'Добавить',
+      ...rest
+    },
+    ref,
+  ) {
+    const resolved = resolveCategory(category);
+    const side = sideBySize[size];
 
-  return (
-    <button
-      type="button"
-      className={clsx(styles.root, typeClass[resolved], className)}
-      style={{ width: side, height: side, minWidth: side, minHeight: side }}
-      disabled={disabled}
-      title={title}
-      aria-label={ariaLabel}
-      onClick={onClick}
-    >
-      <span className={styles.glyph}>
-        <Icon.Plus size={side} variant={glyphVariant[variant]} aria-hidden />
-      </span>
-    </button>
-  );
-};
+    return (
+      <BaseIconButton
+        ref={ref}
+        className={clsx(styles.root, typeClass[resolved], className)}
+        style={{ width: side, height: side, minWidth: side, minHeight: side, ...style }}
+        aria-label={ariaLabel}
+        glyphClassName={styles.glyph}
+        glyph={<Icon.Plus size={side} variant={glyphVariant[variant]} />}
+        {...rest}
+      />
+    );
+  },
+);

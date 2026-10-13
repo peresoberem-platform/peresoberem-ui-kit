@@ -1,9 +1,13 @@
-﻿import { clsx } from 'clsx';
+import { clsx } from 'clsx';
+import type { ButtonHTMLAttributes } from 'react';
+import { forwardRef } from 'react';
+
 import { Icon } from '../../icons';
+
+import { BaseIconButton } from './BaseIconButton';
 
 import styles from './CloseCircleButton.module.scss';
 
-/** `default` — светлый фон; `touched` — жёлтый (макет 4752:18453); `white` — белый круг для тёмного фона. */
 export type CloseCircleButtonVariant = 'default' | 'touched' | 'white';
 
 const variantClass: Record<CloseCircleButtonVariant, string | undefined> = {
@@ -12,39 +16,25 @@ const variantClass: Record<CloseCircleButtonVariant, string | undefined> = {
   white: styles.white,
 };
 
-export interface CloseCircleButtonProps {
+export interface CloseCircleButtonProps
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   variant?: CloseCircleButtonVariant;
-  className?: string;
-  disabled?: boolean;
-  title?: string;
-  'aria-label'?: string;
-  onClick?: () => void;
 }
 
-/**
- * Круглая кнопка закрытия 40px — `Name=Close, Size=40 px, Type=Line`.
- * Hover: inset `--color-general-black-25` + слой `--color-general-white-25` (как VisibilityCircleButton).
- */
-export const CloseCircleButton = ({
-  variant = 'default',
-  className,
-  disabled,
-  title,
-  'aria-label': ariaLabel = 'Закрыть',
-  onClick,
-}: CloseCircleButtonProps) => {
-  return (
-    <button
-      type="button"
-      className={clsx(styles.root, variantClass[variant], className)}
-      disabled={disabled}
-      title={title}
-      aria-label={ariaLabel}
-      onClick={onClick}
-    >
-      <span className={styles.glyph}>
-        <Icon.Close size={40} variant="line" aria-hidden />
-      </span>
-    </button>
-  );
-};
+export const CloseCircleButton = forwardRef<HTMLButtonElement, CloseCircleButtonProps>(
+  function CloseCircleButton(
+    { variant = 'default', className, 'aria-label': ariaLabel = 'Закрыть', ...rest },
+    ref,
+  ) {
+    return (
+      <BaseIconButton
+        ref={ref}
+        className={clsx(styles.root, variantClass[variant], className)}
+        aria-label={ariaLabel}
+        glyphClassName={styles.glyph}
+        glyph={<Icon.Close size={40} variant="line" />}
+        {...rest}
+      />
+    );
+  },
+);
