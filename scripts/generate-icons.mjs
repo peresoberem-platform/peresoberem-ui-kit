@@ -1,7 +1,3 @@
-/**
- * Генерирует src/icons/generated.tsx из файлов в src/icons/svg/
- * Запуск: npm run icons:generate
- */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
