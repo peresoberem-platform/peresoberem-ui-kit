@@ -1,0 +1,38 @@
+name: npm-publish
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      # Нужен, чтобы GitHub выдал OIDC-токен: по нему npm узнаёт репозиторий
+      # и имя этого файла. Без него доверенная публикация не пройдёт.
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # Доверенной публикации нужен Node >= 22.14.0
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      # npm из образа старее 11.5.1 — без обновления команды stage не будет
+      - run: npm install -g npm@latest
+
+      - run: npm ci
+
+      - run: npx tsc --noEmit
+
+      - run: npm run build:lib
+
+      # Конфигурация доверенного издателя разрешает только staged-публикацию:
+      # версия уходит в очередь, а выпускает её человек на npmjs.
+      - run: npm stage publish
