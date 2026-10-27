@@ -1,0 +1,33 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  list-style: none;
+}
+
+.item {
+  min-width: 0;
+}
+
+.root .label {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.root .value {
+  font-style: italic;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.root a.value:hover {
+  text-decoration: underline;
+}
+
+.root a.value:focus-visible {
+  outline: 2px solid var(--color-white-base);
+  outline-offset: 2px;
+}

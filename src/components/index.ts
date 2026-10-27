@@ -7,5 +7,6 @@ export * from './comments';
 export * from './modals';
 export * from './typography';
 export * from './navigation';
+export * from './footer';
 export * from './user';
 export * from './select';
