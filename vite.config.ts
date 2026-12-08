@@ -2,7 +2,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import svgr from 'vite-plugin-svgr';
-import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 import path from 'node:path';
@@ -29,12 +28,12 @@ export default defineConfig({
     projects: [{
       extends: true,
       plugins: [
-        tailwindcss(),
-      // The plugin will run tests for the stories defined in your Storybook config
-      // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
-      storybookTest({
-        configDir: path.join(dirname, '.storybook')
-      })],
+        // The plugin will run tests for the stories defined in your Storybook config
+        // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
+        storybookTest({
+          configDir: path.join(dirname, '.storybook')
+        }),
+      ],
       test: {
         name: 'storybook',
         browser: {
