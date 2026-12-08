@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import type { ReactNode } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { expect, type within } from 'storybook/test';
 
 import { Footer } from '../components';
@@ -109,7 +109,7 @@ export const Playground: Story = {
 const boxOf = (canvas: ReturnType<typeof within>, name: string) =>
   (canvas.getByRole('link', { name }).closest('ul') as HTMLElement).getBoundingClientRect();
 
-const widthDecorator = (width: number) => (Story: () => JSX.Element) => (
+const widthDecorator = (width: number) => (Story: () => ReactElement) => (
   <div style={{ width }}>
     <Story />
   </div>
