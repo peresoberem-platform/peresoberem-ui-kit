@@ -3,7 +3,6 @@
 import {
   CaretCategoryIcon,
   CARET_CATEGORY_TYPES,
-  type CaretCategory,
   type CaretDirection,
 } from '../components';
 

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useArgs } from 'storybook/preview-api';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Filter, type FilterItem } from '../components';
 
 const meta: Meta<typeof Filter> = {

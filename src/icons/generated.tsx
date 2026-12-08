@@ -1,4 +1,3 @@
-/* eslint-disable react-refresh/only-export-components */
 import { createIcon } from './createIcon';
 
 import SvgImport0 from './svg/Logo.svg?react';
