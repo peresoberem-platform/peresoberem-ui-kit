@@ -9,48 +9,40 @@ import { BaseIconButton } from './BaseIconButton';
 import styles from './CardActionIconButton.module.scss';
 
 export type CardActionIconId = 'favorite' | 'like' | 'dislike' | 'doubleLike' | 'comments' | 'edit';
-export type CardActionIconVariant = 'base' | 'hover' | 'touched';
 
 export interface CardActionIconButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   icon: CardActionIconId;
-  variant?: CardActionIconVariant;
-}
-
-function resolveTouchedClass(icon: CardActionIconId): string {
-  if (icon === 'favorite') return styles.stateTouchedTransparent;
-  if (icon === 'comments') return styles.stateTouchedYellow;
-  if (icon === 'edit') return styles.stateHover;
-  return styles.stateTouchedDark;
 }
 
 export const CardActionIconButton = forwardRef<HTMLButtonElement, CardActionIconButtonProps>(
   function CardActionIconButton(
-    { icon, variant = 'base', className, 'aria-label': ariaLabel, ...rest },
+    { icon, className, 'aria-label': ariaLabel, ...rest },
     ref,
   ) {
-    const variantClass =
-      variant === 'hover'
-        ? styles.stateHover
-        : variant === 'touched'
-          ? resolveTouchedClass(icon)
-          : styles.stateBase;
-
-    const isFavoriteTouched = icon === 'favorite' && variant === 'touched';
-
     return (
       <BaseIconButton
         ref={ref}
-        className={clsx(styles.root, variantClass, className)}
-        aria-label={ariaLabel ?? icon}
-        glyphClassName={clsx(
-          styles.glyph,
-          isFavoriteTouched && styles.glyphNative,
-          icon === 'dislike' && styles.dislikeGlyph,
+        className={clsx(
+          styles.root,
+          styles.stateBase,
+          icon === 'favorite' && styles.favorite,
+          icon === 'comments' && styles.comments,
+          icon === 'edit' && styles.edit,
+          className,
         )}
+        aria-label={ariaLabel ?? icon}
+        glyphClassName={clsx(styles.glyph, icon === 'dislike' && styles.dislikeGlyph)}
         glyph={
           icon === 'favorite' ? (
-            <Icon.Favorite size={20} variant={isFavoriteTouched ? 'color' : 'line'} />
+            <>
+              <span className={styles.glyphRest}>
+                <Icon.Favorite size={20} variant="line" />
+              </span>
+              <span className={styles.glyphPressed}>
+                <Icon.Favorite size={20} variant="color" />
+              </span>
+            </>
           ) : icon === 'like' || icon === 'dislike' ? (
             <Icon.Like size={20} variant="line" />
           ) : icon === 'doubleLike' ? (

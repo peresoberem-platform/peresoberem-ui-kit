@@ -1,6 +1,84 @@
 ﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { ModalWindow, modalWindowPresets } from '../components';
+import { ModalWindow } from '../index';
+
+const modalWindowPresets = {
+  oneText: {
+    text: (
+      <>
+        Уверены ли вы
+        <br />
+        в том, что хотите совершить это действие?
+      </>
+    ),
+    buttons: [
+      { label: 'Нет', variant: 'no' as const },
+      { label: 'Да', variant: 'ok' as const },
+    ],
+  },
+  textWithTitle: {
+    text: (
+      <>
+        Уверены ли вы
+        <br />
+        в том, что хотите изменить конкретную вещь
+      </>
+    ),
+    title: 'Проблема дворов',
+    suffix: '?',
+    buttons: [
+      { label: 'Нет', variant: 'no' as const },
+      { label: 'Да', variant: 'ok' as const },
+    ],
+  },
+  textWithLink: {
+    text: (
+      <>
+        Уверены ли вы
+        <br />
+        в том, что хотите что-то сделать с ссылкой
+      </>
+    ),
+    link: {
+      href: 'https://mi.peresoberem.org/#/problems/3/#attr5',
+    },
+    suffix: '?',
+    buttons: [
+      { label: 'Нет', variant: 'no' as const },
+      { label: 'Да', variant: 'ok' as const },
+    ],
+  },
+  ok: {
+    text: 'У вас что-то случилось',
+    buttons: [{ label: 'Ок', variant: 'ok' as const }],
+  },
+  choose: {
+    text: 'Вам нравится действие А или действие Б?',
+    buttonsWrap: true,
+    buttons: [
+      { label: 'Действие А', variant: 'skip' as const },
+      { label: 'Действие Б', variant: 'ok' as const },
+    ],
+  },
+  threeText: {
+    text: 'Хотите ли с вещью',
+    title: 'Проблема дворов',
+    textAfter: 'что-нибудь сделать?',
+    buttons: [
+      { label: 'Нет', variant: 'no' as const },
+      { label: 'Да', variant: 'ok' as const },
+    ],
+  },
+  imperative: {
+    text: 'Возьмите элемент',
+    title: 'Проблема дворов',
+    textAfter: 'И сделайте с ним что-нибудь',
+    buttons: [
+      { label: 'Пройти', variant: 'skip' as const },
+      { label: 'Да', variant: 'ok' as const },
+    ],
+  },
+} as const;
 
 const meta = {
   title: 'Modals/ModalWindow',

@@ -44,23 +44,21 @@ export interface CardActionRoundButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   icon: CardActionRoundButtonIcon;
   variant?: CardActionRoundButtonVariant;
-  touched?: boolean;
 }
 
 export const CardActionRoundButton = forwardRef<HTMLButtonElement, CardActionRoundButtonProps>(
   function CardActionRoundButton(
-    { icon, variant = 'emerald', touched = false, className, disabled, 'aria-label': ariaLabel, ...rest },
+    { icon, variant = 'emerald', className, disabled, 'aria-label': ariaLabel, ...rest },
     ref,
   ) {
     const isDisabled = disabled ?? variant === 'gray';
-    const useTouched = touched && !isDisabled;
     const isDown = icon === 'rollDownLine' || icon === 'rollDownStroke';
     const Glyph = glyphByIcon[icon];
 
     return (
       <BaseIconButton
         ref={ref}
-        className={clsx(styles.root, variantClass[variant], useTouched && styles.touched, className)}
+        className={clsx(styles.root, variantClass[variant], className)}
         disabled={isDisabled}
         aria-label={ariaLabel ?? icon}
         glyphClassName={clsx(styles.glyph, isDown && styles.rotate180)}

@@ -51,6 +51,8 @@
 .root:disabled {
   opacity: 1;
   cursor: not-allowed;
+  background: var(--color-gray-base);
+  color: var(--color-white-base);
 }
 
 .glyph {

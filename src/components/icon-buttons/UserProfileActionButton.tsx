@@ -14,8 +14,6 @@ export type UserProfileActionButtonIcon =
   | 'filters'
   | 'followers'
   | 'link';
-export type UserProfileActionButtonVariant = 'yellow' | 'hover' | 'touched' | 'disabled';
-
 const glyphByIcon: Record<UserProfileActionButtonIcon, ComponentType<IconComponentProps>> = {
   settings: Icon.Setting,
   profile: Icon.Profile,
@@ -24,24 +22,16 @@ const glyphByIcon: Record<UserProfileActionButtonIcon, ComponentType<IconCompone
   link: Icon.Link,
 };
 
-const variantClass: Record<UserProfileActionButtonVariant, string> = {
-  yellow: styles.yellow,
-  hover: styles.yellowInset,
-  touched: styles.white,
-  disabled: styles.gray,
-};
-
 export interface UserProfileActionButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   icon: UserProfileActionButtonIcon;
-  variant?: UserProfileActionButtonVariant;
 }
 
 export const UserProfileActionButton = forwardRef<
   HTMLButtonElement,
   UserProfileActionButtonProps
 >(function UserProfileActionButton(
-  { icon, variant = 'yellow', className, disabled, 'aria-label': ariaLabel, ...rest },
+  { icon, className, 'aria-label': ariaLabel, ...rest },
   ref,
 ) {
   const Glyph = glyphByIcon[icon];
@@ -49,8 +39,7 @@ export const UserProfileActionButton = forwardRef<
   return (
     <BaseIconButton
       ref={ref}
-      className={clsx(styles.root, variantClass[variant], className)}
-      disabled={disabled ?? variant === 'disabled'}
+      className={clsx(styles.root, styles.yellow, className)}
       aria-label={ariaLabel ?? icon}
       glyphClassName={styles.glyph}
       glyph={<Glyph size={40} variant="line" width={30} height={30} />}

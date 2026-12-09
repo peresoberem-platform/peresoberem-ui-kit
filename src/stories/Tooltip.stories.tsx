@@ -1,7 +1,7 @@
 import { useState, type ComponentProps, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Tooltip, TOOLTIP_ARROWS, type TooltipArrow } from '../components';
+import { Tooltip, TOOLTIP_ARROWS, type TooltipArrow } from '../index';
 
 import demoStyles from './TooltipHoverDemo.module.scss';
 

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Filter, FilterClear, type FilterItem } from '../components';
+import { Filter, FilterClear, type FilterItem } from '../index';
 
 const meta: Meta<typeof FilterClear> = {
   title: 'Components/FilterClear',

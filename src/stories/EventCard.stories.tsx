@@ -1,13 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import {
-  EventCard,
-  EVENT_CARD_TYPES,
-  EVENT_CARD_MODES,
-  eventCardDescriptionLink,
-  mapEventToCardProps,
-  type EventApiList,
-} from '../components';
+import { EventCard, EVENT_CARD_TYPES, EVENT_CARD_MODES } from '../index';
+import { mapEventToCardProps, type EventApiList } from './eventCardData';
 
 import storyStyles from './EventCard.stories.module.scss';
 
@@ -102,13 +96,8 @@ export const DescriptionWithLinks: Story = {
       description={
         <>
           Текст с{' '}
-          <a href="https://example.com" className={eventCardDescriptionLink}>
-            внешней ссылкой
-          </a>{' '}
-          и ещё одним{' '}
-          <a href="https://example.org/page" className={eventCardDescriptionLink}>
-            фрагментом
-          </a>
+          <a href="https://example.com">внешней ссылкой</a> и ещё одним{' '}
+          <a href="https://example.org/page">фрагментом</a>
           .
         </>
       }
@@ -196,14 +185,20 @@ export const FromApiAnnouncement: Story = {
   name: 'API — анонс',
   args: { type: 'announcement' },
   render: () => (
-    <EventCard type="announcement" event={apiResponse.results[1]} imageSrc={illustration} />
+    <EventCard
+      type="announcement"
+      {...mapEventToCardProps(apiResponse.results[1], { type: 'announcement' })}
+      imageSrc={illustration}
+    />
   ),
 };
 
 export const FromApiReport: Story = {
   name: 'API — отчёт',
   args: { type: 'past' },
-  render: () => <EventCard type="past" event={apiResponse.results[1]} defaultExpanded />,
+  render: () => (
+    <EventCard type="past" {...mapEventToCardProps(apiResponse.results[1], { type: 'past' })} defaultExpanded />
+  ),
 };
 
 export const FromApiList: Story = {
@@ -212,7 +207,7 @@ export const FromApiList: Story = {
   render: () => (
     <div className={storyStyles.grid}>
       {apiResponse.results.map((event) => (
-        <EventCard key={event.id} type="past" event={event} />
+        <EventCard key={event.id} type="past" {...mapEventToCardProps(event, { type: 'past' })} />
       ))}
     </div>
   ),

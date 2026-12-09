@@ -1,10 +1,23 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import {
-  OnboardingModal,
-  ONBOARDING_MODAL_VARIANTS,
-  onboardingModalPresets,
-} from '../components';
+import { OnboardingModal, ONBOARDING_MODAL_VARIANTS } from '../index';
+
+const onboardingModalPresets = {
+  content: {
+    variant: 'content' as const,
+    title: 'Заголовок или первая строчка окна онбоардинга',
+    description: 'Здесь должен быть текст онбординга в несколько строчек.',
+    media: 'https://www.figma.com/api/mcp/asset/5c4e482d-2fea-44fa-b1ca-aa266368405b',
+    onClose: () => undefined,
+    onOk: () => undefined,
+  },
+  complete: {
+    variant: 'complete' as const,
+    message: 'Хотите выйти из режиме онбоардинга?',
+    onNo: () => undefined,
+    onYes: () => undefined,
+  },
+} as const;
 
 const meta = {
   title: 'Modals/OnboardingModal',

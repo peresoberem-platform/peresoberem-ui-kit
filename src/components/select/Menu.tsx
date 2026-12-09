@@ -1,0 +1,136 @@
+import type { HTMLAttributes, ReactNode } from 'react';
+import { useState } from 'react';
+import { clsx } from 'clsx';
+
+import { Icon } from '../../icons';
+import { Text } from '../typography/Text';
+
+import styles from './Menu.module.scss';
+
+export type MenuVariant = 'full' | 'short' | 'burger';
+
+export type MenuItem = {
+  id: string;
+  label: ReactNode;
+  href?: string;
+  onClick?: () => void;
+
+  icon?: ReactNode;
+
+  items?: MenuItem[];
+};
+
+export type MenuProps = {
+  variant?: MenuVariant;
+  items: MenuItem[];
+
+  footer?: ReactNode;
+
+  underlineLabels?: boolean;
+  className?: string;
+  'aria-label'?: string;
+} & Omit<HTMLAttributes<HTMLElement>, 'children'>;
+
+export const Menu = ({
+  variant = 'full',
+  items,
+  footer,
+  underlineLabels = true,
+  className,
+  'aria-label': ariaLabel = 'Меню',
+  ...rest
+}: MenuProps) => {
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
+
+  const toggleExpanded = (id: string) =>
+    setExpandedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
+  const rootClass =
+    variant === 'short'
+      ? styles.rootShort
+      : variant === 'burger'
+        ? styles.rootBurger
+        : styles.rootFull;
+
+  const renderItem = (item: MenuItem, isSubItem = false) => {
+    const label = (
+      <>
+        {item.icon != null && (
+          <span className={styles.itemIcon} aria-hidden>
+            {item.icon}
+          </span>
+        )}
+        <Text variant="linksMenu"
+          as="span"
+          className={clsx(styles.label, !underlineLabels && styles.labelPlain)}
+        >
+          {item.label}
+        </Text>
+      </>
+    );
+
+    const hasSubItems = variant === 'burger' && item.items != null && item.items.length > 0;
+
+    if (hasSubItems) {
+      const isExpanded = expandedIds.has(item.id);
+      return (
+        <div key={item.id} className={styles.itemGroup}>
+          <button
+            type="button"
+            className={clsx(styles.item, styles.itemExpandable)}
+            onClick={() => toggleExpanded(item.id)}
+          >
+            {label}
+            <span className={clsx(styles.expandIcon, isExpanded && styles.expandIconOpen)} aria-hidden>
+              <Icon.ArrowDown variant="full" />
+            </span>
+          </button>
+          {isExpanded && (
+            <div className={styles.subItems}>
+              {item.items!.map((sub) => renderItem(sub, true))}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const itemClass = clsx(
+      styles.item,
+      isSubItem && styles.subItem,
+      item.icon != null && styles.itemWithIcon,
+    );
+
+    if (item.href != null) {
+      return (
+        <a key={item.id} className={itemClass} href={item.href} onClick={item.onClick}>
+          {label}
+        </a>
+      );
+    }
+
+    return (
+      <button key={item.id} type="button" className={itemClass} onClick={item.onClick}>
+        {label}
+      </button>
+    );
+  };
+
+  return (
+    <nav
+      className={clsx(styles.root, rootClass, className)}
+      aria-label={ariaLabel}
+      {...rest}
+    >
+      <div className={styles.items}>
+        {items.map((item) => renderItem(item))}
+      </div>
+
+      {footer != null && <div className={styles.burgerFooter}>{footer}</div>}
+    </nav>
+  );
+};

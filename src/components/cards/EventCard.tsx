@@ -4,8 +4,11 @@ import type { HTMLAttributes, ReactNode } from 'react';
 
 import { Icon } from '../../icons';
 import { Button } from '../buttons';
-import { mapEventToCardProps, type EventApiItem, type EventCardType } from './eventData';
 import styles from './EventCard.module.scss';
+
+export type EventCardType = 'announcement' | 'past';
+
+export const EVENT_CARD_TYPES: EventCardType[] = ['announcement', 'past'];
 
 export type EventCardMode = 'online' | 'offline';
 
@@ -56,36 +59,15 @@ export type EventCardProps = {
   expandable?: boolean;
 
   defaultExpanded?: boolean;
-
-  event?: EventApiItem;
   className?: string;
 } & Omit<HTMLAttributes<HTMLElement>, 'title'>;
 
-const dropUndefined = <T extends object>(props: T): Partial<T> =>
-  Object.fromEntries(Object.entries(props).filter(([, value]) => value !== undefined)) as Partial<T>;
-
-export function withEventData<P extends EventCardProps>(props: P): Omit<P, 'event'> {
-  const { event, ...rest } = props;
-
-  if (event == null) {
-    return rest;
-  }
-
-  return {
-    ...(mapEventToCardProps(event, { type: props.type }) as Partial<P>),
-    ...dropUndefined(rest),
-  } as Omit<P, 'event'>;
-}
-
-export const eventCardDescriptionLink = styles.descriptionLink;
-
-export function renderEventCardDescription(parts: EventCardDescriptionPart[]): ReactNode {
+function renderEventCardDescription(parts: EventCardDescriptionPart[]): ReactNode {
   return parts.map((part, index) =>
     part.type === 'link' ? (
       <a
         key={`link-${index}`}
         href={part.href}
-        className={styles.descriptionLink}
         target={part.target ?? '_blank'}
         rel={part.rel ?? 'noopener noreferrer'}
       >
@@ -126,7 +108,7 @@ function EventCardDate({
   );
 }
 
-export type EventCardBodyProps = Pick<
+type EventCardBodyProps = Pick<
   EventCardProps,
   | 'time'
   | 'dateParts'
@@ -142,7 +124,7 @@ export type EventCardBodyProps = Pick<
   expanded?: boolean;
 };
 
-export const EventCardBody = ({
+const EventCardBody = ({
   time,
   dateParts,
   date,
@@ -214,7 +196,7 @@ export const EventCard = (props: EventCardProps) => {
     defaultExpanded = false,
     className,
     ...rest
-  } = withEventData(props);
+  } = props;
 
   const [expanded, setExpanded] = useState(defaultExpanded);
 

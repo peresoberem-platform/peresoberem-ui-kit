@@ -33,9 +33,9 @@ export const HeaderMenuLink = ({
 }: HeaderMenuLinkProps) => {
   const content = (
     <>
-      <Text.Service.LinksMenu as="span" className={styles.label}>
+      <Text variant="linksMenu" as="span" className={styles.label}>
         {children}
-      </Text.Service.LinksMenu>
+      </Text>
       {showDropdown && (
         <span className={styles.caret} aria-hidden>
           <Icon.ArrowDown variant="full" size={[20, 10]} />

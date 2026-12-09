@@ -9,11 +9,10 @@ import { BaseIconButton } from './BaseIconButton';
 import styles from './TextFormatButton.module.scss';
 
 export type TextFormatButtonIcon = 'title' | 'bold' | 'italic' | 'bullet' | 'link' | 'numbered';
-export type TextFormatButtonVariant = 'default' | 'inactive' | 'active';
+export type TextFormatButtonVariant = 'default' | 'active';
 
 const variantClass: Record<TextFormatButtonVariant, string> = {
   default: '',
-  inactive: styles.stateInactive,
   active: styles.stateActive,
 };
 

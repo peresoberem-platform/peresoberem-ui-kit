@@ -11,8 +11,8 @@ export interface FooterCopyrightProps extends Omit<HTMLAttributes<HTMLElement>, 
 
 export const FooterCopyright = ({ children, className, ...rest }: FooterCopyrightProps) => (
   <div className={clsx(styles.root, className)} {...rest}>
-    <Text.Service.Text as="p" className={styles.text}>
+    <Text variant="text" as="p" className={styles.text}>
       {children}
-    </Text.Service.Text>
+    </Text>
   </div>
 );

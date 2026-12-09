@@ -67,13 +67,13 @@ function ModalWindowContent({
 
     return (
       <div className={styles.content}>
-        {text != null && <Text.Modal.Body>{text}</Text.Modal.Body>}
+        {text != null && <Text variant="modalBody">{text}</Text>}
         {title != null && (
-          <Text.Modal.Title wrap>
+          <Text variant="modalTitle" wrap>
             {title}
-          </Text.Modal.Title>
+          </Text>
         )}
-        {textAfter != null && <Text.Modal.Body>{textAfter}</Text.Modal.Body>}
+        {textAfter != null && <Text variant="modalBody">{textAfter}</Text>}
       </div>
     );
   }
@@ -82,21 +82,21 @@ function ModalWindowContent({
     if (text == null) return null;
     return (
       <div className={styles.content}>
-        <Text.Modal.Body>{text}</Text.Modal.Body>
+        <Text variant="modalBody">{text}</Text>
       </div>
     );
   }
 
   return (
     <div className={[styles.content, styles.contentGroup].join(' ')}>
-      {text != null && <Text.Modal.Body>{text}</Text.Modal.Body>}
-      {title != null && <Text.Modal.Title>{title}</Text.Modal.Title>}
+      {text != null && <Text variant="modalBody">{text}</Text>}
+      {title != null && <Text variant="modalTitle">{title}</Text>}
       {link != null && (
-        <Text.Service.Link href={link.href} target={link.target ?? '_blank'} rel={link.rel ?? 'noopener noreferrer'}>
+        <Text variant="link" href={link.href} target={link.target ?? '_blank'} rel={link.rel ?? 'noopener noreferrer'}>
           {link.label ?? link.href}
-        </Text.Service.Link>
+        </Text>
       )}
-      {suffix != null && <Text.Modal.Title>{suffix}</Text.Modal.Title>}
+      {suffix != null && <Text variant="modalTitle">{suffix}</Text>}
     </div>
   );
 }
@@ -147,81 +147,3 @@ export const ModalWindow = ({
     </div>
   );
 };
-
-export const modalWindowPresets = {
-  oneText: {
-    text: (
-      <>
-        Уверены ли вы
-        <br />
-        в том, что хотите совершить это действие?
-      </>
-    ),
-    buttons: [
-      { label: 'Нет', variant: 'no' as const },
-      { label: 'Да', variant: 'ok' as const },
-    ],
-  },
-  textWithTitle: {
-    text: (
-      <>
-        Уверены ли вы
-        <br />
-        в том, что хотите изменить конкретную вещь
-      </>
-    ),
-    title: 'Проблема дворов',
-    suffix: '?',
-    buttons: [
-      { label: 'Нет', variant: 'no' as const },
-      { label: 'Да', variant: 'ok' as const },
-    ],
-  },
-  textWithLink: {
-    text: (
-      <>
-        Уверены ли вы
-        <br />
-        в том, что хотите что-то сделать с ссылкой
-      </>
-    ),
-    link: {
-      href: 'https://mi.peresoberem.org/#/problems/3/#attr5',
-    },
-    suffix: '?',
-    buttons: [
-      { label: 'Нет', variant: 'no' as const },
-      { label: 'Да', variant: 'ok' as const },
-    ],
-  },
-  ok: {
-    text: 'У вас что-то случилось',
-    buttons: [{ label: 'Ок', variant: 'ok' as const }],
-  },
-  choose: {
-    text: 'Вам нравится действие А или действие Б?',
-    buttonsWrap: true,
-    buttons: [
-      { label: 'Действие А', variant: 'skip' as const },
-      { label: 'Действие Б', variant: 'ok' as const },
-    ],
-  },
-  threeText: {
-    text: 'Хотите ли с вещью',
-    title: 'Проблема дворов',
-    textAfter: 'что-нибудь сделать?',
-    buttons: [
-      { label: 'Нет', variant: 'no' as const },
-      { label: 'Да', variant: 'ok' as const },
-    ],
-  },
-  imperative: {
-    text: 'Возьмите элемент',
-    title: 'Проблема дворов',
-    textAfter: 'И сделайте с ним что-нибудь',
-    buttons: [
-      { label: 'Пройти', variant: 'skip' as const },
-      { label: 'Да', variant: 'ok' as const },
-    ],
-  },
-} as const;

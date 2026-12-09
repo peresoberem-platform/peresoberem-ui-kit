@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { CatalogCard } from '../components';
+import { CatalogCard } from '../index';
 
 const meta = {
   title: 'Cards/CatalogCard',
@@ -8,7 +8,7 @@ const meta = {
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
   argTypes: {
-    avatarVariant: { control: 'radio', options: ['default', 'anotherColor'] },
+    avatarVariant: { control: 'radio', options: ['default', 'expert'] },
   },
 } satisfies Meta<typeof CatalogCard>;
 

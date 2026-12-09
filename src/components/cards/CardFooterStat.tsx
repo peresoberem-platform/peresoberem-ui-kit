@@ -38,7 +38,7 @@ export const CardFooterStat = ({ type, count, label, onClick, className }: CardF
   const content = (
     <>
       {!isComments && statIcon[type]}
-      <Text.Contents.Title.S as="span">{count}</Text.Contents.Title.S>
+      <Text variant="titleS" as="span">{count}</Text>
       {isComments && statIcon[type]}
     </>
   );

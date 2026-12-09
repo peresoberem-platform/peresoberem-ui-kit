@@ -8,11 +8,10 @@ import { BaseIconButton } from './BaseIconButton';
 
 import styles from './CloseCircleButton.module.scss';
 
-export type CloseCircleButtonVariant = 'default' | 'touched' | 'white';
+export type CloseCircleButtonVariant = 'default' | 'white';
 
 const variantClass: Record<CloseCircleButtonVariant, string | undefined> = {
   default: undefined,
-  touched: styles.touched,
   white: styles.white,
 };
 

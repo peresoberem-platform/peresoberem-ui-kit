@@ -94,13 +94,13 @@ export const Comment = ({
         actionAriaLabel={editAriaLabel}
       />
 
-      <Text.Contents.Text.ProblemCompact
+      <Text variant="textProblemCompact"
         ref={textRef}
         className={styles.text}
         lineClamp={expanded ? undefined : (lineClamp ?? undefined)}
       >
         {text}
-      </Text.Contents.Text.ProblemCompact>
+      </Text>
 
       {lineClamp != null && (isTruncated || expanded) && (
         <button
@@ -109,7 +109,7 @@ export const Comment = ({
           aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}
         >
-          <Text.Links.Accent as="span">{expanded ? collapseLabel : readMoreLabel}</Text.Links.Accent>
+          <Text variant="linksAccent" as="span">{expanded ? collapseLabel : readMoreLabel}</Text>
         </button>
       )}
 
@@ -126,7 +126,7 @@ export const Comment = ({
 
         {!hideReply && (
           <button type="button" className={styles.reply} onClick={onReplyClick}>
-            <Text.Service.Title.Accent as="span">{replyLabel}</Text.Service.Title.Accent>
+            <Text variant="titleAccent" as="span">{replyLabel}</Text>
           </button>
         )}
       </div>

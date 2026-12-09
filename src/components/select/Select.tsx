@@ -2,7 +2,7 @@ import type { ReactElement, ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { cloneElement, isValidElement, useCallback, useEffect, useId, useRef, useState } from 'react';
 
-import { Dropdown, type DropdownItem, type DropdownVariant } from './Dropdown';
+import { Menu, type MenuItem, type MenuVariant } from './Menu';
 
 import styles from './Select.module.scss';
 
@@ -14,8 +14,8 @@ type TriggerProps = {
 };
 
 export type SelectProps = {
-  variant?: DropdownVariant;
-  items: DropdownItem[];
+  variant?: MenuVariant;
+  items: MenuItem[];
   children: ReactElement<TriggerProps>;
   className?: string;
   panelClassName?: string;
@@ -116,7 +116,7 @@ export const Select = ({
     <div ref={rootRef} className={clsx(styles.root, className)}>
       {trigger}
       {open && (
-        <Dropdown
+        <Menu
           id={panelId}
           variant={variant}
           items={resolvedItems}

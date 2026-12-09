@@ -134,7 +134,7 @@
   animation: expandIn 220ms ease 50ms both;
 }
 
-.descriptionLink {
+.description a {
   font-weight: 200;
   font-size: inherit;
   line-height: inherit;
@@ -142,7 +142,7 @@
   text-decoration: none;
 }
 
-.descriptionLink:hover {
+.description a:hover {
   text-decoration: underline;
 }
 

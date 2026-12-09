@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Notification } from '../components';
+import { Notification } from '../index';
 import { Icon } from '../icons';
 
 const meta: Meta<typeof Notification> = {

@@ -1,6 +1,6 @@
 ﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { BreadcrumbLinks } from '../components';
+import { BreadcrumbLinks } from '../index';
 
 const meta = {
   title: 'Navigation/BreadcrumbLinks',

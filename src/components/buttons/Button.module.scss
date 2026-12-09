@@ -74,3 +74,63 @@
   background-color: var(--color-gray-base);
   color: var(--color-white-base);
 }
+
+.action {
+  position: relative;
+  border-width: 1.5px;
+}
+
+.action.size-xl {
+  height: 40px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-base);
+  font-size: 24px;
+  line-height: 24px;
+}
+
+.action.size-l {
+  height: 35px;
+  padding: 0 var(--space-2);
+  border-radius: 5px;
+  font-size: 18px;
+  line-height: 18px;
+}
+
+.action.size-m {
+  height: 30px;
+  padding: 0 var(--space-2);
+  border-radius: 5px;
+  font-size: 15px;
+  line-height: 18px;
+}
+
+.action.size-s {
+  height: 25px;
+  padding: 0 var(--space-2);
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.width-full-xl { min-width: 340px; }
+.width-half-xl { min-width: 260px; }
+.width-full-l { min-width: 260px; }
+.width-half-l { min-width: 180px; }
+.width-full-m { min-width: 220px; }
+.width-half-m { min-width: 160px; }
+.width-full-s { min-width: 180px; }
+.width-half-s { min-width: 135px; }
+
+.attr {
+  @include btn.button-press;
+
+  background-color: #b7eaff;
+  color: var(--color-bg-main);
+}
+
+.solution {
+  @include btn.button-press;
+
+  background-color: var(--color-solution-bg);
+  color: var(--color-bg-main);
+}

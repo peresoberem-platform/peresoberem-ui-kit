@@ -4,7 +4,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { Button } from '../buttons';
 import { Text } from '../typography';
 import { UserBox } from '../user/UserBox';
-import type { UserProfileExpertIconVariant } from '../user/UserProfileExpertIcon';
+import type { ExpertBadgeVariant } from '../user/ExpertBadge';
 
 import { CardFooterStat } from './CardFooterStat';
 
@@ -12,7 +12,7 @@ import styles from './CatalogCard.module.scss';
 
 export interface CatalogCardProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'title'> {
   userName: ReactNode;
-  avatarVariant?: UserProfileExpertIconVariant;
+  avatarVariant?: ExpertBadgeVariant;
   title: ReactNode;
 
   titleLineClamp?: number;
@@ -48,9 +48,9 @@ export const CatalogCard = ({
       <div className={styles.top}>
         <UserBox className={styles.user} size="s" userName={userName} avatarVariant={avatarVariant} />
 
-        <Text.Contents.Title.S as="h3" align="start" className={styles.title} lineClamp={titleLineClamp}>
+        <Text variant="titleS" as="h3" align="start" className={styles.title} lineClamp={titleLineClamp}>
           {title}
-        </Text.Contents.Title.S>
+        </Text>
       </div>
 
       <div className={styles.bottom}>
@@ -58,9 +58,9 @@ export const CatalogCard = ({
           <div className={styles.react}>
             <CardFooterStat type="like" count={likeCount} onClick={onLikeClick} />
             {hasMoreReactions && (
-              <Text.Contents.Title.S as="span" aria-hidden>
+              <Text variant="titleS" as="span" aria-hidden>
                 ...
-              </Text.Contents.Title.S>
+              </Text>
             )}
           </div>
 

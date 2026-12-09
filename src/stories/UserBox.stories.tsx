@@ -1,6 +1,6 @@
 ﻿import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { UserBox } from '../components';
+import { UserBox } from '../index';
 
 const meta = {
   title: 'User/UserBox',
@@ -11,8 +11,7 @@ const meta = {
     tone: { control: 'radio', options: ['default', 'problem', 'solution'] },
     variant: { control: 'radio', options: ['default', 'inprocess', 'list'] },
     actionType: { control: 'radio', options: ['favorite', 'edit'] },
-    actionState: { control: 'radio', options: ['base', 'hover', 'touched'] },
-    avatarVariant: { control: 'radio', options: ['default', 'anotherColor'] },
+    avatarVariant: { control: 'radio', options: ['default', 'expert'] },
   },
 } satisfies Meta<typeof UserBox>;
 

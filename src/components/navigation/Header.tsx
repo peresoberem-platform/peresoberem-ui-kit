@@ -1,12 +1,12 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { clsx } from 'clsx';
 
-import { TopButton } from '../buttons/TopButton';
+import { ScrollTopButton } from '../buttons/ScrollTopButton';
 import { CardActionRoundButton } from '../icon-buttons/CardActionRoundButton';
 import { CloseCircleButton } from '../icon-buttons/CloseCircleButton';
 import { NotificationIconButton } from '../icon-buttons/NotificationIconButton';
-import { Select, type DropdownItem } from '../select';
-import { UserProfileExpertIcon } from '../user/UserProfileExpertIcon';
+import { Select, type MenuItem } from '../select';
+import { ExpertBadge } from '../user/ExpertBadge';
 import { Icon } from '../../icons';
 
 import { HeaderLogo } from './HeaderLogo';
@@ -22,7 +22,7 @@ export type HeaderMenuItem = {
   href?: string;
   onClick?: () => void;
   showDropdown?: boolean;
-  dropdownItems?: DropdownItem[];
+  dropdownItems?: MenuItem[];
 };
 
 export type HeaderProps = {
@@ -39,7 +39,7 @@ export type HeaderProps = {
   profileLabel?: string;
   faqLabel?: string;
   logoutLabel?: string;
-  userMenuItems?: DropdownItem[];
+  userMenuItems?: MenuItem[];
   onNotificationsClick?: () => void;
   onAvatarClick?: () => void;
   onProfileClick?: () => void;
@@ -53,7 +53,7 @@ export type HeaderProps = {
   className?: string;
 } & Omit<HTMLAttributes<HTMLElement>, 'children'>;
 
-const defaultDropdownItems: DropdownItem[] = Array.from({ length: 2 }, (_, index) => ({
+const defaultSubmenuItems: MenuItem[] = Array.from({ length: 2 }, (_, index) => ({
   id: `dropdown-${index}`,
   label: 'Заголовок',
   href: '#',
@@ -63,16 +63,16 @@ const defaultMenuItems: HeaderMenuItem[] = Array.from({ length: 4 }, (_, index) 
   id: `item-${index}`,
   label: 'Заголовок',
   showDropdown: index === 0,
-  dropdownItems: index === 0 ? defaultDropdownItems : undefined,
+  dropdownItems: index === 0 ? defaultSubmenuItems : undefined,
 }));
 
-const toDropdownItems = (items: HeaderMenuItem[]): DropdownItem[] =>
+const toMenuItems = (items: HeaderMenuItem[]): MenuItem[] =>
   items.map(({ id, label, href, onClick, dropdownItems }) => ({
     id,
     label,
     href,
     onClick,
-    items: dropdownItems ? toDropdownItems(dropdownItems) : undefined,
+    items: dropdownItems ? toMenuItems(dropdownItems) : undefined,
   }));
 
 const renderMenuLink = (item: HeaderMenuItem, dropdownVariant: 'full' | 'short') => {
@@ -127,7 +127,7 @@ export const Header = ({
   ...rest
 }: HeaderProps) => {
   const isShort = variant === 'short';
-  const overflowItems = toDropdownItems(menuItems);
+  const overflowItems = toMenuItems(menuItems);
 
   const avatarButton = (
     <button
@@ -139,7 +139,7 @@ export const Header = ({
       {avatarUrl != null ? (
         <img className={styles.avatarImage} src={avatarUrl} alt="" />
       ) : (
-        <UserProfileExpertIcon />
+        <ExpertBadge />
       )}
     </button>
   );
@@ -150,7 +150,7 @@ export const Header = ({
       { id: 'profile', label: profileLabel, icon: <Icon.Profile size={20} />, onClick: onProfileClick },
       { id: 'faq', label: faqLabel, icon: <Icon.Que size={20} />, onClick: onFaqClick },
       { id: 'logout', label: logoutLabel, icon: <Icon.LogOut size={20} />, onClick: onLogout },
-    ] satisfies DropdownItem[]);
+    ] satisfies MenuItem[]);
 
   const userArea = isLoggedIn ? (
     <>
@@ -174,9 +174,9 @@ export const Header = ({
       )}
     </>
   ) : (
-    <TopButton variant="yellow" onClick={onLogin}>
+    <ScrollTopButton variant="yellow" onClick={onLogin}>
       {loginLabel}
-    </TopButton>
+    </ScrollTopButton>
   );
 
   return (
@@ -228,9 +228,9 @@ export const Header = ({
             {menuItems.map((item) => renderMenuLink(item, 'full'))}
           </nav>
           <div className={styles.actions}>
-            <TopButton variant="white" onClick={onCreateProblem}>
+            <ScrollTopButton variant="white" onClick={onCreateProblem}>
               {createProblemLabel}
-            </TopButton>
+            </ScrollTopButton>
             {userArea}
           </div>
         </div>

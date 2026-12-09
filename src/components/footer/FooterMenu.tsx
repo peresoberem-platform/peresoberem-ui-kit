@@ -28,11 +28,11 @@ export const FooterMenu = ({
         <li key={i} className={styles.item}>
           {item.href != null ? (
             <a className={styles.link} href={item.href} onClick={item.onClick}>
-              <Text.Service.LinksMenu as="span">{item.label}</Text.Service.LinksMenu>
+              <Text variant="linksMenu" as="span">{item.label}</Text>
             </a>
           ) : (
             <button type="button" className={styles.link} onClick={item.onClick}>
-              <Text.Service.LinksMenu as="span">{item.label}</Text.Service.LinksMenu>
+              <Text variant="linksMenu" as="span">{item.label}</Text>
             </button>
           )}
         </li>

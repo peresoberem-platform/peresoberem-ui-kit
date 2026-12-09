@@ -17,9 +17,9 @@ export const FilterClear = ({ label, onClick, className }: FilterClearProps) => 
     className={clsx(styles.root, className)}
     onClick={onClick}
   >
-    <Text.PageTitles.Base as="span">
+    <Text variant="pageTitlesBase" as="span">
       {label}
-    </Text.PageTitles.Base>
+    </Text>
 
     <span className={styles.icon} aria-hidden>
       <Icon.Close variant="line" size={20} />

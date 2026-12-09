@@ -14,7 +14,6 @@ export type ControlPanelIconName =
   | 'online'
   | 'offline'
   | 'instruction';
-export type ControlPanelIconVariant = 'base' | 'inactive';
 export type ControlPanelIconTone = 'default' | 'inactive';
 
 const glyphByIcon: Record<ControlPanelIconName, ComponentType<IconComponentProps>> = {
@@ -25,11 +24,6 @@ const glyphByIcon: Record<ControlPanelIconName, ComponentType<IconComponentProps
   instruction: Icon.Instruction,
 };
 
-const variantClass: Record<ControlPanelIconVariant, string> = {
-  base: styles.stateBase,
-  inactive: styles.stateInactive,
-};
-
 const toneClass: Record<ControlPanelIconTone, string> = {
   default: styles.toneDefault,
   inactive: styles.toneInactive,
@@ -38,23 +32,20 @@ const toneClass: Record<ControlPanelIconTone, string> = {
 export interface ControlPanelIconProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   icon: ControlPanelIconName;
-  variant?: ControlPanelIconVariant;
   tone?: ControlPanelIconTone;
 }
 
 export const ControlPanelIcon = forwardRef<HTMLButtonElement, ControlPanelIconProps>(
   function ControlPanelIcon(
-    { icon, variant = 'base', tone = 'default', className, disabled, 'aria-label': ariaLabel, ...rest },
+    { icon, tone = 'default', className, 'aria-label': ariaLabel, ...rest },
     ref,
   ) {
     const Glyph = glyphByIcon[icon];
-    const resolvedTone = variant === 'inactive' ? 'inactive' : tone;
 
     return (
       <BaseIconButton
         ref={ref}
-        className={clsx(styles.root, variantClass[variant], toneClass[resolvedTone], className)}
-        disabled={disabled ?? variant === 'inactive'}
+        className={clsx(styles.root, styles.stateBase, toneClass[tone], className)}
         aria-label={ariaLabel ?? icon}
         glyphClassName={styles.glyph}
         glyph={<Glyph size={20} variant="line" />}

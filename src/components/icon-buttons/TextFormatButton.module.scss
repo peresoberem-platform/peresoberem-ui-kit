@@ -11,8 +11,10 @@
     box-shadow 0.15s ease;
 }
 
-.stateInactive {
+.root:disabled {
   background: var(--color-element-default);
+  opacity: 1;
+  filter: none;
 }
 
 .stateActive {

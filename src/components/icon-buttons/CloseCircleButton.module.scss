@@ -28,7 +28,7 @@
   transition: opacity 0.15s ease;
 }
 
-.touched {
+.root:not(.white):active:not(:disabled) {
   background-color: var(--color-problem-base);
 }
 

@@ -14,7 +14,7 @@
   background: transparent;
 }
 
-.stateInactive {
+.root:disabled {
   background: var(--color-element-default);
   color: var(--color-gray-base);
   cursor: not-allowed;

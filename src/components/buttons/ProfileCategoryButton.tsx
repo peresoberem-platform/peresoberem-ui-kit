@@ -6,12 +6,7 @@ import { BaseButton } from './BaseButton';
 
 import styles from './ProfileCategoryButton.module.scss';
 
-export type ProfileCategoryButtonVariant =
-  | 'active'
-  | 'inactive'
-  | 'hover'
-  | 'inactiveHover'
-  | 'locked';
+export type ProfileCategoryButtonVariant = 'active' | 'inactive' | 'locked';
 
 export interface ProfileCategoryButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {

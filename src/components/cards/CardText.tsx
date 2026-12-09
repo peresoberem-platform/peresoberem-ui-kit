@@ -67,8 +67,6 @@ export type CardTextProps = {
   lineClamp?: number;
 } & Omit<HTMLAttributes<HTMLElement>, 'color'>;
 
-export const cardTextAttributeEmphasis = styles.attributeEmphasis;
-
 export const CardText = forwardRef<HTMLElement, CardTextProps>(function CardText(
   { variant, as: Component = 'p', align, className, children, lineClamp, style, ...rest },
   ref,

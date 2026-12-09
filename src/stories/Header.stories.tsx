@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Header } from '../components';
+import { Header } from '../index';
 
 const meta = {
   title: 'Navigation/Header',

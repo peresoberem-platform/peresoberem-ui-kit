@@ -62,9 +62,9 @@ function renderUsers(users: NotificationUser[], extraCount?: number): ReactNode 
   if (extraCount != null && extraCount > 0) {
     return (
       <>
-        <Text.Contents.Title.S as="span">{users[0].name}</Text.Contents.Title.S>
+        <Text variant="titleS" as="span">{users[0].name}</Text>
         {' и еще '}
-        <Text.Contents.Title.S as="span">{extraCount}</Text.Contents.Title.S>
+        <Text variant="titleS" as="span">{extraCount}</Text>
         {' участника'}
       </>
     );
@@ -72,13 +72,13 @@ function renderUsers(users: NotificationUser[], extraCount?: number): ReactNode 
   if (users.length >= 2) {
     return (
       <>
-        <Text.Contents.Title.S as="span">{users[0].name}</Text.Contents.Title.S>
+        <Text variant="titleS" as="span">{users[0].name}</Text>
         {' и '}
-        <Text.Contents.Title.S as="span">{users[1].name}</Text.Contents.Title.S>
+        <Text variant="titleS" as="span">{users[1].name}</Text>
       </>
     );
   }
-  return <Text.Contents.Title.S as="span">{users[0].name}</Text.Contents.Title.S>;
+  return <Text variant="titleS" as="span">{users[0].name}</Text>;
 }
 
 function Avatar({ user }: { user: NotificationUser }) {
@@ -118,10 +118,10 @@ export const Notification = ({
               {' • '}
               {titleHref ? (
                 <a href={titleHref} className={styles.titleLink}>
-                  <Text.Contents.Title.S as="span">{title}</Text.Contents.Title.S>
+                  <Text variant="titleS" as="span">{title}</Text>
                 </a>
               ) : (
-                <Text.Contents.Title.S as="span">{title}</Text.Contents.Title.S>
+                <Text variant="titleS" as="span">{title}</Text>
               )}
             </>
           )}
@@ -144,20 +144,20 @@ export const Notification = ({
           <div className={styles.content}>
             {user && (
               <div className={styles.headerMeta}>
-                <Text.Contents.Title.S as="span" className={nameClass}>{user.name}</Text.Contents.Title.S>
-                {karma && <><span className={dotClass}>•</span><Text.Links.Accent as="span" className={styles.white}>{karma}</Text.Links.Accent></>}
-                {date  && <><span className={dotClass}>•</span><Text.Contents.Text.Attribute as="span" className={dateClass}>{date}</Text.Contents.Text.Attribute></>}
+                <Text variant="titleS" as="span" className={nameClass}>{user.name}</Text>
+                {karma && <><span className={dotClass}>•</span><Text variant="linksAccent" as="span" className={styles.white}>{karma}</Text></>}
+                {date  && <><span className={dotClass}>•</span><Text variant="textAttribute" as="span" className={dateClass}>{date}</Text></>}
               </div>
             )}
             {(body || ruleTitle) && <div className={styles.divider} aria-hidden />}
-            {body && <Text.Contents.Text.Attribute as="p" className={bodyClass}>{body}</Text.Contents.Text.Attribute>}
+            {body && <Text variant="textAttribute" as="p" className={bodyClass}>{body}</Text>}
             {ruleTitle && (
               ruleHref ? (
                 <a href={ruleHref} className={styles.ruleLink}>
-                  <Text.Links.Accent as="span" className={styles.white}>{ruleTitle}</Text.Links.Accent>
+                  <Text variant="linksAccent" as="span" className={styles.white}>{ruleTitle}</Text>
                 </a>
               ) : (
-                <Text.Links.Accent as="span" className={styles.white}>{ruleTitle}</Text.Links.Accent>
+                <Text variant="linksAccent" as="span" className={styles.white}>{ruleTitle}</Text>
               )
             )}
           </div>
@@ -175,16 +175,16 @@ export const Notification = ({
           <div className={styles.content}>
             {user && (
               <div className={styles.headerMeta}>
-                <Text.Contents.Title.S as="span">{user.name}</Text.Contents.Title.S>
-                {karma && <><span className={styles.dot}>•</span><Text.Service.Text as="span">{karma}</Text.Service.Text></>}
-                {date  && <><span className={styles.dot}>•</span><Text.Contents.Text.Attribute as="span">{date}</Text.Contents.Text.Attribute></>}
+                <Text variant="titleS" as="span">{user.name}</Text>
+                {karma && <><span className={styles.dot}>•</span><Text variant="text" as="span">{karma}</Text></>}
+                {date  && <><span className={styles.dot}>•</span><Text variant="textAttribute" as="span">{date}</Text></>}
               </div>
             )}
             <div className={styles.divider} aria-hidden />
-            {body && <Text.Contents.Text.Attribute as="p">{body}</Text.Contents.Text.Attribute>}
-            <Text.Buttons.Basic.S as="p" className={styles.warning}>
+            {body && <Text variant="textAttribute" as="p">{body}</Text>}
+            <Text variant="buttonsBasicS" as="p" className={styles.warning}>
               Пожалуйста, будьте внимательны, переходя в другие мессенджеры или сервисы: оценивайте возможные риски и не раскрывайте личную информацию.
-            </Text.Buttons.Basic.S>
+            </Text>
           </div>
         </div>
       </div>
@@ -199,13 +199,13 @@ export const Notification = ({
         <div className={styles.content}>
           {(platformUser || karma || date) && (
             <div className={styles.headerMeta}>
-              {platformUser && <Text.Contents.Title.S as="span">{platformUser.name}</Text.Contents.Title.S>}
-              {karma && <><span className={styles.dot}>•</span><Text.Service.Text as="span">{karma}</Text.Service.Text></>}
-              {date  && <><span className={styles.dot}>•</span><Text.Contents.Text.Attribute as="span">{date}</Text.Contents.Text.Attribute></>}
+              {platformUser && <Text variant="titleS" as="span">{platformUser.name}</Text>}
+              {karma && <><span className={styles.dot}>•</span><Text variant="text" as="span">{karma}</Text></>}
+              {date  && <><span className={styles.dot}>•</span><Text variant="textAttribute" as="span">{date}</Text></>}
             </div>
           )}
           {body && <div className={styles.divider} aria-hidden />}
-          {body && <Text.Contents.Text.Attribute as="p">{body}</Text.Contents.Text.Attribute>}
+          {body && <Text variant="textAttribute" as="p">{body}</Text>}
         </div>
       </div>
     </div>

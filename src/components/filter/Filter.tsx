@@ -60,15 +60,15 @@ export const Filter = ({
         aria-expanded={open}
         aria-haspopup="listbox"
       >
-        <Text.PageTitles.Base as="span" className={styles.label}>
+        <Text variant="pageTitlesBase" as="span" className={styles.label}>
           {label}
-        </Text.PageTitles.Base>
+        </Text>
 
         {selectedItems.map((item) => (
           <span key={item.id} className={styles.badge}>
-            <Text.PageTitles.Light as="span" className={styles.badgeText}>
+            <Text variant="pageTitlesLight" as="span" className={styles.badgeText}>
               {item.label}
-            </Text.PageTitles.Light>
+            </Text>
           </span>
         ))}
 
@@ -88,9 +88,9 @@ export const Filter = ({
                   className={clsx(styles.option, isSelected && styles.optionSelected)}
                   onClick={() => toggle(item.id)}
                 >
-                  <Text.PageTitles.Light as="span" className={styles.optionText}>
+                  <Text variant="pageTitlesLight" as="span" className={styles.optionText}>
                     {item.label}
-                  </Text.PageTitles.Light>
+                  </Text>
                 </button>
               </li>
             );

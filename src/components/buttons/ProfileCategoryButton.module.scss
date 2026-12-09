@@ -28,18 +28,6 @@
   color: var(--color-bg-main);
 }
 
-.hover {
-  background-color: var(--color-problem-base);
-  color: var(--color-bg-main);
-  box-shadow: var(--shadow-press);
-}
-
-.inactiveHover {
-  background-color: var(--color-problem-element);
-  color: var(--color-bg-main);
-  box-shadow: var(--shadow-press);
-}
-
 .locked {
   pointer-events: none;
   background-color: var(--color-white-base);
@@ -50,11 +38,6 @@
 
 .active:hover:not(:disabled),
 .inactive:hover:not(:disabled) {
-  box-shadow: var(--shadow-press);
-}
-
-.hover:hover:not(:disabled),
-.inactiveHover:hover:not(:disabled) {
   box-shadow: var(--shadow-press);
 }
 

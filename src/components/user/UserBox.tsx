@@ -1,15 +1,15 @@
 import { clsx } from 'clsx';
 import type { HTMLAttributes, ReactNode } from 'react';
 
-import { CardActionIconButton, type CardActionIconVariant } from '../icon-buttons/CardActionIconButton';
-import { UserProfileExpertIcon, type UserProfileExpertIconSize, type UserProfileExpertIconVariant } from './UserProfileExpertIcon';
+import { CardActionIconButton } from '../icon-buttons/CardActionIconButton';
+import { ExpertBadge, type ExpertBadgeSize, type ExpertBadgeVariant } from './ExpertBadge';
 
 import styles from './UserBox.module.scss';
 
 export type UserBoxTone = 'default' | 'problem' | 'solution';
 export type UserBoxVariant = 'default' | 'inprocess' | 'list';
 export type UserBoxActionType = 'favorite' | 'edit';
-export type UserBoxSize = UserProfileExpertIconSize;
+export type UserBoxSize = ExpertBadgeSize;
 
 export type UserBoxLink = {
   id: string;
@@ -25,10 +25,9 @@ export interface UserBoxProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chil
   variant?: UserBoxVariant;
   size?: UserBoxSize;
   actionType?: UserBoxActionType;
-  actionState?: CardActionIconVariant;
   onActionClick?: () => void;
   actionAriaLabel?: string;
-  avatarVariant?: UserProfileExpertIconVariant;
+  avatarVariant?: ExpertBadgeVariant;
   avatarUrl?: string;
   avatarAlt?: string;
   links?: UserBoxLink[];
@@ -41,7 +40,6 @@ export const UserBox = ({
   variant = 'default',
   size = 'm',
   actionType,
-  actionState = 'base',
   onActionClick,
   actionAriaLabel,
   avatarVariant = 'default',
@@ -64,7 +62,7 @@ export const UserBox = ({
         {avatarUrl != null ? (
           <img className={styles.avatar} src={avatarUrl} alt={avatarAlt} />
         ) : (
-          <UserProfileExpertIcon variant={avatarVariant} size={size} />
+          <ExpertBadge variant={avatarVariant} size={size} />
         )}
 
         <div className={styles.textBox}>
@@ -95,7 +93,6 @@ export const UserBox = ({
       {showAction && (
         <CardActionIconButton
           icon={actionType}
-          variant={actionState}
           onClick={onActionClick}
           aria-label={actionAriaLabel ?? actionType}
         />

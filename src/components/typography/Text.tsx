@@ -6,7 +6,7 @@ import { CardText, type CardTextProps, type CardTextVariant } from '../cards/Car
 
 import styles from './Text.module.scss';
 
-export type TextVariant =
+type ServiceVariant =
   | 'titleBase'
   | 'titleAccent'
   | 'titleUp'
@@ -24,28 +24,9 @@ export type TextVariant =
   | 'pageTitlesLight'
   | 'buttonsBasicS';
 
-export const TEXT_VARIANTS: TextVariant[] = [
-  'titleBase',
-  'titleAccent',
-  'titleUp',
-  'text',
-  'notes',
-  'userProfile',
-  'date',
-  'modalBody',
-  'modalTitle',
-  'link',
-  'linksMenu',
-  'linksAccent',
-  'linksTitle',
-  'pageTitlesBase',
-  'pageTitlesLight',
-  'buttonsBasicS',
-];
-
 export type TextAlign = 'start' | 'center';
 
-const variantClass: Record<TextVariant, string> = {
+const variantClass: Record<ServiceVariant, string> = {
   titleBase: styles.titleBase,
   titleAccent: styles.titleAccent,
   titleUp: styles.titleUp,
@@ -64,7 +45,7 @@ const variantClass: Record<TextVariant, string> = {
   buttonsBasicS: styles.buttonsBasicS,
 };
 
-const defaultAlign: Record<TextVariant, TextAlign> = {
+const defaultAlign: Record<ServiceVariant, TextAlign> = {
   titleBase: 'center',
   titleAccent: 'center',
   titleUp: 'center',
@@ -83,14 +64,14 @@ const defaultAlign: Record<TextVariant, TextAlign> = {
   buttonsBasicS: 'start',
 };
 
-const defaultAs: Partial<Record<TextVariant, ElementType>> = {
+const defaultAs: Partial<Record<ServiceVariant, ElementType>> = {
   titleUp: 'div',
   date: 'span',
   link: 'a',
   linksMenu: 'a',
 };
 
-const modalVariants = new Set<TextVariant>(['modalBody', 'modalTitle', 'link']);
+const modalVariants = new Set<ServiceVariant>(['modalBody', 'modalTitle', 'link']);
 
 const alignClass: Record<TextAlign, string> = {
   start: styles.alignStart,
@@ -98,7 +79,7 @@ const alignClass: Record<TextAlign, string> = {
 };
 
 export type ServiceTextProps = {
-  variant: TextVariant;
+  variant: ServiceVariant;
   as?: ElementType;
   align?: TextAlign;
 
@@ -145,78 +126,47 @@ const ServiceText = forwardRef<HTMLElement, ServiceTextProps>(function ServiceTe
   );
 });
 
-type ServiceLeafProps = Omit<ServiceTextProps, 'variant'>;
-type ContentsLeafProps = Omit<CardTextProps, 'variant'>;
+const cardVariants = new Set<CardTextVariant>([
+  'titleL',
+  'titleM',
+  'titleS',
+  'variant',
+  'placeholderLight',
+  'placeholderBold',
+  'textProblem',
+  'textProblemCompact',
+  'textAttribute',
+]);
 
-function makeService(variant: TextVariant, displayName: string) {
-  const Comp = forwardRef<HTMLElement, ServiceLeafProps>((props, ref) => (
-    <ServiceText ref={ref} variant={variant} {...props} />
-  ));
-  Comp.displayName = displayName;
-  return Comp;
-}
+export type TextVariant = ServiceVariant | CardTextVariant;
 
-function makeContents(variant: CardTextVariant, displayName: string) {
-  const Comp = forwardRef<HTMLElement, ContentsLeafProps>((props, ref) => (
-    <CardText ref={ref} variant={variant} {...props} />
-  ));
-  Comp.displayName = displayName;
-  return Comp;
-}
+export type TextProps = Omit<ServiceTextProps, 'variant'> &
+  Omit<CardTextProps, 'variant'> & { variant: TextVariant };
 
-export const Text = {
-  Contents: {
-    Title: {
-      L: makeContents('titleL', 'Text.Contents.Title.L'),
-      M: makeContents('titleM', 'Text.Contents.Title.M'),
-      S: makeContents('titleS', 'Text.Contents.Title.S'),
-    },
-    Text: {
-      Problem:        makeContents('textProblem',        'Text.Contents.Text.Problem'),
-      ProblemCompact: makeContents('textProblemCompact', 'Text.Contents.Text.ProblemCompact'),
-      Attribute:      makeContents('textAttribute',      'Text.Contents.Text.Attribute'),
-    },
-    Variant:     makeContents('variant',          'Text.Contents.Variant'),
-    Placeholder: {
-      Light: makeContents('placeholderLight', 'Text.Contents.Placeholder.Light'),
-      Bold:  makeContents('placeholderBold',  'Text.Contents.Placeholder.Bold'),
-    },
-  },
+export const TEXT_VARIANTS: TextVariant[] = [
+  ...cardVariants,
+  'titleBase',
+  'titleAccent',
+  'titleUp',
+  'text',
+  'notes',
+  'userProfile',
+  'date',
+  'modalBody',
+  'modalTitle',
+  'link',
+  'linksMenu',
+  'linksAccent',
+  'linksTitle',
+  'pageTitlesBase',
+  'pageTitlesLight',
+  'buttonsBasicS',
+];
 
-  Service: {
-    Title: {
-      Base:   makeService('titleBase',   'Text.Service.Title.Base'),
-      Accent: makeService('titleAccent', 'Text.Service.Title.Accent'),
-      Up:     makeService('titleUp',     'Text.Service.Title.Up'),
-    },
-    Text:        makeService('text',        'Text.Service.Text'),
-    Notes:       makeService('notes',       'Text.Service.Notes'),
-    UserProfile: makeService('userProfile', 'Text.Service.UserProfile'),
-    Date:        makeService('date',        'Text.Service.Date'),
-    Link:      makeService('link',      'Text.Service.Link'),
-    LinksMenu: makeService('linksMenu', 'Text.Service.LinksMenu'),
-  },
+export const Text = forwardRef<HTMLElement, TextProps>(function Text({ variant, ...props }, ref) {
+  if (cardVariants.has(variant as CardTextVariant)) {
+    return <CardText ref={ref} variant={variant as CardTextVariant} {...props} />;
+  }
 
-  Modal: {
-    Body:  makeService('modalBody',  'Text.Modal.Body'),
-    Title: makeService('modalTitle', 'Text.Modal.Title'),
-  },
-
-  PageTitles: {
-    Base:  makeService('pageTitlesBase',  'Text.PageTitles.Base'),
-    Light: makeService('pageTitlesLight', 'Text.PageTitles.Light'),
-  },
-
-  Links: {
-    Accent: makeService('linksAccent', 'Text.Links.Accent'),
-    Title:  makeService('linksTitle',  'Text.Links.Title'),
-  },
-
-  Buttons: {
-    Basic: {
-      S: makeService('buttonsBasicS', 'Text.Buttons.Basic.S'),
-    },
-  },
-};
-
-export { CardText, type CardTextProps, type CardTextVariant } from '../cards/CardText';
+  return <ServiceText ref={ref} variant={variant as ServiceVariant} {...props} />;
+});

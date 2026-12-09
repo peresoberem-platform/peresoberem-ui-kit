@@ -1,15 +1,3 @@
-export * from './BaseIconButton';
-export * from './NotificationIconButton';
-export * from './SearchIconButton';
-export * from './ArrowBackCircleButton';
-export * from './ChevronCircleButton';
-export * from './CloseCircleButton';
-export * from './VisibilityCircleButton';
-export * from './CardActionIconButton';
-export * from './CardActionRoundButton';
-export * from './ControlPanelIcon';
-export * from './ControlPanelSphere';
-export * from './QueIcon';
-export * from './ProfileActionIcon';
-export * from './TextFormatButton';
-export * from './UserProfileActionButton';
+export { IconButton } from './IconButton';
+export type { IconButtonProps } from './IconButton';
+export * from './CategoryMark';

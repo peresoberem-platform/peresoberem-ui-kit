@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { AnswerButton } from '../components';
+import { AnswerButton } from '../index';
 
 const meta: Meta<typeof AnswerButton> = {
   title: 'Buttons/AnswerButton',

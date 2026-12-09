@@ -1,2 +1,2 @@
 export * from './UserBox';
-export * from './UserProfileExpertIcon';
+export * from './ExpertBadge';

@@ -11,7 +11,7 @@
   box-shadow: var(--shadow-press);
 }
 
-.stateInactive {
+.stateBase:disabled {
   background: var(--color-element-default);
   cursor: not-allowed;
 }

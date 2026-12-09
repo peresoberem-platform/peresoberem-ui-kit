@@ -14,8 +14,8 @@ export interface FooterPoliticsProps extends Omit<HTMLAttributes<HTMLElement>, '
 
 export const FooterPolitics = ({ children, className, ...rest }: FooterPoliticsProps) => (
   <span className={clsx(styles.root, className)}>
-    <Text.Service.LinksMenu className={styles.link} {...rest}>
+    <Text variant="linksMenu" className={styles.link} {...rest}>
       {children}
-    </Text.Service.LinksMenu>
+    </Text>
   </span>
 );
