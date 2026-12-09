@@ -27,6 +27,10 @@ export const Playground: Story = {
 };
 
 export const AllIcons: Story = {
+  args: {
+    icon: 'favorite',
+    variant: 'base',
+  },
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', gap: 12 }}>
       {iconIds.flatMap((icon) =>

@@ -38,6 +38,9 @@ export const Default: Story = {
 };
 
 export const Controlled: Story = {
+  args: {
+    solutions: demoSolutions,
+  },
   render: function ControlledStory() {
     const [activeId, setActiveId] = useState('1');
 

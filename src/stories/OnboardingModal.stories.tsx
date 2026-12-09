@@ -42,6 +42,7 @@ export const Complete: Story = {
 };
 
 export const AllVariants: Story = {
+  args: onboardingModalPresets.content,
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 48, alignItems: 'center', padding: 24 }}>
       <OnboardingModal {...onboardingModalPresets.content} />

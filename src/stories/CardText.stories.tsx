@@ -35,6 +35,10 @@ const label = (v: CardTextVariant) => (
 );
 
 export const AllVariants: Story = {
+  args: {
+    variant: 'titleM',
+    children: 'Пример текста',
+  },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 520 }}>
       <div>

@@ -26,6 +26,10 @@ export const Playground: Story = {
 };
 
 export const AllButtons: Story = {
+  args: {
+    icon: 'bold',
+    variant: 'default',
+  },
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, max-content)', gap: 12, alignItems: 'center' }}>
       {icons.map((icon) => (

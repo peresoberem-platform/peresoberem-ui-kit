@@ -24,6 +24,10 @@ export const Playground: Story = {
 };
 
 export const AllStates: Story = {
+  args: {
+    icon: 'profile',
+    variant: 'base',
+  },
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, max-content)', gap: 12 }}>
       <ProfileActionIcon icon="profile" variant="base" />

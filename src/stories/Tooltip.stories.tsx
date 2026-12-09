@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type ComponentProps, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Tooltip, TOOLTIP_ARROWS, type TooltipArrow } from '../components';
@@ -85,7 +85,7 @@ export const AllVariants: Story = {
   ),
 };
 
-export const OnHover: Story = {
+export const OnHover: StoryObj<ComponentProps<typeof Tooltip> & { label?: string }> = {
   parameters: {
     layout: 'fullscreen',
     docs: {
@@ -103,7 +103,7 @@ export const OnHover: Story = {
   },
   render: ({ arrow, children, label }) => (
     <div className={demoStyles.scene}>
-      <TooltipHoverAnchor arrow={arrow ?? 'top'} label={label as string | undefined}>
+      <TooltipHoverAnchor arrow={arrow ?? 'top'} label={label}>
         {children}
       </TooltipHoverAnchor>
     </div>

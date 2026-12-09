@@ -72,6 +72,9 @@ export const List: Story = {
 };
 
 export const Showcase: Story = {
+  args: {
+    userName: 'Имя Пользователя',
+  },
   render: () => (
     <div style={{ display: 'grid', gap: 10 }}>
       <UserBox userName="Имя Пользователя" date={defaultDate} />

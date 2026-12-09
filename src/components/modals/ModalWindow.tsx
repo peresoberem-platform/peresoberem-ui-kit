@@ -35,7 +35,7 @@ export type ModalWindowProps = {
   suffix?: ReactNode;
   link?: ModalWindowLink;
 
-  buttons?: ModalWindowButton[];
+  buttons?: readonly ModalWindowButton[];
 
   buttonsWrap?: boolean;
 

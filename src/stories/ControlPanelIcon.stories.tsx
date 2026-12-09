@@ -35,6 +35,11 @@ export const Playground: Story = {
 };
 
 export const AllStates: Story = {
+  args: {
+    icon: 'tipsOn',
+    variant: 'base',
+    tone: 'default',
+  },
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', gap: 12 }}>
       {iconNames.flatMap((icon) =>

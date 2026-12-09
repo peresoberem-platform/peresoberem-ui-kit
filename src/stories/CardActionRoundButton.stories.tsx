@@ -37,6 +37,11 @@ export const Playground: Story = {
 };
 
 export const FigmaSet: Story = {
+  args: {
+    icon: 'createLine',
+    variant: 'white',
+    touched: false,
+  },
   render: () => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(10, max-content)', gap: 12 }}>
       <CardActionRoundButton icon="createLine" variant="white" />
