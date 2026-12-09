@@ -1,0 +1,7 @@
+## Git Commit Messages
+When generating Git commit messages for this repository:
+- Follow Conventional Commits: `<type>(<scope>): <description>` (e.g., `feat(auth): add token refresh`).
+- Common types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`.
+- Keep the subject line in the imperative mood, under 50–72 characters, with no trailing period.
+- Add a blank line, then a short body wrapped around 72 characters **only** when explaining *why* a non-obvious change was made.
+- Do not narrate the diff line-by-line or add filler.
