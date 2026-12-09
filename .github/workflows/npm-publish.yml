@@ -18,21 +18,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12.26.0
+
       - uses: actions/setup-node@v4
         with:
           # Доверенной публикации нужен Node >= 22.14.0
           node-version: 22
           registry-url: https://registry.npmjs.org
 
-      # npm из образа старее 11.5.1 — без обновления команды stage не будет
-      - run: npm install -g npm@latest
+      - run: pnpm install --frozen-lockfile
 
-      - run: npm ci
+      - run: pnpm typecheck
 
-      - run: npx tsc --noEmit
-
-      - run: npm run build:lib
+      - run: pnpm build:lib
 
       # Конфигурация доверенного издателя разрешает только staged-публикацию:
       # версия уходит в очередь, а выпускает её человек на npmjs.
-      - run: npm stage publish
+      # Release снимает тег, HEAD при этом отделён от ветки, и проверка ветки pnpm его отвергает.
+      - run: pnpm stage publish --no-git-checks
