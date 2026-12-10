@@ -16,7 +16,18 @@ const preview: Preview = {
       // 'error' - fail CI on a11y violations
       // 'off' - skip a11y checks entirely
       test: 'todo'
-    }
+    },
+
+    backgrounds: {
+      options: {
+        page: { name: '--color-white-base', value: 'var(--color-white-base)' },
+        inverse: { name: '--color-bg-main', value: 'var(--color-bg-main)' },
+        surface: { name: '--color-element-default', value: 'var(--color-element-default)' },
+      },
+    },
+  },
+  initialGlobals: {
+    backgrounds: { value: 'page' },
   },
 };
 

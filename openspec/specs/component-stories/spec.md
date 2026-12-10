@@ -1,0 +1,49 @@
+# component-stories Specification
+
+## Purpose
+
+Задаёт, как Storybook показывает публичные компоненты: каталог совпадает с API пакета, а уже принятый вид каждого назначения сохраняется.
+
+## Requirements
+
+### Requirement: Stories cover the public API only
+
+Storybook SHALL show each public component and SHALL NOT show an export that the package root does not provide. A story MUST import the component the same way a consumer does, from the package root.
+
+#### Scenario: Catalog matches exports
+
+- **WHEN** a reader opens the Storybook catalog
+- **THEN** each story is a public component, and every public component has a story
+
+#### Scenario: Consumer import path
+
+- **WHEN** a story renders a component
+- **THEN** the story imports it from the package root, together with the separate style file
+
+### Requirement: Stories exercise reachable states
+
+A story SHALL show the states a consumer can reach: default, lasting kinds the caller passes, hover, press, and disabled. A story MUST NOT pass a prop whose only effect is to freeze hover, press, or the disabled look.
+
+#### Scenario: Hover is demonstrated by pointer state
+
+- **WHEN** a story shows the hover appearance
+- **THEN** that appearance comes from the pointer resting on the component, not from a hover prop
+
+#### Scenario: Disabled story
+
+- **WHEN** a story shows the disabled appearance
+- **THEN** the component is marked disabled
+
+### Requirement: Accepted appearance stays
+
+For each purpose, the rendered story SHALL keep the appearance Storybook already shows for that purpose. Renaming a component or folding a duplicate into one export MUST NOT change that picture.
+
+#### Scenario: Same purpose, same picture
+
+- **WHEN** a purpose that already has an accepted story is shown under its public name
+- **THEN** the rendered result matches the previously accepted appearance of that purpose
+
+#### Scenario: Duplicate frames collapse without a new look
+
+- **WHEN** two previous stories were the same purpose
+- **THEN** the remaining story shows both lasting kinds, and each kind keeps its previous appearance
