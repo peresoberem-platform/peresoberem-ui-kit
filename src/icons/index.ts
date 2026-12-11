@@ -1,1 +1,1 @@
-export { createGlyph, type GlyphProps } from './createGlyph';
+export { createGlyph, type GlyphProps, type IconColor } from './createGlyph';

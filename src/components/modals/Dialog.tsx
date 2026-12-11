@@ -54,7 +54,8 @@ function CloseButton() {
     <IconButton
       className={styles.closeCorner}
       size={variant === 'onboarding' ? 'md' : 'xs'}
-      variant="line"
+      variant="outline"
+      color="black"
       icon={<CloseIcon />}
       aria-label="Закрыть"
       onClick={onClose}

@@ -212,7 +212,7 @@ export const Onboarding: Story = {
     expect(Math.abs(closeRect.right - dialogRect.right)).toBeLessThan(1);
     expect(closeRect.width).toBe(40);
     expect(closeRect.height).toBe(40);
-    expect(close).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0)' });
+    expect(close).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0)', borderTopWidth: '0px' });
   },
 };
 
@@ -259,7 +259,7 @@ export const Close: Story = {
     expect(Math.abs(closeRect.right - dialogRect.right)).toBeLessThan(1);
     expect(closeRect.width).toBe(20);
     expect(closeRect.height).toBe(20);
-    expect(close).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0)' });
+    expect(close).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0)', borderTopWidth: '0px' });
     await userEvent.click(close);
     expect(screen.queryByRole('dialog')).toBeNull();
   },

@@ -90,7 +90,7 @@ Opening SHALL move focus into the dialog. Closing SHALL return focus to the cont
 - **THEN** the panel fill is yellow
 
 ### Requirement: Optional close button
-`showCloseIcon` SHALL default to false. When it is false, the panel SHALL NOT show a close button. When it is true, the panel SHALL show an `IconButton` with the close icon and tone `line` at the top-right corner. That button SHALL have no fill. On `base` it SHALL be 20px across. On `onboarding` it SHALL be 40px across. The package SHALL NOT export `Dialog.Header`.
+`showCloseIcon` SHALL default to false. When it is false, the panel SHALL NOT show a close button. When it is true, the panel SHALL show an `IconButton` with the close icon, `variant` `outline`, and `color` `black` at the top-right corner. That button SHALL have no fill and no border. On `base` it SHALL be 20px across. On `onboarding` it SHALL be 40px across. The package SHALL NOT export `Dialog.Header`.
 
 #### Scenario: Close hidden
 - **WHEN** the caller omits `showCloseIcon`
@@ -98,11 +98,11 @@ Opening SHALL move focus into the dialog. Closing SHALL return focus to the cont
 
 #### Scenario: Light close button
 - **WHEN** `showCloseIcon` is true and `variant` is `base`
-- **THEN** the close control is a 20px `IconButton` with tone `line` and no fill, at the top-right corner
+- **THEN** the close control is a 20px `IconButton` with `outline`, color `black`, no fill, and no border, at the top-right corner
 
 #### Scenario: Yellow close button
 - **WHEN** `showCloseIcon` is true and `variant` is `onboarding`
-- **THEN** the close control is a 40px `IconButton` with tone `line` and no fill, at the top-right corner
+- **THEN** the close control is a 40px `IconButton` with `outline`, color `black`, no fill, and no border, at the top-right corner
 
 ### Requirement: Body rows
 `Dialog.Body` SHALL show the content the caller passes. Adjacent `Dialog.BodyRow` blocks SHALL have 20px between them.

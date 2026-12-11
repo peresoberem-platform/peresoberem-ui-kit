@@ -1,0 +1,41 @@
+export const iconColors = [
+  'subjects',
+  'after',
+  'reasons',
+  'departments',
+  'rules',
+  'ally',
+  'opposite',
+  'solution',
+  'costs',
+  'stages',
+  'result',
+  'main',
+  'yellow',
+  'black',
+  'white',
+  'blueLight',
+  'blue',
+] as const;
+
+export type IconColor = (typeof iconColors)[number];
+
+export const iconColorVar: Record<IconColor, string> = {
+  subjects: 'var(--color-subjects-base)',
+  after: 'var(--color-after-base)',
+  reasons: 'var(--color-reasons-base)',
+  departments: 'var(--color-departments-base)',
+  rules: 'var(--color-rules-base)',
+  ally: 'var(--color-ally-base)',
+  opposite: 'var(--color-opposite-base)',
+  solution: 'var(--color-solution-base)',
+  costs: 'var(--color-costs-base)',
+  stages: 'var(--color-stages-base)',
+  result: 'var(--color-result-base)',
+  main: 'var(--color-general-yellow-base)',
+  yellow: 'var(--color-general-yellow-base)',
+  black: 'var(--color-general-black-base)',
+  white: 'var(--color-general-white)',
+  blueLight: 'var(--color-general-blue-light)',
+  blue: 'var(--color-blue-base)',
+};

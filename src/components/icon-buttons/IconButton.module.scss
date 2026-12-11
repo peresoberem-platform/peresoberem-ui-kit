@@ -2,19 +2,30 @@
 
 .button {
   @include btn.button-icon(40px);
+  @include btn.button-press;
 
   box-sizing: border-box;
   border: none;
-  color: var(--color-general-black-base);
 
   &:disabled {
     cursor: not-allowed;
+    box-shadow: none;
   }
+}
 
-  &:disabled:not(.line) {
-    background-color: var(--color-general-grey-base);
-    color: var(--color-general-white);
-  }
+.icon {
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+
+.rotated {
+  transform: rotate(180deg);
+}
+
+.stroke {
+  border-width: 1.5px;
+  border-style: solid;
+  border-color: currentColor;
 }
 
 .size-lg,
@@ -52,63 +63,144 @@
   font-size: 17.5px;
 }
 
-.yellow {
-  @include btn.button-press;
-
-  background-color: var(--color-general-yellow-base);
-
-  &:active:not(:disabled) {
-    background-color: var(--color-general-white);
-  }
+.shape-square {
+  border-radius: var(--radius-small);
 }
 
-.white {
-  @include btn.button-press;
-
-  background-color: var(--color-general-white);
-
-  &:active:not(:disabled) {
-    background-color: var(--color-general-grey-light);
-  }
+.color-subjects {
+  --ib-paint: var(--color-subjects-base);
+  --ib-muted: var(--color-subjects-light);
 }
 
-.line {
-  @include btn.button-press;
+.color-after {
+  --ib-paint: var(--color-after-base);
+  --ib-muted: var(--color-after-light);
+}
 
+.color-reasons {
+  --ib-paint: var(--color-reasons-base);
+  --ib-muted: var(--color-reasons-light);
+}
+
+.color-departments {
+  --ib-paint: var(--color-departments-base);
+  --ib-muted: var(--color-departments-light);
+}
+
+.color-rules {
+  --ib-paint: var(--color-rules-base);
+  --ib-muted: var(--color-rules-light);
+}
+
+.color-ally {
+  --ib-paint: var(--color-ally-base);
+  --ib-muted: var(--color-ally-light);
+}
+
+.color-opposite {
+  --ib-paint: var(--color-opposite-base);
+  --ib-muted: var(--color-opposite-light);
+}
+
+.color-solution {
+  --ib-paint: var(--color-solution-base);
+  --ib-muted: var(--color-solution-light);
+}
+
+.color-costs {
+  --ib-paint: var(--color-costs-base);
+  --ib-muted: var(--color-costs-light);
+}
+
+.color-stages {
+  --ib-paint: var(--color-stages-base);
+  --ib-muted: var(--color-stages-light);
+}
+
+.color-result {
+  --ib-paint: var(--color-result-base);
+  --ib-muted: var(--color-result-selected);
+}
+
+.color-main,
+.color-yellow {
+  --ib-paint: var(--color-general-yellow-base);
+  --ib-muted: var(--color-general-yellow-light);
+}
+
+.color-black {
+  --ib-paint: var(--color-general-black-base);
+  --ib-muted: var(--color-general-grey-light);
+}
+
+.color-white {
+  --ib-paint: var(--color-general-white);
+  --ib-muted: var(--color-general-grey-light);
+}
+
+.color-blueLight {
+  --ib-paint: var(--color-general-blue-light);
+  --ib-muted: var(--color-general-blue-light);
+}
+
+.color-blue {
+  --ib-paint: var(--color-blue-base);
+  --ib-muted: var(--color-general-blue-light);
+}
+
+.variant-filled {
+  background-color: var(--ib-paint);
+}
+
+.variant-outline {
   background-color: transparent;
-
-  &:disabled {
-    background-color: transparent;
-    color: var(--color-general-grey-base);
-  }
+  color: var(--ib-paint);
 }
 
-.emerald {
-  @include btn.button-press;
-
-  background-color: var(--color-general-emerald-base);
+.glyph-light {
   color: var(--color-general-white);
-
-  &:active:not(:disabled) {
-    background-color: var(--color-general-white);
-    color: var(--color-general-emerald-base);
-  }
 }
 
-.light {
-  @include btn.button-press;
-
-  background-color: var(--color-general-yellow-light);
+.glyph-dark {
+  color: var(--color-general-black-base);
 }
 
-.blue {
-  @include btn.button-press;
-
-  background-color: var(--color-general-blue-base);
+.disabled-filled:disabled {
+  background-color: var(--color-general-grey-base);
+  color: var(--color-general-white);
+  border: none;
 }
 
-.blueLight {
-  @include btn.button-press;
+.disabled-outline:disabled {
+  background-color: transparent;
+  color: var(--color-general-grey-base);
+  border: none;
+}
 
-  background-color: var(--color-general-blue-light);
+.disabled-outline.stroke:disabled {
+  border: 1.5px solid var(--color-general-grey-base);
+}
+
+.disabled-muted.variant-filled:disabled {
+  background-color: var(--ib-muted);
+  color: var(--color-general-black-base);
+  border: none;
+}
+
+.disabled-muted.variant-filled.glyph-light:disabled {
+  color: var(--color-general-white);
+}
+
+.disabled-muted.variant-filled.stroke:disabled {
+  border: 1.5px solid currentColor;
+}
+
+.disabled-muted.variant-outline:disabled {
+  background-color: transparent;
+  color: var(--ib-muted);
+  border: none;
+}
+
+.disabled-muted.variant-outline.stroke:disabled {
+  border: 1.5px solid currentColor;
 }
