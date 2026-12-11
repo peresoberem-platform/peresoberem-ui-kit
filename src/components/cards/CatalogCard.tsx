@@ -70,7 +70,7 @@ export const CatalogCard = ({
         <Button
           className={styles.action}
           variant="main"
-          size="l"
+          size="md"
           disabled={actionDisabled}
           onClick={onActionClick}
         >

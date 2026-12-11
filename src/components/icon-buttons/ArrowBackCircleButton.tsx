@@ -2,7 +2,7 @@ import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes } from 'react';
 import { forwardRef } from 'react';
 
-import { Icon } from '../../icons';
+import ArrowBackIcon from '../../icons/ArrowBack';
 
 import { BaseIconButton } from './BaseIconButton';
 
@@ -43,7 +43,7 @@ export const ArrowBackCircleButton = forwardRef<HTMLButtonElement, ArrowBackCirc
         className={clsx(styles.root, variantClass[variant][tone], className)}
         aria-label={ariaLabel}
         glyphClassName={styles.glyph}
-        glyph={<Icon.ArrowBack size={40} variant="line" />}
+        glyph={<ArrowBackIcon />}
         {...rest}
       />
     );

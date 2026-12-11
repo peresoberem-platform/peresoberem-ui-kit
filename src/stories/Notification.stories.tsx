@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Notification } from '../index';
-import { Icon } from '../icons';
+import LogoIcon from '../icons/Logo';
 
 const meta: Meta<typeof Notification> = {
   title: 'Components/Notification',
@@ -98,7 +98,7 @@ const PLATFORM_BODY = 'Текст оповещения от платформы. 
 export const Platform: Story = {
   args: {
     type: 'platform',
-    platformLogo: <Icon.Logo />,
+    platformLogo: <LogoIcon />,
     users: [{ name: 'Имя Пользователя' }],
     karma: 'Значение кармы',
     date: '1 Января 2025 в 12:00',
@@ -118,7 +118,7 @@ export const AllTypes: Story = {
       <Notification type="moderate" variant="error"   users={[moderateUser]} karma="Карма" date="1 Янв 2025" body={MODERATE_BODY} ruleTitle="Ссылка на правило" ruleHref="#" />
       <Notification type="moderate" variant="offence" users={[moderateUser]} karma="Карма" date="1 Янв 2025" body={MODERATE_BODY} ruleTitle="Ссылка на правило" ruleHref="#" />
       <Notification type="contact"  users={[moderateUser]} karma="Карма" date="1 Янв 2025" body="Имя Пользователя предлагает пообщаться вне платформы." />
-      <Notification type="platform" platformLogo={<Icon.Logo />} users={[{ name: 'Имя Пользователя' }]} karma="Значение кармы" date="1 Янв 2025 в 12:00" body="Текст оповещения от платформы." />
+      <Notification type="platform" platformLogo={<LogoIcon />} users={[{ name: 'Имя Пользователя' }]} karma="Значение кармы" date="1 Янв 2025 в 12:00" body="Текст оповещения от платформы." />
     </div>
   ),
 };

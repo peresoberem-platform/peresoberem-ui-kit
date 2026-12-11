@@ -2,7 +2,7 @@ import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes } from 'react';
 import { forwardRef } from 'react';
 
-import { Icon } from '../../icons';
+import CloseIcon from '../../icons/Close';
 
 import { BaseIconButton } from './BaseIconButton';
 
@@ -31,7 +31,7 @@ export const CloseCircleButton = forwardRef<HTMLButtonElement, CloseCircleButton
         className={clsx(styles.root, variantClass[variant], className)}
         aria-label={ariaLabel}
         glyphClassName={styles.glyph}
-        glyph={<Icon.Close size={40} variant="line" />}
+        glyph={<CloseIcon />}
         {...rest}
       />
     );

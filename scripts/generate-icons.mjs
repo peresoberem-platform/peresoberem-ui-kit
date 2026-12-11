@@ -2,67 +2,31 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const root = path.join(__dirname, '..');
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const svgDir = path.join(root, 'src', 'icons', 'svg');
-const outFile = path.join(root, 'src', 'icons', 'generated.tsx');
+const outDir = path.join(root, 'src', 'icons');
 
-function normalize(str) {
-  return str.replace(/х/gi, 'x');
-}
-
-function pascal(str) {
-  return normalize(str)
-    .split(/[^a-zA-Z0-9]+/)
+function pascal(stem) {
+  return stem
+    .split('-')
     .filter(Boolean)
-    .map((s) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase())
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join('');
 }
 
-function stemExportName(base) {
-  return pascal(base.replace(/\.svg$/i, ''));
+const files = fs.readdirSync(svgDir).filter((file) => file.endsWith('.svg')).sort();
+
+for (const file of files) {
+  const stem = file.replace(/\.svg$/i, '');
+  const mod = pascal(stem);
+  const component = `${mod}Icon`;
+  const contents = `import { createGlyph } from './createGlyph';
+import Svg from './svg/${file}?react';
+
+const ${component} = createGlyph('${component}', Svg);
+export default ${component};
+`;
+  fs.writeFileSync(path.join(outDir, `${mod}.tsx`), contents);
 }
 
-function exportNameFromFile(file) {
-  const base = file.replace(/\.svg$/i, '');
-  if (!base.includes('=')) {
-    return `Icon${stemExportName(base)}`;
-  }
-  const pairs = {};
-  for (const segment of base.split(',')) {
-    const trimmed = segment.trim();
-    const eq = trimmed.indexOf('=');
-    if (eq === -1) continue;
-    const k = trimmed.slice(0, eq).trim();
-    const v = trimmed.slice(eq + 1).trim();
-    pairs[k] = v;
-  }
-  const name = pairs.Name ?? 'Icon';
-  const size = pairs.Size ?? '';
-  const typ = pairs.Type ?? '';
-  return `Icon${pascal(name)}${pascal(size)}${pascal(typ)}`;
-}
-
-const files = fs.readdirSync(svgDir).filter((f) => f.endsWith('.svg')).sort();
-
-const used = new Map();
-const lines = [];
-lines.push("import { createIcon } from './createIcon';");
-lines.push('');
-
-files.forEach((file, i) => {
-  let baseName = exportNameFromFile(file);
-  let n = 1;
-  while (used.has(baseName)) {
-    baseName = `${exportNameFromFile(file)}_${++n}`;
-  }
-  used.set(baseName, file);
-
-  const importPath = `./svg/${file}?react`;
-  lines.push(`import SvgImport${i} from '${importPath.replace(/'/g, "\\'")}';`);
-  lines.push(`export const ${baseName} = createIcon('${baseName}', SvgImport${i});`);
-  lines.push('');
-});
-
-fs.writeFileSync(outFile, lines.join('\n') + '\n', 'utf8');
-console.log(`Wrote ${files.length} icons -> ${path.relative(root, outFile)}`);
+console.log(`Wrote ${files.length} icon components`);

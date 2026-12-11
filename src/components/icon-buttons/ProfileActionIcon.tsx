@@ -2,7 +2,8 @@ import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes } from 'react';
 import { forwardRef } from 'react';
 
-import { Icon } from '../../icons';
+import LogOutIcon from '../../icons/LogOut';
+import ProfileIcon from '../../icons/Profile';
 
 import { BaseIconButton } from './BaseIconButton';
 
@@ -20,7 +21,7 @@ export const ProfileActionIcon = forwardRef<HTMLButtonElement, ProfileActionIcon
     { icon, className, 'aria-label': ariaLabel, ...rest },
     ref,
   ) {
-    const Glyph = icon === 'profile' ? Icon.Profile : Icon.LogOut;
+    const Glyph = icon === 'profile' ? ProfileIcon : LogOutIcon;
 
     return (
       <BaseIconButton
@@ -28,7 +29,7 @@ export const ProfileActionIcon = forwardRef<HTMLButtonElement, ProfileActionIcon
         className={clsx(styles.root, styles.stateBase, className)}
         aria-label={ariaLabel ?? icon}
         glyphClassName={styles.glyph}
-        glyph={<Glyph size={20} variant="line" />}
+        glyph={<Glyph />}
         {...rest}
       />
     );

@@ -1,7 +1,10 @@
 import { clsx } from 'clsx';
 import type { ReactNode } from 'react';
 
-import { Icon } from '../../icons';
+import CommentsIcon from '../../icons/Comments';
+import DislikeIcon from '../../icons/Dislike';
+import DoublelikeIcon from '../../icons/Doublelike';
+import LikeIcon from '../../icons/Like';
 import { Text } from '../typography';
 
 import styles from './CardFooterStat.module.scss';
@@ -9,10 +12,10 @@ import styles from './CardFooterStat.module.scss';
 export type CardFooterStatType = 'like' | 'doubleLike' | 'dislike' | 'comments';
 
 const statIcon: Record<CardFooterStatType, ReactNode> = {
-  like: <Icon.Like variant="line" size={20} className={styles.icon} />,
-  doubleLike: <Icon.Doublelike variant="line" size={20} className={styles.icon} />,
-  dislike: <Icon.Dislike variant="line" size={20} className={styles.icon} />,
-  comments: <Icon.Comments variant="line" size={20} className={styles.icon} />,
+  like: <LikeIcon className={styles.icon} style={{ width: 20, height: 20 }} />,
+  doubleLike: <DoublelikeIcon className={styles.icon} style={{ width: 20, height: 20 }} />,
+  dislike: <DislikeIcon className={styles.icon} style={{ width: 20, height: 20 }} />,
+  comments: <CommentsIcon className={styles.icon} style={{ width: 20, height: 20 }} />,
 };
 
 const statLabel: Record<CardFooterStatType, string> = {

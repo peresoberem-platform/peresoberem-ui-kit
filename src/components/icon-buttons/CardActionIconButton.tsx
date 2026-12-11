@@ -2,7 +2,12 @@ import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes } from 'react';
 import { forwardRef } from 'react';
 
-import { Icon } from '../../icons';
+import CommentsIcon from '../../icons/Comments';
+import DoublelikeIcon from '../../icons/Doublelike';
+import EditIcon from '../../icons/Edit';
+import FavoriteColorIcon from '../../icons/FavoriteColor';
+import FavoriteIcon from '../../icons/Favorite';
+import LikeIcon from '../../icons/Like';
 
 import { BaseIconButton } from './BaseIconButton';
 
@@ -37,20 +42,20 @@ export const CardActionIconButton = forwardRef<HTMLButtonElement, CardActionIcon
           icon === 'favorite' ? (
             <>
               <span className={styles.glyphRest}>
-                <Icon.Favorite size={20} variant="line" />
+                <FavoriteIcon />
               </span>
               <span className={styles.glyphPressed}>
-                <Icon.Favorite size={20} variant="color" />
+                <FavoriteColorIcon />
               </span>
             </>
           ) : icon === 'like' || icon === 'dislike' ? (
-            <Icon.Like size={20} variant="line" />
+            <LikeIcon />
           ) : icon === 'doubleLike' ? (
-            <Icon.Doublelike size={20} variant="line" />
+            <DoublelikeIcon />
           ) : icon === 'comments' ? (
-            <Icon.Comments size={20} variant="line" />
+            <CommentsIcon />
           ) : (
-            <Icon.Edit size={20} variant="line" />
+            <EditIcon />
           )
         }
         {...rest}

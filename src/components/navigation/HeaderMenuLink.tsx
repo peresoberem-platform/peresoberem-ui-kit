@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { clsx } from 'clsx';
 
-import { Icon } from '../../icons';
+import ArrowDownFullIcon from '../../icons/ArrowDownFull';
 import { Text } from '../typography';
 
 import styles from './HeaderMenuLink.module.scss';
@@ -38,7 +38,7 @@ export const HeaderMenuLink = ({
       </Text>
       {showDropdown && (
         <span className={styles.caret} aria-hidden>
-          <Icon.ArrowDown variant="full" size={[20, 10]} />
+          <ArrowDownFullIcon style={{ width: 20, height: 10 }} />
         </span>
       )}
     </>

@@ -2,7 +2,8 @@ import { clsx } from 'clsx';
 import type { HTMLAttributes, ReactNode } from 'react';
 
 import { BaseIconButton } from '../icon-buttons/BaseIconButton';
-import { Icon } from '../../icons';
+import CloseIcon from '../../icons/Close';
+import NotificationFullIcon from '../../icons/NotificationFull';
 import { Text } from '../typography';
 
 import styles from './AchievementCard.module.scss';
@@ -54,7 +55,7 @@ export const AchievementCard = ({
 
       {variant === 'new' && !isOpen && (
         <span className={styles.badge} aria-hidden>
-          <Icon.Notification size={40} variant="full" />
+          <NotificationFullIcon style={{ width: 40, height: 40 }} />
         </span>
       )}
 
@@ -73,7 +74,7 @@ export const AchievementCard = ({
           className={styles.close}
           aria-label={closeAriaLabel}
           onClick={onClose}
-          glyph={<Icon.Close size={20} variant="line" />}
+          glyph={<CloseIcon />}
         />
       )}
     </div>

@@ -2,7 +2,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { useState } from 'react';
 import { clsx } from 'clsx';
 
-import { Icon } from '../../icons';
+import ArrowDownFullIcon from '../../icons/ArrowDownFull';
 import { Text } from '../typography/Text';
 
 import styles from './Menu.module.scss';
@@ -87,7 +87,7 @@ export const Menu = ({
           >
             {label}
             <span className={clsx(styles.expandIcon, isExpanded && styles.expandIconOpen)} aria-hidden>
-              <Icon.ArrowDown variant="full" />
+              <ArrowDownFullIcon />
             </span>
           </button>
           {isExpanded && (

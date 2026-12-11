@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 
 import { Text } from '../typography/Text';
-import { Icon } from '../../icons/Icon';
+import CloseIcon from '../../icons/Close';
 
 import styles from './FilterClear.module.scss';
 
@@ -22,7 +22,7 @@ export const FilterClear = ({ label, onClick, className }: FilterClearProps) => 
     </Text>
 
     <span className={styles.icon} aria-hidden>
-      <Icon.Close variant="line" size={20} />
+      <CloseIcon style={{ width: 20, height: 20 }} />
     </span>
   </button>
 );

@@ -24,6 +24,7 @@
   --color-general-black-base: var(--color-bg-main);
   --color-general-white:      var(--color-white-base);
   --color-general-blue-base:  var(--color-blue-base);
+  --color-general-blue-light: #B7EAFF;
   --color-general-yellow-base: var(--color-problem-main);
   --color-general-yellow-light: var(--color-problem-element);
   --color-general-emerald-base: var(--color-expert-element);
@@ -93,6 +94,7 @@
 
   --transition-press:         box-shadow 0.15s ease;
 
+  --radius-small:             5px;
   --radius-base:              10px;
   --radius-large:             20px;
   --radius-circle:            50%;

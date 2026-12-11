@@ -7,7 +7,9 @@ import { CloseCircleButton } from '../icon-buttons/CloseCircleButton';
 import { NotificationIconButton } from '../icon-buttons/NotificationIconButton';
 import { Select, type MenuItem } from '../select';
 import { ExpertBadge } from '../user/ExpertBadge';
-import { Icon } from '../../icons';
+import LogOutIcon from '../../icons/LogOut';
+import ProfileIcon from '../../icons/Profile';
+import QueIcon from '../../icons/Que';
 
 import { HeaderLogo } from './HeaderLogo';
 import { HeaderMenuLink } from './HeaderMenuLink';
@@ -147,9 +149,9 @@ export const Header = ({
   const resolvedUserMenu =
     userMenuItems ??
     ([
-      { id: 'profile', label: profileLabel, icon: <Icon.Profile size={20} />, onClick: onProfileClick },
-      { id: 'faq', label: faqLabel, icon: <Icon.Que size={20} />, onClick: onFaqClick },
-      { id: 'logout', label: logoutLabel, icon: <Icon.LogOut size={20} />, onClick: onLogout },
+      { id: 'profile', label: profileLabel, icon: <ProfileIcon style={{ width: 20, height: 20 }} />, onClick: onProfileClick },
+      { id: 'faq', label: faqLabel, icon: <QueIcon style={{ width: 20, height: 20 }} />, onClick: onFaqClick },
+      { id: 'logout', label: logoutLabel, icon: <LogOutIcon style={{ width: 20, height: 20 }} />, onClick: onLogout },
     ] satisfies MenuItem[]);
 
   const userArea = isLoggedIn ? (

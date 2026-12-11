@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { clsx } from 'clsx';
 
 import { Text } from '../typography/Text';
-import { Icon } from '../../icons/Icon';
+import ArrowDownFullIcon from '../../icons/ArrowDownFull';
 
 import styles from './Filter.module.scss';
 
@@ -73,7 +73,7 @@ export const Filter = ({
         ))}
 
         <span className={clsx(styles.arrow, open && styles.arrowOpen)} aria-hidden>
-          <Icon.ArrowDown variant="full" size={[20, 10]} />
+          <ArrowDownFullIcon style={{ width: 20, height: 10 }} />
         </span>
       </button>
 

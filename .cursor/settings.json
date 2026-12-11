@@ -1,5 +1,8 @@
 {
     "plugins": {
-      "figma@cursor-marketplace": true
+      "figma@cursor-marketplace": true,
+      "figma": {
+        "enabled": true
+      }
     }
   }

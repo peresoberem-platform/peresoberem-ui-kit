@@ -1,239 +1,140 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { userEvent, within } from 'storybook/test';
+import { expect } from 'storybook/test';
 
-import { IconButton } from '../index';
+import SettingIcon from '../icons/Setting';
+import { IconButton, type IconButtonVariant } from '../index';
+
+const tones: IconButtonVariant[] = ['yellow', 'white', 'emerald', 'light', 'line', 'blue', 'blueLight'];
 
 const meta = {
-  title: 'IconButtons/IconButton',
+  title: 'Inputs/IconButton',
   component: IconButton,
-  parameters: { layout: 'padded' },
   tags: ['autodocs'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'size: lg, md, sm, xs, по умолчанию md. variant: yellow, white, emerald, light, line, blue, blueLight. icon — компонент иконки. disabled меняет заливку и цвет иконки. Нажатие — состояние кнопки, отдельного пропа нет.',
+      },
+    },
+  },
+  argTypes: {
+    icon: {
+      control: 'object',
+      description: 'Компонент иконки',
+    },
+  },
+  args: {
+    icon: <SettingIcon />,
+    variant: 'yellow',
+    size: 'md',
+    'aria-label': 'Добавить',
+  },
 } satisfies Meta<typeof IconButton>;
 
 export default meta;
+
 type Story = StoryObj<typeof meta>;
 
-export const Close: Story = {
-  args: { icon: 'close' },
-};
+const row = { display: 'flex', gap: 12, alignItems: 'center' } as const;
 
-export const CloseWhite: Story = {
-  args: { icon: 'close', tone: 'white' },
-  render: (args) => (
-    <div style={{ background: '#101820', padding: 16 }}>
-      <IconButton {...args} />
-    </div>
-  ),
-};
-
-export const ClosePressed: Story = {
-  args: { icon: 'close' },
-  play: async ({ canvasElement }) => {
-    const button = within(canvasElement).getByRole('button', { name: 'Закрыть' });
-    await userEvent.pointer({ keys: '[MouseLeft>]', target: button });
+export const Playground: Story = {
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: 'Добавить' });
+    await expect(button).toHaveStyle({ width: '40px', height: '40px', padding: '5.25px' });
   },
 };
 
-export const Chevron: Story = {
-  args: { icon: 'chevron', direction: 'up', tone: 'emerald' },
+export const Variants: Story = {
   render: () => (
-    <div style={{ display: 'grid', gap: 20 }}>
-      <div style={{ display: 'flex', gap: 20 }}>
-        {(['up', 'right', 'down', 'left'] as const).map((direction) => (
-          <IconButton key={direction} icon="chevron" direction={direction} tone="emerald" />
-        ))}
-      </div>
-      <div style={{ display: 'flex', gap: 20, background: '#e6e6e6', padding: 20 }}>
-        {(['up', 'right', 'down', 'left'] as const).map((direction) => (
-          <IconButton key={direction} icon="chevron" direction={direction} tone="white" />
-        ))}
-      </div>
-    </div>
-  ),
-};
-
-export const Visibility: Story = {
-  args: { icon: 'visibility', visible: true },
-  render: () => (
-    <div style={{ display: 'flex', gap: 24 }}>
-      <IconButton icon="visibility" visible />
-      <IconButton icon="visibility" visible={false} />
-    </div>
-  ),
-};
-
-export const Back: Story = {
-  args: { icon: 'back', tone: 'emerald', shape: 'full' },
-  render: () => (
-    <div style={{ display: 'flex', gap: 20 }}>
-      <IconButton icon="back" tone="emerald" shape="full" />
-      <IconButton icon="back" tone="yellow" shape="full" />
-      <IconButton icon="back" tone="emerald" shape="stroke" />
-      <IconButton icon="back" tone="yellow" shape="stroke" />
-    </div>
-  ),
-};
-
-const searchTones = [
-  'emerald40Filled',
-  'emerald40FilledInset',
-  'white40Outline',
-  'white40OutlineInset',
-  'grey40Filled',
-] as const;
-
-export const Search: Story = {
-  args: { icon: 'search', tone: 'emerald40Filled' },
-  render: () => (
-    <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-      {searchTones.map((tone) => (
-        <IconButton key={tone} icon="search" tone={tone} />
+    <div style={row}>
+      {tones.map((variant) => (
+        <IconButton key={variant} variant={variant} aria-label={variant} icon={<SettingIcon />} />
       ))}
     </div>
   ),
-};
+  play: async ({ canvas }) => {
+    const emerald = canvas.getByRole('button', { name: 'emerald' });
+    await expect(emerald).toHaveStyle({ color: 'rgb(255, 255, 255)', backgroundColor: 'rgb(0, 149, 122)' });
+    const blue = canvas.getByRole('button', { name: 'blue' });
+    await expect(blue).toHaveStyle({ backgroundColor: 'rgb(34, 170, 224)' });
+    const blueLight = canvas.getByRole('button', { name: 'blueLight' });
+    await expect(blueLight).toHaveStyle({ backgroundColor: 'rgb(183, 234, 255)' });
 
-const notificationTones = [
-  'emerald40Filled',
-  'grey40Filled',
-  'white40Outline',
-  'white40OutlineInset',
-  'emerald40FilledInset',
-  'warning20Filled',
-  'white20Glyph',
-  'grey20Filled',
-  'emerald20Filled',
-] as const;
+    if (!import.meta.env.VITEST) return;
+    const { userEvent } = await import('vitest/browser');
+    const yellow = canvas.getByRole('button', { name: 'yellow' });
+    await userEvent.pointer({ keys: '[MouseLeft>]', target: yellow });
+    await expect(yellow).toHaveStyle({ backgroundColor: 'rgb(255, 255, 255)' });
+    await userEvent.pointer({ keys: '[/MouseLeft]' });
+    await expect(yellow).toHaveStyle({ backgroundColor: 'rgb(252, 215, 87)' });
 
-export const Notification: Story = {
-  args: { icon: 'notification', tone: 'emerald40Filled' },
-  render: () => (
-    <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
-      {notificationTones.map((tone) => (
-        <IconButton key={tone} icon="notification" tone={tone} />
-      ))}
-    </div>
-  ),
-};
-
-export const Question: Story = {
-  args: { icon: 'question', glyph: 'line' },
-  render: () => (
-    <div style={{ display: 'flex', gap: 12 }}>
-      <IconButton icon="question" glyph="line" />
-      <IconButton icon="question" glyph="stroke" />
-      <IconButton icon="question" glyph="line" disabled />
-      <IconButton icon="question" glyph="stroke" disabled />
-    </div>
-  ),
-};
-
-const cardIcons = ['favorite', 'like', 'dislike', 'doubleLike', 'comments', 'edit'] as const;
-
-export const CardActions: Story = {
-  args: { icon: 'favorite', shape: 'bare' },
-  render: () => (
-    <div style={{ display: 'flex', gap: 12 }}>
-      {cardIcons.map((icon) => (
-        <IconButton key={icon} icon={icon} shape="bare" />
-      ))}
-    </div>
-  ),
-};
-
-export const CardActionHover: Story = {
-  args: { icon: 'like', shape: 'bare' },
-  play: async ({ canvasElement }) => {
-    await userEvent.hover(within(canvasElement).getByRole('button', { name: 'like' }));
+    await userEvent.pointer({ keys: '[MouseLeft>]', target: emerald });
+    await expect(emerald).toHaveStyle({ backgroundColor: 'rgb(255, 255, 255)', color: 'rgb(0, 149, 122)' });
+    await userEvent.pointer({ keys: '[/MouseLeft]' });
   },
 };
 
-const roundIcons = [
-  'createLine',
-  'createStroke',
-  'menuLine',
-  'menuStroke',
-  'rollUpLine',
-  'rollUpStroke',
-  'rollDownLine',
-  'rollDownStroke',
-] as const;
-
-export const RoundCardActions: Story = {
-  args: { icon: 'createLine', shape: 'round', tone: 'white' },
+export const Sizes: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-      {roundIcons.map((icon) => (
-        <IconButton key={`${icon}-white`} icon={icon} shape="round" tone="white" />
-      ))}
-      {roundIcons.map((icon) => (
-        <IconButton key={`${icon}-emerald`} icon={icon} shape="round" tone="emerald" />
-      ))}
-      {roundIcons.map((icon) => (
-        <IconButton key={`${icon}-gray`} icon={icon} shape="round" tone="gray" />
-      ))}
+    <div style={row}>
+      <IconButton size="lg" aria-label="Большая" icon={<SettingIcon />} />
+      <IconButton size="md" aria-label="Средняя" icon={<SettingIcon />} />
+      <IconButton size="sm" aria-label="Маленькая" icon={<SettingIcon />} />
+      <IconButton size="xs" aria-label="Очень маленькая" icon={<SettingIcon />} />
     </div>
   ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Большая' })).toHaveStyle({
+      width: '80px',
+      height: '80px',
+      padding: '5.25px',
+    });
+    await expect(canvas.getByRole('button', { name: 'Средняя' })).toHaveStyle({
+      width: '40px',
+      height: '40px',
+      padding: '5.25px',
+    });
+    await expect(canvas.getByRole('button', { name: 'Маленькая' })).toHaveStyle({
+      width: '30px',
+      height: '30px',
+      padding: '5px',
+    });
+    await expect(canvas.getByRole('button', { name: 'Очень маленькая' })).toHaveStyle({
+      width: '20px',
+      height: '20px',
+      padding: '1.25px',
+    });
+  },
 };
 
-const profileIcons = ['settings', 'profile', 'filters', 'followers', 'link'] as const;
-
-export const ProfileActions: Story = {
-  args: { icon: 'settings', shape: 'profile' },
+export const Disabled: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 12 }}>
-      {profileIcons.map((icon) => (
-        <IconButton key={icon} icon={icon} shape="profile" />
-      ))}
-      <IconButton icon="settings" shape="profile" disabled />
-    </div>
-  ),
-};
-
-export const ProfileMenu: Story = {
-  args: { icon: 'profile', shape: 'menu' },
-  render: () => (
-    <div style={{ display: 'flex', gap: 12 }}>
-      <IconButton icon="profile" shape="menu" />
-      <IconButton icon="logOut" shape="menu" />
-      <IconButton icon="profile" shape="menu" disabled />
-      <IconButton icon="logOut" shape="menu" disabled />
-    </div>
-  ),
-};
-
-const panelIcons = ['tipsOn', 'tipsOff', 'online', 'offline', 'instruction'] as const;
-
-export const ControlPanel: Story = {
-  args: { icon: 'tipsOn', tone: 'default' },
-  render: () => (
-    <div style={{ display: 'flex', gap: 12 }}>
-      {panelIcons.map((icon) => (
-        <IconButton key={icon} icon={icon} />
-      ))}
-      {panelIcons.map((icon) => (
-        <IconButton key={`${icon}-off`} icon={icon} disabled />
-      ))}
-      <IconButton icon="tipsOn" tone="inactive" />
-    </div>
-  ),
-};
-
-const formatIcons = ['title', 'bold', 'italic', 'bullet', 'link', 'numbered'] as const;
-
-export const TextFormat: Story = {
-  args: { icon: 'bold', shape: 'format' },
-  render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, max-content)', gap: 12 }}>
-      {formatIcons.map((icon) => (
-        <IconButton key={icon} icon={icon} shape="format" />
-      ))}
-      {formatIcons.map((icon) => (
-        <IconButton key={`${icon}-off`} icon={icon} shape="format" disabled />
-      ))}
-      {formatIcons.map((icon) => (
-        <IconButton key={`${icon}-on`} icon={icon} shape="format" selected />
+    <div style={row}>
+      {tones.map((variant) => (
+        <IconButton key={variant} variant={variant} aria-label={variant} icon={<SettingIcon />} disabled />
       ))}
     </div>
   ),
+  play: async ({ canvas }) => {
+    const yellow = canvas.getByRole('button', { name: 'yellow' });
+    await expect(yellow).toBeDisabled();
+    await expect(yellow).toHaveStyle({ backgroundColor: 'rgb(255, 242, 203)', color: 'rgb(136, 135, 135)' });
+    await expect(canvas.getByRole('button', { name: 'white' })).toHaveStyle({
+      backgroundColor: 'rgb(255, 255, 255)',
+      color: 'rgb(136, 135, 135)',
+    });
+    await expect(canvas.getByRole('button', { name: 'emerald' })).toHaveStyle({
+      backgroundColor: 'rgb(136, 135, 135)',
+      color: 'rgb(255, 255, 255)',
+    });
+    await expect(canvas.getByRole('button', { name: 'line' })).toHaveStyle({
+      backgroundColor: 'rgba(0, 0, 0, 0)',
+      color: 'rgb(136, 135, 135)',
+    });
+    await expect(canvas.getByRole('button', { name: 'blue' })).toHaveStyle({
+      backgroundColor: 'rgb(34, 170, 224)',
+      color: 'rgb(136, 135, 135)',
+    });
+  },
 };

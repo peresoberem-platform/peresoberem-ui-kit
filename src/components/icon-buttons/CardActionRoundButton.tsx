@@ -2,7 +2,13 @@ import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes, ComponentType } from 'react';
 import { forwardRef } from 'react';
 
-import { Icon, type IconComponentProps, type IconVariant } from '../../icons';
+import type { GlyphProps } from '../../icons';
+import CreateIcon from '../../icons/Create';
+import CreateStrokeIcon from '../../icons/CreateStroke';
+import HamburgerIcon from '../../icons/Hamburger';
+import HamburgerStrokeIcon from '../../icons/HamburgerStroke';
+import RollUpIcon from '../../icons/RollUp';
+import RollUpStrokeIcon from '../../icons/RollUpStroke';
 
 import { BaseIconButton } from './BaseIconButton';
 
@@ -20,19 +26,16 @@ export type CardActionRoundButtonIcon =
 
 export type CardActionRoundButtonVariant = 'white' | 'emerald' | 'gray';
 
-const glyphByIcon: Record<CardActionRoundButtonIcon, ComponentType<IconComponentProps>> = {
-  createLine:     Icon.Create,
-  createStroke:   Icon.Create,
-  menuLine:       Icon.Hamburger,
-  menuStroke:     Icon.Hamburger,
-  rollUpLine:     Icon.RollUp,
-  rollUpStroke:   Icon.RollUp,
-  rollDownLine:   Icon.RollUp,
-  rollDownStroke: Icon.RollUp,
+const glyphByIcon: Record<CardActionRoundButtonIcon, ComponentType<GlyphProps>> = {
+  createLine: CreateIcon,
+  createStroke: CreateStrokeIcon,
+  menuLine: HamburgerIcon,
+  menuStroke: HamburgerStrokeIcon,
+  rollUpLine: RollUpIcon,
+  rollUpStroke: RollUpStrokeIcon,
+  rollDownLine: RollUpIcon,
+  rollDownStroke: RollUpStrokeIcon,
 };
-
-const variantOf = (icon: CardActionRoundButtonIcon): IconVariant =>
-  icon.endsWith('Stroke') ? 'stroke' : 'line';
 
 const variantClass: Record<CardActionRoundButtonVariant, string> = {
   white: styles.white,
@@ -62,7 +65,7 @@ export const CardActionRoundButton = forwardRef<HTMLButtonElement, CardActionRou
         disabled={isDisabled}
         aria-label={ariaLabel ?? icon}
         glyphClassName={clsx(styles.glyph, isDown && styles.rotate180)}
-        glyph={<Glyph size={40} variant={variantOf(icon)} />}
+        glyph={<Glyph />}
         {...rest}
       />
     );

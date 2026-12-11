@@ -1,7 +1,8 @@
 import { clsx } from 'clsx';
 import type { HTMLAttributes } from 'react';
 
-import { Icon } from '../../icons';
+import ArrowLeftStrokeIcon from '../../icons/ArrowLeftStroke';
+import ArrowRightStrokeIcon from '../../icons/ArrowRightStroke';
 
 import styles from './Pagination.module.scss';
 
@@ -73,7 +74,7 @@ export const Pagination = ({
         disabled={currentPage <= 1}
         onClick={() => goTo(currentPage - 1)}
       >
-        <Icon.Arrow direction="left" size={20} variant="stroke" aria-hidden />
+        <ArrowLeftStrokeIcon aria-hidden style={{ width: 20, height: 20 }} />
       </button>
 
       {items.map((item, index) =>
@@ -102,7 +103,7 @@ export const Pagination = ({
         disabled={currentPage >= totalPages}
         onClick={() => goTo(currentPage + 1)}
       >
-        <Icon.Arrow direction="right" size={20} variant="stroke" aria-hidden />
+        <ArrowRightStrokeIcon aria-hidden style={{ width: 20, height: 20 }} />
       </button>
     </nav>
   );

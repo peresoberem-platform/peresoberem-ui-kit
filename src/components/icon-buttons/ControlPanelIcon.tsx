@@ -2,7 +2,12 @@ import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes, ComponentType } from 'react';
 import { forwardRef } from 'react';
 
-import { Icon, type IconComponentProps } from '../../icons';
+import type { GlyphProps } from '../../icons';
+import InstructionIcon from '../../icons/Instruction';
+import OfflineIcon from '../../icons/Offline';
+import OnlineIcon from '../../icons/Online';
+import TipsOffIcon from '../../icons/TipsOff';
+import TipsOnIcon from '../../icons/TipsOn';
 
 import { BaseIconButton } from './BaseIconButton';
 
@@ -16,12 +21,12 @@ export type ControlPanelIconName =
   | 'instruction';
 export type ControlPanelIconTone = 'default' | 'inactive';
 
-const glyphByIcon: Record<ControlPanelIconName, ComponentType<IconComponentProps>> = {
-  tipsOn: Icon.TipsOn,
-  tipsOff: Icon.TipsOff,
-  online: Icon.Online,
-  offline: Icon.Offline,
-  instruction: Icon.Instruction,
+const glyphByIcon: Record<ControlPanelIconName, ComponentType<GlyphProps>> = {
+  tipsOn: TipsOnIcon,
+  tipsOff: TipsOffIcon,
+  online: OnlineIcon,
+  offline: OfflineIcon,
+  instruction: InstructionIcon,
 };
 
 const toneClass: Record<ControlPanelIconTone, string> = {
@@ -48,7 +53,7 @@ export const ControlPanelIcon = forwardRef<HTMLButtonElement, ControlPanelIconPr
         className={clsx(styles.root, styles.stateBase, toneClass[tone], className)}
         aria-label={ariaLabel ?? icon}
         glyphClassName={styles.glyph}
-        glyph={<Glyph size={20} variant="line" />}
+        glyph={<Glyph />}
         {...rest}
       />
     );

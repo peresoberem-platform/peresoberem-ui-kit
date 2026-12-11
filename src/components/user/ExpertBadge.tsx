@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { Icon } from '../../icons';
+import ExpertIcon from '../../icons/Expert';
 
 import styles from './ExpertBadge.module.scss';
 
@@ -25,7 +25,7 @@ export const ExpertBadge = ({ variant = 'default', size = 'm', className }: Expe
   return (
     <span className={clsx(styles.root, isSmall && styles.sizeS, variantClass[variant], className)} aria-hidden>
       <span className={styles.glyph}>
-        <Icon.Expert size={20} width={glyphSize} height={glyphSize} />
+        <ExpertIcon style={{ width: glyphSize, height: glyphSize }} />
       </span>
     </span>
   );

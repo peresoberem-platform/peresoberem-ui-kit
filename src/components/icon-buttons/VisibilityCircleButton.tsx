@@ -2,7 +2,8 @@ import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes } from 'react';
 import { forwardRef } from 'react';
 
-import { Icon } from '../../icons';
+import NoVisiblyIcon from '../../icons/NoVisibly';
+import VisiblyIcon from '../../icons/Visibly';
 
 import { BaseIconButton } from './BaseIconButton';
 
@@ -18,7 +19,7 @@ export const VisibilityCircleButton = forwardRef<HTMLButtonElement, VisibilityCi
     { visible = true, className, 'aria-label': ariaLabel, 'aria-pressed': ariaPressed, ...rest },
     ref,
   ) {
-    const Glyph = visible ? Icon.Visibly : Icon.NoVisibly;
+    const Glyph = visible ? VisiblyIcon : NoVisiblyIcon;
     const defaultLabel = visible ? 'Скрыть' : 'Показать';
 
     return (
@@ -28,7 +29,7 @@ export const VisibilityCircleButton = forwardRef<HTMLButtonElement, VisibilityCi
         aria-label={ariaLabel ?? defaultLabel}
         aria-pressed={ariaPressed ?? visible}
         glyphClassName={styles.glyph}
-        glyph={<Glyph size={40} variant="line" />}
+        glyph={<Glyph />}
         {...rest}
       />
     );

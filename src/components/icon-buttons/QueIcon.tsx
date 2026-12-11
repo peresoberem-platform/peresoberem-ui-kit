@@ -2,7 +2,8 @@ import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes } from 'react';
 import { forwardRef } from 'react';
 
-import { Icon } from '../../icons';
+import QueLineIcon from '../../icons/Que';
+import QueStrokeIcon from '../../icons/QueStroke';
 
 import { BaseIconButton } from './BaseIconButton';
 
@@ -24,7 +25,7 @@ export const QueIcon = forwardRef<HTMLButtonElement, QueIconProps>(function QueI
       className={clsx(styles.root, styles.stateBase, className)}
       aria-label={ariaLabel}
       glyphClassName={styles.glyph}
-      glyph={<Icon.Que size={40} variant={icon} />}
+      glyph={icon === 'stroke' ? <QueStrokeIcon /> : <QueLineIcon />}
       {...rest}
     />
   );

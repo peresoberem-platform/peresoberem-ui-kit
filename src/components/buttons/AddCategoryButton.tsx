@@ -2,7 +2,8 @@ import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes } from 'react';
 import { forwardRef } from 'react';
 
-import { Icon, type IconVariant } from '../../icons';
+import PlusFullIcon from '../../icons/PlusFull';
+import PlusStrokeIcon from '../../icons/PlusStroke';
 import { BaseIconButton } from '../icon-buttons/BaseIconButton';
 
 import styles from './AddCategoryButton.module.scss';
@@ -58,11 +59,6 @@ const sideBySize: Record<AddCategoryButtonSize, number> = {
   l: 80,
 };
 
-const glyphVariant: Record<AddCategoryButtonVariant, IconVariant> = {
-  filled: 'full',
-  outlined: 'stroke',
-};
-
 export interface AddCategoryButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   category?: AddCategoryType;
@@ -92,7 +88,7 @@ export const AddCategoryButton = forwardRef<HTMLButtonElement, AddCategoryButton
         style={{ width: side, height: side, minWidth: side, minHeight: side, ...style }}
         aria-label={ariaLabel}
         glyphClassName={styles.glyph}
-        glyph={<Icon.Plus size={side} variant={glyphVariant[variant]} />}
+        glyph={variant === 'outlined' ? <PlusStrokeIcon /> : <PlusFullIcon />}
         {...rest}
       />
     );

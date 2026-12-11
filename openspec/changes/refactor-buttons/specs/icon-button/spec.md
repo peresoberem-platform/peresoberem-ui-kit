@@ -2,64 +2,90 @@
 
 ## Purpose
 
-Задаёт круглую кнопку с двумя диаметрами и пятью тонами. Иконку внутри рисует отдельный компонент `Icon`. Каталог имён иконок на эту страницу не входит.
+Задаёт круглую кнопку с четырьмя диаметрами и пятью тонами. Иконку внутри рисует отдельный компонент иконки. Каталог иконок на эту страницу не входит.
 
 ## ADDED Requirements
 
-### Requirement: The child is an Icon
-`IconButton` SHALL center the `Icon` element the caller passes as its child. The glyph SHALL be that element’s `name`, not a glyph name on the button.
+### Requirement: The icon is a prop
+`IconButton` SHALL center the icon component passed in `icon`. It SHALL NOT take the glyph as `children`. The glyph SHALL NOT be selected by name.
 
 #### Scenario: Caller supplies an icon
-- **WHEN** the caller passes `<Icon name="…" />` as the child
-- **THEN** that icon is centered in the circle
+- **WHEN** the caller passes `icon={<SettingIcon />}`
+- **THEN** that icon is centered in the inset box
 
 #### Scenario: No glyph-name prop
 - **WHEN** a consumer reads the props of `IconButton`
-- **THEN** there is no prop that selects a glyph by name
+- **THEN** there is an `icon` prop and no prop that selects a glyph by name
 
-### Requirement: Two diameters
-The button SHALL be a circle with size `md` or `sm`. The omitted size SHALL be `md`. Size `md` SHALL be 40px across. Size `sm` SHALL be 30px across. The button SHALL NOT accept `lg`, `xs`, or `fullWidth`.
+### Requirement: Four diameters
+The button SHALL be a circle with size `lg`, `md`, `sm`, or `xs`. The omitted size SHALL be `md`. The diameters SHALL be 80px, 40px, 30px, and 20px. The button SHALL NOT accept `fullWidth`.
 
 #### Scenario: Default diameter
 - **WHEN** the caller omits the size
 - **THEN** the button is 40px wide and 40px tall
 
-#### Scenario: Small diameter
-- **WHEN** the caller sets `sm`
-- **THEN** the button is 30px wide and 30px tall
+#### Scenario: Other diameters
+- **WHEN** the caller sets `lg`, `sm`, or `xs`
+- **THEN** the button is 80px, 30px, or 20px across, in that order
 
-### Requirement: Five tones
-The button SHALL offer the tones `yellow`, `white`, `emerald`, `light`, and `line`. The omitted tone SHALL be `yellow`. The same tone SHALL look the same at both sizes.
+### Requirement: Icon inset
+`lg` and `md` SHALL inset the icon by 5.25px. `sm` SHALL inset it by 5px. `xs` SHALL inset it by 1.25px. `lg` is absent from the frame and SHALL use the `md` inset.
+
+#### Scenario: Medium and large inset
+- **WHEN** the size is `md` or `lg`
+- **THEN** the padding on each side is 5.25px
+
+#### Scenario: Small and extra-small inset
+- **WHEN** the size is `sm` or `xs`
+- **THEN** the padding is 5px or 1.25px, in that order
+
+### Requirement: Seven tones
+The button SHALL offer `yellow`, `white`, `emerald`, `light`, `line`, `blue`, and `blueLight`. The omitted tone SHALL be `yellow`. The same tone SHALL look the same at every diameter. `blue` SHALL use `--color-general-blue-base`. `blueLight` SHALL use `#B7EAFF`.
 
 #### Scenario: Default tone
 - **WHEN** the caller omits the tone
 - **THEN** the fill is general yellow base
 
 #### Scenario: Named tones
-- **WHEN** the caller selects `white`, `emerald`, `light`, or `line`
-- **THEN** `white` and `line` are general white, `emerald` is general emerald base, and `light` is general yellow light
+- **WHEN** the caller selects `white`, `emerald`, `light`, `line`, `blue`, or `blueLight`
+- **THEN** `white` and `line` are general white, `emerald` is general emerald base, `light` is general yellow light, `blue` is general blue base, and `blueLight` is `#B7EAFF`
 
-### Requirement: Add category is this button
-The package SHALL NOT export `AddCategoryButton`. A round plus control SHALL be `IconButton` with `<Icon name="plus" />` as its child.
+#### Scenario: Emerald icon is white
+- **WHEN** the caller selects `emerald` and the button is not pressed and not disabled
+- **THEN** the icon is white
 
-#### Scenario: Former add control
-- **WHEN** a story shows the round plus control
-- **THEN** it renders `IconButton` with that icon child
+### Requirement: Add category is not a story
+The package SHALL NOT export `AddCategoryButton`. `IconButton` stories SHALL NOT include a Plus story.
 
 #### Scenario: Name is absent
 - **WHEN** a consumer lists the package root
 - **THEN** `AddCategoryButton` is not an export
 
-### Requirement: Hover and disabled are element states
-Hover and disabled appearance SHALL follow the pointer and the disabled attribute. The package SHALL NOT require a prop whose only meaning is hover or disabled.
+### Requirement: Pressed is active, not a prop
+Pressing the button SHALL be `:active`. There SHALL be no `touched` prop. `yellow` SHALL turn general white. `white` SHALL turn general grey light. `emerald` SHALL turn general white and its icon SHALL turn general emerald base. `light`, `line`, `blue`, and `blueLight` SHALL keep their fill. Hover SHALL stay `:hover` and SHALL add the inset shadow, including while pressed.
 
-#### Scenario: Disabled
-- **WHEN** the caller marks the button disabled
-- **THEN** the button does not activate
+#### Scenario: Yellow pressed
+- **WHEN** the pointer presses a `yellow` button
+- **THEN** the fill is general white and the button returns to yellow on release
+
+#### Scenario: Emerald pressed
+- **WHEN** the pointer presses an `emerald` button
+- **THEN** the fill is general white and the icon is general emerald base
+
+### Requirement: Disabled follows the frame
+`disabled` SHALL not activate the button. `yellow` SHALL use general yellow light and a grey icon. `white` SHALL stay general white with a grey icon. `emerald` SHALL use general grey base and a white icon. `line` SHALL have no fill and a grey icon. `light`, `blue`, and `blueLight` SHALL keep their fill and use a grey icon.
+
+#### Scenario: Yellow disabled
+- **WHEN** the caller disables a `yellow` button
+- **THEN** the fill is general yellow light, the icon is grey, and the button does not activate
+
+#### Scenario: Emerald disabled
+- **WHEN** the caller disables an `emerald` button
+- **THEN** the fill is general grey base and the icon is white
 
 ### Requirement: Stories show the circle, not the icon catalog
-Stories SHALL show both sizes, all five tones, a disabled state, and one `Icon` child. They SHALL NOT list the icon names. The playground SHALL start at size `md` and tone `yellow`.
+Stories SHALL use the title `Inputs/IconButton`. They SHALL show all four diameters, all seven tones, and a disabled state. Each `icon` value SHALL be the element `<SettingIcon />` written at that call, not a variable. There SHALL be no Plus story. They SHALL NOT list the icon catalog. The playground SHALL start at size `md` and tone `yellow`, and its controls SHALL show `icon`.
 
 #### Scenario: Circle page
 - **WHEN** a reader opens the `IconButton` stories
-- **THEN** the five tones sit in one row at `md`, the two diameters sit in one row, and the icon-name catalog is not on this page
+- **THEN** the page title is `Inputs/IconButton`, the seven tones sit in one row at `md` with `SettingIcon`, the four diameters sit in one row, and the icon-name catalog is not on this page

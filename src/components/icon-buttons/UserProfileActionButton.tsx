@@ -2,7 +2,12 @@ import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes, ComponentType } from 'react';
 import { forwardRef } from 'react';
 
-import { Icon, type IconComponentProps } from '../../icons';
+import type { GlyphProps } from '../../icons';
+import FiltrsIcon from '../../icons/Filtrs';
+import FollowersIcon from '../../icons/Followers';
+import LinkIcon from '../../icons/Link';
+import ProfileIcon from '../../icons/Profile';
+import SettingIcon from '../../icons/Setting';
 
 import { BaseIconButton } from './BaseIconButton';
 
@@ -14,12 +19,12 @@ export type UserProfileActionButtonIcon =
   | 'filters'
   | 'followers'
   | 'link';
-const glyphByIcon: Record<UserProfileActionButtonIcon, ComponentType<IconComponentProps>> = {
-  settings: Icon.Setting,
-  profile: Icon.Profile,
-  filters: Icon.Filtrs,
-  followers: Icon.Followers,
-  link: Icon.Link,
+const glyphByIcon: Record<UserProfileActionButtonIcon, ComponentType<GlyphProps>> = {
+  settings: SettingIcon,
+  profile: ProfileIcon,
+  filters: FiltrsIcon,
+  followers: FollowersIcon,
+  link: LinkIcon,
 };
 
 export interface UserProfileActionButtonProps
@@ -42,7 +47,7 @@ export const UserProfileActionButton = forwardRef<
       className={clsx(styles.root, styles.yellow, className)}
       aria-label={ariaLabel ?? icon}
       glyphClassName={styles.glyph}
-      glyph={<Glyph size={40} variant="line" width={30} height={30} />}
+      glyph={<Glyph />}
       {...rest}
     />
   );

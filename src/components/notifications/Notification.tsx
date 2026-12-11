@@ -1,7 +1,11 @@
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 
-import { Icon } from '../../icons';
+import CommentsIcon from '../../icons/Comments';
+import FavoriteColorIcon from '../../icons/FavoriteColor';
+import FavoriteIcon from '../../icons/Favorite';
+import KnockIcon from '../../icons/Knock';
+import LikeIcon from '../../icons/Like';
 
 import styles from './Notification.module.scss';
 import { Text } from '../typography';
@@ -50,11 +54,11 @@ const TYPE_ICON: Record<
   'like' | 'favorite' | 'knock' | 'comment' | 'news',
   ReactNode
 > = {
-  like:     <Icon.Like     variant="line" size={20} />,
-  favorite: <Icon.Favorite variant="color" size={20} />,
-  knock:    <Icon.Knock variant="line" size={20} />,
-  comment:  <Icon.Comments variant="line" size={20} />,
-  news:     <Icon.Favorite variant="line" size={20} />,
+  like: <LikeIcon style={{ width: 20, height: 20 }} />,
+  favorite: <FavoriteColorIcon style={{ width: 20, height: 20 }} />,
+  knock: <KnockIcon style={{ width: 20, height: 20 }} />,
+  comment: <CommentsIcon style={{ width: 20, height: 20 }} />,
+  news: <FavoriteIcon style={{ width: 20, height: 20 }} />,
 };
 
 function renderUsers(users: NotificationUser[], extraCount?: number): ReactNode {

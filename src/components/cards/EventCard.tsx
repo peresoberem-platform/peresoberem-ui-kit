@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { clsx } from 'clsx';
 import type { HTMLAttributes, ReactNode } from 'react';
 
-import { Icon } from '../../icons';
+import ChevronDownColorIcon from '../../icons/ChevronDownColor';
 import { Button } from '../buttons';
 import styles from './EventCard.module.scss';
 
@@ -231,7 +231,7 @@ export const EventCard = (props: EventCardProps) => {
 
             <div className={styles.announcementFooter}>
               <Button
-                variant="emerald"
+                variant="main"
                 className={styles.announcementAction}
                 disabled={actionDisabled}
                 onClick={onAction}
@@ -270,7 +270,7 @@ export const EventCard = (props: EventCardProps) => {
             aria-label={expanded ? 'Свернуть' : 'Развернуть'}
             aria-expanded={expanded}
           >
-            <Icon.ChevronDown />
+            <ChevronDownColorIcon />
           </button>
         )}
       </div>

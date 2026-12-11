@@ -1,0 +1,92 @@
+@use '../../styles/button' as btn;
+
+.button {
+  @include btn.button-reset;
+  @include btn.button-disabled-outline;
+
+  box-sizing: border-box;
+  width: 180px;
+  height: 25px;
+  padding: 0 var(--space-2);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-small);
+  font-family: var(--font-card);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.half {
+  width: 135px;
+  height: 30px;
+}
+
+@media (min-width: 480px) {
+  .button {
+    width: 220px;
+    height: 30px;
+    font-size: 15px;
+  }
+
+  .half {
+    width: 160px;
+    height: 30px;
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-small);
+  }
+}
+
+@media (min-width: 720px) {
+  .button {
+    width: 260px;
+    height: 35px;
+    font-size: 18px;
+  }
+
+  .half {
+    width: 200px;
+    height: 40px;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-base);
+  }
+}
+
+@media (min-width: 1080px) {
+  .button {
+    width: 340px;
+    height: 40px;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-base);
+    font-size: 24px;
+  }
+
+  .half {
+    width: 260px;
+    height: 40px;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-base);
+  }
+}
+
+.main {
+  @include btn.button-press;
+
+  background-color: var(--color-general-yellow-base);
+  color: var(--color-general-black-base);
+}
+
+.attribute {
+  @include btn.button-press;
+
+  background-color: var(--color-solution-light);
+  color: var(--color-general-black-base);
+}
+
+.solution {
+  @include btn.button-press;
+
+  background-color: var(--color-solution-bg);
+  color: var(--color-general-black-base);
+}

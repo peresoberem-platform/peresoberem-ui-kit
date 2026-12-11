@@ -2,7 +2,7 @@ import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes } from 'react';
 import { forwardRef } from 'react';
 
-import { Icon } from '../../icons';
+import SeachIcon from '../../icons/Seach';
 
 import { BaseIconButton } from './BaseIconButton';
 
@@ -33,16 +33,13 @@ export const SearchIconButton = forwardRef<HTMLButtonElement, SearchIconButtonPr
     { variant = 'emerald40Filled', className, 'aria-label': ariaLabel = 'Поиск', ...rest },
     ref,
   ) {
-    const useOutlineSizing = variant === 'white40Outline' || variant === 'white40OutlineInset';
-    const iconSize = useOutlineSizing ? 34 : 36;
-
     return (
       <BaseIconButton
         ref={ref}
         className={clsx(styles.button, variantClass[variant], className)}
         aria-label={ariaLabel}
         glyphClassName={styles.icon}
-        glyph={<Icon.Search size={40} variant="line" width={iconSize} height={iconSize} />}
+        glyph={<SeachIcon />}
         {...rest}
       />
     );

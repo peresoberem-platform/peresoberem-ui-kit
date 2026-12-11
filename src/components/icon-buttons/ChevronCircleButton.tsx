@@ -2,7 +2,7 @@ import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes } from 'react';
 import { forwardRef } from 'react';
 
-import { Icon } from '../../icons';
+import ChevronUpFullIcon from '../../icons/ChevronUpFull';
 
 import { BaseIconButton } from './BaseIconButton';
 
@@ -48,7 +48,7 @@ export const ChevronCircleButton = forwardRef<HTMLButtonElement, ChevronCircleBu
         className={clsx(styles.root, toneClass[tone], className)}
         aria-label={ariaLabel ?? ARIA_LABEL[direction]}
         glyphClassName={directionClass[direction]}
-        glyph={<Icon.ChevronUp size={[50, 30]} variant="full" />}
+        glyph={<ChevronUpFullIcon />}
         {...rest}
       />
     );

@@ -2,7 +2,8 @@ import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes } from 'react';
 import { forwardRef } from 'react';
 
-import { Icon } from '../../icons';
+import NotificationFullIcon from '../../icons/NotificationFull';
+import NotificationIcon from '../../icons/Notification';
 
 import { BaseIconButton } from './BaseIconButton';
 
@@ -41,12 +42,6 @@ export const NotificationIconButton = forwardRef<HTMLButtonElement, Notification
     { variant = 'emerald40Filled', className, 'aria-label': ariaLabel = 'Уведомления', ...rest },
     ref,
   ) {
-    const isSmall =
-      variant === 'warning20Filled' ||
-      variant === 'white20Glyph' ||
-      variant === 'grey20Filled' ||
-      variant === 'emerald20Filled';
-
     const useLineIcon = variant === 'white40Outline' || variant === 'white40OutlineInset';
 
     return (
@@ -55,15 +50,7 @@ export const NotificationIconButton = forwardRef<HTMLButtonElement, Notification
         className={clsx(styles.button, variantClass[variant], className)}
         aria-label={ariaLabel}
         glyphClassName={styles.icon}
-        glyph={
-          isSmall ? (
-            <Icon.Notification size={20} variant="full" />
-          ) : useLineIcon ? (
-            <Icon.Notification size={40} variant="line" width={34} height={34} />
-          ) : (
-            <Icon.Notification size={40} variant="full" width={36} height={36} />
-          )
-        }
+        glyph={useLineIcon ? <NotificationIcon /> : <NotificationFullIcon />}
         {...rest}
       />
     );

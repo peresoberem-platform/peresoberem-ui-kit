@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import svgr from 'vite-plugin-svgr';
@@ -20,6 +20,16 @@ function bundleTokenStylesheet(): Plugin {
   };
 }
 
+const iconDir = new URL('./src/icons/', import.meta.url);
+const iconEntries = Object.fromEntries(
+  readdirSync(iconDir)
+    .filter((file) => file.endsWith('.tsx') && file !== 'createGlyph.tsx')
+    .map((file) => {
+      const name = file.replace(/\.tsx$/, '');
+      return [`icons/${name}`, new URL(`./src/icons/${file}`, import.meta.url).pathname];
+    }),
+);
+
 export default defineConfig({
   // В библиотеку public/ копировать не надо: оттуда в dist приезжал vite.svg,
   // нужный только dev-приложению и Storybook.
@@ -39,14 +49,19 @@ export default defineConfig({
       include: ['src'],
       exclude: ['src/stories', 'src/**/*.stories.*', 'src/App.*', 'src/main.tsx'],
       tsconfigPath: './tsconfig.lib.json',
+      entryRoot: 'src',
     }),
     bundleTokenStylesheet(),
   ],
   build: {
     lib: {
-      entry: `${import.meta.dirname}/src/index.ts`,
+      entry: {
+        index: `${import.meta.dirname}/src/index.ts`,
+        ...iconEntries,
+      },
       formats: ['es', 'cjs'],
-      fileName: 'index',
+      fileName: (format, entryName) => `${entryName}.${format === 'cjs' ? 'cjs' : 'js'}`,
+      cssFileName: 'index',
     },
     rollupOptions: {
       external: ['react', 'react-dom', 'react/jsx-runtime'],

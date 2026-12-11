@@ -2,7 +2,11 @@ import { clsx } from 'clsx';
 import type { ButtonHTMLAttributes, ComponentType } from 'react';
 import { forwardRef } from 'react';
 
-import { Icon, type IconComponentProps } from '../../icons';
+import type { GlyphProps } from '../../icons';
+import BoldIcon from '../../icons/Bold';
+import BullitIcon from '../../icons/Bullit';
+import ItalicIcon from '../../icons/Italic';
+import LinkIcon from '../../icons/Link';
 
 import { BaseIconButton } from './BaseIconButton';
 
@@ -16,11 +20,11 @@ const variantClass: Record<TextFormatButtonVariant, string> = {
   active: styles.stateActive,
 };
 
-const glyphByIcon: Partial<Record<TextFormatButtonIcon, ComponentType<IconComponentProps>>> = {
-  bold: Icon.Bold,
-  italic: Icon.Italic,
-  bullet: Icon.Bullit,
-  link: Icon.Link,
+const glyphByIcon: Partial<Record<TextFormatButtonIcon, ComponentType<GlyphProps>>> = {
+  bold: BoldIcon,
+  italic: ItalicIcon,
+  bullet: BullitIcon,
+  link: LinkIcon,
 };
 
 function NumberedListGlyph() {
@@ -62,7 +66,7 @@ export const TextFormatButton = forwardRef<HTMLButtonElement, TextFormatButtonPr
           ) : icon === 'numbered' ? (
             <NumberedListGlyph />
           ) : (
-            Glyph && <Glyph size={40} variant="line" width="100%" height="100%" />
+            Glyph && <Glyph />
           )
         }
         {...rest}
