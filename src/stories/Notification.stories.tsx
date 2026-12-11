@@ -6,7 +6,7 @@ const meta: Meta<typeof Notification> = {
   title: 'Components/Notification',
   component: Notification,
   parameters: { layout: 'padded' },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
 };
 
 export default meta;

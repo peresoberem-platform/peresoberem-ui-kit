@@ -6,7 +6,7 @@ const meta = {
   title: 'Navigation/Header',
   component: Header,
   parameters: { layout: 'fullscreen' },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
   argTypes: {
     variant: { control: 'radio', options: ['full', 'short'] },
   },

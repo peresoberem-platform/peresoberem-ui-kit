@@ -6,7 +6,7 @@ const meta: Meta<typeof FilterClear> = {
   title: 'Components/FilterClear',
   component: FilterClear,
   parameters: { layout: 'padded' },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
 };
 
 export default meta;

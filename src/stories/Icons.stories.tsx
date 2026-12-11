@@ -39,7 +39,7 @@ function IconsDocsPage() {
 const meta = {
   title: 'Iconography/Icons',
   component: PlusStrokeIcon,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
       description: {

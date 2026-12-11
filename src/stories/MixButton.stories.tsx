@@ -17,7 +17,7 @@ const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }
 const meta = {
   title: 'Inputs/MixButton',
   component: MixButton,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
       description: {

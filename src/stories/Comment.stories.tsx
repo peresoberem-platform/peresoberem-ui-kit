@@ -11,7 +11,7 @@ const meta = {
   title: 'Comments/Comment',
   component: Comment,
   parameters: { layout: 'padded' },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
 } satisfies Meta<typeof Comment>;
 
 export default meta;

@@ -16,7 +16,7 @@ const meta = {
       </div>
     ),
   ],
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
   argTypes: {
     type: { control: 'radio', options: EVENT_CARD_TYPES },
     mode: { control: 'radio', options: EVENT_CARD_MODES },

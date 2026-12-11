@@ -53,7 +53,7 @@ const meta = {
   title: 'Navigation/Footer',
   component: Footer,
   parameters: { layout: 'fullscreen' },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
 } satisfies Meta<typeof Footer>;
 
 export default meta;

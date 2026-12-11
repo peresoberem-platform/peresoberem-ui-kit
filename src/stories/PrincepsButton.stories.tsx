@@ -8,6 +8,7 @@ const variants: PrincepsButtonVariant[] = ['main', 'attribute', 'solution'];
 const meta = {
   title: 'Inputs/PrincepsButton',
   component: PrincepsButton,
+  tags: ['autodocs', 'beta'],
   args: {
     children: 'Опубликовать',
     variant: 'main',

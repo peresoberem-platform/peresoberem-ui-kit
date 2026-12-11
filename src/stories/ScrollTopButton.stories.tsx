@@ -6,7 +6,7 @@ const meta = {
   title: 'Buttons/ScrollTopButton',
   component: ScrollTopButton,
   parameters: { layout: 'padded' },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
   argTypes: {
     variant: { control: 'radio', options: ['white', 'yellow'] },
   },

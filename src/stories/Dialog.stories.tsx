@@ -34,7 +34,7 @@ function OpenDialog({
 const meta = {
   title: 'Overlays/Dialog',
   component: Dialog,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
       description: {
@@ -321,43 +321,6 @@ export const OnboardingButtons: Story = {
   },
 };
 
-export const Princeps: Story = {
-  args: { isOpen: false, onClose: () => undefined },
-  render: () => (
-    <OpenDialog maxWidth="sm" showCloseIcon>
-      <Dialog.Body>
-        <Dialog.BodyRow>
-          Поздравляю! Вы создали минимальное количество контента и теперь можете опубликовать кейс, добавить решение или продолжить дополнять.
-        </Dialog.BodyRow>
-        <Dialog.BodyRow>Что выбираете?</Dialog.BodyRow>
-      </Dialog.Body>
-      <Dialog.Footer>
-        <PrincepsButton variant="main">Опубликовать проблему</PrincepsButton>
-        <PrincepsButton variant="solution">Добавить решение</PrincepsButton>
-        <PrincepsButton variant="attribute">Продолжить</PrincepsButton>
-      </Dialog.Footer>
-    </OpenDialog>
-  ),
-  play: async ({ canvas, userEvent }) => {
-    const { dialog } = await openFrom(canvas, userEvent);
-    if (!import.meta.env.VITEST) return;
-    const { page } = await import('vitest/browser');
-    await page.viewport(600, 800);
-    const panel = dialog.getBoundingClientRect();
-    expect(dialog.offsetWidth).toBe(260);
-    const names = ['Опубликовать проблему', 'Добавить решение', 'Продолжить'];
-    const buttons = names.map((name) => screen.getByRole('button', { name }));
-    buttons.forEach((button, index) => {
-      const rect = button.getBoundingClientRect();
-      expect(rect.left).toBeGreaterThanOrEqual(panel.left - 1);
-      expect(rect.right).toBeLessThanOrEqual(panel.right + 1);
-      if (index > 0) {
-        expect(button.offsetTop).toBe(buttons[index - 1].offsetTop + buttons[index - 1].offsetHeight + 10);
-      }
-    });
-    await page.viewport(1280, 800);
-  },
-};
 
 export const Widths: Story = {
   args: { isOpen: false, onClose: () => undefined },

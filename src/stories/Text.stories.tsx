@@ -6,7 +6,7 @@ import { Text } from "../index";
 const meta = {
   title: "Typography/Text",
   parameters: { layout: "padded" },
-  tags: ["autodocs"],
+  tags: ['autodocs', 'deprecated'],
 } satisfies Meta;
 
 export default meta;

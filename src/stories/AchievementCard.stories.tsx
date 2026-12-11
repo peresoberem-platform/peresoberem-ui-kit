@@ -10,7 +10,7 @@ const meta = {
   title: 'Cards/AchievementCard',
   component: AchievementCard,
   parameters: { layout: 'padded' },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
 } satisfies Meta<typeof AchievementCard>;
 
 export default meta;

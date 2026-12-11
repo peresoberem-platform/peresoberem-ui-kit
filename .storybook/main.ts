@@ -9,7 +9,8 @@ const config: StorybookConfig = {
   "addons": [
     "@storybook/addon-vitest",
     "@storybook/addon-a11y",
-    "@storybook/addon-docs"
+    "@storybook/addon-docs",
+    "storybook-addon-tag-badges"
   ],
   "framework": "@storybook/react-vite",
   async viteFinal(config) {

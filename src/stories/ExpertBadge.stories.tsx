@@ -6,7 +6,7 @@ const meta = {
   title: 'User/ExpertBadge',
   component: ExpertBadge,
   parameters: { layout: 'padded' },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
   argTypes: {
     variant: { control: 'select', options: ['default', 'expert'] },
   },

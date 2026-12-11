@@ -5,6 +5,7 @@ import { ProfileCategoryButton } from '../index';
 const meta: Meta<typeof ProfileCategoryButton> = {
   title: 'Buttons/ProfileCategoryButton',
   component: ProfileCategoryButton,
+  tags: ['deprecated'],
   argTypes: {
     variant: {
       control: 'radio',

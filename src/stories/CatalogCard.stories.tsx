@@ -6,7 +6,7 @@ const meta = {
   title: 'Cards/CatalogCard',
   component: CatalogCard,
   parameters: { layout: 'centered' },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
   argTypes: {
     avatarVariant: { control: 'radio', options: ['default', 'expert'] },
   },

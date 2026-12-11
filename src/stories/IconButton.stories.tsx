@@ -9,7 +9,7 @@ const tones: IconButtonVariant[] = ['yellow', 'white', 'emerald', 'light', 'line
 const meta = {
   title: 'Inputs/IconButton',
   component: IconButton,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
       description: {

@@ -48,7 +48,7 @@ const meta = {
   title: 'Typography/Tooltip',
   component: Tooltip,
   parameters: { layout: 'centered' },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
   argTypes: {
     arrow: { control: 'radio', options: TOOLTIP_ARROWS },
   },

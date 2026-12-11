@@ -6,7 +6,7 @@ const meta = {
   title: 'Navigation/BreadcrumbLinks',
   component: BreadcrumbLinks,
   parameters: { layout: 'padded' },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
 } satisfies Meta<typeof BreadcrumbLinks>;
 
 export default meta;

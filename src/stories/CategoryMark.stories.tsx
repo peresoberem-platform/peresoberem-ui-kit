@@ -7,7 +7,7 @@ const meta = {
   title: 'IconButtons/CategoryMark',
   component: CategoryMark,
   parameters: { layout: 'padded' },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
   argTypes: {
     size: { control: 'inline-radio', options: ['small', 'full'] },
     category: {

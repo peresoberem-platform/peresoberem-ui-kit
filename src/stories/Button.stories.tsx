@@ -12,7 +12,7 @@ const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }
 const meta = {
   title: 'Inputs/Button',
   component: Button,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
       description: {

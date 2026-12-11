@@ -252,6 +252,9 @@ importers:
       storybook:
         specifier: ^11.0.3
         version: 11.0.3(@types/react@19.3.3)(react@19.3.1)
+      storybook-addon-tag-badges:
+        specifier: ^4.1.2
+        version: 4.1.2(storybook@11.0.3(@types/react@19.3.3)(react@19.3.1))
       typescript:
         specifier: npm:@typescript/typescript6@^6.0.2
         version: '@typescript/typescript6@6.0.2'
@@ -1960,6 +1963,12 @@ packages:
   magicast@0.5.5:
     resolution: {integrity: sha512-UicdXN8zQ3JHlxVq+28afMXPr1z7WNY6+7EJnzTdQWkTAlMLF5fNCCKxJHBQwGaNGR11581EiQmQzx73+MvszA==}
 
+  map-or-similar@1.5.0:
+    resolution: {integrity: sha512-0aF7ZmVon1igznGI4VS30yugpduQW3y3GkcgGJOp7d8x8QrizhigUxjI/m2UojsXXto+jLAH3KSz+xOJTiORjg==}
+
+  memoizerific@1.11.3:
+    resolution: {integrity: sha512-/EuHYwAPdLtXwAwSZkh/Gutery6pD2KYd44oQLhAvQp/50mpyduZh8Q7PYHXTCJ+wuXxt7oij2LXyIJOOYFPog==}
+
   minimatch@11.0.11:
     resolution: {integrity: sha512-GGZfWn3zoRfFgA8C/jQuw2NYC9NRF8T9NpQARab2t1QDZg5zTnfOMtq/1RzIVv0/L5AAdtEZOguGVfQYCws6bQ==}
     engines: {node: 20 || >=22}
@@ -2153,6 +2162,12 @@ packages:
 
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
+
+  storybook-addon-tag-badges@4.1.2:
+    resolution: {integrity: sha512-1DGGTAll74rdXGvOeQDipVKGlzj4Rizg5V+zCDB6wfg9AdCdHfqp9iFn5YEW6AoPKian/Nqkgn7ydy+8zcG4nA==}
+    engines: {node: '>=22.19.1'}
+    peerDependencies:
+      storybook: ^11.0.0
 
   storybook@11.0.3:
     resolution: {integrity: sha512-xbC8nG9rdZWpXe8L6nbZl/GGWZBR+Ib5YBivd+e7FRD8Q+HJYOcfl6u0qNbMMR1qI6nfrTE+poWpEIBxuSB1qg==}
@@ -3841,6 +3856,12 @@ snapshots:
       '@babel/types': 7.29.17
       source-map-js: 1.3.0
 
+  map-or-similar@1.5.0: {}
+
+  memoizerific@1.11.3:
+    dependencies:
+      map-or-similar: 1.5.0
+
   minimatch@11.0.11:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
@@ -4067,6 +4088,11 @@ snapshots:
   source-map-js@1.3.0: {}
 
   std-env@4.3.0: {}
+
+  storybook-addon-tag-badges@4.1.2(storybook@11.0.3(@types/react@19.3.3)(react@19.3.1)):
+    dependencies:
+      memoizerific: 1.11.3
+      storybook: 11.0.3(@types/react@19.3.3)(react@19.3.1)
 
   storybook@11.0.3(@types/react@19.3.3)(react@19.3.1):
     dependencies:

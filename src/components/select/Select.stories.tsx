@@ -5,7 +5,7 @@ import { Select } from './Select';
 
 const meta = {
   component: Select,
-  tags: ['ai-generated'],
+  tags: ['autodocs', 'deprecated'],
   args: {
     items: [
       { id: 'problems', label: 'Проблемы', href: '#' },

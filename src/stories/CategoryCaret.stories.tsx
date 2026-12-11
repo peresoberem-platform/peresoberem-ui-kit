@@ -8,7 +8,7 @@ const meta = {
   title: 'Navigation/CategoryCaret',
   component: CategoryCaret,
   parameters: { layout: 'centered' },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
   argTypes: {
     category: { control: 'select', options: CARET_CATEGORY_TYPES },
     direction: { control: 'select', options: directions },

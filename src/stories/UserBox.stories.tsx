@@ -6,7 +6,7 @@ const meta = {
   title: 'User/UserBox',
   component: UserBox,
   parameters: { layout: 'padded' },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
   argTypes: {
     tone: { control: 'radio', options: ['default', 'problem', 'solution'] },
     variant: { control: 'radio', options: ['default', 'inprocess', 'list'] },

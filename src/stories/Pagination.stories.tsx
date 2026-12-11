@@ -7,7 +7,7 @@ const meta = {
   title: 'Navigation/Pagination',
   component: Pagination,
   parameters: { layout: 'padded' },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
 } satisfies Meta<typeof Pagination>;
 
 export default meta;

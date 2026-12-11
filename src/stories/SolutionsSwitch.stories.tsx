@@ -14,7 +14,7 @@ const meta = {
   title: 'Navigation/SolutionsSwitch',
   component: SolutionsSwitch,
   parameters: { layout: 'padded' },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
 } satisfies Meta<typeof SolutionsSwitch>;
 
 export default meta;

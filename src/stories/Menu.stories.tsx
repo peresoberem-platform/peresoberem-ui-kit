@@ -6,7 +6,7 @@ const meta = {
   title: 'Select/Menu',
   component: Menu,
   parameters: { layout: 'padded' },
-  tags: ['autodocs'],
+  tags: ['autodocs', 'deprecated'],
   argTypes: {
     variant: { control: 'radio', options: ['full', 'short'] },
   },
