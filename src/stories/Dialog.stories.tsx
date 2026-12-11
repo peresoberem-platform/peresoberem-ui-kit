@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen } from 'storybook/test';
 
-import { Button, Dialog, PrincepsButton, type DialogProps } from '../index';
+import { Button, Dialog, type DialogProps } from '../index';
 
 const docs = [
   'isOpen показывает окно. onClose вызывается Escape и щелчком по подложке. При showCloseIcon ещё и кнопкой закрытия.',
