@@ -14,7 +14,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: lg, md, sm, xs, по умолчанию md. variant: yellow, white, emerald, light, line, blue, blueLight. icon — компонент иконки. disabled меняет заливку и цвет иконки. Нажатие — состояние кнопки, отдельного пропа нет.',
+          'size: lg, md, sm, xs, по умолчанию md. variant: yellow, white, emerald, light, line, blue, blueLight. icon — компонент иконки. У line нет фона. disabled у заливочных тонов — серый круг и белая иконка. Нажатие — состояние кнопки, отдельного пропа нет.',
       },
     },
   },
@@ -60,6 +60,11 @@ export const Variants: Story = {
     await expect(blue).toHaveStyle({ backgroundColor: 'rgb(34, 170, 224)' });
     const blueLight = canvas.getByRole('button', { name: 'blueLight' });
     await expect(blueLight).toHaveStyle({ backgroundColor: 'rgb(183, 234, 255)' });
+    const line = canvas.getByRole('button', { name: 'line' });
+    await expect(line).toHaveStyle({
+      backgroundColor: 'rgba(0, 0, 0, 0)',
+      color: 'rgb(16, 24, 32)',
+    });
 
     if (!import.meta.env.VITEST) return;
     const { userEvent } = await import('vitest/browser');
@@ -71,6 +76,10 @@ export const Variants: Story = {
 
     await userEvent.pointer({ keys: '[MouseLeft>]', target: emerald });
     await expect(emerald).toHaveStyle({ backgroundColor: 'rgb(255, 255, 255)', color: 'rgb(0, 149, 122)' });
+    await userEvent.pointer({ keys: '[/MouseLeft]' });
+
+    await userEvent.pointer({ keys: '[MouseLeft>]', target: line });
+    await expect(line).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0)' });
     await userEvent.pointer({ keys: '[/MouseLeft]' });
   },
 };
@@ -105,6 +114,13 @@ export const Sizes: Story = {
       height: '20px',
       padding: '1.25px',
     });
+
+    const glyph = (name: string) => canvas.getByRole('button', { name }).querySelector('svg')!;
+    await expect(glyph('Большая')).toHaveStyle({ width: '69.5px', height: '69.5px' });
+    await expect(glyph('Средняя')).toHaveStyle({ width: '29.5px', height: '29.5px' });
+    await expect(glyph('Маленькая')).toHaveStyle({ width: '20px', height: '20px' });
+    await expect(glyph('Очень маленькая')).toHaveStyle({ width: '17.5px', height: '17.5px' });
+    await expect(glyph('Средняя')).not.toHaveStyle({ width: '16px', height: '16px' });
   },
 };
 
@@ -117,23 +133,18 @@ export const Disabled: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    const yellow = canvas.getByRole('button', { name: 'yellow' });
-    await expect(yellow).toBeDisabled();
-    await expect(yellow).toHaveStyle({ backgroundColor: 'rgb(255, 242, 203)', color: 'rgb(136, 135, 135)' });
-    await expect(canvas.getByRole('button', { name: 'white' })).toHaveStyle({
-      backgroundColor: 'rgb(255, 255, 255)',
-      color: 'rgb(136, 135, 135)',
-    });
-    await expect(canvas.getByRole('button', { name: 'emerald' })).toHaveStyle({
-      backgroundColor: 'rgb(136, 135, 135)',
-      color: 'rgb(255, 255, 255)',
-    });
-    await expect(canvas.getByRole('button', { name: 'line' })).toHaveStyle({
+    for (const name of ['yellow', 'white', 'emerald', 'light', 'blue', 'blueLight']) {
+      const button = canvas.getByRole('button', { name });
+      await expect(button).toBeDisabled();
+      await expect(button).toHaveStyle({
+        backgroundColor: 'rgb(136, 135, 135)',
+        color: 'rgb(255, 255, 255)',
+      });
+    }
+    const line = canvas.getByRole('button', { name: 'line' });
+    await expect(line).toBeDisabled();
+    await expect(line).toHaveStyle({
       backgroundColor: 'rgba(0, 0, 0, 0)',
-      color: 'rgb(136, 135, 135)',
-    });
-    await expect(canvas.getByRole('button', { name: 'blue' })).toHaveStyle({
-      backgroundColor: 'rgb(34, 170, 224)',
       color: 'rgb(136, 135, 135)',
     });
   },

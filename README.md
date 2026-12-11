@@ -55,14 +55,14 @@ the metrics.
 
 | Group | Components |
 |---|---|
-| Buttons | `BaseButton`, `Button`, `AnswerButton`, `TopButton`, `PrincepsButton`, `PlusCategoryButton`, `ProfileCategoryButton` |
+| Buttons | `BaseButton`, `Button`, `PrincepsButton`, `ProfileCategoryButton`, `ScrollTopButton` |
 | Icon buttons | `BaseIconButton`, `CardActionIconButton`, `CardActionRoundButton`, `ControlPanelIcon`, `ControlPanelSphere`, `NotificationIconButton`, `SearchIconButton`, `TextFormatButton`, `QueIcon`, `ProfileActionIcon`, `UserProfileActionButton`, `ArrowBackCircleButton`, `ChevronCircleButton`, `CloseCircleButton`, `VisibilityCircleButton` |
 | Cards | `EventCard`, `CatalogCard`, `AchiveCard`, `CardText`, `CardFooterStat` |
 | Comments | `Comment` |
 | Navigation | `Header`, `HeaderLogo`, `HeaderMenuLink`, `BreadcrumbLinks`, `SolutionsTopper`, `Pagination`, `CaretCategoryIcon` |
 | User | `UserBox`, `UserProfileExpertIcon` |
 | Forms and lists | `Select`, `Dropdown`, `Filter`, `FilterClear` |
-| Modals | `ModalWindow`, `OnboardingModal` |
+| Modals | `Dialog` |
 | Typography | `Text`, `Tooltip` |
 | Notifications | `Notification` |
 | Icons | `Icon` — 45 names over 100 SVG assets, size and variant picked by props |

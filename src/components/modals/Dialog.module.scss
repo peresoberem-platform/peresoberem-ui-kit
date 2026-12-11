@@ -1,0 +1,190 @@
+@use '../../styles/button' as btn;
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-general-black-25);
+  cursor: pointer;
+}
+
+.panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  gap: 20px;
+  min-width: 0;
+  max-width: 100vw;
+  font-family: var(--font-card);
+  color: var(--color-bg-main);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.base {
+  padding: 20px;
+  background: var(--color-white-base);
+  border-radius: 10px;
+  box-shadow: 0 0 6px var(--color-general-black-25);
+
+  .body {
+    text-align: center;
+  }
+}
+
+.onboarding {
+  padding: 60px 40px 20px;
+  background: var(--color-problem-main);
+  border-radius: 20px;
+  box-shadow: 0 0 12px var(--color-general-black-25);
+}
+
+.width-xs {
+  width: min(160px, 100vw);
+}
+
+.width-sm {
+  width: min(260px, 100vw);
+}
+
+.width-md {
+  width: min(340px, 100vw);
+}
+
+.width-lg {
+  width: min(440px, 100vw);
+}
+
+.width-xl {
+  width: min(700px, 100vw);
+}
+
+.width-full {
+  width: 100vw;
+}
+
+.closeCorner {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.row {
+  width: 100%;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.answer {
+  @include btn.button-text;
+  @include btn.button-press;
+
+  width: fit-content;
+  flex: 0 0 auto;
+  padding: 0 var(--space-4);
+  border-width: 1.5px;
+  font-family: var(--font-card);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.answer-lg {
+  height: 40px;
+  font-size: 24px;
+}
+
+.answer-md {
+  height: 40px;
+  font-size: 18px;
+}
+
+.answer-sm {
+  height: 30px;
+  padding: 0 var(--space-3);
+  font-size: 15px;
+}
+
+.base-confirm {
+  background-color: var(--color-problem-element);
+  color: var(--color-bg-main);
+}
+
+.base-cancel {
+  background-color: var(--color-element-default);
+  color: var(--color-bg-main);
+}
+
+.base-skip {
+  background-color: var(--color-general-blue-light);
+  color: var(--color-bg-main);
+}
+
+.base-disabled {
+  background-color: transparent;
+  border-color: var(--color-gray-base);
+  color: var(--color-gray-base);
+  box-shadow: none;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.onboarding-confirm {
+  background-color: var(--color-white-base);
+  color: var(--color-bg-main);
+}
+
+.onboarding-cancel {
+  @include btn.button-press(var(--shadow-press-on-dark));
+
+  background-color: var(--color-bg-main);
+  color: var(--color-white-base);
+}
+
+.onboarding-skip {
+  @include btn.button-press(var(--shadow-press-on-grey));
+
+  background-color: var(--color-gray-base);
+  color: var(--color-white-base);
+}
+
+.onboarding-disabled {
+  background-color: transparent;
+  border-color: var(--color-white-base);
+  color: var(--color-white-base);
+  box-shadow: none;
+  pointer-events: none;
+  cursor: not-allowed;
+}

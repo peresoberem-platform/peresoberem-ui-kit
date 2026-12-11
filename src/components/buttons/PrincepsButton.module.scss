@@ -6,6 +6,9 @@
 
   box-sizing: border-box;
   width: 180px;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
   height: 25px;
   padding: 0 var(--space-2);
   border: 1.5px solid transparent;

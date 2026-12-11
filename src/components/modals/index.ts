@@ -1,2 +1,1 @@
-export * from './ModalWindow';
-export * from './OnboardingModal';
+export * from './Dialog';
