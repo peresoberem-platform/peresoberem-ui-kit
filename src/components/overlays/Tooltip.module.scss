@@ -1,9 +1,12 @@
 .root {
+  position: fixed;
+  z-index: 1100;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   width: max-content;
   max-width: 340px;
+  pointer-events: none;
   filter: drop-shadow(0 0 4px var(--color-general-black-25));
   font-family: var(--font-card);
 }
@@ -14,9 +17,9 @@
   justify-content: center;
   width: max-content;
   max-width: 340px;
-  padding: 10px;
+  padding: var(--space-2);
   background-color: var(--color-bg-main);
-  border-radius: 5px;
+  border-radius: var(--radius-small);
 }
 
 .content {
@@ -25,7 +28,7 @@
   font-size: 15px;
   line-height: 18px;
   text-align: center;
-  color: #fff;
+  color: var(--color-white-base);
   word-break: break-word;
 }
 

@@ -63,7 +63,8 @@ the metrics.
 | User | `UserBox`, `UserProfileExpertIcon` |
 | Forms and lists | `Select`, `Dropdown`, `Filter`, `FilterClear` |
 | Modals | `Dialog` |
-| Typography | `Text`, `Tooltip` |
+| Overlays | `Tooltip` |
+| Typography | `Text` |
 | Notifications | `Notification` |
 | Icons | `Icon` — 45 names over 100 SVG assets, size and variant picked by props |
 
