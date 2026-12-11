@@ -3,7 +3,6 @@ import { Description, IconGallery, IconItem, Primary, Title } from '@storybook/a
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import { IconButton } from '../index';
 import type { GlyphProps } from '../icons';
 import PlusStrokeIcon from '../icons/PlusStroke';
 import SettingIcon from '../icons/Setting';
@@ -46,7 +45,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Пропы: className, style, size и color. size — сторона в пикселях, color — имя цвета. Без них размер 1em и цвет текста родителя. Свойств name и type нет. Импорт: import PlusStrokeIcon from \'@peresoberem-platform/ui-kit/icons/PlusStroke\'.',
+          'Пропы: className и style. Размер задаёт бокс родителя, цвет монохромного глифа — цвет текста родителя. Свойств name, type, size и color нет. Импорт: import PlusStrokeIcon from \'@peresoberem-platform/ui-kit/icons/PlusStroke\'.',
       },
       page: IconsDocsPage,
     },
@@ -66,10 +65,9 @@ export const Playground: Story = {
       <span data-testid="grey" style={{ color: 'rgb(136, 135, 135)' }}>
         <PlusStrokeIcon />
       </span>
-      <span data-testid="sized">
-        <SettingIcon size={24} color="subjects" />
+      <span data-testid="boxed" style={{ fontSize: 24 }}>
+        <SettingIcon />
       </span>
-      <IconButton aria-label="Переопределение" icon={<SettingIcon size={16} color="black" />} />
     </div>
   ),
   play: async ({ canvas }) => {
@@ -78,10 +76,7 @@ export const Playground: Story = {
     expect(getComputedStyle(white.querySelector('svg')!).color).toBe('rgb(255, 255, 255)');
     expect(getComputedStyle(grey.querySelector('svg')!).color).toBe('rgb(136, 135, 135)');
 
-    const sized = canvas.getByTestId('sized').querySelector('svg')!;
-    expect(sized).toHaveStyle({ width: '24px', height: '24px', color: 'rgb(13, 223, 147)' });
-
-    const override = canvas.getByRole('button', { name: 'Переопределение' }).querySelector('svg')!;
-    expect(override).toHaveStyle({ width: '16px', height: '16px', color: 'rgb(16, 24, 32)' });
+    const boxed = canvas.getByTestId('boxed').querySelector('svg')!;
+    expect(boxed).toHaveStyle({ width: '24px', height: '24px' });
   },
 };

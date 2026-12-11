@@ -48,23 +48,22 @@
   align-items: center;
   justify-content: center;
   aspect-ratio: 1;
-
-  > * {
-    width: 100%;
-    height: 100%;
-  }
+  line-height: 0;
 }
 
 .size-lg .icon {
   height: 40px;
+  font-size: 40px;
 }
 
 .size-md .icon {
   height: 30px;
+  font-size: 30px;
 }
 
 .size-sm .icon {
   height: 20px;
+  font-size: 20px;
 }
 
 .main {

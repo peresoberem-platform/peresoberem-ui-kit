@@ -33,7 +33,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: семнадцать цветов, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. shape: circle или square, по умолчанию circle, у square радиус 5px. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. iconTone: light или dark, только для filled. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки; его size и color перебивают кнопку.',
+          'size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: семнадцать цветов, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. shape: circle или square, по умолчанию circle, у square радиус 5px. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. iconTone: light или dark, только для filled. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки. Размер глифа задаёт врезка кнопки, цвет — variant, color и iconTone.',
       },
     },
   },

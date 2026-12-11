@@ -45,7 +45,7 @@ export const Playground: Story = {
     expect(button.offsetWidth).toBe(120);
     expect(button.offsetHeight).toBe(30);
     await expect(button).toHaveStyle({ fontSize: '15px', backgroundColor: 'rgb(230, 230, 230)' });
-    expect(button.querySelector('[class*="icon"]')?.getBoundingClientRect().height).toBe(30);
+    expect(button.querySelector('svg')?.getBoundingClientRect().height).toBe(30);
   },
 };
 
@@ -90,7 +90,7 @@ export const Sizes: Story = {
       const box = boxes[size];
       expect(button.offsetWidth).toBe(box.width);
       expect(button.offsetHeight).toBe(box.height);
-      expect(button.querySelector('[class*="icon"]')?.getBoundingClientRect().height).toBe(box.height);
+      expect(button.querySelector('svg')?.getBoundingClientRect().height).toBe(box.height);
       await expect(button).toHaveStyle({ fontSize: box.fontSize });
     }
   },

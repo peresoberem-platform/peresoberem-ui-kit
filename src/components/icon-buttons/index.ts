@@ -1,3 +1,5 @@
+export { IconBadge } from './IconBadge';
+export type { IconBadgeProps } from './IconBadge';
 export { IconButton } from './IconButton';
 export type {
   IconButtonDisabledVariant,
