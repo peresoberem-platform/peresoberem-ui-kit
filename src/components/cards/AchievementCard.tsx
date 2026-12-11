@@ -1,82 +1,118 @@
 import { clsx } from 'clsx';
-import type { HTMLAttributes, ReactNode } from 'react';
+import { useState, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
 
-import { BaseIconButton } from '../icon-buttons/BaseIconButton';
-import CloseIcon from '../../icons/Close';
+import { formatReceivedAt } from '../../format/receivedAt';
 import NotificationFullIcon from '../../icons/NotificationFull';
+import { IconBadge } from '../icon-buttons/IconBadge';
+import { Dialog } from '../modals/Dialog';
 import { Text } from '../typography';
 
 import styles from './AchievementCard.module.scss';
 
-export type AchievementCardVariant = 'default' | 'disabled' | 'new';
-
-export const ACHIEVEMENT_CARD_VARIANTS: AchievementCardVariant[] = ['default', 'disabled', 'new'];
-
-export interface AchievementCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
-  variant?: AchievementCardVariant;
+export interface AchievementCardProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'title' | 'onClick'> {
+  src?: string;
   title: ReactNode;
-  imageSrc?: string;
-  imageAlt?: string;
   description?: ReactNode;
-  isOpen?: boolean;
-  onClose?: () => void;
-  closeAriaLabel?: string;
+  receivedAt?: Date | string;
+  isNew?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  onClick?: ButtonHTMLAttributes<HTMLButtonElement>['onClick'];
 }
 
-const variantClass: Record<AchievementCardVariant, string | undefined> = {
-  default: undefined,
-  disabled: styles.disabled,
-  new: undefined,
-};
-
 export const AchievementCard = ({
-  variant = 'default',
+  src,
   title,
-  imageSrc,
-  imageAlt = '',
   description,
-  isOpen = false,
-  onClose,
-  closeAriaLabel = 'Закрыть',
+  receivedAt,
+  isNew = false,
+  open,
+  onOpenChange,
+  onClick,
   className,
+  type = 'button',
   ...rest
 }: AchievementCardProps) => {
-  const titleVariant = isOpen ? 'titleM' : 'titleS';
+  const dateLabel = receivedAt == null ? '' : formatReceivedAt(receivedAt);
+  const received = dateLabel !== '';
+  const controlled = open !== undefined;
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
+  const isOpen = controlled ? open : uncontrolledOpen;
+
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    onClick?.(event);
+    if (event.defaultPrevented) return;
+    if (!controlled) setUncontrolledOpen(true);
+    onOpenChange?.(true);
+  };
+
+  const handleClose = () => {
+    if (!controlled) setUncontrolledOpen(false);
+    onOpenChange?.(false);
+  };
 
   return (
-    <div
-      className={clsx(styles.root, variantClass[variant], isOpen && styles.open, className)}
-      {...rest}
-    >
-      <div className={styles.media}>
-        {imageSrc != null && <img className={styles.image} src={imageSrc} alt={imageAlt} />}
-        {variant === 'disabled' && <span className={styles.fog} aria-hidden />}
-      </div>
-
-      {variant === 'new' && !isOpen && (
-        <span className={styles.badge} aria-hidden>
-          <NotificationFullIcon style={{ width: 40, height: 40 }} />
+    <>
+      <button
+        type={type}
+        className={clsx(styles.root, !received && styles.unreceived, className)}
+        onClick={handleClick}
+        {...rest}
+      >
+        <span className={styles.media}>
+          {src != null && <img className={styles.image} src={src} alt="" />}
+          {!received && <span className={styles.fog} aria-hidden />}
         </span>
-      )}
 
-      <Text variant={titleVariant} as="h3" className={styles.title}>
-        {title}
-      </Text>
+        {isNew && (
+          <IconBadge
+            className={styles.badge}
+            color="yellow"
+            icon={<NotificationFullIcon />}
+            aria-hidden
+          />
+        )}
 
-      {description != null && (
-        <Text variant="textAttribute" as="p" className={styles.description}>
-          {description}
+        <Text variant="titleS" as="span" className={styles.title}>
+          {title}
         </Text>
-      )}
 
-      {isOpen && (
-        <BaseIconButton
-          className={styles.close}
-          aria-label={closeAriaLabel}
-          onClick={onClose}
-          glyph={<CloseIcon />}
-        />
-      )}
-    </div>
+        {received ? (
+          <Text variant="textAttribute" as="span" align="center" className={styles.date}>
+            {dateLabel}
+          </Text>
+        ) : (
+          description != null && (
+            <Text variant="textAttribute" as="span" align="center" className={styles.description}>
+              {description}
+            </Text>
+          )
+        )}
+      </button>
+
+      <Dialog
+        isOpen={isOpen}
+        onClose={handleClose}
+        showCloseIcon
+        maxWidth="md"
+      >
+        <Dialog.Body>
+          {src != null && <img className={styles.dialogImage} src={src} alt="" />}
+          <Text variant="titleM" as="h2" className={styles.dialogTitle}>
+            {title}
+          </Text>
+          {received && (
+            <Text variant="textAttribute" as="p" align="center" className={styles.dialogDate}>
+              {dateLabel}
+            </Text>
+          )}
+          {description != null && (
+            <Text variant="textAttribute" as="p" align="center" className={styles.dialogDescription}>
+              {description}
+            </Text>
+          )}
+        </Dialog.Body>
+      </Dialog>
+    </>
   );
 };

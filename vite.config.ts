@@ -21,7 +21,17 @@ export default defineConfig({
     }),
   ],
   test: {
-    projects: [{
+    projects: [
+    {
+      extends: true,
+      test: {
+        name: 'unit',
+        environment: 'node',
+        include: ['src/**/*.test.ts'],
+        env: { TZ: 'Europe/Moscow' },
+      },
+    },
+    {
       extends: true,
       plugins: [
         // The plugin will run tests for the stories defined in your Storybook config
