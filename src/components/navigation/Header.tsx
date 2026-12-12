@@ -5,8 +5,8 @@ import { ScrollTopButton } from '../buttons/ScrollTopButton';
 import { CardActionRoundButton } from '../icon-buttons/CardActionRoundButton';
 import { CloseCircleButton } from '../icon-buttons/CloseCircleButton';
 import { NotificationIconButton } from '../icon-buttons/NotificationIconButton';
+import { Avatar } from '../avatar';
 import { Select, type MenuItem } from '../select';
-import { ExpertBadge } from '../user/ExpertBadge';
 import LogOutIcon from '../../icons/LogOut';
 import ProfileIcon from '../../icons/Profile';
 import QueIcon from '../../icons/Que';
@@ -138,11 +138,7 @@ export const Header = ({
       aria-label={userName ? `${profileLabel}: ${userName}` : profileLabel}
       onClick={onAvatarClick}
     >
-      {avatarUrl != null ? (
-        <img className={styles.avatarImage} src={avatarUrl} alt="" />
-      ) : (
-        <ExpertBadge />
-      )}
+      <Avatar className={styles.avatarFace} size="md" alt="" src={avatarUrl} aria-hidden />
     </button>
   );
 

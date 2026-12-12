@@ -4,7 +4,6 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { Button } from '../buttons';
 import { Text } from '../typography';
 import { UserBox } from '../user/UserBox';
-import type { ExpertBadgeVariant } from '../user/ExpertBadge';
 
 import { CardFooterStat } from './CardFooterStat';
 
@@ -12,7 +11,6 @@ import styles from './CatalogCard.module.scss';
 
 export interface CatalogCardProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'title'> {
   userName: ReactNode;
-  avatarVariant?: ExpertBadgeVariant;
   title: ReactNode;
 
   titleLineClamp?: number;
@@ -29,7 +27,6 @@ export interface CatalogCardProps extends Omit<HTMLAttributes<HTMLElement>, 'chi
 
 export const CatalogCard = ({
   userName,
-  avatarVariant,
   title,
   titleLineClamp,
   likeCount = 0,
@@ -46,7 +43,7 @@ export const CatalogCard = ({
   return (
     <article className={clsx(styles.root, className)} {...rest}>
       <div className={styles.top}>
-        <UserBox className={styles.user} size="s" userName={userName} avatarVariant={avatarVariant} />
+        <UserBox className={styles.user} size="sm" name={userName} />
 
         <Text variant="titleS" as="h3" align="start" className={styles.title} lineClamp={titleLineClamp}>
           {title}

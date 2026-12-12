@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, screen } from 'storybook/test';
 
-import { AchievementCard, formatReceivedAt } from '../index';
+import { AchievementCard, formatDateTime } from '../index';
 
 const image =
   'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=340&h=340&q=80';
@@ -24,7 +24,7 @@ const meta = {
     layout: 'padded',
     docs: { description: { component: docs } },
   },
-  tags: ['autodocs, beta'],
+  tags: ['autodocs', 'beta'],
   args: {
     title: 'название Ачивки две строчки',
     src: image,
@@ -54,7 +54,7 @@ export const Received: Story = {
     await expect(title.getBoundingClientRect().height).toBeGreaterThanOrEqual(
       Number.parseFloat(titleStyle.lineHeight),
     );
-    const date = canvas.getByText(formatReceivedAt(receivedAt));
+    const date = canvas.getByText(formatDateTime(receivedAt));
     const dateStyle = getComputedStyle(date);
     await expect(date.getBoundingClientRect().height).toBeGreaterThanOrEqual(
       Number.parseFloat(dateStyle.lineHeight),
@@ -63,7 +63,7 @@ export const Received: Story = {
     await expect(media.getBoundingClientRect().width).toBe(160);
     await expect(media.getBoundingClientRect().height).toBe(160);
     await expect(getComputedStyle(media).borderRadius).toBe('0px');
-    await expect(canvas.getByText(formatReceivedAt(receivedAt))).toBeVisible();
+    await expect(canvas.getByText(formatDateTime(receivedAt))).toBeVisible();
     await expect(canvas.queryByText(description)).toBeNull();
     await expect(card.querySelector('svg')).toBeNull();
   },

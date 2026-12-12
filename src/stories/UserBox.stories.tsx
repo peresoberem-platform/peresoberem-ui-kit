@@ -1,93 +1,140 @@
 ﻿import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 
-import { UserBox } from '../index';
+import EditIcon from '../icons/Edit';
+import { Avatar, IconButton, UserBox } from '../index';
 
 const meta = {
   title: 'User/UserBox',
   component: UserBox,
-  parameters: { layout: 'padded' },
-  tags: ['autodocs', 'deprecated'],
+  parameters: {
+    layout: 'padded',
+    docs: {
+      description: {
+        component:
+          'avatar — готовый аватар. icon — Icon, IconBadge или IconButton, прижат к правому краю. name — имя, обрезается многоточием, в том числе при sm. karma — карма. dateTime — дата. Между соседями одной строки синяя точка по центру букв. size — md (по умолчанию) или sm: sm прячет карму и дату. layout — stacked (по умолчанию: дата под именем и справа от аватара) или inline (шире 767px дата в одной строке с именем). Незаданный слот не рисуется. Фон прозрачный.',
+      },
+    },
+  },
+  tags: ['autodocs', 'beta'],
+  args: {
+    size: 'md',
+    layout: 'stacked',
+  },
   argTypes: {
-    tone: { control: 'radio', options: ['default', 'problem', 'solution'] },
-    variant: { control: 'radio', options: ['default', 'inprocess', 'list'] },
-    actionType: { control: 'radio', options: ['favorite', 'edit'] },
-    avatarVariant: { control: 'radio', options: ['default', 'expert'] },
+    size: { control: 'radio', options: ['md', 'sm'] },
+    layout: { control: 'radio', options: ['stacked', 'inline'] },
+    avatar: { control: false },
+    icon: { control: false },
   },
 } satisfies Meta<typeof UserBox>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const defaultDate = (
-  <>
-    День Месяц Год в <span style={{ whiteSpace: 'nowrap' }}>Час:Минута</span>
-  </>
-);
+const dateTime = 'День Месяц Год в Час:Минута';
+const longName = 'Очень длинное имя пользователя, которое не помещается в строку';
+const avatar = <Avatar size="md" alt="Имя Пользователя" src="https://api.dicebear.com/10.x/rings/svg?seed=Anna" />;
+const icon = <IconButton size="xs" variant="outline" icon={<EditIcon />} aria-label="Редактировать" />;
 
-export const Created: Story = {
+const base = {
+  name: 'Имя Пользователя',
+  dateTime,
+  avatar,
+} as const;
+
+export const Default: Story = {
+  args: base,
+};
+
+export const WithIcon: Story = {
   args: {
-    userName: 'Имя Пользователя',
-    date: defaultDate,
-    variant: 'default',
+    ...base,
+    icon,
   },
 };
 
-export const Inprocess: Story = {
+export const WithKarma: Story = {
   args: {
-    userName: 'Имя Пользователя',
-    variant: 'inprocess',
+    ...base,
+    karma: 'Значение карма',
   },
 };
 
-export const Public: Story = {
+export const NoDate: Story = {
   args: {
-    userName: 'Имя Пользователя',
-    date: defaultDate,
-    variant: 'default',
-    tone: 'problem',
-    actionType: 'favorite',
+    name: base.name,
+    avatar,
   },
 };
 
-export const PublicOwn: Story = {
+export const NoAvatar: Story = {
   args: {
-    userName: 'Имя Пользователя',
-    date: defaultDate,
-    variant: 'default',
-    tone: 'solution',
-    actionType: 'edit',
+    name: base.name,
+    dateTime,
   },
 };
 
-export const List: Story = {
+export const Inline: Story = {
   args: {
-    userName: 'Имя Пользователя',
-    variant: 'list',
-    links: [
-      { id: 'value', label: 'Значение', href: '#' },
-      { id: 'karma', label: 'карма', href: '#' },
-    ],
+    ...base,
+    karma: 'Значение карма',
+    layout: 'inline',
   },
 };
 
-export const Showcase: Story = {
+export const LongName: Story = {
   args: {
-    userName: 'Имя Пользователя',
+    ...base,
+    name: longName,
+    icon,
   },
-  render: () => (
-    <div style={{ display: 'grid', gap: 10 }}>
-      <UserBox userName="Имя Пользователя" date={defaultDate} />
-      <UserBox userName="Имя Пользователя" variant="inprocess" />
-      <UserBox userName="Имя Пользователя" date={defaultDate} tone="problem" actionType="favorite" />
-      <UserBox userName="Имя Пользователя" date={defaultDate} tone="solution" actionType="edit" />
-      <UserBox
-        userName="Имя Пользователя"
-        variant="list"
-        links={[
-          { id: 'value', label: 'Значение', href: '#' },
-          { id: 'karma', label: 'карма', href: '#' },
-        ]}
-      />
+  render: (args) => (
+    <div style={{ width: 280 }}>
+      <UserBox {...args} />
     </div>
   ),
+  play: async ({ canvas }) => {
+    const name = canvas.getByText(longName);
+    const edit = canvas.getByRole('button', { name: 'Редактировать' });
+    const date = canvas.getByText(dateTime);
+    const nameBox = name.getBoundingClientRect();
+    const iconBox = edit.getBoundingClientRect();
+    await expect(name.scrollWidth).toBeGreaterThan(name.clientWidth);
+    await expect(date.getBoundingClientRect().left).toBeGreaterThan(16);
+    await expect(Math.abs(nameBox.top + nameBox.height / 2 - (iconBox.top + iconBox.height / 2))).toBeLessThan(2);
+  },
+};
+
+export const Small: Story = {
+  args: {
+    ...base,
+    size: 'sm',
+    karma: 'Значение карма',
+    avatar: <Avatar size="sm" alt="Имя Пользователя" />,
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByText('Значение карма')).toBeNull();
+    await expect(canvas.queryByText(dateTime)).toBeNull();
+    await expect(canvas.getByText('Имя Пользователя')).toBeVisible();
+  },
+};
+
+export const SmallLongName: Story = {
+  args: {
+    size: 'sm',
+    name: longName,
+    avatar: <Avatar size="sm" alt="Имя" />,
+    icon,
+  },
+  render: (args) => (
+    <div style={{ width: 180 }}>
+      <UserBox {...args} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const name = canvas.getByText(longName);
+    await expect(name.scrollWidth).toBeGreaterThan(name.clientWidth);
+    await expect(canvas.getByRole('button', { name: 'Редактировать' })).toBeVisible();
+  },
 };

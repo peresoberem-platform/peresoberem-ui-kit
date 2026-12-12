@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { useState, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
 
-import { formatReceivedAt } from '../../format/receivedAt';
+import { formatDateTime } from '../../utils/formatDateTime';
 import NotificationFullIcon from '../../icons/NotificationFull';
 import { IconBadge } from '../icon-buttons/IconBadge';
 import { Dialog } from '../modals/Dialog';
@@ -33,7 +33,7 @@ export const AchievementCard = ({
   type = 'button',
   ...rest
 }: AchievementCardProps) => {
-  const dateLabel = receivedAt == null ? '' : formatReceivedAt(receivedAt);
+  const dateLabel = receivedAt == null ? '' : formatDateTime(receivedAt);
   const received = dateLabel !== '';
   const controlled = open !== undefined;
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);

@@ -1,11 +1,21 @@
 import { clsx } from 'clsx';
 import styles from './CategoryMark.module.scss';
-import type { CaretCategory } from '../navigation/CategoryCaret';
 
 export type CategoryMarkVariant = 'active' | 'canceled' | 'empty';
 export type CategoryMarkSize = 'small' | 'full';
 export type CategoryMarkCategory =
-  | CaretCategory
+  | 'problem'
+  | 'subjects'
+  | 'after'
+  | 'departments'
+  | 'rules'
+  | 'ally'
+  | 'opposite'
+  | 'solution'
+  | 'reasons'
+  | 'stages'
+  | 'costs'
+  | 'result'
   | 'if'
   | 'positive'
   | 'famousSolutions'

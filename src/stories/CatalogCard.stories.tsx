@@ -7,9 +7,6 @@ const meta = {
   component: CatalogCard,
   parameters: { layout: 'centered' },
   tags: ['autodocs', 'deprecated'],
-  argTypes: {
-    avatarVariant: { control: 'radio', options: ['default', 'expert'] },
-  },
 } satisfies Meta<typeof CatalogCard>;
 
 export default meta;

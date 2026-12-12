@@ -1,102 +1,62 @@
 import { clsx } from 'clsx';
 import type { HTMLAttributes, ReactNode } from 'react';
 
-import { CardActionIconButton } from '../icon-buttons/CardActionIconButton';
-import { ExpertBadge, type ExpertBadgeSize, type ExpertBadgeVariant } from './ExpertBadge';
-
 import styles from './UserBox.module.scss';
 
-export type UserBoxTone = 'default' | 'problem' | 'solution';
-export type UserBoxVariant = 'default' | 'inprocess' | 'list';
-export type UserBoxActionType = 'favorite' | 'edit';
-export type UserBoxSize = ExpertBadgeSize;
-
-export type UserBoxLink = {
-  id: string;
-  label: ReactNode;
-  href?: string;
-  onClick?: () => void;
-};
+export type UserBoxSize = 'md' | 'sm';
+export type UserBoxLayout = 'stacked' | 'inline';
 
 export interface UserBoxProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
-  userName: ReactNode;
-  date?: ReactNode;
-  tone?: UserBoxTone;
-  variant?: UserBoxVariant;
+  avatar?: ReactNode;
+  icon?: ReactNode;
+  name?: ReactNode;
+  karma?: ReactNode;
+  dateTime?: ReactNode;
   size?: UserBoxSize;
-  actionType?: UserBoxActionType;
-  onActionClick?: () => void;
-  actionAriaLabel?: string;
-  avatarVariant?: ExpertBadgeVariant;
-  avatarUrl?: string;
-  avatarAlt?: string;
-  links?: UserBoxLink[];
+  layout?: UserBoxLayout;
 }
 
+const Dot = () => (
+  <svg className={styles.mark} width="5" height="5" viewBox="0 0 5 5" aria-hidden>
+    <circle cx="2.5" cy="2.5" r="2.5" fill="currentColor" />
+  </svg>
+);
+
 export const UserBox = ({
-  userName,
-  date,
-  tone = 'default',
-  variant = 'default',
-  size = 'm',
-  actionType,
-  onActionClick,
-  actionAriaLabel,
-  avatarVariant = 'default',
-  avatarUrl,
-  avatarAlt = '',
-  links,
+  avatar,
+  icon,
+  name,
+  karma,
+  dateTime,
+  size = 'md',
+  layout = 'stacked',
   className,
   ...rest
 }: UserBoxProps) => {
-  const hasLinks = variant === 'list' && links != null && links.length > 0;
-  const showDate = variant !== 'inprocess' && variant !== 'list' && date != null;
-  const showAction = actionType != null;
-  const isHighlight = tone !== 'default';
-
-  const rootClassName = clsx(styles.root, tone === 'problem' && styles.toneProblem, tone === 'solution' && styles.toneSolution, variant === 'list' && styles.variantList, size === 's' && styles.sizeS, isHighlight && styles.highlight, className);
+  const showKarma = size !== 'sm' && karma != null;
+  const showDate = size !== 'sm' && dateTime != null;
+  const hasTextBeforeDate = name != null || showKarma;
 
   return (
-    <div className={rootClassName} {...rest}>
-      <div className={styles.main}>
-        {avatarUrl != null ? (
-          <img className={styles.avatar} src={avatarUrl} alt={avatarAlt} />
-        ) : (
-          <ExpertBadge variant={avatarVariant} size={size} />
-        )}
-
-        <div className={styles.textBox}>
-          <p className={styles.userName}>{userName}</p>
-          {showDate && <p className={styles.date}>{date}</p>}
-
-          {hasLinks && (
-            <div className={styles.links}>
-              {links.map((link, index) => (
-                <span key={link.id} className={styles.linkItem}>
-                  {index > 0 && <span className={styles.bullet} aria-hidden />}
-                  {link.href != null ? (
-                    <a className={styles.link} href={link.href}>
-                      {link.label}
-                    </a>
-                  ) : (
-                    <button type="button" className={styles.linkButton} onClick={link.onClick}>
-                      {link.label}
-                    </button>
-                  )}
-                </span>
-              ))}
-            </div>
-          )}
+    <div className={clsx(styles.root, size === 'sm' && styles.sizeSm, layout === 'inline' && styles.layoutInline, className)} {...rest}>
+      {avatar != null && <span className={styles.slot}>{avatar}</span>}
+      <div className={styles.body}>
+        <div className={styles.line}>
+          <span className={styles.texts}>
+            {name != null && <span className={styles.name}>{name}</span>}
+            {showKarma && name != null && <Dot />}
+            {showKarma && <span className={styles.karma}>{karma}</span>}
+            {layout === 'inline' && showDate && (
+              <span className={styles.inlineDate}>
+                {hasTextBeforeDate && <Dot />}
+                {dateTime}
+              </span>
+            )}
+          </span>
+          {icon != null && <span className={clsx(styles.slot, styles.icon)}>{icon}</span>}
         </div>
+        {showDate && <div className={styles.dateBelow}>{dateTime}</div>}
       </div>
-
-      {showAction && (
-        <CardActionIconButton
-          icon={actionType}
-          onClick={onActionClick}
-          aria-label={actionAriaLabel ?? actionType}
-        />
-      )}
     </div>
   );
 };

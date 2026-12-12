@@ -1,2 +1,2 @@
 export * from './components';
-export { formatReceivedAt } from './format/receivedAt';
+export { formatDateTime } from './utils/formatDateTime';

@@ -2,7 +2,10 @@ import { clsx } from 'clsx';
 import type { HTMLAttributes, ReactNode } from 'react';
 import { useEffect, useRef, useState } from 'react';
 
+import EditIcon from '../../icons/Edit';
+import { Avatar } from '../avatar';
 import { CardFooterStat } from '../cards/CardFooterStat';
+import { IconButton } from '../icon-buttons/IconButton';
 import { Text } from '../typography';
 import { UserBox } from '../user/UserBox';
 
@@ -84,14 +87,22 @@ export const Comment = ({
   return (
     <article className={clsx(styles.root, className)} {...rest}>
       <UserBox
-        className={clsx(styles.user, isEditable && styles.userEditable)}
-        userName={userName}
-        date={date}
-        avatarUrl={avatarUrl}
-        avatarAlt={avatarAlt}
-        actionType={isEditable ? 'edit' : undefined}
-        onActionClick={onEditClick}
-        actionAriaLabel={editAriaLabel}
+        className={styles.user}
+        name={userName}
+        dateTime={date}
+        layout="stacked"
+        avatar={<Avatar size="md" alt={avatarAlt ?? ''} src={avatarUrl} />}
+        icon={
+          isEditable ? (
+            <IconButton
+              size="xs"
+              variant="outline"
+              icon={<EditIcon />}
+              aria-label={editAriaLabel}
+              onClick={onEditClick}
+            />
+          ) : undefined
+        }
       />
 
       <Text variant="textProblemCompact"
