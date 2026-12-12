@@ -10,7 +10,7 @@
 - **BREAKING** `size` и `color` на элементе иконки больше не перебивают `IconButton`. Глиф всегда занимает врезку кнопки и красится её правилами.
 - Новый `IconBadge` экспортируется из корня пакета. Это `span`, не кнопка. Он принимает `icon` и визуальные пропы `IconButton`: `size`, `variant`, `color`, `shape`, `stroke`, `rotated`, `iconTone`. Значения по умолчанию те же, что у кнопки.
 - У `IconBadge` нет `disabled`, `disabledVariant`, событий, `aria-*` кнопки и состояний hover, press и focus.
-- Стори `Iconography/Icons` больше не описывают `size` и `color`. У `IconBadge` есть короткая Docs-стори с описанием пропсов.
+- Стори `Data display/Icons` больше не описывают `size` и `color`. У `IconBadge` есть короткая Docs-стори с описанием пропсов.
 
 ## Capabilities
 

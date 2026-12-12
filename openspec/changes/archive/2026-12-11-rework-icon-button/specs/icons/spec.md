@@ -68,10 +68,10 @@ When `size` is omitted, an icon component SHALL NOT set a pixel size, and the SV
 - **THEN** that glyph is 16px across and general black base, whatever size and color the button would have used
 
 ### Requirement: The docs page lists every icon
-The `Iconography/Icons` docs page SHALL describe `className`, `style`, `size`, and `color`, the deep import, and that there is no `name` or `type` prop. It SHALL show every icon with `IconGallery` and `IconItem`. The gallery SHALL NOT mount `ThemeProvider`.
+The `Data display/Icons` docs page SHALL describe `className`, `style`, `size`, and `color`, the deep import, and that there is no `name` or `type` prop. It SHALL show every icon with `IconGallery` and `IconItem`. The gallery SHALL NOT mount `ThemeProvider`.
 
 #### Scenario: Docs page
-- **WHEN** a reader opens the docs page of `Iconography/Icons`
+- **WHEN** a reader opens the docs page of `Data display/Icons`
 - **THEN** the page describes those props and lists every icon inside `IconGallery`
 
 #### Scenario: No canvas catalog

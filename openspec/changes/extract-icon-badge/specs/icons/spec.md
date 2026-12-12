@@ -60,10 +60,10 @@ An icon component SHALL NOT set a pixel size, and the SVG SHALL scale uniformly 
 - **THEN** the glyph uses the button inset, 29.5px, and the button’s glyph color
 
 ### Requirement: The docs page lists every icon
-The `Iconography/Icons` docs page SHALL describe `className` and `style`, the deep import, and that there is no `name`, `type`, `size`, or `color` prop. It SHALL show every icon with `IconGallery` and `IconItem`. The gallery SHALL NOT mount `ThemeProvider`.
+The `Data display/Icons` docs page SHALL describe `className` and `style`, the deep import, and that there is no `name`, `type`, `size`, or `color` prop. It SHALL show every icon with `IconGallery` and `IconItem`. The gallery SHALL NOT mount `ThemeProvider`.
 
 #### Scenario: Docs page
-- **WHEN** a reader opens the docs page of `Iconography/Icons`
+- **WHEN** a reader opens the docs page of `Data display/Icons`
 - **THEN** the page describes those props and lists every icon inside `IconGallery`
 
 #### Scenario: No canvas catalog

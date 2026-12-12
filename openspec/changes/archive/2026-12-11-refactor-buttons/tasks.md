@@ -3,7 +3,7 @@
 ## 1. Иконка
 
 - [x] 1.1 Переименовать SVG кадра Icons в kebab: line — `<name>.svg`, иначе `<name>-<type>.svg`. Орфография Name сохраняется. Если у пары Name и Type несколько Size, оставить файл с большей стороной и удалить меньшие. ViewBox оставшегося файла не менять. Удалить `Vector.svg` и `Vector-1.svg`. `Logo.svg` переименовать в `logo.svg`. На каждый файл — компонент PascalCase плюс `Icon` и default export. Путь: `@peresoberem-platform/ui-kit/icons/PlusStroke` отдаёт `PlusStrokeIcon`, `@peresoberem-platform/ui-kit/icons/Seach` отдаёт `SeachIcon`. Свойств `name`, `type` и `size` нет. Общего `Icon` с пропом `name` нет. Иконка масштабируется по коробке родителя. Удалить публичный баррель `src/icons/generated.tsx`. Вызовы `Icon.Foo` перевести на эти компоненты.
-- [x] 1.2 Страница Docs `Iconography/Icons` описывает `className` и `style`, глубокий импорт и отсутствие `name`, `type` и `size`. Каталог всех иконок — `IconGallery` и `IconItem` на этой странице, без своего `ThemeProvider`. Канвасной стори каталога нет. Playground показывает один компонент. Отдельной галереи нет. Каталог не лежит в стори `IconButton`.
+- [x] 1.2 Страница Docs `Data display/Icons` описывает `className` и `style`, глубокий импорт и отсутствие `name`, `type` и `size`. Каталог всех иконок — `IconGallery` и `IconItem` на этой странице, без своего `ThemeProvider`. Канвасной стори каталога нет. Playground показывает один компонент. Отдельной галереи нет. Каталог не лежит в стори `IconButton`.
 - [x] 1.3 Однотонный глиф красит `#101820` через `currentColor`. У `*-color` остаются акценты `#FCD757`, `#00957A` и белый, а `#101820` следует за родителем. `LogoIcon` сохраняет белый и `#00957A` и не использует `currentColor`.
 
 ## 2. Обычная кнопка
@@ -34,7 +34,7 @@
 
 ## 7. Группы стори
 
-- [x] 7.1 Поставить заголовки `Inputs/Button`, `Inputs/MixButton`, `Inputs/PrincepsButton` и `Inputs/IconButton`. Группы `stories` у этих страниц нет. Каталог иконок остаётся на странице Docs `Iconography/Icons`.
+- [x] 7.1 Поставить заголовки `Inputs/Button`, `Inputs/MixButton`, `Inputs/PrincepsButton` и `Inputs/IconButton`. Группы `stories` у этих страниц нет. Каталог иконок остаётся на странице Docs `Data display/Icons`.
 
 ## Workflow follow-up
 

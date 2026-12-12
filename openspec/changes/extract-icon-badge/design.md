@@ -25,7 +25,7 @@
 
 3. **Глиф только масштабируется.** `createGlyph` убирает `size`, `color` и `iconColorVar`. SVG по-прежнему на `currentColor` и растягивается на бокс родителя. `GlyphProps` оставляет `className`, `style` и SVG-атрибуты без `width` и `height`.
 
-4. **Стори.** `Iconography/IconBadge` повторяет визуальные стори кнопки без disabled. Страница `Iconography/Icons` убирает примеры `size` и `color`. Docs у обоих короткие, на русском, со списком пропсов.
+4. **Стори.** `Data display/IconBadge` повторяет визуальные стори кнопки без disabled. Страница `Data display/Icons` убирает примеры `size` и `color`. Docs у обоих короткие, на русском, со списком пропсов.
 
 ## Risks / Trade-offs
 

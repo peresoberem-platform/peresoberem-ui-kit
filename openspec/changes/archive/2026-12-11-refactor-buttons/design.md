@@ -140,7 +140,7 @@ IconButton          Inputs/IconButton
   Disabled       заливка и цвет иконки по тону, icon={<SettingIcon />} на месте вызова
   каталога имён нет
 
-Icons               Iconography/Icons
+Icons               Data display/Icons
   Docs           className, style, глубокий импорт, без name/type/size
                  IconGallery и IconItem со всеми компонентами
                  своего ThemeProvider нет

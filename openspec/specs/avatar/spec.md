@@ -70,10 +70,10 @@ One word SHALL yield its first letter. Two or more words SHALL yield the first l
 - **THEN** the circle is empty and its accessible name is that `alt`
 
 ### Requirement: Docs page describes the props
-The docs page SHALL be titled `Iconography/Avatar`. It SHALL describe `size`, `alt`, and `src`, including the default size and the letter fallback. Every story except the letter fallback and the broken image SHALL show a loaded image from `https://api.dicebear.com/10.x/rings/svg` whose `seed` is that story's `alt`, unless the story picks another seed. Stories SHALL show `lg`, `md`, and `sm` and the letter fallback. There SHALL be no hover, press, or disabled prop.
+The docs page SHALL be titled `Data display/Avatar`. It SHALL describe `size`, `alt`, and `src`, including the default size and the letter fallback. Every story except the letter fallback and the broken image SHALL show a loaded image from `https://api.dicebear.com/10.x/rings/svg` whose `seed` is that story's `alt`, unless the story picks another seed. Stories SHALL show `lg`, `md`, and `sm` and the letter fallback. There SHALL be no hover, press, or disabled prop.
 
 #### Scenario: Reader opens the docs
-- **WHEN** a reader opens `Iconography/Avatar`
+- **WHEN** a reader opens `Data display/Avatar`
 - **THEN** the page describes `size`, `alt`, and `src`, shows the three sizes with images, and shows the letter circle
 
 #### Scenario: Story image seed

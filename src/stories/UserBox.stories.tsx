@@ -5,7 +5,7 @@ import EditIcon from '../icons/Edit';
 import { Avatar, IconButton, UserBox } from '../index';
 
 const meta = {
-  title: 'User/UserBox',
+  title: 'Utils/UserBox',
   component: UserBox,
   parameters: {
     layout: 'padded',

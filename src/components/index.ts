@@ -1,4 +1,6 @@
 export * from './avatar';
+export * from './divider';
+export * from './layout';
 export * from './buttons';
 export * from './icon-buttons';
 export * from './cards';

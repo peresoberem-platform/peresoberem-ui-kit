@@ -121,3 +121,12 @@ The row MUST NOT paint a background. Its background is transparent.
 
 - **WHEN** the row is placed on a parent with a background color
 - **THEN** that parent color shows through the row
+
+### Requirement: Docs page is in Utils
+
+The docs page SHALL be titled `Utils/UserBox`. It SHALL describe `avatar`, `icon`, `name`, `karma`, `dateTime`, `size`, and `layout`, including that `sm` hides karma and the date.
+
+#### Scenario: Reader opens the docs
+
+- **WHEN** a reader opens `Utils/UserBox`
+- **THEN** the page title is `Utils/UserBox` and it describes those props and the `sm` rule

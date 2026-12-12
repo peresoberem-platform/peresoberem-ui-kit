@@ -13,7 +13,7 @@
 **Goals:**
 
 - Один `Avatar` с `size`, `alt` и `src`, как в спецификации.
-- Стори `Iconography/Avatar` с Docs-описанием этих пропов.
+- Стори `Data display/Avatar` с Docs-описанием этих пропов.
 
 **Non-Goals:**
 
@@ -46,7 +46,7 @@
 
 ### Стори
 
-Файл `src/stories/Avatar.stories.tsx`. Импорт `Avatar` из `../index`, как у остальных публичных компонентов. Заголовок `Iconography/Avatar`, теги `autodocs` и `beta`. `parameters.docs.description.component` перечисляет `size`, `alt`, `src`, размер по умолчанию и запас из букв.
+Файл `src/stories/Avatar.stories.tsx`. Импорт `Avatar` из `../index`, как у остальных публичных компонентов. Заголовок `Data display/Avatar`, теги `autodocs` и `beta`. `parameters.docs.description.component` перечисляет `size`, `alt`, `src`, размер по умолчанию и запас из букв.
 
 Стори: Playground (`md`), три размера, фото, буквы без `src`, пустой `alt` из цифр, сорвавшийся `src`. Кроме буквенной стори и битого `src`, каждая стори ставит `https://api.dicebear.com/10.x/rings/svg?seed=` и `seed`, равный `alt` этого аватара. Размеры поэтому получают `lg`, `md` и `sm`, Playground и фото — `Анна`. Другой `seed` допустим, только если стори хочет другую картинку. Этот адрес не прописан в компоненте. Битый `src` не ходит на Dicebear. Проверка в `play`: диаметр, круг, белый фон под фото `rgb(255, 255, 255)`, зелёный фон букв, текст букв и доступное имя.
 

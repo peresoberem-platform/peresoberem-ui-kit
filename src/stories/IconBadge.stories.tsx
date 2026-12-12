@@ -26,7 +26,7 @@ const colors: IconColor[] = [
 ];
 
 const meta = {
-  title: 'Iconography/IconBadge',
+  title: 'Data display/IconBadge',
   component: IconBadge,
   tags: ['autodocs', 'beta'],
   parameters: {

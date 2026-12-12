@@ -40,7 +40,7 @@
 - **THEN** the badge has a 1.5px border in the resolved glyph color and the icon sits at 180°
 
 ### Requirement: Stories describe the badge
-Stories SHALL use the title `Iconography/IconBadge`. They SHALL show variants, both shapes, colors, diameters, `stroke`, `rotated`, and icon tones. The Docs story SHALL describe `variant`, `shape`, `color`, `stroke`, `rotated`, `iconTone`, `size`, and `icon`.
+Stories SHALL use the title `Data display/IconBadge`. They SHALL show variants, both shapes, colors, diameters, `stroke`, `rotated`, and icon tones. The Docs story SHALL describe `variant`, `shape`, `color`, `stroke`, `rotated`, `iconTone`, `size`, and `icon`.
 
 #### Scenario: Docs lists the props
 - **WHEN** a reader opens the Docs story

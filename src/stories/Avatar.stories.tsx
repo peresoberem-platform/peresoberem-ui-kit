@@ -15,7 +15,7 @@ const brokenPhoto = 'data:image/png;base64,aaaa';
 const row = { display: 'flex', gap: 12, alignItems: 'center' } as const;
 
 const meta = {
-  title: 'Iconography/Avatar',
+  title: 'Data display/Avatar',
   component: Avatar,
   tags: ['autodocs', 'beta'],
   parameters: {
