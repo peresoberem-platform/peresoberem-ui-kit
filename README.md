@@ -55,7 +55,7 @@ the metrics.
 
 | Group | Components |
 |---|---|
-| Buttons | `BaseButton`, `Button`, `PrincepsButton`, `ProfileCategoryButton`, `ScrollTopButton` |
+| Buttons | `BaseButton`, `Button`, `PrincepsButton`, `ProfileCategoryButton` |
 | Icon buttons | `BaseIconButton`, `CardActionIconButton`, `CardActionRoundButton`, `ControlPanelIcon`, `ControlPanelSphere`, `NotificationIconButton`, `SearchIconButton`, `TextFormatButton`, `QueIcon`, `ProfileActionIcon`, `UserProfileActionButton`, `ArrowBackCircleButton`, `ChevronCircleButton`, `CloseCircleButton`, `VisibilityCircleButton` |
 | Cards | `EventCard`, `CatalogCard`, `AchiveCard`, `CardText`, `CardFooterStat` |
 | Comments | `Comment` |
