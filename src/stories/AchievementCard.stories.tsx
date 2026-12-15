@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, screen } from 'storybook/test';
 
@@ -71,11 +72,17 @@ export const Received: Story = {
 
 export const Unreceived: Story = {
   play: async ({ canvas }) => {
+    const card = canvas.getByRole('button');
     const copy = canvas.getByText(description);
+    const imageBox = card.querySelector('img')?.getBoundingClientRect();
 
     await expect(copy).toBeVisible();
+    await expect(getComputedStyle(copy).webkitLineClamp).toBe('3');
     await expect(copy.clientHeight).toBeGreaterThanOrEqual(40);
     await expect(copy.clientHeight).toBeLessThanOrEqual(52);
+    await expect(card.getBoundingClientRect().height).toBe(260);
+    await expect(imageBox?.width).toBe(160);
+    await expect(imageBox?.height).toBe(160);
     await expect(canvas.queryByText(/апреля/)).toBeNull();
   },
 };
@@ -84,6 +91,61 @@ export const New: Story = {
   args: { receivedAt, isNew: true },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button').querySelector('svg')).toBeTruthy();
+  },
+};
+
+export const Open: Story = {
+  args: { receivedAt, open: true },
+  play: async () => {
+    const dialog = screen.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getBoundingClientRect().width).toBe(340);
+    await expect(screen.getByRole('dialog')).toBeVisible();
+  },
+};
+
+export const Close: Story = {
+  args: { receivedAt, open: true },
+  render: function CloseStory(args) {
+    const [open, setOpen] = useState(true);
+    return (
+      <AchievementCard
+        {...args}
+        open={open}
+        onOpenChange={(next) => {
+          args.onOpenChange?.(next);
+          setOpen(next);
+        }}
+      />
+    );
+  },
+  play: async ({ userEvent, args }) => {
+    await expect(screen.getByRole('dialog')).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
+    await expect(args.onOpenChange).toHaveBeenCalledWith(false);
+    await expect(screen.queryByRole('dialog')).toBeNull();
+  },
+};
+
+export const OpenFromClick: Story = {
+  args: { receivedAt, open: false },
+  render: function OpenFromClickStory(args) {
+    const [open, setOpen] = useState(false);
+    return (
+      <AchievementCard
+        {...args}
+        open={open}
+        onOpenChange={(next) => {
+          args.onOpenChange?.(next);
+          setOpen(next);
+        }}
+      />
+    );
+  },
+  play: async ({ canvas, userEvent }) => {
+    await expect(screen.queryByRole('dialog')).toBeNull();
+    await userEvent.click(canvas.getByRole('button', { name: /название Ачивки/ }));
+    await expect(screen.getByRole('dialog')).toBeVisible();
   },
 };
 

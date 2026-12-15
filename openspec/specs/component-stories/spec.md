@@ -58,10 +58,15 @@ For each purpose, the rendered story SHALL keep the appearance Storybook already
 - **WHEN** a reader opens the `IconButton` stories
 - **THEN** the picture shows `filled` and `outline` together, the colors including `main` and `emerald`, `circle` and `square`, and a root that is not a button
 
-#### Scenario: Achievement card uses the list and dialog
+#### Scenario: Achievement card fits the potential frame
 
-- **WHEN** a reader opens the achievement card stories
-- **THEN** the list shows a received card with a date, an unreceived card with a short description, and a new card with a bell, the docs page shows no dialog until a card is clicked, and there is no separate open or close story
+- **WHEN** a reader opens the unreceived achievement card story
+- **THEN** the card is 160×260 and shows three lines of the short description
+
+#### Scenario: Achievement window stays open
+
+- **WHEN** a reader opens the achievement card story that starts with the details window
+- **THEN** the window is still open after the story checks finish
 
 #### Scenario: User box uses slots
 
