@@ -6,6 +6,8 @@
 
   box-sizing: border-box;
   border: none;
+  text-decoration: none;
+  color: inherit;
 
   &:disabled {
     cursor: not-allowed;
@@ -160,6 +162,11 @@
 .color-blue {
   --ib-paint: var(--color-blue-base);
   --ib-muted: var(--color-general-blue-light);
+}
+
+.color-emerald {
+  --ib-paint: var(--color-general-emerald-base);
+  --ib-muted: var(--color-general-emerald-light);
 }
 
 .variant-filled {

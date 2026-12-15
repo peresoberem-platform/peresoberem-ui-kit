@@ -23,6 +23,7 @@ const colors: IconColor[] = [
   'white',
   'blueLight',
   'blue',
+  'emerald',
 ];
 
 const meta = {
@@ -33,7 +34,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: семнадцать цветов, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. shape: circle или square, по умолчанию circle, у square радиус 5px. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. iconTone: light или dark, только для filled. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки. Размер глифа задаёт врезка кнопки, цвет — variant, color и iconTone.',
+          'size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main и emerald, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. shape: circle или square, по умолчанию circle, у square радиус 5px. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. iconTone: light или dark, только для filled. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки. component задаёт корень: без него это button, с component пропы вроде href и to уходят этому элементу. Размер глифа задаёт врезка кнопки, цвет — variant, color и iconTone.',
       },
     },
   },
@@ -115,6 +116,10 @@ export const Colors: Story = {
     await expect(canvas.getByRole('button', { name: 'blueLight' })).toHaveStyle({
       backgroundColor: 'rgb(183, 234, 255)',
       color: 'rgb(16, 24, 32)',
+    });
+    await expect(canvas.getByRole('button', { name: 'emerald' })).toHaveStyle({
+      backgroundColor: 'rgb(0, 149, 122)',
+      color: 'rgb(255, 255, 255)',
     });
   },
 };
@@ -259,6 +264,19 @@ export const IconTones: Story = {
     await expect(canvas.getByRole('button', { name: 'Контур игнорирует тон' })).toHaveStyle({
       color: 'rgb(13, 223, 147)',
     });
+  },
+};
+
+export const AsLink: Story = {
+  args: {
+    component: 'a',
+    href: '/settings',
+    'aria-label': 'Настройки',
+  },
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link', { name: 'Настройки' });
+    await expect(link).toHaveAttribute('href', '/settings');
+    await expect(link).toHaveStyle({ width: '40px', height: '40px' });
   },
 };
 

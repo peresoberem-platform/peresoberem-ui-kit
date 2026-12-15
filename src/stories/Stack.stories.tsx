@@ -27,7 +27,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'direction: column (по умолчанию), column-reverse, row, row-reverse. divider — узел между соседними детьми. spacing — число шагов по 8px, по умолчанию 0: spacing={2} даёт зазор 16px. Выравнивания, переноса и useFlexGap нет.',
+          'direction: column (по умолчанию), column-reverse, row, row-reverse. divider — узел между соседними детьми. spacing — число шагов по 5px, по умолчанию 0: spacing={2} даёт зазор 10px. Выравнивания, переноса и useFlexGap нет.',
       },
     },
   },
@@ -110,8 +110,8 @@ export const Spacing: Story = {
     const first = canvas.getByText('Первый');
     const second = canvas.getByText('Второй');
     const stack = first.parentElement!;
-    expect(getComputedStyle(stack).gap).toBe('16px');
-    expect(second.getBoundingClientRect().top - first.getBoundingClientRect().bottom).toBe(16);
+    expect(getComputedStyle(stack).gap).toBe('10px');
+    expect(second.getBoundingClientRect().top - first.getBoundingClientRect().bottom).toBe(10);
   },
 };
 

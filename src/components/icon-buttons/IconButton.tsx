@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ElementType, ReactNode } from 'react';
 import { forwardRef } from 'react';
 
 import type { IconColor } from '../../icons/color';
@@ -26,6 +26,9 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   iconTone?: IconButtonIconTone;
   disabledVariant?: IconButtonDisabledVariant;
   icon: ReactNode;
+  component?: ElementType;
+  href?: string;
+  to?: string;
 }
 
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
@@ -40,12 +43,15 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
     disabledVariant,
     icon,
     className,
+    component,
     ...rest
   },
   ref,
 ) {
+  const Root = component ?? BaseButton;
+
   return (
-    <BaseButton
+    <Root
       ref={ref}
       className={iconSurfaceClassName({
         size,
@@ -61,6 +67,6 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       {...rest}
     >
       <span className={clsx(styles.icon, rotated && styles.rotated)}>{icon}</span>
-    </BaseButton>
+    </Root>
   );
 });

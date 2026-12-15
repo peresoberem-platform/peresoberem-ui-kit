@@ -36,16 +36,16 @@ A story SHALL show the states a consumer can reach: default, lasting kinds the c
 
 ### Requirement: Accepted appearance stays
 
-For each purpose, the rendered story SHALL keep the appearance Storybook already shows for that purpose. Renaming a component or folding a duplicate into one export MUST NOT change that picture. The window, `IconButton`, the achievement card, and `UserBox` are the exceptions.
+For each purpose, the rendered story SHALL keep the appearance Storybook already shows for that purpose. Renaming a component or folding a duplicate into one export MUST NOT change that picture. The window, `IconButton`, the achievement card, `UserBox`, `AppBar`, and `Stack` are the exceptions.
 
 #### Scenario: Same purpose, same picture
 
-- **WHEN** a purpose that already has an accepted story is shown under its public name, and that purpose is not the window, not `IconButton`, not the achievement card, and not `UserBox`
+- **WHEN** a purpose that already has an accepted story is shown under its public name, and that purpose is not the window, not `IconButton`, not the achievement card, not `UserBox`, not `AppBar`, and not `Stack`
 - **THEN** the rendered result matches the previously accepted appearance of that purpose
 
 #### Scenario: Duplicate frames collapse without a new look
 
-- **WHEN** two previous stories were the same purpose, and that purpose is not the window, not `IconButton`, not the achievement card, and not `UserBox`
+- **WHEN** two previous stories were the same purpose, and that purpose is not the window, not `IconButton`, not the achievement card, not `UserBox`, not `AppBar`, and not `Stack`
 - **THEN** the remaining story shows both lasting kinds, and each kind keeps its previous appearance
 
 #### Scenario: Window opens as Dialog
@@ -56,7 +56,7 @@ For each purpose, the rendered story SHALL keep the appearance Storybook already
 #### Scenario: Icon button uses the new picture
 
 - **WHEN** a reader opens the `IconButton` stories
-- **THEN** the picture shows `filled` and `outline` together, the seventeen colors including `main`, and `circle` and `square`
+- **THEN** the picture shows `filled` and `outline` together, the colors including `main` and `emerald`, `circle` and `square`, and a root that is not a button
 
 #### Scenario: Achievement card uses the list and dialog
 
@@ -66,4 +66,14 @@ For each purpose, the rendered story SHALL keep the appearance Storybook already
 #### Scenario: User box uses slots
 
 - **WHEN** a reader opens the `UserBox` stories
-- **THEN** the catalog shows `Utils/UserBox`, the docs page describes the seven props and says `sm` hides karma and the date. The canvas base is avatar, name, and date. Further frames add an icon, add karma, drop the date, and drop the avatar. `Inline` adds karma and puts the date on the name line with marks. `LongName` cuts a medium name in a narrow box while the date stays under it and the icon stays on the first line. `Small` passes karma and the date and shows only avatar and a short name. `SmallLongName` cuts a small name beside an avatar and an icon
+- **THEN** the docs page describes the seven props and says `sm` hides karma and the date. The canvas base is avatar, name, and date. Further frames add an icon, add karma, drop the date, and drop the avatar. `Inline` adds karma and puts the date on the name line with marks. `LongName` cuts a medium name in a narrow box while the date stays under it and the icon stays on the first line. `Small` passes karma and the date and shows only avatar and a short name. `SmallLongName` cuts a small name beside an avatar and an icon
+
+#### Scenario: Stack spacing uses a 5px step
+
+- **WHEN** a reader opens the `Stack` story that sets `spacing` to `2`
+- **THEN** the gap between neighboring items is 10px
+
+#### Scenario: App bar replaces the header picture
+
+- **WHEN** a reader opens the application bar stories
+- **THEN** the catalog shows `Navigation/AppBar` and does not show `Header`
