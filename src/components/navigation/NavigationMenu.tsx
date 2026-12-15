@@ -1,5 +1,4 @@
 import { NavigationMenu as NavigationMenuPrimitive } from '@base-ui/react/navigation-menu';
-import { clsx } from 'clsx';
 import {
   Children,
   cloneElement,
@@ -29,7 +28,30 @@ import HamburgerIcon from '../../icons/Hamburger';
 import LogoIcon from '../../icons/Logo';
 import RollUpIcon from '../../icons/RollUp';
 
-import styles from './NavigationMenu.module.scss';
+import {
+  menuAccount,
+  menuAccountControl,
+  menuAccountItem,
+  menuAccountPanel,
+  menuAccountRow,
+  menuActions,
+  menuBar,
+  menuButton,
+  menuCaret,
+  menuEllipsis,
+  menuExpanded,
+  menuItem,
+  menuItemControl,
+  menuList,
+  menuListReset,
+  menuLogo,
+  menuMark,
+  menuRoot,
+  menuRow,
+  menuSheet,
+  menuSpacer,
+  menuWordmark,
+} from './navigationMenu';
 
 export type NavigationMenuColor = 'emerald' | 'white';
 export type NavigationMenuView = 'full' | 'short' | 'mobile';
@@ -206,28 +228,21 @@ const NavigationMenuRoot = forwardRef<HTMLElement, NavigationMenuProps>(function
     <NavigationMenuContext.Provider value={value}>
       <header
         ref={ref}
-        className={clsx(
-          styles.root,
-          styles[color],
-          bottom ? styles.bottom : styles.top,
-          view === 'short' && styles.compact,
-          view === 'full' && styles.full,
-          className,
-        )}
+        className={menuRoot({ color, placement: bottom ? 'bottom' : 'top', className })}
         {...rest}
       >
         {bottom && menuOpen && menu ? (
-          <NavigationMenuPrimitive.Root className={styles.menuSheet}>
-            <NavigationMenuPrimitive.List className={styles.menuListReset}>
+          <NavigationMenuPrimitive.Root className={menuSheet()}>
+            <NavigationMenuPrimitive.List className={menuListReset()}>
               {(menu.props as { children?: ReactNode }).children}
             </NavigationMenuPrimitive.List>
           </NavigationMenuPrimitive.Root>
         ) : null}
-        {bottom && accountOpen ? <div className={styles.accountRow}>{accountItems}</div> : null}
-        <div className={styles.bar}>
+        {bottom && accountOpen ? <div className={menuAccountRow()}>{accountItems}</div> : null}
+        <div className={menuBar({ view })}>
           {logo}
           {!bottom ? menu : null}
-          <div className={styles.spacer} />
+          <div className={menuSpacer()} />
           {!sheetOpen && actions
             ? cloneElement(actions, {
                 children: Children.toArray(actions.props.children).filter((child) =>
@@ -275,19 +290,19 @@ function NavigationMenuLogo({ className, ...rest }: HTMLAttributes<HTMLDivElemen
 
   return (
     <div
-      className={clsx(styles.logo, short ? styles.logoShort : styles.logoFull, styles[`logo-${color}`], className)}
+      className={menuLogo({ short, className })}
       role="img"
       aria-label="пересоберём"
       {...rest}
     >
-      <LogoIcon aria-hidden className={styles.mark} />
-      {short ? null : <span className={styles.wordmark}>пересоберём</span>}
+      <LogoIcon aria-hidden className={menuMark()} />
+      {short ? null : <span className={menuWordmark({ color })}>пересоберём</span>}
     </div>
   );
 }
 
 function NavigationMenuMenu({ className, children, ...rest }: HTMLAttributes<HTMLElement>) {
-  const { view } = useNavigationMenu();
+  const { view, color } = useNavigationMenu();
   const [expanded, setExpanded] = useState(false);
   const items = collectPart(children, NavigationMenuMenuItem);
 
@@ -295,12 +310,12 @@ function NavigationMenuMenu({ className, children, ...rest }: HTMLAttributes<HTM
 
   if (view === 'short' && !expanded) {
     return (
-      <NavigationMenuPrimitive.Root className={clsx(styles.menu, styles.menuCompact, className)} {...rest}>
-        <NavigationMenuPrimitive.List className={styles.menuListReset}>
+      <NavigationMenuPrimitive.Root className={menuRow({ compact: true, className })} {...rest}>
+        <NavigationMenuPrimitive.List className={menuListReset()}>
           {items[0]}
           {items.length > 1 ? (
             <BaseButton
-              className={styles.ellipsis}
+              className={menuEllipsis({ color })}
               aria-label="Ещё"
               onClick={() => setExpanded(true)}
             >
@@ -314,9 +329,9 @@ function NavigationMenuMenu({ className, children, ...rest }: HTMLAttributes<HTM
 
   if (view === 'short' && expanded) {
     return (
-      <NavigationMenuPrimitive.Root className={clsx(styles.menu, className)} {...rest}>
-        <NavigationMenuPrimitive.List className={styles.menuListReset}>
-          <div className={styles.menuExpanded}>
+      <NavigationMenuPrimitive.Root className={menuRow({ className })} {...rest}>
+        <NavigationMenuPrimitive.List className={menuListReset()}>
+          <div className={menuExpanded()} data-expanded="">
             <Stack direction="row" spacing={2}>
               {items}
             </Stack>
@@ -327,8 +342,8 @@ function NavigationMenuMenu({ className, children, ...rest }: HTMLAttributes<HTM
   }
 
   return (
-    <NavigationMenuPrimitive.Root className={clsx(styles.menu, className)} {...rest}>
-      <NavigationMenuPrimitive.List className={styles.menuListReset}>{children}</NavigationMenuPrimitive.List>
+    <NavigationMenuPrimitive.Root className={menuRow({ className })} {...rest}>
+      <NavigationMenuPrimitive.List className={menuListReset()}>{children}</NavigationMenuPrimitive.List>
     </NavigationMenuPrimitive.Root>
   );
 }
@@ -357,9 +372,13 @@ function NavigationMenuMenuItem({
   const caret = view === 'mobile' && !open ? <ArrowRightFullIcon /> : <ArrowDownFullIcon />;
 
   return (
-    <span className={clsx(styles.item, view === 'mobile' && styles.itemBottom)}>
+    <span className={menuItem()}>
       <Root
-        className={clsx(styles.itemControl, styles[`ink-${color}`], className)}
+        className={menuItemControl({
+          ink: color === 'emerald' ? 'white' : 'emerald',
+          sheet: view === 'mobile',
+          className,
+        })}
         href={href}
         aria-expanded={list ? open : undefined}
         onClick={(event: MouseEvent<HTMLButtonElement>) => {
@@ -368,21 +387,21 @@ function NavigationMenuMenuItem({
         }}
         {...rest}
       >
-        <span className={styles.itemLabel}>{label}</span>
-        {list ? <span className={styles.caret}>{caret}</span> : null}
+        <span>{label}</span>
+        {list ? <span className={menuCaret()}>{caret}</span> : null}
       </Root>
       {list && open ? (
-        <NavigationMenuPrimitive.Content className={styles.menuList}>{list}</NavigationMenuPrimitive.Content>
+        <NavigationMenuPrimitive.Content className={menuList({ color, bottom: view === 'mobile' })}>{list}</NavigationMenuPrimitive.Content>
       ) : null}
     </span>
   );
 }
 
 function NavigationMenuMenuList({ className, children, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  const { view } = useNavigationMenu();
+  const { view, color } = useNavigationMenu();
   return (
     <div
-      className={clsx(styles.menuList, view === 'mobile' && styles.menuListBottom, className)}
+      className={menuList({ color, bottom: view === 'mobile', className })}
       {...rest}
     >
       {children}
@@ -392,7 +411,7 @@ function NavigationMenuMenuList({ className, children, ...rest }: HTMLAttributes
 
 function NavigationMenuActions({ className, children, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={clsx(styles.actions, className)} {...rest}>
+    <div className={menuActions({ className })} {...rest}>
       {children}
     </div>
   );
@@ -437,7 +456,7 @@ function NavigationMenuButton({
   const Root = linkRoot(component, href);
   return (
     <Root
-      className={clsx(styles.button, styles[`button-${tone}`], styles[`button-${color}`], className)}
+      className={menuButton({ tone, color, className })}
       href={href}
       {...rest}
     >
@@ -469,9 +488,9 @@ function NavigationMenuAccount({
   const Root = linkRoot(component, href);
 
   return (
-    <span className={styles.account}>
+    <span className={menuAccount()}>
       <Root
-        className={clsx(styles.accountControl, className)}
+        className={menuAccountControl({ className })}
         href={href}
         aria-label={alt}
         aria-expanded={items.length > 0 ? accountOpen : undefined}
@@ -487,7 +506,7 @@ function NavigationMenuAccount({
         </Avatar>
       </Root>
       {view !== 'mobile' && accountOpen ? (
-        <span className={styles.accountPanel}>{items}</span>
+        <span className={menuAccountPanel()}>{items}</span>
       ) : null}
     </span>
   );
@@ -508,7 +527,7 @@ function NavigationMenuAccountItem({
 }: NavigationMenuAccountItemProps) {
   const Root = linkRoot(component, href);
   return (
-    <Root className={clsx(styles.accountItem, className)} href={href} {...rest}>
+    <Root className={menuAccountItem({ className })} href={href} {...rest}>
       {children}
     </Root>
   );

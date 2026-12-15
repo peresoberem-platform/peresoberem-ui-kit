@@ -16,8 +16,7 @@ import {
   type Ref,
 } from 'react';
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
-
-import styles from './Tooltip.module.scss';
+import { tv } from 'tailwind-variants';
 
 export type TooltipPlacement =
   | 'bottom'
@@ -51,6 +50,37 @@ export type TooltipProps = {
   disableClickListener?: boolean;
   children: ReactElement<AnchorProps>;
 };
+
+const bubble = tv({
+  base: [
+    'relative z-[1100] inline-flex w-max max-w-[340px] flex-col items-center',
+    'pointer-events-none font-card [filter:drop-shadow(0_0_4px_var(--color-general-black-25))]',
+  ],
+  variants: {
+    side: {
+      top: 'pb-[5px]',
+      bottom: 'pt-[5px]',
+    },
+  },
+});
+
+const bubbleBody = tv({
+  base: 'flex w-max max-w-[340px] items-center justify-center rounded-small bg-general-black p-[var(--space-2)]',
+});
+
+const bubbleText = tv({
+  base: 'max-w-[320px] text-center font-medium text-[length:var(--font-size-15)] leading-[var(--line-height-18)] break-words text-general-white',
+});
+
+const arrowMark = tv({
+  base: 'size-0 shrink-0 border-x-[3.75px] border-x-transparent',
+  variants: {
+    side: {
+      top: 'border-t-[5px] border-t-general-black',
+      bottom: 'border-b-[5px] border-b-general-black',
+    },
+  },
+});
 
 function placementParts(placement: TooltipPlacement): { side: 'top' | 'bottom'; align: 'start' | 'center' | 'end' } {
   const side = placement.startsWith('top') ? 'top' : 'bottom';
@@ -197,18 +227,16 @@ export const Tooltip = forwardRef<HTMLElement, TooltipProps>(function Tooltip(
           <TooltipPrimitive.Popup
             id={tooltipId}
             role="tooltip"
-            className={[styles.root, side === 'top' ? styles.above : styles.below].join(' ')}
+            className={bubble({ side })}
           >
             {arrow ? (
               <TooltipPrimitive.Arrow
                 style={side === 'top' ? { top: 'auto', bottom: 0 } : { top: 0, bottom: 'auto' }}
-                render={
-                  <span className={[styles.arrow, side === 'top' ? styles.arrowBottom : styles.arrowTop].join(' ')} />
-                }
+                render={<span className={arrowMark({ side })} />}
               />
             ) : null}
-            <div className={styles.body}>
-              <div className={styles.content}>{title}</div>
+            <div className={bubbleBody()}>
+              <div className={bubbleText()}>{title}</div>
             </div>
           </TooltipPrimitive.Popup>
         </TooltipPrimitive.Positioner>

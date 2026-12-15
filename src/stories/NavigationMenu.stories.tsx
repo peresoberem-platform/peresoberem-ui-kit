@@ -103,7 +103,7 @@ export const Short: Story = {
     await waitFor(() => expect(canvas.getByRole('link', { name: 'Проблемы' })).toBeVisible());
     await expect(canvas.queryByRole('link', { name: 'Решения' })).toBeNull();
     await userEvent.click(canvas.getByRole('button', { name: 'Ещё' }));
-    const row = canvas.getByRole('link', { name: 'Решения' }).closest('[class*="menuExpanded"]');
+    const row = canvas.getByRole('link', { name: 'Решения' }).closest('[data-expanded]');
     await expect(row).not.toBeNull();
     await expect(row!.getBoundingClientRect().width).toBe(600);
   },
