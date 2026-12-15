@@ -1,19 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import { Divider } from '../index';
+import { Separator } from '../index';
 
 const lineColor = 'rgb(136, 135, 135)';
 
 const block = {
-  background: 'var(--color-bg-main)',
-  color: 'var(--color-white-base)',
+  background: 'var(--color-general-black)',
+  color: 'var(--color-general-white)',
   padding: '8px 12px',
 } as const;
 
 const meta = {
-  title: 'Data display/Divider',
-  component: Divider,
+  title: 'Data display/Separator',
+  component: Separator,
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
@@ -32,7 +32,7 @@ const meta = {
     orientation: { control: 'radio', options: ['horizontal', 'vertical'] },
     variant: { control: 'select', options: ['fullWidth', 'inset', 'middle'] },
   },
-} satisfies Meta<typeof Divider>;
+} satisfies Meta<typeof Separator>;
 
 export default meta;
 
@@ -42,7 +42,7 @@ export const Playground: Story = {
   render: (args) => (
     <div style={{ width: 240 }}>
       <div style={block}>Сверху</div>
-      <Divider {...args} />
+      <Separator {...args} />
       <div style={block}>Снизу</div>
     </div>
   ),
@@ -63,7 +63,7 @@ export const Orientation: Story = {
   render: (args) => (
     <div style={{ display: 'flex', height: 80, width: 240 }}>
       <div style={{ ...block, flex: 1 }}>Слева</div>
-      <Divider {...args} />
+      <Separator {...args} />
       <div style={{ ...block, flex: 1 }}>Справа</div>
     </div>
   ),
@@ -86,7 +86,7 @@ export const FlexItem: Story = {
   render: (args) => (
     <div style={{ display: 'flex', alignItems: 'stretch' }}>
       <div style={{ height: 40, width: 40, background: block.background }} />
-      <Divider {...args} />
+      <Separator {...args} />
       <div style={{ height: 40, width: 40, background: block.background }} />
     </div>
   ),
@@ -105,11 +105,11 @@ export const Variants: Story = {
     <div style={{ width: 240 }}>
       <div style={{ ...block, display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div>fullWidth</div>
-        <Divider aria-label="fullWidth" />
+        <Separator aria-label="fullWidth" />
         <div>inset</div>
-        <Divider aria-label="inset" variant="inset" />
+        <Separator aria-label="inset" variant="inset" />
         <div>middle</div>
-        <Divider aria-label="middle" variant="middle" />
+        <Separator aria-label="middle" variant="middle" />
       </div>
     </div>
   ),

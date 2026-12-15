@@ -5,7 +5,7 @@
   gap: 5px;
   padding: 10px;
   border-radius: 10px;
-  background-color: var(--color-general-emerald-base);
+  background-color: var(--color-general-emerald);
   overflow: clip;
   box-sizing: border-box;
 }
@@ -73,7 +73,7 @@
   width: 20px;
   height: 20px;
 
-  color: var(--color-white-base);
+  color: var(--color-general-white);
 }
 
 .labelPlain.labelPlain {
@@ -101,7 +101,7 @@
   width: 20px;
   height: 10px;
   flex-shrink: 0;
-  color: var(--color-white-base);
+  color: var(--color-general-white);
   transition: transform 280ms ease;
 }
 
@@ -138,7 +138,7 @@
 }
 
 .subItem .label {
-  color: var(--color-general-emerald-base);
+  color: var(--color-general-emerald);
 }
 
 .burgerFooter {

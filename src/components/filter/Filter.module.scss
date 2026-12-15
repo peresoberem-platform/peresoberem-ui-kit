@@ -30,12 +30,12 @@
   height: 16px;
   padding: 0 8px;
   border-radius: 10px;
-  background: var(--color-bg-main, #101820);
+  background: var(--color-general-black, #101820);
   flex-shrink: 0;
 }
 
 .badgeText {
-  color: var(--color-white-base, #fff) !important;
+  color: var(--color-general-white, #fff) !important;
   line-height: 1;
 }
 
@@ -43,7 +43,7 @@
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  color: var(--color-bg-main, #101820);
+  color: var(--color-general-black, #101820);
   transition: transform 220ms ease;
 }
 
@@ -94,13 +94,13 @@
 }
 
 .optionSelected {
-  background: var(--color-bg-main, #101820);
+  background: var(--color-general-black, #101820);
 }
 
 .optionSelected:hover {
-  background: var(--color-bg-main, #101820);
+  background: var(--color-general-black, #101820);
 }
 
 .optionSelected .optionText {
-  color: var(--color-white-base, #fff) !important;
+  color: var(--color-general-white, #fff) !important;
 }

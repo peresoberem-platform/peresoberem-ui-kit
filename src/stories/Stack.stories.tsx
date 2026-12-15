@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import { Divider, Stack } from '../index';
+import { Separator, Stack } from '../index';
 
 const itemStyle = {
   padding: '8px 12px',
-  background: 'var(--color-bg-main)',
-  color: 'var(--color-white-base)',
+  background: 'var(--color-general-black)',
+  color: 'var(--color-general-white)',
 } as const;
 
 function Item({ children }: { children: string }) {
@@ -115,13 +115,13 @@ export const Spacing: Story = {
   },
 };
 
-export const WithDivider: Story = {
+export const WithSeparator: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-      <Stack aria-label="Колонка с разделителем" divider={<Divider />}>
+      <Stack aria-label="Колонка с разделителем" divider={<Separator />}>
         {items}
       </Stack>
-      <Stack aria-label="Ряд с разделителем" direction="row" divider={<Divider />}>
+      <Stack aria-label="Ряд с разделителем" direction="row" divider={<Separator />}>
         <div style={{ ...itemStyle, height: 40 }}>Первый</div>
         <div style={{ ...itemStyle, height: 40 }}>Второй</div>
         <div style={{ ...itemStyle, height: 40 }}>Третий</div>
@@ -131,19 +131,19 @@ export const WithDivider: Story = {
   play: async ({ canvas }) => {
     const column = canvas.getByLabelText('Колонка с разделителем');
     const row = canvas.getByLabelText('Ряд с разделителем');
-    const columnDividers = column.querySelectorAll('hr');
-    const rowDividers = row.querySelectorAll('hr');
+    const columnSeparators = column.querySelectorAll('[role="separator"]');
+    const rowSeparators = row.querySelectorAll('[role="separator"]');
 
-    expect(columnDividers).toHaveLength(2);
-    expect(rowDividers).toHaveLength(2);
+    expect(columnSeparators).toHaveLength(2);
+    expect(rowSeparators).toHaveLength(2);
 
-    for (const divider of columnDividers) {
+    for (const divider of columnSeparators) {
       expect(divider.getAttribute('aria-orientation')).not.toBe('vertical');
       expect(divider.getBoundingClientRect().height).toBe(1.5);
     }
 
     const rowBox = row.getBoundingClientRect();
-    for (const divider of rowDividers) {
+    for (const divider of rowSeparators) {
       expect(divider).toHaveAttribute('aria-orientation', 'vertical');
       expect(divider.getBoundingClientRect().height).toBe(rowBox.height);
       expect(divider.getBoundingClientRect().width).toBe(1.5);

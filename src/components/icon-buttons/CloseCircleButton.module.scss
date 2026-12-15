@@ -7,7 +7,7 @@
 
   position: relative;
   overflow: hidden;
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
   transition:
     var(--transition-press),
     background-color 0.15s ease,
@@ -29,13 +29,13 @@
 }
 
 .root:not(.white):active:not(:disabled) {
-  background-color: var(--color-problem-base);
+  background-color: var(--color-general-yellow);
 }
 
 .white {
   background: transparent;
-  color: var(--color-white-base);
-  border: 1.5px solid var(--color-white-base);
+  color: var(--color-general-white);
+  border: 1.5px solid var(--color-general-white);
 }
 
 .glyph {

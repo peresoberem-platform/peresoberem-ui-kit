@@ -1,8 +1,23 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import svgr from 'vite-plugin-svgr';
 import dts from 'vite-plugin-dts';
+
+function copyThemeStylesheet(): Plugin {
+  return {
+    name: 'copy-theme-stylesheet',
+    enforce: 'post',
+    writeBundle(options) {
+      const dir = options.dir ?? 'dist';
+      const source = readFileSync(new URL('./src/theme.css', import.meta.url), 'utf8');
+      const tokens = readFileSync(new URL('./src/index.css', import.meta.url), 'utf8');
+      const inlined = source.replace('@import "./index.css";', tokens);
+      writeFileSync(`${dir}/theme.css`, inlined);
+    },
+  };
+}
 
 function bundleTokenStylesheet(): Plugin {
   const tokens = readFileSync(new URL('./src/index.css', import.meta.url), 'utf8');
@@ -35,6 +50,7 @@ export default defineConfig({
   // нужный только dev-приложению и Storybook.
   publicDir: false,
   plugins: [
+    tailwindcss(),
     react(),
     svgr({
       svgrOptions: {
@@ -52,6 +68,7 @@ export default defineConfig({
       entryRoot: 'src',
     }),
     bundleTokenStylesheet(),
+    copyThemeStylesheet(),
   ],
   build: {
     lib: {

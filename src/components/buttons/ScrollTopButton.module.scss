@@ -22,20 +22,20 @@
 }
 
 .white {
-  background: var(--color-white-base);
-  color: var(--color-expert-element);
+  background: var(--color-general-white);
+  color: var(--color-general-emerald);
 }
 
 .yellow {
-  background: var(--color-problem-main);
-  border-color: var(--color-problem-main);
-  color: var(--color-expert-element);
+  background: var(--color-general-yellow);
+  border-color: var(--color-general-yellow);
+  color: var(--color-general-emerald);
   line-height: 18px;
 }
 
 .emerald {
-  background: var(--color-expert-element);
-  border-color: var(--color-expert-element);
-  color: var(--color-white-base);
+  background: var(--color-general-emerald);
+  border-color: var(--color-general-emerald);
+  color: var(--color-general-white);
   line-height: 18px;
 }

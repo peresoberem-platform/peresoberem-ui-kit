@@ -1,12 +1,12 @@
-import { clsx } from 'clsx';
+import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import type { ButtonHTMLAttributes, ElementType, ReactNode } from 'react';
 import { forwardRef } from 'react';
+import { tv } from 'tailwind-variants';
 
 import type { IconColor } from '../../icons/color';
-import { BaseButton } from '../buttons/BaseButton';
+import { buttonPress, buttonReset } from '../../styles/button';
 
-import { iconSurfaceClassName } from './iconSurface';
-import styles from './IconButton.module.scss';
+import { iconPaintStyle, iconSurfaceClassName } from './iconSurface';
 
 export type { IconColor };
 
@@ -31,6 +31,18 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   to?: string;
 }
 
+const iconButton = tv({
+  extend: buttonReset,
+  base: [buttonPress(), 'border-none no-underline text-inherit disabled:cursor-not-allowed disabled:shadow-none'],
+});
+
+const glyph = tv({
+  base: 'inline-flex transition-transform duration-200 ease-in-out',
+  variants: {
+    rotated: { true: '[transform:rotate(180deg)]', false: '' },
+  },
+});
+
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
   {
     size = 'md',
@@ -43,30 +55,40 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
     disabledVariant,
     icon,
     className,
-    component,
+    component: Component,
+    type = 'button',
+    style,
     ...rest
   },
   ref,
 ) {
-  const Root = component ?? BaseButton;
+  const classes = iconButton({
+    className: iconSurfaceClassName({
+      size,
+      variant,
+      color,
+      shape,
+      stroke,
+      iconTone,
+      disabledVariant,
+      className,
+      disabledClass: true,
+    }),
+  });
+
+  const paint = { ...iconPaintStyle(color), ...style };
+
+  if (Component != null) {
+    return (
+      <Component ref={ref} className={classes} style={paint} {...rest}>
+        <span className={glyph({ rotated })}>{icon}</span>
+      </Component>
+    );
+  }
 
   return (
-    <Root
-      ref={ref}
-      className={iconSurfaceClassName({
-        size,
-        variant,
-        color,
-        shape,
-        stroke,
-        iconTone,
-        disabledVariant,
-        className: clsx(styles.button, className),
-        disabledClass: true,
-      })}
-      {...rest}
-    >
-      <span className={clsx(styles.icon, rotated && styles.rotated)}>{icon}</span>
-    </Root>
+    <ButtonPrimitive ref={ref} type={type} className={classes} style={paint} {...rest}>
+      <span className={glyph({ rotated })}>{icon}</span>
+    </ButtonPrimitive>
   );
 });

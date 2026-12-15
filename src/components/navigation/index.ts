@@ -1,15 +1,15 @@
 export * from './BreadcrumbLinks';
 export * from './SolutionsSwitch';
-export { AppBar } from './AppBar';
+export { NavigationMenu } from './NavigationMenu';
 export type {
-  AppBarAccountItemProps,
-  AppBarAccountProps,
-  AppBarButtonProps,
-  AppBarBreakpoints,
-  AppBarButtonTone,
-  AppBarColor,
-  AppBarMenuItemProps,
-  AppBarProps,
-  AppBarView,
-} from './AppBar';
+  NavigationMenuAccountItemProps,
+  NavigationMenuAccountProps,
+  NavigationMenuButtonProps,
+  NavigationMenuBreakpoints,
+  NavigationMenuButtonTone,
+  NavigationMenuColor,
+  NavigationMenuMenuItemProps,
+  NavigationMenuProps,
+  NavigationMenuView,
+} from './NavigationMenu';
 export * from './Pagination';

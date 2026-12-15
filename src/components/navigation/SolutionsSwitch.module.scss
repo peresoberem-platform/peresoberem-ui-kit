@@ -5,7 +5,7 @@
   gap: 16px;
   width: 100%;
   font-family: var(--font-card);
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
 }
 
 .tabs {
@@ -21,7 +21,7 @@
   align-items: center;
   padding: 5px 10px 10px 20px;
   border-radius: 10px 10px 0 0;
-  background-color: var(--color-problem-main);
+  background-color: var(--color-general-yellow);
   font-weight: 500;
   font-style: italic;
   font-size: 15px;
@@ -82,7 +82,7 @@
   font-style: italic;
   font-size: 15px;
   line-height: 18px;
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
   white-space: nowrap;
   cursor: pointer;
   transition: font-weight 0.12s ease;
@@ -95,8 +95,8 @@
 .solutionTabActive {
   font-weight: 500;
   background-color: transparent;
-  border: 1.5px solid var(--color-general-black-base);
-  color: var(--color-general-black-base);
+  border: 1.5px solid var(--color-general-black);
+  color: var(--color-general-black);
 }
 
 .solutionTab:disabled {
@@ -119,7 +119,7 @@
 }
 
 .iconTips {
-  background-color: var(--color-problem-main) !important;
+  background-color: var(--color-general-yellow) !important;
   border-radius: 10px !important;
 }
 
@@ -130,6 +130,6 @@
 }
 
 .iconTips:hover:not(:disabled) {
-  background-color: var(--color-problem-main) !important;
+  background-color: var(--color-general-yellow) !important;
   box-shadow: inset 0 0 0 1px var(--color-general-black-25);
 }

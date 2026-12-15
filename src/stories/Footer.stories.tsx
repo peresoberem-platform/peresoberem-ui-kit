@@ -41,8 +41,8 @@ const SocialLink = ({
       width: 40,
       height: 40,
       borderRadius: 10,
-      background: 'var(--color-expert-element)',
-      color: 'var(--color-white-base)',
+      background: 'var(--color-general-emerald)',
+      color: 'var(--color-general-white)',
     }}
   >
     {children}

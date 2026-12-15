@@ -1,5 +1,5 @@
 .root {
-  --sphere-tone: var(--color-problem-base);
+  --sphere-tone: var(--color-general-yellow);
   min-height: 40px;
   padding: 5px;
   display: inline-flex;
@@ -35,7 +35,7 @@
   font-weight: 300;
   font-size: 12px;
   line-height: 12px;
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
 }
 
 .stateActive {
@@ -52,11 +52,11 @@
 }
 
 .stateCanceled {
-  background: var(--color-element-default);
+  background: var(--color-general-grey-light);
 }
 
 .stateEmpty {
-  background: var(--color-element-default);
+  background: var(--color-general-grey-light);
 }
 
 .stateActive .dot {
@@ -64,16 +64,16 @@
 }
 
 .stateInactive .dot {
-  background: var(--color-element-default);
+  background: var(--color-general-grey-light);
 }
 
 .stateCanceled .dot {
   background: transparent;
-  border: 1px solid var(--color-gray-base);
+  border: 1px solid var(--color-general-grey);
 }
 
 .stateEmpty .dot {
-  background: var(--color-white-base);
+  background: var(--color-general-white);
 }
 
 .stateActive .label,
@@ -81,14 +81,14 @@
 .stateEmpty .label {
   font-weight: 300;
   letter-spacing: 0;
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
 }
 
 .stateInactive.interactive:hover .label,
 .stateCanceled .label {
   font-weight: 400;
   letter-spacing: -0.12px;
-  color: var(--color-gray-base);
+  color: var(--color-general-grey);
 }
 
 .root.interactive:hover {
@@ -96,12 +96,12 @@
 }
 
 .stateCanceled.interactive:hover {
-  background: var(--color-element-default);
+  background: var(--color-general-grey-light);
   box-shadow: none;
 }
 
 .typeProblem {
-  --sphere-tone: var(--color-problem-base);
+  --sphere-tone: var(--color-general-yellow);
 }
 
 .typeSubjects {

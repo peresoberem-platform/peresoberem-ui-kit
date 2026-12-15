@@ -1,5 +1,5 @@
 export * from './avatar';
-export * from './divider';
+export * from './separator';
 export * from './layout';
 export * from './buttons';
 export * from './icon-buttons';

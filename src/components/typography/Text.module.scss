@@ -19,7 +19,7 @@
   font-weight: 500;
   font-size: 15px;
   line-height: 18px;
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
 }
 
 .titleAccent {
@@ -39,14 +39,14 @@
   font-size: 15px;
   line-height: 18px;
   color: #fff;
-  background-color: var(--color-bg-main);
+  background-color: var(--color-general-black);
 }
 
 .text {
   font-weight: 200;
   font-size: 15px;
   line-height: 18px;
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
 }
 
 .notes {
@@ -54,14 +54,14 @@
   font-style: italic;
   font-size: 15px;
   line-height: 18px;
-  color: var(--color-gray-base);
+  color: var(--color-general-grey);
 }
 
 .userProfile {
   font-weight: 300;
   font-size: 36px;
   line-height: 40px;
-  color: var(--color-gray-base);
+  color: var(--color-general-grey);
 }
 
 .date {
@@ -71,7 +71,7 @@
   font-weight: 200;
   font-size: 15px;
   line-height: 18px;
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
   white-space: nowrap;
 }
 
@@ -79,7 +79,7 @@
   font-weight: 300;
   font-size: 15px;
   line-height: 18px;
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
   word-break: break-word;
 }
 
@@ -87,7 +87,7 @@
   font-weight: 500;
   font-size: 15px;
   line-height: 18px;
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
   white-space: nowrap;
 }
 
@@ -114,14 +114,14 @@
   font-weight: 500;
   font-size: 15px;
   line-height: 18px;
-  color: var(--Color-General-Blue-Base, #22AAE0);
+  color: var(--color-general-blue, #22AAE0);
 }
 
 .linksTitle {
   font-weight: 500;
   font-size: 18px;
   line-height: 20px;
-  color: var(--Color-General-Blue-Base, #22AAE0);
+  color: var(--color-general-blue, #22AAE0);
 }
 
 .linksMenu {
@@ -129,7 +129,7 @@
   font-weight: 300;
   font-size: 18px;
   line-height: 22px;
-  color: var(--color-white-base);
+  color: var(--color-general-white);
   text-decoration: underline;
   text-underline-position: from-font;
   white-space: nowrap;
@@ -151,7 +151,7 @@
   font-weight: 400;
   font-size: 15px;
   line-height: 18px;
-  color: var(--Color-General-Black-Base, #101820);
+  color: var(--color-general-black, #101820);
   leading-trim: both;
   text-edge: cap;
 }
@@ -161,7 +161,7 @@
   font-weight: 400;
   font-size: 15px;
   line-height: 18px;
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
 }
 
 .pageTitlesLight {
@@ -169,7 +169,7 @@
   font-weight: 300;
   font-size: 15px;
   line-height: 18px;
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
 }
 
 .lineClamp {

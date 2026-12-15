@@ -35,7 +35,7 @@ export const Yellow: Story = {
 
 export const Pair: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: 5, padding: 16, background: 'var(--color-expert-element)' }}>
+    <div style={{ display: 'flex', gap: 5, padding: 16, background: 'var(--color-general-emerald)' }}>
       <ScrollTopButton variant="white">Создай проблему</ScrollTopButton>
       <ScrollTopButton variant="yellow">Войти</ScrollTopButton>
       <ScrollTopButton variant="emerald">Регистрация</ScrollTopButton>

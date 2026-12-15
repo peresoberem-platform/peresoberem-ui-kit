@@ -7,7 +7,7 @@ import { createRoot } from 'react-dom/client';
 
 import CreateIcon from '../icons/Create';
 import NotificationIcon from '../icons/Notification';
-import { AppBar, IconButton, Stack } from '../index';
+import { NavigationMenu, IconButton, Stack } from '../index';
 
 const menuItems = [
   'Проблемы',
@@ -20,15 +20,15 @@ const menuItems = [
 
 function menu(spacing: number) {
   return (
-    <AppBar.Menu>
+    <NavigationMenu.Menu>
       <Stack direction="row" spacing={spacing}>
         {menuItems.map((label) => (
-          <AppBar.MenuItem key={label} href={`#${label}`}>
+          <NavigationMenu.MenuItem key={label} href={`#${label}`}>
             {label}
-          </AppBar.MenuItem>
+          </NavigationMenu.MenuItem>
         ))}
       </Stack>
-    </AppBar.Menu>
+    </NavigationMenu.Menu>
   );
 }
 
@@ -38,28 +38,28 @@ function setWidth(width: number) {
 }
 
 const actions = (
-  <AppBar.Actions>
-    <AppBar.Button compactIcon={<CreateIcon />}>Создай проблему</AppBar.Button>
-    <AppBar.Button tone="accent">Войти</AppBar.Button>
+  <NavigationMenu.Actions>
+    <NavigationMenu.Button compactIcon={<CreateIcon />}>Создай проблему</NavigationMenu.Button>
+    <NavigationMenu.Button tone="accent">Войти</NavigationMenu.Button>
     <IconButton color="emerald" stroke aria-label="Уведомления" icon={<NotificationIcon />} />
-    <AppBar.Account alt="Анна">
-      <AppBar.AccountItem>Профиль</AppBar.AccountItem>
-      <AppBar.AccountItem>FAQ</AppBar.AccountItem>
-      <AppBar.AccountItem>Выйти</AppBar.AccountItem>
-    </AppBar.Account>
-  </AppBar.Actions>
+    <NavigationMenu.Account alt="Анна">
+      <NavigationMenu.AccountItem>Профиль</NavigationMenu.AccountItem>
+      <NavigationMenu.AccountItem>FAQ</NavigationMenu.AccountItem>
+      <NavigationMenu.AccountItem>Выйти</NavigationMenu.AccountItem>
+    </NavigationMenu.Account>
+  </NavigationMenu.Actions>
 );
 
 const meta = {
-  title: 'Navigation/AppBar',
-  component: AppBar,
+  title: 'Navigation/NavigationMenu',
+  component: NavigationMenu,
   tags: ['autodocs', 'alpha'],
   parameters: {
     layout: 'fullscreen',
     docs: {
       description: {
         component:
-          'color: emerald или white, по умолчанию emerald. Вид выбирает ширина окна: full шире lg, short от md до lg включительно, mobile уже md. breakpoints принимает md, lg и xl; по умолчанию md 768 и lg 1080, xl вид не меняет. isAuthenticated по умолчанию false: гость видит кнопки, авторизованный — создание, колокольчик и учётку, на mobile колокольчик скрыт. hideView выключает full, short или mobile; если выключены все три, полоса бросает ошибку и не рисуется. Logo, Menu, MenuItem, MenuList, Actions, Button и Account — части AppBar. Menu принимает Stack из MenuItem. Пункт с MenuList открывает панель. Button: tone contrast или accent. compactIcon на short и mobile делает круг 40px. Account рисует Avatar из src и alt. Ссылка у MenuItem, Button и Account — href или component вместе с to.',
+          'color: emerald или white, по умолчанию emerald. Вид выбирает ширина окна: full шире lg, short от md до lg включительно, mobile уже md. breakpoints принимает md, lg и xl; по умолчанию md 768 и lg 1080, xl вид не меняет. isAuthenticated по умолчанию false: гость видит кнопки, авторизованный — создание, колокольчик и учётку, на mobile колокольчик скрыт. hideView выключает full, short или mobile; если выключены все три, полоса бросает ошибку и не рисуется. Logo, Menu, MenuItem, MenuList, Actions, Button и Account — части NavigationMenu. Menu принимает Stack из MenuItem. Пункт с MenuList открывает панель. Button: tone contrast или accent. compactIcon на short и mobile делает круг 40px. Account рисует Avatar из src и alt. Ссылка у MenuItem, Button и Account — href или component вместе с to.',
       },
     },
   },
@@ -67,7 +67,7 @@ const meta = {
     color: 'emerald',
     isAuthenticated: false,
   },
-} satisfies Meta<typeof AppBar>;
+} satisfies Meta<typeof NavigationMenu>;
 
 export default meta;
 
@@ -75,11 +75,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Full: Story = {
   render: (args) => (
-    <AppBar {...args}>
-      <AppBar.Logo />
+    <NavigationMenu {...args}>
+      <NavigationMenu.Logo />
       {menu(4)}
       {actions}
-    </AppBar>
+    </NavigationMenu>
   ),
   play: async ({ canvas }) => {
     setWidth(1081);
@@ -92,11 +92,11 @@ export const Full: Story = {
 
 export const Short: Story = {
   render: (args) => (
-    <AppBar {...args}>
-      <AppBar.Logo />
+    <NavigationMenu {...args}>
+      <NavigationMenu.Logo />
       {menu(2)}
       {actions}
-    </AppBar>
+    </NavigationMenu>
   ),
   play: async ({ canvas, userEvent }) => {
     setWidth(900);
@@ -111,11 +111,11 @@ export const Short: Story = {
 
 export const Mobile: Story = {
   render: (args) => (
-    <AppBar {...args}>
-      <AppBar.Logo />
+    <NavigationMenu {...args}>
+      <NavigationMenu.Logo />
       {menu(2)}
       {actions}
-    </AppBar>
+    </NavigationMenu>
   ),
   play: async ({ canvas }) => {
     setWidth(767);
@@ -138,11 +138,11 @@ export const Mobile: Story = {
 export const MovedBreakpoint: Story = {
   args: { breakpoints: { lg: 1200 } },
   render: (args) => (
-    <AppBar {...args}>
-      <AppBar.Logo />
+    <NavigationMenu {...args}>
+      <NavigationMenu.Logo />
       {menu(2)}
       {actions}
-    </AppBar>
+    </NavigationMenu>
   ),
   play: async ({ canvas }) => {
     setWidth(1100);
@@ -154,11 +154,11 @@ export const MovedBreakpoint: Story = {
 export const HiddenShort: Story = {
   args: { hideView: ['short'] },
   render: (args) => (
-    <AppBar {...args}>
-      <AppBar.Logo />
+    <NavigationMenu {...args}>
+      <NavigationMenu.Logo />
       {menu(4)}
       {actions}
-    </AppBar>
+    </NavigationMenu>
   ),
   play: async ({ canvas }) => {
     setWidth(900);
@@ -190,7 +190,7 @@ export const HiddenAll: Story = {
     flushSync(() => {
       root.render(
         <ErrorProbe>
-          <AppBar hideView={['full', 'short', 'mobile']} />
+          <NavigationMenu hideView={['full', 'short', 'mobile']} />
         </ErrorProbe>,
       );
     });
@@ -202,11 +202,11 @@ export const HiddenAll: Story = {
 
 export const OpenMenu: Story = {
   render: (args) => (
-    <AppBar {...args}>
-      <AppBar.Logo />
+    <NavigationMenu {...args}>
+      <NavigationMenu.Logo />
       {menu(2)}
       {actions}
-    </AppBar>
+    </NavigationMenu>
   ),
   play: async ({ canvas, userEvent }) => {
     setWidth(767);
@@ -221,11 +221,11 @@ export const OpenMenu: Story = {
 
 export const Guest: Story = {
   render: (args) => (
-    <AppBar {...args}>
-      <AppBar.Logo />
+    <NavigationMenu {...args}>
+      <NavigationMenu.Logo />
       {menu(4)}
       {actions}
-    </AppBar>
+    </NavigationMenu>
   ),
   play: async ({ canvas }) => {
     setWidth(1081);
@@ -238,11 +238,11 @@ export const Guest: Story = {
 export const SignedIn: Story = {
   args: { isAuthenticated: true },
   render: (args) => (
-    <AppBar {...args}>
-      <AppBar.Logo />
+    <NavigationMenu {...args}>
+      <NavigationMenu.Logo />
       {menu(2)}
       {actions}
-    </AppBar>
+    </NavigationMenu>
   ),
   play: async ({ canvas }) => {
     setWidth(767);
@@ -255,11 +255,11 @@ export const SignedIn: Story = {
 export const OpenAccount: Story = {
   args: { isAuthenticated: true },
   render: (args) => (
-    <AppBar {...args}>
-      <AppBar.Logo />
+    <NavigationMenu {...args}>
+      <NavigationMenu.Logo />
       {menu(2)}
       {actions}
-    </AppBar>
+    </NavigationMenu>
   ),
   play: async ({ canvas, userEvent }) => {
     setWidth(767);
@@ -276,11 +276,11 @@ export const OpenAccount: Story = {
 export const White: Story = {
   args: { color: 'white' },
   render: (args) => (
-    <AppBar {...args}>
-      <AppBar.Logo />
+    <NavigationMenu {...args}>
+      <NavigationMenu.Logo />
       {menu(4)}
       {actions}
-    </AppBar>
+    </NavigationMenu>
   ),
   play: async ({ canvas }) => {
     setWidth(1081);

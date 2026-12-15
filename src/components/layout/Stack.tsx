@@ -1,4 +1,3 @@
-import { clsx } from 'clsx';
 import {
   Children,
   cloneElement,
@@ -8,8 +7,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from 'react';
-
-import styles from './Stack.module.scss';
+import { tv } from 'tailwind-variants';
 
 export type StackDirection = 'column-reverse' | 'column' | 'row-reverse' | 'row';
 
@@ -18,6 +16,19 @@ export interface StackProps extends HTMLAttributes<HTMLDivElement> {
   divider?: ReactNode;
   spacing?: number;
 }
+
+const stack = tv({
+  base: 'flex',
+  variants: {
+    direction: {
+      column: 'flex-col',
+      'column-reverse': 'flex-col-reverse',
+      row: 'flex-row',
+      'row-reverse': 'flex-row-reverse',
+    },
+  },
+  defaultVariants: { direction: 'column' },
+});
 
 function isRow(direction: StackDirection) {
   return direction === 'row' || direction === 'row-reverse';
@@ -53,7 +64,7 @@ export const Stack = forwardRef<HTMLDivElement, StackProps>(function Stack(
   return (
     <div
       ref={ref}
-      className={clsx(styles.root, styles[direction], className)}
+      className={stack({ direction, className })}
       style={{ ...style, gap: `calc(var(--space-unit) * ${gap})` }}
       {...rest}
     >

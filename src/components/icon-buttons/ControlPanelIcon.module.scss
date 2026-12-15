@@ -4,7 +4,7 @@
   @include btn.button-icon(20px, var(--radius-base));
 
   background: transparent;
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
   transition:
     background-color 0.12s ease,
     color 0.12s ease;
@@ -15,22 +15,22 @@
 }
 
 .root:disabled {
-  background: var(--color-element-default);
-  color: var(--color-gray-base);
+  background: var(--color-general-grey-light);
+  color: var(--color-general-grey);
   cursor: not-allowed;
 }
 
 .stateBase:hover:not(:disabled),
 .stateBase:active:not(:disabled) {
-  background: var(--color-problem-base);
+  background: var(--color-general-yellow);
 }
 
 .toneDefault {
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
 }
 
 .toneInactive {
-  color: var(--color-gray-base);
+  color: var(--color-general-grey);
 }
 
 .glyph {

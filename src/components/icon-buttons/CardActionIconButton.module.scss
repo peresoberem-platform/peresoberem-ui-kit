@@ -4,7 +4,7 @@
   @include btn.button-icon(20px, 5px);
 
   background: transparent;
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
   transition:
     background-color 0.12s ease,
     color 0.12s ease;
@@ -25,17 +25,17 @@
 }
 
 .stateHover {
-  background: var(--color-element-default);
+  background: var(--color-general-grey-light);
 }
 
 .stateTouchedDark {
-  background: var(--color-bg-main);
-  color: var(--color-white-base);
+  background: var(--color-general-black);
+  color: var(--color-general-white);
 }
 
 .stateTouchedYellow {
-  background: var(--color-problem-base);
-  color: var(--color-bg-main);
+  background: var(--color-general-yellow);
+  color: var(--color-general-black);
 }
 
 .stateTouchedTransparent {
@@ -43,22 +43,22 @@
 }
 
 .root:hover:not(:disabled):not(:active) {
-  background: var(--color-element-default);
+  background: var(--color-general-grey-light);
 }
 
 .root:active:not(:disabled) {
-  background: var(--color-bg-main);
-  color: var(--color-white-base);
+  background: var(--color-general-black);
+  color: var(--color-general-white);
 }
 
 .comments:active:not(:disabled) {
-  background: var(--color-problem-base);
-  color: var(--color-bg-main);
+  background: var(--color-general-yellow);
+  color: var(--color-general-black);
 }
 
 .edit:active:not(:disabled) {
-  background: var(--color-element-default);
-  color: var(--color-bg-main);
+  background: var(--color-general-grey-light);
+  color: var(--color-general-black);
 }
 
 .favorite:active:not(:disabled) {

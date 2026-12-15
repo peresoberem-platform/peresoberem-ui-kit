@@ -33,18 +33,18 @@ The button SHALL be a `circle` or a `square` with size `lg`, `md`, `sm`, or `xs`
 - **THEN** the button is 40px wide and 40px tall and its corner radius is 5px
 
 ### Requirement: Icon inset
-`lg` and `md` SHALL inset the icon by 5.25px. `sm` SHALL inset it by 5px. `xs` SHALL inset it by 1.25px. `lg` is absent from the frame and SHALL use the `md` inset. When the icon omits `size`, the glyph’s used width and height SHALL be the side minus that inset on both sides, and that size SHALL NOT be 1rem. When the icon sets `size`, that pixel size SHALL be used instead.
+`lg` and `md` SHALL inset the icon by 5.25px. `sm` SHALL inset it by 5px. `xs` SHALL inset it by 1.25px. `lg` is absent from the frame and SHALL use the `md` inset. The glyph’s used width and height SHALL be the side minus that inset on both sides, and that size SHALL NOT be 1rem. The icon component SHALL NOT replace that size.
 
 #### Scenario: Medium and large inset
-- **WHEN** the size is `md` or `lg` and the icon omits `size`
+- **WHEN** the size is `md` or `lg`
 - **THEN** the padding on each side is 5.25px
 
 #### Scenario: Small and extra-small inset
-- **WHEN** the size is `sm` or `xs` and the icon omits `size`
+- **WHEN** the size is `sm` or `xs`
 - **THEN** the padding is 5px or 1.25px, in that order
 
 #### Scenario: Glyph fills the inset
-- **WHEN** the size is `md`, the icon is `SettingIcon`, and that icon omits `size`
+- **WHEN** the size is `md` and the icon is `SettingIcon`
 - **THEN** the glyph’s used width and height are 29.5px
 
 ### Requirement: Add category is not a story
@@ -242,14 +242,3 @@ For `disabledVariant` `muted`, the light tone SHALL be subjects light, after lig
 #### Scenario: Black muted
 - **WHEN** the caller disables an `outline` `black` button with `disabledVariant` `muted`
 - **THEN** there is no border and the icon is general grey light
-
-### Requirement: Icon props override the button
-A `size` or `color` set on the icon element SHALL replace the button’s glyph size and glyph color. Omitted icon props SHALL leave that icon under the button’s inset and color.
-
-#### Scenario: Color on the icon wins
-- **WHEN** a `filled` `subjects` button receives an icon with `color` `black`
-- **THEN** the icon is general black base
-
-#### Scenario: Size on the icon wins
-- **WHEN** an `md` button receives an icon with `size` `16`
-- **THEN** the glyph box is 16px wide and 16px tall

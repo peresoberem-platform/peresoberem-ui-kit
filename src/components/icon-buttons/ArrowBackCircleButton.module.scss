@@ -13,34 +13,34 @@
 
 .fullEmerald {
   border-color: transparent;
-  background-color: var(--color-expert-element);
-  color: var(--color-white-base);
+  background-color: var(--color-general-emerald);
+  color: var(--color-general-white);
 }
 
 .fullYellow {
   border-color: transparent;
-  background-color: var(--color-problem-base);
-  color: var(--color-white-base);
+  background-color: var(--color-general-yellow);
+  color: var(--color-general-white);
 }
 
 .strokeEmerald {
-  border-color: var(--color-white-base);
-  background-color: var(--color-expert-element);
-  color: var(--color-white-base);
+  border-color: var(--color-general-white);
+  background-color: var(--color-general-emerald);
+  color: var(--color-general-white);
 }
 
 .strokeEmerald:active:not(:disabled) {
-  border-color: var(--color-white-base);
+  border-color: var(--color-general-white);
 }
 
 .strokeYellow {
-  border-color: var(--color-white-base);
-  background-color: var(--color-problem-base);
-  color: var(--color-white-base);
+  border-color: var(--color-general-white);
+  background-color: var(--color-general-yellow);
+  color: var(--color-general-white);
 }
 
 .strokeYellow:active:not(:disabled) {
-  border-color: var(--color-white-base);
+  border-color: var(--color-general-white);
 }
 
 .glyph :global(svg path) {

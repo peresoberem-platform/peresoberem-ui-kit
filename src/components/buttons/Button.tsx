@@ -1,10 +1,8 @@
-import { clsx } from 'clsx';
+import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
 
-import { BaseButton } from './BaseButton';
-
-import styles from './Button.module.scss';
+import { textButton } from '../../styles/button';
 
 export type ButtonVariant = 'main' | 'light' | 'white' | 'black' | 'grey';
 export type ButtonSize = 'lg' | 'md' | 'sm' | 'xs';
@@ -25,24 +23,19 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     fixedSize = false,
     children,
     className,
+    type = 'button',
     ...rest
   },
   ref,
 ) {
   return (
-    <BaseButton
+    <ButtonPrimitive
       ref={ref}
-      className={clsx(
-        styles.button,
-        styles[`size-${size}`],
-        styles[variant],
-        fixedSize && styles.fixed,
-        fullWidth && styles.full,
-        className,
-      )}
+      type={type}
+      className={textButton({ variant, size, fixedSize, fullWidth, className })}
       {...rest}
     >
       {children}
-    </BaseButton>
+    </ButtonPrimitive>
   );
 });

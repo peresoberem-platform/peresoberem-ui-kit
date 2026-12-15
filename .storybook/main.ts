@@ -1,5 +1,6 @@
 import type { StorybookConfig } from '@storybook/react-vite';
 import svgr from 'vite-plugin-svgr';
+import tailwindcss from '@tailwindcss/vite';
 
 const config: StorybookConfig = {
   "stories": [
@@ -14,7 +15,7 @@ const config: StorybookConfig = {
   ],
   "framework": "@storybook/react-vite",
   async viteFinal(config) {
-    config.plugins = [...(config.plugins ?? []), svgr({
+    config.plugins = [tailwindcss(), ...(config.plugins ?? []), svgr({
       svgrOptions: {
         replaceAttrValues: {
           '#101820': 'currentColor',

@@ -19,8 +19,8 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-large);
-  background-color: var(--color-expert-element);
-  color: var(--color-white-base);
+  background-color: var(--color-general-emerald);
+  color: var(--color-general-white);
   box-shadow: none;
 }
 
@@ -28,8 +28,8 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-large);
-  background-color: var(--color-gray-base);
-  color: var(--color-white-base);
+  background-color: var(--color-general-grey);
+  color: var(--color-general-white);
   box-shadow: none;
 }
 
@@ -37,9 +37,9 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-large);
-  background-color: var(--color-white-base);
-  color: var(--color-expert-element);
-  border: 2px solid var(--color-expert-element);
+  background-color: var(--color-general-white);
+  color: var(--color-general-emerald);
+  border: 2px solid var(--color-general-emerald);
   box-shadow: none;
 }
 
@@ -47,9 +47,9 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-large);
-  background-color: var(--color-white-base);
-  color: var(--color-expert-element);
-  border: 2px solid var(--color-expert-element);
+  background-color: var(--color-general-white);
+  color: var(--color-general-emerald);
+  border: 2px solid var(--color-general-emerald);
   box-shadow: var(--shadow-press-strong);
 }
 
@@ -57,8 +57,8 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-large);
-  background-color: var(--color-expert-element);
-  color: var(--color-white-base);
+  background-color: var(--color-general-emerald);
+  color: var(--color-general-white);
   box-shadow: var(--shadow-press-strong);
 }
 
@@ -66,8 +66,8 @@
   width: 20px;
   height: 20px;
   border-radius: var(--radius-base);
-  background-color: var(--color-problem-base);
-  color: var(--color-white-base);
+  background-color: var(--color-general-yellow);
+  color: var(--color-general-white);
   box-shadow: none;
 }
 
@@ -75,8 +75,8 @@
   width: 20px;
   height: 20px;
   border-radius: var(--radius-base);
-  background-color: var(--color-white-base);
-  color: var(--color-expert-element);
+  background-color: var(--color-general-white);
+  color: var(--color-general-emerald);
   box-shadow: none;
 }
 
@@ -84,8 +84,8 @@
   width: 20px;
   height: 20px;
   border-radius: var(--radius-base);
-  background-color: var(--color-gray-base);
-  color: var(--color-white-base);
+  background-color: var(--color-general-grey);
+  color: var(--color-general-white);
   box-shadow: none;
 }
 
@@ -93,8 +93,8 @@
   width: 20px;
   height: 20px;
   border-radius: var(--radius-base);
-  background-color: var(--color-expert-element);
-  color: var(--color-white-base);
+  background-color: var(--color-general-emerald);
+  color: var(--color-general-white);
   box-shadow: none;
 }
 
@@ -136,12 +136,12 @@
 
 .white40Outline:disabled,
 .white40OutlineInset:disabled {
-  border-color: var(--color-element-default);
-  color: var(--color-gray-base);
+  border-color: var(--color-general-grey-light);
+  color: var(--color-general-grey);
   filter: none;
 }
 
 .white20Glyph:disabled {
-  color: var(--color-gray-base);
+  color: var(--color-general-grey);
   filter: none;
 }

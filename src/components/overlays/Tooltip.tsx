@@ -3,12 +3,11 @@ import {
   cloneElement,
   forwardRef,
   isValidElement,
+  useEffect,
   useId,
-  useLayoutEffect,
   useRef,
   useState,
   type FocusEvent,
-  type HTMLAttributes,
   type KeyboardEvent,
   type MouseEvent,
   type PointerEvent as ReactPointerEvent,
@@ -16,8 +15,7 @@ import {
   type ReactNode,
   type Ref,
 } from 'react';
-import { useEffect } from 'react';
-import { createPortal } from 'react-dom';
+import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 
 import styles from './Tooltip.module.scss';
 
@@ -29,7 +27,18 @@ export type TooltipPlacement =
   | 'top-start'
   | 'top-end';
 
-type AnchorProps = HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement | null> };
+type AnchorProps = {
+  ref?: Ref<HTMLElement | null>;
+  'aria-describedby'?: string;
+  onPointerDown?: (event: ReactPointerEvent<HTMLElement>) => void;
+  onPointerEnter?: (event: ReactPointerEvent<HTMLElement>) => void;
+  onPointerLeave?: (event: ReactPointerEvent<HTMLElement>) => void;
+  onPointerUp?: (event: ReactPointerEvent<HTMLElement>) => void;
+  onClick?: (event: MouseEvent<HTMLElement>) => void;
+  onFocus?: (event: FocusEvent<HTMLElement>) => void;
+  onBlur?: (event: FocusEvent<HTMLElement>) => void;
+  onKeyDown?: (event: KeyboardEvent<HTMLElement>) => void;
+};
 
 export type TooltipProps = {
   title: ReactNode;
@@ -43,30 +52,10 @@ export type TooltipProps = {
   children: ReactElement<AnchorProps>;
 };
 
-const GAP = 8;
-const ARROW_HALF = 3.75;
-
-type Box = {
-  top: number;
-  left: number;
-  arrowShift: number;
-};
-
-function geometry(anchor: DOMRect, bubble: DOMRect, placement: TooltipPlacement): Box {
-  const above = placement.startsWith('top');
+function placementParts(placement: TooltipPlacement): { side: 'top' | 'bottom'; align: 'start' | 'center' | 'end' } {
+  const side = placement.startsWith('top') ? 'top' : 'bottom';
   const align = placement.endsWith('-start') ? 'start' : placement.endsWith('-end') ? 'end' : 'center';
-  const top = above ? anchor.top - bubble.height - GAP : anchor.bottom + GAP;
-  const left =
-    align === 'start'
-      ? anchor.left
-      : align === 'end'
-        ? anchor.right - bubble.width
-        : anchor.left + (anchor.width - bubble.width) / 2;
-  const desired = anchor.left + anchor.width / 2 - left;
-  const limit = Math.max(ARROW_HALF, bubble.width - ARROW_HALF);
-  const arrowCenter = Math.min(limit, Math.max(ARROW_HALF, desired));
-
-  return { top, left, arrowShift: arrowCenter - bubble.width / 2 };
+  return { side, align };
 }
 
 function assignRef<T>(ref: Ref<T> | undefined, node: T) {
@@ -93,16 +82,15 @@ export const Tooltip = forwardRef<HTMLElement, TooltipProps>(function Tooltip(
   }
 
   const tooltipId = useId();
+  const triggerId = useId();
   const anchorRef = useRef<HTMLElement>(null);
-  const bubbleRef = useRef<HTMLDivElement>(null);
   const ignoreMouse = useRef(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [touched, setTouched] = useState(false);
   const [clicked, setClicked] = useState(false);
   const [dismissed, setDismissed] = useState(false);
-  const [box, setBox] = useState<Box | null>(null);
-
+  const { side, align } = placementParts(placement);
   const controlled = open !== undefined;
   const visible = controlled
     ? open
@@ -111,38 +99,6 @@ export const Tooltip = forwardRef<HTMLElement, TooltipProps>(function Tooltip(
         (!disableFocusListener && focused) ||
         (!disableTouchListener && touched) ||
         (!disableClickListener && clicked));
-  const above = placement.startsWith('top');
-
-  useLayoutEffect(() => {
-    if (!visible) {
-      setBox(null);
-      return undefined;
-    }
-
-    const measure = () => {
-      const anchor = anchorRef.current;
-      const bubble = bubbleRef.current;
-      if (!anchor || !bubble) return;
-      const next = geometry(anchor.getBoundingClientRect(), bubble.getBoundingClientRect(), placement);
-      setBox((current) =>
-        current && current.top === next.top && current.left === next.left && current.arrowShift === next.arrowShift
-          ? current
-          : next,
-      );
-    };
-
-    measure();
-    const observer = new ResizeObserver(measure);
-    if (anchorRef.current) observer.observe(anchorRef.current);
-    if (bubbleRef.current) observer.observe(bubbleRef.current);
-    window.addEventListener('scroll', measure, true);
-    window.addEventListener('resize', measure);
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', measure, true);
-      window.removeEventListener('resize', measure);
-    };
-  }, [visible, placement, arrow, title]);
 
   useEffect(() => {
     if (controlled || disableClickListener || !clicked) return undefined;
@@ -155,9 +111,7 @@ export const Tooltip = forwardRef<HTMLElement, TooltipProps>(function Tooltip(
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [controlled, disableClickListener, clicked]);
 
-  const describedBy = [children.props['aria-describedby'], visible ? tooltipId : undefined]
-    .filter(Boolean)
-    .join(' ');
+  const describedBy = [children.props['aria-describedby'], visible ? tooltipId : undefined].filter(Boolean).join(' ');
 
   const anchor = cloneElement(children, {
     ref: (node: HTMLElement | null) => {
@@ -230,42 +184,35 @@ export const Tooltip = forwardRef<HTMLElement, TooltipProps>(function Tooltip(
     },
   });
 
-  const arrowEl = arrow ? (
-    <span
-      className={[styles.arrow, above ? styles.arrowBottom : styles.arrowTop].join(' ')}
-      style={{ transform: `translateX(${box?.arrowShift ?? 0}px)` }}
-      aria-hidden
-    />
-  ) : null;
-
-  const bubble =
-    visible && typeof document !== 'undefined'
-      ? createPortal(
-          <div
-            ref={bubbleRef}
+  return (
+    <TooltipPrimitive.Root open={visible} triggerId={visible ? triggerId : null}>
+      <TooltipPrimitive.Trigger id={triggerId} delay={0} closeOnClick={false} render={anchor} />
+      <TooltipPrimitive.Portal>
+        <TooltipPrimitive.Positioner
+          side={side}
+          align={align}
+          sideOffset={8}
+          collisionAvoidance={{ side: 'none', align: 'none', fallbackAxisSide: 'none' }}
+        >
+          <TooltipPrimitive.Popup
             id={tooltipId}
-            className={styles.root}
             role="tooltip"
-            style={{
-              top: box?.top ?? 0,
-              left: box?.left ?? 0,
-              visibility: box ? 'visible' : 'hidden',
-            }}
+            className={[styles.root, side === 'top' ? styles.above : styles.below].join(' ')}
           >
-            {!above && arrowEl}
+            {arrow ? (
+              <TooltipPrimitive.Arrow
+                style={side === 'top' ? { top: 'auto', bottom: 0 } : { top: 0, bottom: 'auto' }}
+                render={
+                  <span className={[styles.arrow, side === 'top' ? styles.arrowBottom : styles.arrowTop].join(' ')} />
+                }
+              />
+            ) : null}
             <div className={styles.body}>
               <div className={styles.content}>{title}</div>
             </div>
-            {above && arrowEl}
-          </div>,
-          document.body,
-        )
-      : null;
-
-  return (
-    <>
-      {anchor}
-      {bubble}
-    </>
+          </TooltipPrimitive.Popup>
+        </TooltipPrimitive.Positioner>
+      </TooltipPrimitive.Portal>
+    </TooltipPrimitive.Root>
   );
 });

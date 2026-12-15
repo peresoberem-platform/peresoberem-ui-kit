@@ -1,0 +1,11 @@
+.icon-stroke {
+  border: 1.5px solid currentColor;
+}
+
+.icon-stroke-disabled:disabled {
+  border: 1.5px solid var(--color-general-grey);
+}
+
+.icon-stroke-muted:disabled {
+  border: 1.5px solid currentColor;
+}

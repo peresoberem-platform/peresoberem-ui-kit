@@ -9,7 +9,7 @@
   background-color: #fff;
   border-radius: 15px;
   font-family: var(--font-card);
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
 }
 
 .content {
@@ -57,7 +57,7 @@
   font-weight: 500;
   font-size: 18px;
   line-height: 22px;
-  color: var(--color-expert-element);
+  color: var(--color-general-emerald);
 }
 
 .datePartGroup {
@@ -98,13 +98,13 @@
 }
 
 .tagMode {
-  background-color: var(--color-expert-element);
+  background-color: var(--color-general-emerald);
   color: #fff;
 }
 
 .tagSphere {
-  background-color: var(--color-problem-element);
-  color: var(--color-bg-main);
+  background-color: var(--color-general-yellow-light);
+  color: var(--color-general-black);
 }
 
 @keyframes expandIn {
@@ -176,10 +176,10 @@
   max-width: 1060px;
   padding: 0;
   overflow: hidden;
-  background-color: var(--color-problem-main);
+  background-color: var(--color-general-yellow);
   border-radius: 15px;
   font-family: var(--font-card);
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
   container-type: inline-size;
 }
 
@@ -221,7 +221,7 @@
   width: 100%;
   max-width: 300px;
   height: 60px;
-  background-color: var(--color-general-emerald-base);
+  background-color: var(--color-general-emerald);
   color: var(--color-general-white);
 }
 
@@ -249,7 +249,7 @@
 .announcementPlaceholder {
   width: 100%;
   height: 100%;
-  background-color: var(--color-element-default);
+  background-color: var(--color-general-grey-light);
 }
 
 @container (min-width: 701px) {

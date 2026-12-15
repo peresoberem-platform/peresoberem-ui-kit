@@ -3,8 +3,8 @@
 .root {
   @include btn.button-icon(40px, var(--radius-large));
 
-  background: var(--color-problem-base);
-  color: var(--color-bg-main);
+  background: var(--color-general-yellow);
+  color: var(--color-general-black);
   transition:
     background-color 0.15s ease,
     color 0.15s ease,
@@ -12,24 +12,24 @@
 }
 
 .yellow {
-  background: var(--color-problem-base);
-  color: var(--color-bg-main);
+  background: var(--color-general-yellow);
+  color: var(--color-general-black);
 }
 
 .yellowInset {
-  background: var(--color-problem-base);
-  color: var(--color-bg-main);
+  background: var(--color-general-yellow);
+  color: var(--color-general-black);
   box-shadow: var(--shadow-press-strong);
 }
 
 .white {
-  background: var(--color-white-base);
-  color: var(--color-bg-main);
+  background: var(--color-general-white);
+  color: var(--color-general-black);
 }
 
 .gray {
-  background: var(--color-gray-base);
-  color: var(--color-white-base);
+  background: var(--color-general-grey);
+  color: var(--color-general-white);
 }
 
 .yellow:hover:not(:disabled) {
@@ -37,22 +37,22 @@
 }
 
 .yellow:active:not(:disabled) {
-  background: var(--color-white-base);
-  color: var(--color-bg-main);
+  background: var(--color-general-white);
+  color: var(--color-general-black);
   box-shadow: none;
 }
 
 .yellowInset:active:not(:disabled) {
-  background: var(--color-white-base);
-  color: var(--color-bg-main);
+  background: var(--color-general-white);
+  color: var(--color-general-black);
   box-shadow: none;
 }
 
 .root:disabled {
   opacity: 1;
   cursor: not-allowed;
-  background: var(--color-gray-base);
-  color: var(--color-white-base);
+  background: var(--color-general-grey);
+  color: var(--color-general-white);
 }
 
 .glyph {

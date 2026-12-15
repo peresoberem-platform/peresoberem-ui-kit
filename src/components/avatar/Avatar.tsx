@@ -1,63 +1,67 @@
-import { clsx } from 'clsx';
-import { forwardRef, useState, type HTMLAttributes } from 'react';
-
-import styles from './Avatar.module.scss';
+import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar';
+import { forwardRef, type ComponentProps } from 'react';
+import { tv } from 'tailwind-variants';
 
 export type AvatarSize = 'lg' | 'md' | 'sm';
 
-export interface AvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
+const avatar = tv({
+  base: 'inline-flex shrink-0 items-center justify-center box-border overflow-hidden rounded-[50%]',
+  variants: {
+    size: {
+      lg: 'size-20 text-[32px]',
+      md: 'size-10 text-base',
+      sm: 'size-[30px] text-xs',
+    },
+    photo: {
+      true: 'bg-general-white',
+      false: 'bg-subjects-base text-general-black font-card font-medium leading-none',
+    },
+  },
+  defaultVariants: { size: 'md', photo: false },
+});
+
+type RootProps = ComponentProps<typeof AvatarPrimitive.Root> & {
   size?: AvatarSize;
-  alt: string;
-  src?: string;
-}
+};
 
-const letterPattern = /\p{L}/u;
-
-function lettersFromAlt(alt: string) {
-  let letters = '';
-  for (const word of alt.trim().split(/\s+/)) {
-    if (word === '' || letters.length === 2) break;
-    for (const char of word) {
-      if (!letterPattern.test(char)) continue;
-      letters += char.toLocaleUpperCase('ru');
-      break;
-    }
-  }
-  return letters;
-}
-
-export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
-  { size = 'md', alt, src, className, ...rest },
+const AvatarRoot = forwardRef<HTMLSpanElement, RootProps>(function AvatarRoot(
+  { size = 'md', className, ...rest },
   ref,
 ) {
-  const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  const showImage = src != null && src !== '' && failedSrc !== src;
-  const letters = lettersFromAlt(alt);
-
   return (
-    <span
+    <AvatarPrimitive.Root
       ref={ref}
-      className={clsx(styles.root, styles[size], showImage ? styles.photo : styles.fallback, className)}
+      className={(state) =>
+        avatar({
+          size,
+          photo: state.imageLoadingStatus === 'loaded',
+          className: typeof className === 'function' ? className(state) : className,
+        })
+      }
       {...rest}
-      role="img"
-      aria-label={alt}
-    >
-      {showImage ? (
-        <img
-          ref={(node) => {
-            if (src != null && node?.complete && node.naturalWidth === 0) setFailedSrc(src);
-          }}
-          className={styles.image}
-          src={src}
-          alt=""
-          aria-hidden
-          onError={() => {
-            if (src != null) setFailedSrc(src);
-          }}
-        />
-      ) : (
-        letters !== '' && <span aria-hidden>{letters}</span>
-      )}
-    </span>
+    />
   );
+});
+
+const AvatarImage = forwardRef<HTMLImageElement, ComponentProps<typeof AvatarPrimitive.Image>>(
+  function AvatarImage({ className, ...rest }, ref) {
+    return (
+      <AvatarPrimitive.Image
+        ref={ref}
+        className={['block size-full object-cover', className].filter(Boolean).join(' ')}
+        {...rest}
+      />
+    );
+  },
+);
+
+const AvatarFallback = forwardRef<HTMLSpanElement, ComponentProps<typeof AvatarPrimitive.Fallback>>(
+  function AvatarFallback(props, ref) {
+    return <AvatarPrimitive.Fallback ref={ref} {...props} />;
+  },
+);
+
+export const Avatar = Object.assign(AvatarRoot, {
+  Image: AvatarImage,
+  Fallback: AvatarFallback,
 });

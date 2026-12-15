@@ -1,103 +1,90 @@
-
 :root {
   /* Типографика карточек (Figma: PF DinDisplay Pro) */
   --font-card: 'PF DinDisplay Pro', 'DIN Pro', 'DIN Alternate', system-ui, sans-serif;
 
-  /* Базовые цвета интерфейса */
-  --color-bg-main:            #101820; /* Backgrounds / Elements / Icons / Fonts */
-  --color-white-base:         #FFFFFF; /* General white */
-  --color-blue-base:          #22AAE0; /* General blue / links */
-  --color-problem-main:       #FCD757; /* General color Problem */
-  --color-problem-base:       var(--color-problem-main); /* базовый Problem / General (кнопки, категории) */
-  --color-problem-element:    #FFF2CB; /* Elements Problem */
-  --color-expert-element:     #00957A; /* Elements Expert */
-  --color-expert-bg:          #B0F9EB; /* Expert (фон) */
-  --color-solution-bg:        #22AAE0; /* Elements Solution */
-  --color-solution-light:     #B7EAFF; /* Solution (фон) */
-  --color-warning-main:       #DC582A; /* Elements Rules / Warning / Forbidden */
-  --color-gray-base:          #888787; /* Elements Inactive Fonts */
-  --color-element-default:    #E6E6E6; /* Elements */
-  --color-general-black-25:   rgba(16, 24, 32, 0.25); /* inset / hover shadow */
-  --color-general-white-25:   rgba(255, 255, 255, 0.25); /* hover highlight на круглых кнопках */
+  /* General */
+  --color-general-black: #101820;
+  --color-general-white: #ffffff;
+  --color-general-blue: #22aae0;
+  --color-general-blue-light: #b7eaff;
+  --color-general-yellow: #fcd757;
+  --color-general-yellow-light: #fff2cb;
+  --color-general-emerald: #00957a;
+  --color-general-emerald-light: #b0f9eb;
+  --color-general-grey: #888787;
+  --color-general-grey-light: #e6e6e6;
+  --color-general-vermilion: #dc582a;
 
-  /* Совместимость с именованием из Figma */
-  --color-general-black-base: var(--color-bg-main);
-  --color-general-white:      var(--color-white-base);
-  --color-general-blue-base:  var(--color-blue-base);
-  --color-general-blue-light: #B7EAFF;
-  --color-general-yellow-base: var(--color-problem-main);
-  --color-general-yellow-light: var(--color-problem-element);
-  --color-general-emerald-base: var(--color-expert-element);
-  --color-general-emerald-light: var(--color-expert-bg);
-  --color-general-grey-base: var(--color-gray-base);
-  --color-general-grey-light: var(--color-element-default);
-  --color-general-vermilllion-base: var(--color-warning-main);
+  --color-general-black-25: rgba(16, 24, 32, 0.25);
+  --color-general-white-25: rgba(255, 255, 255, 0.25);
+  --color-general-black-50: rgba(16, 24, 32, 0.5);
+  --color-general-white-50: rgba(255, 255, 255, 0.5);
 
   /* Subjects */
-  --color-subjects-base:      #0DDF93;
-  --color-subjects-medium:    #86EFC9;
-  --color-subjects-light:     #C3F7E4;
+  --color-subjects-base: #0ddf93;
+  --color-subjects-medium: #86efc9;
+  --color-subjects-light: #c3f7e4;
 
   /* After */
-  --color-after-base:         #FFB53D;
-  --color-after-medium:       #FFDA9E;
-  --color-after-light:        #FFECCF;
+  --color-after-base: #ffb53d;
+  --color-after-medium: #ffda9e;
+  --color-after-light: #ffeccf;
 
   /* Departments */
-  --color-departments-base:   #7C98A2;
-  --color-departments-medium: #BDCBD0;
-  --color-departments-light:  #DEE5E8;
+  --color-departments-base: #7c98a2;
+  --color-departments-medium: #bdcbd0;
+  --color-departments-light: #dee5e8;
 
   /* Rules */
-  --color-rules-base:         #A961B8;
-  --color-rules-medium:       #D4B0DB;
-  --color-rules-light:        #E9D7ED;
+  --color-rules-base: #a961b8;
+  --color-rules-medium: #d4b0db;
+  --color-rules-light: #e9d7ed;
 
   /* Ally */
-  --color-ally-base:          #8C78FF;
-  --color-ally-medium:        #C6BCFF;
-  --color-ally-light:         #E2DDFF;
+  --color-ally-base: #8c78ff;
+  --color-ally-medium: #c6bcff;
+  --color-ally-light: #e2ddff;
 
   /* Opposite */
-  --color-opposite-base:      #F5335D;
-  --color-opposite-medium:    #FA99AE;
-  --color-opposite-light:     #FCCCD7;
+  --color-opposite-base: #f5335d;
+  --color-opposite-medium: #fa99ae;
+  --color-opposite-light: #fcccd7;
 
   /* Solution */
-  --color-solution-base:      #8AE857;
-  --color-solution-medium:    #C4F3AB;
-  --color-solution-light:     #E2F9D5;
+  --color-solution-base: #8ae857;
+  --color-solution-medium: #c4f3ab;
+  --color-solution-light: #e2f9d5;
 
   /* Reasons */
-  --color-reasons-base:       #52B19B;
-  --color-reasons-medium:     #A8D8CD;
-  --color-reasons-light:      #D4EBE6;
+  --color-reasons-base: #52b19b;
+  --color-reasons-medium: #a8d8cd;
+  --color-reasons-light: #d4ebe6;
 
   /* Stages */
-  --color-stages-base:        #6DE1E5;
-  --color-stages-medium:      #B6F0F2;
-  --color-stages-light:       #DBF8F9;
+  --color-stages-base: #6de1e5;
+  --color-stages-medium: #b6f0f2;
+  --color-stages-light: #dbf8f9;
 
   /* Costs */
-  --color-costs-base:         #A28F5B;
-  --color-costs-medium:       #D0C7AD;
-  --color-costs-light:        #E8E3D6;
+  --color-costs-base: #a28f5b;
+  --color-costs-medium: #d0c7ad;
+  --color-costs-light: #e8e3d6;
 
   /* Result */
-  --color-result-base:        #FF7A4A;
-  --color-result-selected:    #FFBCA4; 
+  --color-result-base: #ff7a4a;
+  --color-result-selected: #ffbca4;
 
-  --shadow-press:             inset 0 2px 2px var(--color-general-black-25);
-  --shadow-press-strong:      inset 0 4px 4px var(--color-general-black-25);
-  --shadow-press-on-dark:     inset 0 2px 2px rgba(255, 255, 255, 0.5);
-  --shadow-press-on-grey:     inset 0 2px 2px rgba(16, 24, 32, 0.5);
+  --shadow-press: inset 0 2px 2px var(--color-general-black-25);
+  --shadow-press-strong: inset 0 4px 4px var(--color-general-black-25);
+  --shadow-press-on-dark: inset 0 2px 2px var(--color-general-white-50);
+  --shadow-press-on-grey: inset 0 2px 2px var(--color-general-black-50);
 
-  --transition-press:         box-shadow 0.15s ease;
+  --transition-press: box-shadow 0.15s ease;
 
-  --radius-small:             5px;
-  --radius-base:              10px;
-  --radius-large:             20px;
-  --radius-circle:            50%;
+  --radius-small: 5px;
+  --radius-base: 10px;
+  --radius-large: 20px;
+  --radius-circle: 50%;
 
   /* Сетка отступов — шаг 5px */
   --space-1: 5px;
@@ -106,5 +93,24 @@
   --space-4: 20px;
   --space-6: 30px;
   --space-unit: 5px;
-}
 
+  /* Пороги экрана. sm — всё, что уже md. */
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1080px;
+  --breakpoint-xl: 1440px;
+
+  --border-width: 1.5px;
+
+  --font-size-15: 15px;
+  --line-height-18: 18px;
+  --font-size-18: 18px;
+  --line-height-20: 20px;
+  --line-height-22: 22px;
+  --font-size-24: 24px;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+
+  --focus-ring: 2px solid var(--color-general-emerald);
+  --focus-ring-offset: 2px;
+}

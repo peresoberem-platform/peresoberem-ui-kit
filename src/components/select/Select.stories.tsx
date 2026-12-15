@@ -34,7 +34,7 @@ export const CssCheck: Story = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Категории' }));
     const menu = canvas.getByRole('navigation', { name: 'Меню' });
-    // Menu root uses --color-general-emerald-base, which resolves to #00957A.
+    // Menu root uses --color-general-emerald, which resolves to #00957A.
     await expect(getComputedStyle(menu).backgroundColor).toBe('rgb(0, 149, 122)');
   },
 };

@@ -128,7 +128,7 @@ export const LinksMenu: Story = {
       style={{
         display: "inline-flex",
         padding: "12px 16px",
-        background: "var(--color-expert-element)",
+        background: "var(--color-general-emerald)",
       }}
     >
       <Text variant="linksMenu" href="#">Заголовок</Text>

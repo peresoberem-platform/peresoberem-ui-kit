@@ -1,6 +1,6 @@
-import { clsx } from 'clsx';
 import type { HTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
+import { tv } from 'tailwind-variants';
 
 import type { IconColor } from '../../icons/color';
 
@@ -10,8 +10,14 @@ import type {
   IconButtonSize,
   IconButtonVariant,
 } from './IconButton';
-import { iconSurfaceClassName } from './iconSurface';
-import styles from './IconButton.module.scss';
+import { iconPaintStyle, iconSurfaceClassName } from './iconSurface';
+
+const glyph = tv({
+  base: 'inline-flex transition-transform duration-200 ease-in-out',
+  variants: {
+    rotated: { true: '[transform:rotate(180deg)]', false: '' },
+  },
+});
 
 export interface IconBadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
   size?: IconButtonSize;
@@ -35,6 +41,7 @@ export const IconBadge = forwardRef<HTMLSpanElement, IconBadgeProps>(function Ic
     iconTone,
     icon,
     className,
+    style,
     ...rest
   },
   ref,
@@ -43,6 +50,7 @@ export const IconBadge = forwardRef<HTMLSpanElement, IconBadgeProps>(function Ic
     <span
       ref={ref}
       {...rest}
+      style={{ ...iconPaintStyle(color), ...style }}
       className={iconSurfaceClassName({
         size,
         variant,
@@ -50,10 +58,10 @@ export const IconBadge = forwardRef<HTMLSpanElement, IconBadgeProps>(function Ic
         shape,
         stroke,
         iconTone,
-        className: clsx(styles.badge, className),
+        className,
       })}
     >
-      <span className={clsx(styles.icon, rotated && styles.rotated)}>{icon}</span>
+      <span className={glyph({ rotated })}>{icon}</span>
     </span>
   );
 });

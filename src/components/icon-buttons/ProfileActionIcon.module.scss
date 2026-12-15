@@ -4,7 +4,7 @@
   @include btn.button-icon(40px, var(--radius-large));
 
   background: transparent;
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
   transition:
     background-color 0.12s ease,
     color 0.12s ease;
@@ -15,8 +15,8 @@
 }
 
 .root:disabled {
-  background: var(--color-element-default);
-  color: var(--color-gray-base);
+  background: var(--color-general-grey-light);
+  color: var(--color-general-grey);
   cursor: not-allowed;
 }
 

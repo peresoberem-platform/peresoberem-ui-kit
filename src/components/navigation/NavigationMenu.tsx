@@ -1,3 +1,4 @@
+import { NavigationMenu as NavigationMenuPrimitive } from '@base-ui/react/navigation-menu';
 import { clsx } from 'clsx';
 import {
   Children,
@@ -28,28 +29,28 @@ import HamburgerIcon from '../../icons/Hamburger';
 import LogoIcon from '../../icons/Logo';
 import RollUpIcon from '../../icons/RollUp';
 
-import styles from './AppBar.module.scss';
+import styles from './NavigationMenu.module.scss';
 
-export type AppBarColor = 'emerald' | 'white';
-export type AppBarView = 'full' | 'short' | 'mobile';
-export type AppBarButtonTone = 'contrast' | 'accent';
-export type AppBarBreakpoints = { md?: number; lg?: number; xl?: number };
+export type NavigationMenuColor = 'emerald' | 'white';
+export type NavigationMenuView = 'full' | 'short' | 'mobile';
+export type NavigationMenuButtonTone = 'contrast' | 'accent';
+export type NavigationMenuBreakpoints = { md?: number; lg?: number; xl?: number };
 
-type AppBarContextValue = {
-  color: AppBarColor;
-  view: AppBarView;
+type NavigationMenuContextValue = {
+  color: NavigationMenuColor;
+  view: NavigationMenuView;
   menuOpen: boolean;
   accountOpen: boolean;
   setMenuOpen: (open: boolean) => void;
   setAccountOpen: (open: boolean) => void;
 };
 
-const AppBarContext = createContext<AppBarContextValue | null>(null);
+const NavigationMenuContext = createContext<NavigationMenuContextValue | null>(null);
 
-function useAppBar() {
-  const value = useContext(AppBarContext);
+function useNavigationMenu() {
+  const value = useContext(NavigationMenuContext);
   if (!value) {
-    throw new Error('AppBar parts must be used inside AppBar');
+    throw new Error('NavigationMenu parts must be used inside NavigationMenu');
   }
   return value;
 }
@@ -90,13 +91,13 @@ type LinkishProps = {
 
 function linkRoot(component: ElementType | undefined, href: string | undefined) {
   if (component) return component;
-  if (href) return 'a';
+  if (href) return NavigationMenuPrimitive.Link;
   return BaseButton;
 }
 
 const defaultBreakpoints = { md: 768, lg: 1080 };
 
-const viewOrder: AppBarView[] = ['mobile', 'short', 'full'];
+const viewOrder: NavigationMenuView[] = ['mobile', 'short', 'full'];
 
 function useViewportWidth() {
   const [width, setWidth] = useState(() => (typeof window === 'undefined' ? 1081 : window.innerWidth));
@@ -109,12 +110,12 @@ function useViewportWidth() {
   return width;
 }
 
-function resolveView(width: number, md: number, lg: number, hideView: readonly AppBarView[] | undefined) {
+function resolveView(width: number, md: number, lg: number, hideView: readonly NavigationMenuView[] | undefined) {
   const hidden = new Set(hideView ?? []);
   if (viewOrder.every((view) => hidden.has(view))) {
-    throw new Error('AppBar hideView blocks every view');
+    throw new Error('NavigationMenu hideView blocks every view');
   }
-  const natural: AppBarView = width > lg ? 'full' : width >= md ? 'short' : 'mobile';
+  const natural: NavigationMenuView = width > lg ? 'full' : width >= md ? 'short' : 'mobile';
   if (!hidden.has(natural)) return natural;
   const index = viewOrder.indexOf(natural);
   for (let next = index + 1; next < viewOrder.length; next += 1) {
@@ -123,28 +124,28 @@ function resolveView(width: number, md: number, lg: number, hideView: readonly A
   for (let next = index - 1; next >= 0; next -= 1) {
     if (!hidden.has(viewOrder[next])) return viewOrder[next];
   }
-  throw new Error('AppBar hideView blocks every view');
+  throw new Error('NavigationMenu hideView blocks every view');
 }
 
-function actionVisible(child: ReactNode, view: AppBarView, isAuthenticated: boolean) {
+function actionVisible(child: ReactNode, view: NavigationMenuView, isAuthenticated: boolean) {
   if (!isValidElement(child)) return false;
-  if (child.type === AppBarAccount) return isAuthenticated;
+  if (child.type === NavigationMenuAccount) return isAuthenticated;
   if (child.type === IconButton) return isAuthenticated && view !== 'mobile';
-  if (child.type === AppBarButton) {
-    const tone = (child.props as { tone?: AppBarButtonTone }).tone ?? 'contrast';
+  if (child.type === NavigationMenuButton) {
+    const tone = (child.props as { tone?: NavigationMenuButtonTone }).tone ?? 'contrast';
     return isAuthenticated ? tone !== 'accent' : true;
   }
   return !isAuthenticated;
 }
 
-export interface AppBarProps extends HTMLAttributes<HTMLElement> {
-  color?: AppBarColor;
-  breakpoints?: AppBarBreakpoints;
-  hideView?: AppBarView[];
+export interface NavigationMenuProps extends HTMLAttributes<HTMLElement> {
+  color?: NavigationMenuColor;
+  breakpoints?: NavigationMenuBreakpoints;
+  hideView?: NavigationMenuView[];
   isAuthenticated?: boolean;
 }
 
-const AppBarRoot = forwardRef<HTMLElement, AppBarProps>(function AppBar(
+const NavigationMenuRoot = forwardRef<HTMLElement, NavigationMenuProps>(function NavigationMenu(
   {
     color = 'emerald',
     breakpoints,
@@ -186,23 +187,23 @@ const AppBarRoot = forwardRef<HTMLElement, AppBarProps>(function AppBar(
     [color, view, menuOpen, accountOpen],
   );
 
-  const logo = findPart(children, AppBarLogo);
-  const menu = findPart(children, AppBarMenu);
-  const actions = findPart(children, AppBarActions) as
+  const logo = findPart(children, NavigationMenuLogo);
+  const menu = findPart(children, NavigationMenuMenu);
+  const actions = findPart(children, NavigationMenuActions) as
     | ReactElement<{ children?: ReactNode }>
     | undefined;
   const account = actions
-    ? findPart((actions.props as { children?: ReactNode }).children, AppBarAccount)
+    ? findPart((actions.props as { children?: ReactNode }).children, NavigationMenuAccount)
     : undefined;
   const accountItems = account
-    ? collectPart((account.props as { children?: ReactNode }).children, AppBarAccountItem)
+    ? collectPart((account.props as { children?: ReactNode }).children, NavigationMenuAccountItem)
     : [];
 
   const inkColor: 'white' | 'emerald' = color === 'emerald' ? 'white' : 'emerald';
   const collapseColor: 'white' | 'emerald' = color === 'emerald' ? 'emerald' : 'white';
 
   return (
-    <AppBarContext.Provider value={value}>
+    <NavigationMenuContext.Provider value={value}>
       <header
         ref={ref}
         className={clsx(
@@ -216,7 +217,11 @@ const AppBarRoot = forwardRef<HTMLElement, AppBarProps>(function AppBar(
         {...rest}
       >
         {bottom && menuOpen && menu ? (
-          <div className={styles.menuSheet}>{(menu.props as { children?: ReactNode }).children}</div>
+          <NavigationMenuPrimitive.Root className={styles.menuSheet}>
+            <NavigationMenuPrimitive.List className={styles.menuListReset}>
+              {(menu.props as { children?: ReactNode }).children}
+            </NavigationMenuPrimitive.List>
+          </NavigationMenuPrimitive.Root>
         ) : null}
         {bottom && accountOpen ? <div className={styles.accountRow}>{accountItems}</div> : null}
         <div className={styles.bar}>
@@ -260,12 +265,12 @@ const AppBarRoot = forwardRef<HTMLElement, AppBarProps>(function AppBar(
           />
         </div>
       </header>
-    </AppBarContext.Provider>
+    </NavigationMenuContext.Provider>
   );
 });
 
-function AppBarLogo({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  const { color, view } = useAppBar();
+function NavigationMenuLogo({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
+  const { color, view } = useNavigationMenu();
   const short = view !== 'full';
 
   return (
@@ -281,70 +286,74 @@ function AppBarLogo({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
   );
 }
 
-function AppBarMenu({ className, children, ...rest }: HTMLAttributes<HTMLElement>) {
-  const { view } = useAppBar();
+function NavigationMenuMenu({ className, children, ...rest }: HTMLAttributes<HTMLElement>) {
+  const { view } = useNavigationMenu();
   const [expanded, setExpanded] = useState(false);
-  const items = collectPart(children, AppBarMenuItem);
+  const items = collectPart(children, NavigationMenuMenuItem);
 
   if (view === 'mobile') return null;
 
   if (view === 'short' && !expanded) {
     return (
-      <nav className={clsx(styles.menu, styles.menuCompact, className)} {...rest}>
-        {items[0]}
-        {items.length > 1 ? (
-          <BaseButton
-            className={styles.ellipsis}
-            aria-label="Ещё"
-            onClick={() => setExpanded(true)}
-          >
-            …
-          </BaseButton>
-        ) : null}
-      </nav>
+      <NavigationMenuPrimitive.Root className={clsx(styles.menu, styles.menuCompact, className)} {...rest}>
+        <NavigationMenuPrimitive.List className={styles.menuListReset}>
+          {items[0]}
+          {items.length > 1 ? (
+            <BaseButton
+              className={styles.ellipsis}
+              aria-label="Ещё"
+              onClick={() => setExpanded(true)}
+            >
+              …
+            </BaseButton>
+          ) : null}
+        </NavigationMenuPrimitive.List>
+      </NavigationMenuPrimitive.Root>
     );
   }
 
   if (view === 'short' && expanded) {
     return (
-      <nav className={clsx(styles.menu, className)} {...rest}>
-        <div className={styles.menuExpanded}>
-          <Stack direction="row" spacing={2}>
-            {items}
-          </Stack>
-        </div>
-      </nav>
+      <NavigationMenuPrimitive.Root className={clsx(styles.menu, className)} {...rest}>
+        <NavigationMenuPrimitive.List className={styles.menuListReset}>
+          <div className={styles.menuExpanded}>
+            <Stack direction="row" spacing={2}>
+              {items}
+            </Stack>
+          </div>
+        </NavigationMenuPrimitive.List>
+      </NavigationMenuPrimitive.Root>
     );
   }
 
   return (
-    <nav className={clsx(styles.menu, className)} {...rest}>
-      {children}
-    </nav>
+    <NavigationMenuPrimitive.Root className={clsx(styles.menu, className)} {...rest}>
+      <NavigationMenuPrimitive.List className={styles.menuListReset}>{children}</NavigationMenuPrimitive.List>
+    </NavigationMenuPrimitive.Root>
   );
 }
 
-export interface AppBarMenuItemProps
+export interface NavigationMenuMenuItemProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'>,
     LinkishProps {
   children?: ReactNode;
 }
 
-function AppBarMenuItem({
+function NavigationMenuMenuItem({
   component,
   href,
   className,
   children,
   onClick,
   ...rest
-}: AppBarMenuItemProps) {
-  const { color, view } = useAppBar();
+}: NavigationMenuMenuItemProps) {
+  const { color, view } = useNavigationMenu();
   const [open, setOpen] = useState(false);
-  const list = findPart(children, AppBarMenuList);
+  const list = findPart(children, NavigationMenuMenuList);
   const label = Children.toArray(children).filter(
-    (child) => !(isValidElement(child) && child.type === AppBarMenuList),
+    (child) => !(isValidElement(child) && child.type === NavigationMenuMenuList),
   );
-  const Root = list ? BaseButton : linkRoot(component, href);
+  const Root = list ? NavigationMenuPrimitive.Trigger : linkRoot(component, href);
   const caret = view === 'mobile' && !open ? <ArrowRightFullIcon /> : <ArrowDownFullIcon />;
 
   return (
@@ -362,13 +371,15 @@ function AppBarMenuItem({
         <span className={styles.itemLabel}>{label}</span>
         {list ? <span className={styles.caret}>{caret}</span> : null}
       </Root>
-      {list && open ? list : null}
+      {list && open ? (
+        <NavigationMenuPrimitive.Content className={styles.menuList}>{list}</NavigationMenuPrimitive.Content>
+      ) : null}
     </span>
   );
 }
 
-function AppBarMenuList({ className, children, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  const { view } = useAppBar();
+function NavigationMenuMenuList({ className, children, ...rest }: HTMLAttributes<HTMLDivElement>) {
+  const { view } = useNavigationMenu();
   return (
     <div
       className={clsx(styles.menuList, view === 'mobile' && styles.menuListBottom, className)}
@@ -379,7 +390,7 @@ function AppBarMenuList({ className, children, ...rest }: HTMLAttributes<HTMLDiv
   );
 }
 
-function AppBarActions({ className, children, ...rest }: HTMLAttributes<HTMLDivElement>) {
+function NavigationMenuActions({ className, children, ...rest }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div className={clsx(styles.actions, className)} {...rest}>
       {children}
@@ -387,15 +398,15 @@ function AppBarActions({ className, children, ...rest }: HTMLAttributes<HTMLDivE
   );
 }
 
-export interface AppBarButtonProps
+export interface NavigationMenuButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'>,
     LinkishProps {
-  tone?: AppBarButtonTone;
+  tone?: NavigationMenuButtonTone;
   compactIcon?: ReactNode;
   children?: ReactNode;
 }
 
-function AppBarButton({
+function NavigationMenuButton({
   tone = 'contrast',
   compactIcon,
   component,
@@ -403,8 +414,8 @@ function AppBarButton({
   className,
   children,
   ...rest
-}: AppBarButtonProps) {
-  const { color, view } = useAppBar();
+}: NavigationMenuButtonProps) {
+  const { color, view } = useNavigationMenu();
   const compact = Boolean(compactIcon) && view !== 'full';
   const label = textOf(children);
   const circleColor: 'white' | 'emerald' = color === 'emerald' ? 'white' : 'emerald';
@@ -435,7 +446,7 @@ function AppBarButton({
   );
 }
 
-export interface AppBarAccountProps
+export interface NavigationMenuAccountProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'>,
     LinkishProps {
   src?: string;
@@ -443,7 +454,7 @@ export interface AppBarAccountProps
   children?: ReactNode;
 }
 
-function AppBarAccount({
+function NavigationMenuAccount({
   src,
   alt,
   component,
@@ -452,9 +463,9 @@ function AppBarAccount({
   children,
   onClick,
   ...rest
-}: AppBarAccountProps) {
-  const { view, accountOpen, setAccountOpen } = useAppBar();
-  const items = collectPart(children, AppBarAccountItem);
+}: NavigationMenuAccountProps) {
+  const { view, accountOpen, setAccountOpen } = useNavigationMenu();
+  const items = collectPart(children, NavigationMenuAccountItem);
   const Root = linkRoot(component, href);
 
   return (
@@ -470,7 +481,10 @@ function AppBarAccount({
         }}
         {...rest}
       >
-        <Avatar size="md" alt={alt} src={src} />
+        <Avatar size="md">
+          {src ? <Avatar.Image src={src} alt={alt} /> : null}
+          <Avatar.Fallback>{alt.slice(0, 1)}</Avatar.Fallback>
+        </Avatar>
       </Root>
       {view !== 'mobile' && accountOpen ? (
         <span className={styles.accountPanel}>{items}</span>
@@ -479,19 +493,19 @@ function AppBarAccount({
   );
 }
 
-export interface AppBarAccountItemProps
+export interface NavigationMenuAccountItemProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'>,
     LinkishProps {
   children?: ReactNode;
 }
 
-function AppBarAccountItem({
+function NavigationMenuAccountItem({
   component,
   href,
   className,
   children,
   ...rest
-}: AppBarAccountItemProps) {
+}: NavigationMenuAccountItemProps) {
   const Root = linkRoot(component, href);
   return (
     <Root className={clsx(styles.accountItem, className)} href={href} {...rest}>
@@ -500,13 +514,13 @@ function AppBarAccountItem({
   );
 }
 
-export const AppBar = Object.assign(AppBarRoot, {
-  Logo: AppBarLogo,
-  Menu: AppBarMenu,
-  MenuItem: AppBarMenuItem,
-  MenuList: AppBarMenuList,
-  Actions: AppBarActions,
-  Button: AppBarButton,
-  Account: AppBarAccount,
-  AccountItem: AppBarAccountItem,
+export const NavigationMenu = Object.assign(NavigationMenuRoot, {
+  Logo: NavigationMenuLogo,
+  Menu: NavigationMenuMenu,
+  MenuItem: NavigationMenuMenuItem,
+  MenuList: NavigationMenuMenuList,
+  Actions: NavigationMenuActions,
+  Button: NavigationMenuButton,
+  Account: NavigationMenuAccount,
+  AccountItem: NavigationMenuAccountItem,
 });

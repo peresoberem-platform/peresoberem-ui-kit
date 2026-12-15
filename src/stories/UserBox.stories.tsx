@@ -34,7 +34,12 @@ type Story = StoryObj<typeof meta>;
 
 const dateTime = 'День Месяц Год в Час:Минута';
 const longName = 'Очень длинное имя пользователя, которое не помещается в строку';
-const avatar = <Avatar size="md" alt="Имя Пользователя" src="https://api.dicebear.com/10.x/rings/svg?seed=Anna" />;
+const avatar = (
+  <Avatar size="md">
+    <Avatar.Image src="https://api.dicebear.com/10.x/rings/svg?seed=Anna" alt="Имя Пользователя" />
+    <Avatar.Fallback>И</Avatar.Fallback>
+  </Avatar>
+);
 const icon = <IconButton size="xs" variant="outline" icon={<EditIcon />} aria-label="Редактировать" />;
 
 const base = {
@@ -111,7 +116,11 @@ export const Small: Story = {
     ...base,
     size: 'sm',
     karma: 'Значение карма',
-    avatar: <Avatar size="sm" alt="Имя Пользователя" />,
+    avatar: (
+      <Avatar size="sm" aria-label="Имя Пользователя">
+        <Avatar.Fallback>И</Avatar.Fallback>
+      </Avatar>
+    ),
   },
   play: async ({ canvas }) => {
     await expect(canvas.queryByText('Значение карма')).toBeNull();
@@ -124,7 +133,11 @@ export const SmallLongName: Story = {
   args: {
     size: 'sm',
     name: longName,
-    avatar: <Avatar size="sm" alt="Имя" />,
+    avatar: (
+      <Avatar size="sm" aria-label="Имя">
+        <Avatar.Fallback>И</Avatar.Fallback>
+      </Avatar>
+    ),
     icon,
   },
   render: (args) => (

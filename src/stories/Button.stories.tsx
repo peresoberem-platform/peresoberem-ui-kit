@@ -120,6 +120,19 @@ export const FullWidth: Story = {
   },
 };
 
+export const ClassName: Story = {
+  args: {
+    className: 'mt-2 h-12',
+  },
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: 'Кнопка' });
+    const style = getComputedStyle(button);
+    expect(style.marginTop).toBe('8px');
+    expect(style.height).toBe('48px');
+    expect(style.backgroundColor).toBe('rgb(252, 215, 87)');
+  },
+};
+
 export const Disabled: Story = {
   render: () => (
     <div style={row}>

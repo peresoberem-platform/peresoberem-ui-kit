@@ -1,3 +1,4 @@
+import "../src/styles/tailwind.css";
 import "../src/index.css";
 import "./fonts.css";
 import type { Preview } from '@storybook/react-vite'
@@ -20,9 +21,9 @@ const preview: Preview = {
 
     backgrounds: {
       options: {
-        page: { name: '--color-white-base', value: 'var(--color-white-base)' },
-        inverse: { name: '--color-bg-main', value: 'var(--color-bg-main)' },
-        surface: { name: '--color-element-default', value: 'var(--color-element-default)' },
+        page: { name: '--color-general-white', value: 'var(--color-general-white)' },
+        inverse: { name: '--color-general-black', value: 'var(--color-general-black)' },
+        surface: { name: '--color-general-grey-light', value: 'var(--color-general-grey-light)' },
       },
     },
   },

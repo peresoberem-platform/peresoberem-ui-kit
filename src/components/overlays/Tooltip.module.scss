@@ -1,5 +1,5 @@
 .root {
-  position: fixed;
+  position: relative;
   z-index: 1100;
   display: inline-flex;
   flex-direction: column;
@@ -11,6 +11,14 @@
   font-family: var(--font-card);
 }
 
+.below {
+  padding-top: 5px;
+}
+
+.above {
+  padding-bottom: 5px;
+}
+
 .body {
   display: flex;
   align-items: center;
@@ -18,7 +26,7 @@
   width: max-content;
   max-width: 340px;
   padding: var(--space-2);
-  background-color: var(--color-bg-main);
+  background-color: var(--color-general-black);
   border-radius: var(--radius-small);
 }
 
@@ -28,7 +36,7 @@
   font-size: 15px;
   line-height: 18px;
   text-align: center;
-  color: var(--color-white-base);
+  color: var(--color-general-white);
   word-break: break-word;
 }
 
@@ -41,9 +49,9 @@
 }
 
 .arrowTop {
-  border-bottom: 5px solid var(--color-bg-main);
+  border-bottom: 5px solid var(--color-general-black);
 }
 
 .arrowBottom {
-  border-top: 5px solid var(--color-bg-main);
+  border-top: 5px solid var(--color-general-black);
 }

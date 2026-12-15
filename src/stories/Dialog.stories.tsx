@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, screen } from 'storybook/test';
+import { expect, screen, waitFor } from 'storybook/test';
 
 import { Button, Dialog, type DialogProps } from '../index';
 
@@ -114,7 +114,9 @@ async function openFrom(canvas: { getByRole: (role: string, options: { name: str
   await userEvent.click(opener);
   const dialog = screen.getByRole('dialog');
   expect(dialog).toBeVisible();
-  expect(dialog.contains(document.activeElement) || document.activeElement === dialog).toBe(true);
+  await waitFor(() => {
+    expect(dialog.contains(document.activeElement) || document.activeElement === dialog).toBe(true);
+  });
   return { opener, dialog };
 }
 
@@ -261,7 +263,7 @@ export const Close: Story = {
     expect(closeRect.height).toBe(20);
     expect(close).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0)', borderTopWidth: '0px' });
     await userEvent.click(close);
-    expect(screen.queryByRole('dialog')).toBeNull();
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   },
 };
 

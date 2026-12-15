@@ -91,7 +91,12 @@ export const Comment = ({
         name={userName}
         dateTime={date}
         layout="stacked"
-        avatar={<Avatar size="md" alt={avatarAlt ?? ''} src={avatarUrl} />}
+        avatar={
+          <Avatar size="md">
+            {avatarUrl ? <Avatar.Image src={avatarUrl} alt={avatarAlt ?? ''} /> : null}
+            <Avatar.Fallback>{(avatarAlt ?? '').slice(0, 1)}</Avatar.Fallback>
+          </Avatar>
+        }
         icon={
           isEditable ? (
             <IconButton

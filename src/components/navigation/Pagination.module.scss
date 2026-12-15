@@ -3,7 +3,7 @@
   align-items: center;
   gap: 5px;
   font-family: var(--font-card);
-  color: var(--color-bg-main);
+  color: var(--color-general-black);
 }
 
 .arrow {
@@ -26,7 +26,7 @@
 }
 
 .arrow:disabled {
-  color: var(--color-gray-base);
+  color: var(--color-general-grey);
   cursor: not-allowed;
 }
 
@@ -51,15 +51,15 @@
 }
 
 .page:hover:not(:disabled) {
-  background: var(--color-element-default);
+  background: var(--color-general-grey-light);
 }
 
 .pageCurrent {
-  background: var(--color-problem-base);
+  background: var(--color-general-yellow);
 }
 
 .pageCurrent:hover {
-  background: var(--color-problem-base);
+  background: var(--color-general-yellow);
 }
 
 .gap {
