@@ -65,7 +65,7 @@ export const Stack = forwardRef<HTMLDivElement, StackProps>(function Stack(
     <div
       ref={ref}
       className={stack({ direction, className })}
-      style={{ ...style, gap: `calc(var(--space-unit) * ${gap})` }}
+      style={{ ...style, gap: `calc(var(--spacing) * ${gap})` }}
       {...rest}
     >
       {content}

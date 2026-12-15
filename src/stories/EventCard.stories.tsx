@@ -133,13 +133,13 @@ export const AnnouncementWidths: Story = {
   render: (args) => (
     <div style={{ display: 'grid', gap: 32 }}>
       <div style={{ maxWidth: 600, width: '100%' }}>
-        <p style={{ margin: '0 0 12px', fontFamily: 'var(--font-card)' }}>
+        <p style={{ margin: '0 0 12px', fontFamily: 'var(--font-sans)' }}>
           ≤700px — без иллюстрации
         </p>
         <EventCard {...args} imageSrc={illustration} />
       </div>
       <div style={{ maxWidth: 900, width: '100%' }}>
-        <p style={{ margin: '0 0 12px', fontFamily: 'var(--font-card)' }}>
+        <p style={{ margin: '0 0 12px', fontFamily: 'var(--font-sans)' }}>
           &gt;700px — иллюстрация справа
         </p>
         <EventCard {...args} imageSrc={illustration} />

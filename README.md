@@ -46,7 +46,7 @@ export const Example = () => (
 ## Font
 
 Components are designed for **PF DinDisplay Pro** and reach it through the
-`--font-card` token. The font itself is not bundled — it is licensed, so load it
+`--font-sans` token. The font itself is not bundled — it is licensed, so load it
 in your application. Without it the browser falls back to the other families in
 the token (`DIN Pro`, `DIN Alternate`, `system-ui`) and the layout shifts with
 the metrics.

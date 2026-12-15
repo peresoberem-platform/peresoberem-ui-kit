@@ -19,7 +19,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'flexItem: по умолчанию false. Если true, вертикальный разделитель растягивается по высоте flex-контейнера. Без него вертикальная линия внутри flex с высотой auto получает высоту 0px. orientation: horizontal (по умолчанию) или vertical. variant: fullWidth (по умолчанию), inset, middle или другая строка. inset отступает --space-4 от начала, middle — с обоих концов. Неизвестная строка рисуется как fullWidth. Текста посередине линии нет.',
+          'flexItem: по умолчанию false. Если true, вертикальный разделитель растягивается по высоте flex-контейнера. Без него вертикальная линия внутри flex с высотой auto получает высоту 0px. orientation: horizontal (по умолчанию) или vertical. variant: fullWidth (по умолчанию), inset, middle или другая строка. inset отступает 20px от начала, middle — с обоих концов. Неизвестная строка рисуется как fullWidth. Текста посередине линии нет.',
       },
     },
   },

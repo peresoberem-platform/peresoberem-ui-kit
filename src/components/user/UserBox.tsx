@@ -16,17 +16,17 @@ export interface UserBoxProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chil
 
 const userBox = tv({
   slots: {
-    root: 'flex flex-row items-center gap-[5px] w-full min-w-0 bg-transparent',
-    body: 'flex flex-1 flex-col gap-y-[5px] min-w-0',
-    line: 'flex flex-nowrap items-center gap-[5px] w-full min-w-0',
+    root: 'flex flex-row items-center gap-1 w-full min-w-0 bg-transparent',
+    body: 'flex flex-1 flex-col gap-y-1 min-w-0',
+    line: 'flex flex-nowrap items-center gap-1 w-full min-w-0',
     slot: 'inline-flex shrink-0',
-    texts: 'flex flex-1 items-center gap-[5px] min-w-0',
-    name: 'min-w-0 overflow-hidden text-ellipsis whitespace-nowrap font-card font-medium text-[15px] leading-[18px] text-general-black',
-    karma: 'inline-flex shrink-0 items-center gap-[5px] font-card font-medium text-[15px] leading-[18px] whitespace-nowrap text-general-blue',
+    texts: 'flex flex-1 items-center gap-1 min-w-0',
+    name: 'min-w-0 overflow-hidden text-ellipsis whitespace-nowrap font-sans font-medium text-[15px] leading-[18px] text-general-black',
+    karma: 'inline-flex shrink-0 items-center gap-1 font-sans font-medium text-[15px] leading-[18px] whitespace-nowrap text-general-blue',
     inlineDate:
-      'hidden shrink-0 items-center gap-[5px] font-card font-[200] text-[15px] leading-[18px] whitespace-nowrap text-general-black',
+      'hidden shrink-0 items-center gap-1 font-sans font-[200] text-[15px] leading-[18px] whitespace-nowrap text-general-black',
     dateBelow:
-      'block shrink-0 font-card font-[200] text-[15px] leading-[18px] whitespace-nowrap text-general-black',
+      'block shrink-0 font-sans font-[200] text-[15px] leading-[18px] whitespace-nowrap text-general-black',
     mark: 'block shrink-0 text-general-blue -translate-y-0.5',
     icon: 'ml-auto',
   },

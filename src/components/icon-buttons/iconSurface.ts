@@ -69,10 +69,10 @@ export const iconSurface = tv({
   base: 'box-border inline-flex items-center justify-center leading-none',
   variants: {
     size: {
-      lg: 'size-20 min-w-20 min-h-20 p-[5.25px] text-[69.5px]',
-      md: 'size-10 min-w-10 min-h-10 p-[5.25px] text-[29.5px]',
-      sm: 'size-[30px] min-w-[30px] min-h-[30px] p-[5px] text-[20px]',
-      xs: 'size-5 min-w-5 min-h-5 p-[1.25px] text-[17.5px]',
+      lg: 'size-16 min-w-16 min-h-16 p-[5.25px] text-[69.5px]',
+      md: 'size-8 min-w-8 min-h-8 p-[5.25px] text-[29.5px]',
+      sm: 'size-[30px] min-w-[30px] min-h-[30px] p-1 text-[20px]',
+      xs: 'size-4 min-w-4 min-h-4 p-[1.25px] text-[17.5px]',
     },
     shape: {
       circle: 'rounded-[50%]',

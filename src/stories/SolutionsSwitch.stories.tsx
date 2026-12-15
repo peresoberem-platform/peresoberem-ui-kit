@@ -51,7 +51,7 @@ export const Controlled: Story = {
           onOnlineClick={() => undefined}
           onTipsClick={() => undefined}
         />
-        <p style={{ margin: 0, fontFamily: 'var(--font-card)', fontSize: 15 }}>
+        <p style={{ margin: 0, fontFamily: 'var(--font-sans)', fontSize: 15 }}>
           Активное решение: <strong>{activeId}</strong>
         </p>
       </div>
@@ -81,7 +81,7 @@ export const Swap: Story = {
           onSolutionChange={(solution) => setActiveId(solution.id)}
           onProblemClick={() => setActiveId('')}
         />
-        <p style={{ margin: 0, fontFamily: 'var(--font-card)', fontSize: 15 }}>
+        <p style={{ margin: 0, fontFamily: 'var(--font-sans)', fontSize: 15 }}>
           {activeId === '' ? 'Открыта проблема' : `Открыто решение: ${activeId}`}
         </p>
       </div>

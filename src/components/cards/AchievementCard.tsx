@@ -20,11 +20,11 @@ export interface AchievementCardProps extends Omit<ButtonHTMLAttributes<HTMLButt
 
 const card = tv({
   slots: {
-    root: 'relative flex flex-col items-center gap-[10px] box-border w-40 h-[260px] m-[10px] p-0 border-0 rounded-none bg-transparent font-[inherit] text-inherit cursor-pointer',
-    media: 'relative shrink-0 size-40 overflow-hidden rounded-none bg-general-yellow-light',
-    image: 'block w-full h-40 object-cover pointer-events-none rounded-none',
+    root: 'relative flex flex-col items-center gap-2 box-border w-32 h-[260px] m-2 p-0 border-0 rounded-none bg-transparent font-[inherit] text-inherit cursor-pointer',
+    media: 'relative shrink-0 size-32 overflow-hidden rounded-none bg-general-yellow-light',
+    image: 'block w-full h-32 object-cover pointer-events-none rounded-none',
     fog: 'absolute inset-0 bg-general-black mix-blend-color pointer-events-none',
-    badge: 'absolute top-[5px] right-1 pointer-events-none',
+    badge: 'absolute top-1 right-1 pointer-events-none',
     title: 'w-full shrink-0 uppercase box-content overflow-hidden leading-5 line-clamp-2',
     date: 'w-full shrink-0 text-center overflow-hidden leading-5 whitespace-nowrap text-ellipsis',
     description:

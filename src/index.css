@@ -1,6 +1,6 @@
 :root {
   /* Типографика карточек (Figma: PF DinDisplay Pro) */
-  --font-card: 'PF DinDisplay Pro', 'DIN Pro', 'DIN Alternate', system-ui, sans-serif;
+  --font-sans: 'PF DinDisplay Pro', 'DIN Pro', 'DIN Alternate', system-ui, sans-serif;
 
   /* General */
   --color-general-black: #101820;
@@ -86,13 +86,8 @@
   --radius-large: 20px;
   --radius-circle: 50%;
 
-  /* Сетка отступов — шаг 5px */
-  --space-1: 5px;
-  --space-2: 10px;
-  --space-3: 15px;
-  --space-4: 20px;
-  --space-6: 30px;
-  --space-unit: 5px;
+  /* Шаг шкалы Tailwind. p-1 = 5px, p-4 = 20px. */
+  --spacing: 5px;
 
   /* Пороги экрана. sm — всё, что уже md. */
   --breakpoint-md: 768px;

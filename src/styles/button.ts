@@ -18,9 +18,9 @@ export const buttonIcon = tv({
   base: 'rounded-full',
   variants: {
     size: {
-      20: 'size-5 min-w-5 min-h-5',
+      20: 'size-4 min-w-4 min-h-4',
       30: 'size-[30px] min-w-[30px] min-h-[30px]',
-      40: 'size-10 min-w-10 min-h-10',
+      40: 'size-8 min-w-8 min-h-8',
     },
   },
   defaultVariants: { size: 30 },
@@ -58,8 +58,8 @@ export const textButton = tv({
   extend: buttonReset,
   base: [
     buttonDisabledOutline(),
-    'gap-[5px] min-w-16 px-5 border-[1.5px] border-transparent rounded-base',
-    'font-card text-[15px] font-normal leading-none whitespace-nowrap normal-case',
+    'gap-1 min-w-[64px] px-4 border-[1.5px] border-transparent rounded-base',
+    'font-sans text-[15px] font-normal leading-none whitespace-nowrap normal-case',
   ],
   variants: {
     variant: {
@@ -70,7 +70,7 @@ export const textButton = tv({
       grey: [buttonPress({ shadow: 'onGrey' }), 'bg-general-grey text-general-white'],
     },
     size: {
-      lg: 'h-10 text-[18px]',
+      lg: 'h-8 text-[18px]',
       md: 'h-[30px]',
       sm: 'h-[30px] text-[15px]',
       xs: 'h-[25px] rounded-small text-[15px]',

@@ -54,18 +54,18 @@ export type TooltipProps = {
 const bubble = tv({
   base: [
     'relative z-[1100] inline-flex w-max max-w-[340px] flex-col items-center',
-    'pointer-events-none font-card [filter:drop-shadow(0_0_4px_var(--color-general-black-25))]',
+    'pointer-events-none font-sans [filter:drop-shadow(0_0_4px_var(--color-general-black-25))]',
   ],
   variants: {
     side: {
-      top: 'pb-[5px]',
-      bottom: 'pt-[5px]',
+      top: 'pb-1',
+      bottom: 'pt-1',
     },
   },
 });
 
 const bubbleBody = tv({
-  base: 'flex w-max max-w-[340px] items-center justify-center rounded-small bg-general-black p-[var(--space-2)]',
+  base: 'flex w-max max-w-[340px] items-center justify-center rounded-small bg-general-black p-2',
 });
 
 const bubbleText = tv({

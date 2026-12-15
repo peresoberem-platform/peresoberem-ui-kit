@@ -64,7 +64,8 @@
   --shadow-press-on-dark: var(--shadow-press-on-dark);
   --shadow-press-on-grey: var(--shadow-press-on-grey);
 
-  --font-card: var(--font-card);
+  --font-sans: var(--font-sans);
+  --spacing: var(--spacing);
 
   --breakpoint-*: initial;
   --breakpoint-md: 768px;

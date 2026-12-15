@@ -19,14 +19,14 @@ const mixButton = tv({
   extend: buttonReset,
   base: [
     buttonDisabledOutline(),
-    'box-border w-[120px] h-[30px] gap-[5px] px-[10px] border-[1.5px] border-transparent rounded-base',
-    'font-card text-[15px] font-normal leading-none whitespace-nowrap normal-case',
+    'box-border w-[120px] h-[30px] gap-1 px-2 border-[1.5px] border-transparent rounded-base',
+    'font-sans text-[15px] font-normal leading-none whitespace-nowrap normal-case',
   ],
   variants: {
     size: {
-      lg: 'w-[160px] h-10 text-[18px]',
+      lg: 'w-[160px] h-8 text-[18px]',
       md: 'w-[120px] h-[30px] text-[15px]',
-      sm: 'w-[120px] h-5 text-[15px]',
+      sm: 'w-[120px] h-4 text-[15px]',
     },
     variant: {
       main: [buttonPress(), 'bg-general-grey-light text-general-black'],
@@ -48,9 +48,9 @@ const mixIcon = tv({
   base: 'inline-flex shrink-0 items-center justify-center aspect-square leading-none',
   variants: {
     size: {
-      lg: 'h-10 text-[40px]',
+      lg: 'h-8 text-[40px]',
       md: 'h-[30px] text-[30px]',
-      sm: 'h-5 text-[20px]',
+      sm: 'h-4 text-[20px]',
     },
   },
   defaultVariants: { size: 'md' },

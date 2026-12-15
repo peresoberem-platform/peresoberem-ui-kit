@@ -47,7 +47,7 @@ When `src` is a non-empty address and the image loads, the avatar SHALL show tha
 - **THEN** the broken image is replaced by the same letter circle
 
 ### Requirement: Letters are word initials
-One word SHALL yield its first letter. Two or more words SHALL yield the first letter of each of the first two words, uppercased. Later words SHALL be ignored. Words SHALL split on whitespace. Leading digits and punctuation in a word SHALL be skipped. When no word has a letter, the circle SHALL stay empty and SHALL keep `alt` as its accessible name. The letters SHALL use `--color-bg-main`, `--font-card`, and weight 500, at 32px, 16px, or 12px for `lg`, `md`, and `sm`.
+One word SHALL yield its first letter. Two or more words SHALL yield the first letter of each of the first two words, uppercased. Later words SHALL be ignored. Words SHALL split on whitespace. Leading digits and punctuation in a word SHALL be skipped. When no word has a letter, the circle SHALL stay empty and SHALL keep `alt` as its accessible name. The letters SHALL use `--color-bg-main`, the sans font, and weight 500, at 32px, 16px, or 12px for `lg`, `md`, and `sm`.
 
 #### Scenario: One word
 - **WHEN** `src` is absent and `alt` is «Анна»

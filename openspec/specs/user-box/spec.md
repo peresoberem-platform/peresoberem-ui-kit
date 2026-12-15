@@ -41,7 +41,7 @@ The row SHALL accept `size` of `md` or `sm`. When `size` is omitted it MUST be `
 
 ### Requirement: Medium text metrics
 
-At `size` `md`, the name MUST be 15px, line height 18px, weight 500, in `--color-bg-main` and `--font-card`. Karma MUST use the same size, line height, weight, and font in `--color-blue-base`. The date MUST be 15px, line height 18px, weight 200, in `--color-bg-main` and `--font-card`.
+At `size` `md`, the name MUST be 15px, line height 18px, weight 500, in `--color-bg-main` and the sans font. Karma MUST use the same size, line height, weight, and font in `--color-blue-base`. The date MUST be 15px, line height 18px, weight 200, in `--color-bg-main` and the sans font.
 
 #### Scenario: Medium name, karma, and date
 
@@ -50,7 +50,7 @@ At `size` `md`, the name MUST be 15px, line height 18px, weight 500, in `--color
 
 ### Requirement: Small name metrics
 
-At `size` `sm`, the name MUST be 12px, line height 14px, weight 300, in `--color-bg-main` and `--font-card`.
+At `size` `sm`, the name MUST be 12px, line height 14px, weight 300, in `--color-bg-main` and the sans font.
 
 #### Scenario: Small name
 

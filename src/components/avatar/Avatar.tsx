@@ -8,13 +8,13 @@ const avatar = tv({
   base: 'inline-flex shrink-0 items-center justify-center box-border overflow-hidden rounded-[50%]',
   variants: {
     size: {
-      lg: 'size-20 text-[32px]',
-      md: 'size-10 text-base',
+      lg: 'size-16 text-[32px]',
+      md: 'size-8 text-base',
       sm: 'size-[30px] text-xs',
     },
     photo: {
       true: 'bg-general-white',
-      false: 'bg-subjects-base text-general-black font-card font-medium leading-none',
+      false: 'bg-subjects-base text-general-black font-sans font-medium leading-none',
     },
   },
   defaultVariants: { size: 'md', photo: false },

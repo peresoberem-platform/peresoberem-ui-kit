@@ -18,19 +18,19 @@ export const menuRoot = tv({
 });
 
 export const menuBar = tv({
-  base: 'box-border flex h-[50px] w-full items-center gap-[var(--space-1)] overflow-hidden',
+  base: 'box-border flex h-[50px] w-full items-center gap-1 overflow-hidden',
   variants: {
     view: {
-      full: 'py-[var(--space-1)] pr-[var(--space-4)] pl-0',
-      short: 'px-[var(--space-4)] py-[var(--space-1)]',
-      mobile: 'px-[var(--space-4)] py-[var(--space-1)]',
+      full: 'py-1 pr-4 pl-0',
+      short: 'px-4 py-1',
+      mobile: 'px-4 py-1',
     },
   },
   defaultVariants: { view: 'full' },
 });
 
 export const menuSheet = tv({
-  base: 'flex max-h-[380px] flex-col gap-[var(--space-1)] overflow-y-auto bg-general-white px-[var(--space-4)] py-[var(--space-2)]',
+  base: 'flex max-h-[380px] flex-col gap-1 overflow-y-auto bg-general-white px-4 py-2',
 });
 
 export const menuListReset = tv({ base: 'contents' });
@@ -38,19 +38,19 @@ export const menuListReset = tv({ base: 'contents' });
 export const menuSpacer = tv({ base: 'min-w-0 flex-1' });
 
 export const menuLogo = tv({
-  base: 'inline-flex h-10 shrink-0 items-center',
+  base: 'inline-flex h-8 shrink-0 items-center',
   variants: {
     short: {
-      true: 'w-10 min-w-10 justify-center overflow-hidden',
-      false: 'w-[260px] min-w-[260px] gap-[15px]',
+      true: 'w-8 min-w-8 justify-center overflow-hidden',
+      false: 'w-[260px] min-w-[260px] gap-3',
     },
   },
 });
 
-export const menuMark = tv({ base: 'size-10' });
+export const menuMark = tv({ base: 'size-8' });
 
 export const menuWordmark = tv({
-  base: 'font-card text-[length:var(--font-size-24)] leading-none font-light whitespace-nowrap',
+  base: 'font-sans text-[length:var(--font-size-24)] leading-none font-light whitespace-nowrap',
   variants: {
     color: {
       emerald: 'text-general-white',
@@ -63,7 +63,7 @@ export const menuRow = tv({
   base: 'flex min-w-0 flex-1 items-center overflow-hidden',
   variants: {
     compact: {
-      true: 'gap-[var(--space-2)]',
+      true: 'gap-2',
       false: '',
     },
   },
@@ -91,7 +91,7 @@ export const menuItem = tv({
 export const menuItemControl = tv({
   extend: buttonReset,
   base: [
-    'gap-0 font-card text-[length:var(--font-size-18)] leading-[var(--line-height-22)] font-light',
+    'gap-0 font-sans text-[length:var(--font-size-18)] leading-[var(--line-height-22)] font-light',
     'whitespace-nowrap underline decoration-from-font',
   ],
   variants: {
@@ -100,18 +100,18 @@ export const menuItemControl = tv({
       emerald: 'text-general-emerald',
     },
     sheet: {
-      true: 'w-full justify-start bg-general-white px-[var(--space-2)] py-[var(--space-1)] text-general-emerald no-underline',
+      true: 'w-full justify-start bg-general-white px-2 py-1 text-general-emerald no-underline',
       false: '',
     },
   },
 });
 
 export const menuCaret = tv({
-  base: 'inline-flex h-[10px] w-5 items-center justify-center',
+  base: 'inline-flex h-2 w-4 items-center justify-center',
 });
 
 export const menuList = tv({
-  base: 'absolute top-[calc(100%+5px)] left-0 z-[2] flex flex-col gap-[var(--space-1)] rounded-base p-[var(--space-2)]',
+  base: 'absolute top-[calc(100%+5px)] left-0 z-[2] flex flex-col gap-1 rounded-base p-2',
   variants: {
     color: {
       emerald: 'bg-general-emerald',
@@ -123,17 +123,17 @@ export const menuList = tv({
     },
   },
   compoundVariants: [
-    { bottom: true, class: 'static mt-[var(--space-1)] bg-general-grey-light shadow-none' },
+    { bottom: true, class: 'static mt-1 bg-general-grey-light shadow-none' },
   ],
 });
 
 export const menuActions = tv({
-  base: 'inline-flex shrink-0 items-center gap-[var(--space-1)]',
+  base: 'inline-flex shrink-0 items-center gap-1',
 });
 
 export const menuButton = tv({
   extend: buttonReset,
-  base: 'min-h-10 rounded-base px-[15px] font-card text-[16px] leading-none font-medium whitespace-nowrap',
+  base: 'min-h-8 rounded-base px-3 font-sans text-[16px] leading-none font-medium whitespace-nowrap',
   variants: {
     tone: {
       contrast: '',
@@ -155,18 +155,18 @@ export const menuAccount = tv({ base: 'relative inline-flex' });
 
 export const menuAccountControl = tv({
   extend: buttonReset,
-  base: 'size-10 overflow-hidden rounded-[50%]',
+  base: 'size-8 overflow-hidden rounded-[50%]',
 });
 
 export const menuAccountPanel = tv({
-  base: 'absolute top-[calc(100%+5px)] right-0 z-[2] flex flex-col gap-[var(--space-1)] rounded-base bg-general-emerald p-[var(--space-2)]',
+  base: 'absolute top-[calc(100%+5px)] right-0 z-[2] flex flex-col gap-1 rounded-base bg-general-emerald p-2',
 });
 
 export const menuAccountRow = tv({
-  base: 'flex flex-row gap-[var(--space-1)] bg-general-white px-[var(--space-4)] py-[var(--space-2)]',
+  base: 'flex flex-row gap-1 bg-general-white px-4 py-2',
 });
 
 export const menuAccountItem = tv({
   extend: buttonReset,
-  base: 'min-h-[30px] rounded-base bg-general-white px-[var(--space-2)] font-card text-[16px] text-general-emerald',
+  base: 'min-h-[30px] rounded-base bg-general-white px-2 font-sans text-[16px] text-general-emerald',
 });

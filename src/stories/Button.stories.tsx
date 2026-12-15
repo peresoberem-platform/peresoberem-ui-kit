@@ -122,7 +122,7 @@ export const FullWidth: Story = {
 
 export const ClassName: Story = {
   args: {
-    className: 'mt-2 h-12',
+    className: 'mt-[8px] h-[48px]',
   },
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Кнопка' });

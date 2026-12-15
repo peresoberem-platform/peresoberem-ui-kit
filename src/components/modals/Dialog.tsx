@@ -45,13 +45,13 @@ const backdropControl = tv({
 
 const panel = tv({
   base: [
-    'relative z-[1] box-border flex min-w-0 max-w-screen flex-col items-stretch gap-[var(--space-4)]',
-    'font-card text-general-black focus:outline-none',
+    'relative z-[1] box-border flex min-w-0 max-w-screen flex-col items-stretch gap-4',
+    'font-sans text-general-black focus:outline-none',
   ],
   variants: {
     variant: {
-      base: 'rounded-base bg-general-white p-[var(--space-4)] shadow-[0_0_6px_var(--color-general-black-25)]',
-      onboarding: 'rounded-large bg-general-yellow px-10 pt-[60px] pb-[var(--space-4)] shadow-[0_0_12px_var(--color-general-black-25)]',
+      base: 'rounded-base bg-general-white p-4 shadow-[0_0_6px_var(--color-general-black-25)]',
+      onboarding: 'rounded-large bg-general-yellow px-8 pt-[60px] pb-4 shadow-[0_0_12px_var(--color-general-black-25)]',
     },
     maxWidth: {
       xs: 'w-[min(160px,100vw)]',
@@ -66,7 +66,7 @@ const panel = tv({
 });
 
 const body = tv({
-  base: 'flex w-full flex-col gap-[var(--space-4)]',
+  base: 'flex w-full flex-col gap-4',
   variants: {
     align: {
       center: 'text-center',
@@ -77,13 +77,13 @@ const body = tv({
 });
 
 const footer = tv({
-  base: 'flex w-full min-w-0 max-w-full flex-wrap items-center justify-center gap-[var(--space-2)]',
+  base: 'flex w-full min-w-0 max-w-full flex-wrap items-center justify-center gap-2',
 });
 
 const answer = tv({
   extend: buttonText,
   base: [
-    'w-fit flex-none border-[1.5px] px-[var(--space-4)] font-card leading-none whitespace-nowrap',
+    'w-fit flex-none border-[1.5px] px-4 font-sans leading-none whitespace-nowrap',
     'disabled:pointer-events-none disabled:cursor-not-allowed disabled:shadow-none',
   ],
   variants: {
@@ -97,9 +97,9 @@ const answer = tv({
       skip: '',
     },
     size: {
-      lg: 'h-10 text-[length:var(--font-size-24)]',
-      md: 'h-10 text-[length:var(--font-size-18)]',
-      sm: 'h-[30px] px-[var(--space-3)] text-[length:var(--font-size-15)]',
+      lg: 'h-8 text-[length:var(--font-size-24)]',
+      md: 'h-8 text-[length:var(--font-size-18)]',
+      sm: 'h-[30px] px-3 text-[length:var(--font-size-15)]',
     },
     disabled: {
       true: '',
