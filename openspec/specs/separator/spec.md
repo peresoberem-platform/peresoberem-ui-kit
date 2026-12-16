@@ -1,4 +1,4 @@
-# divider Specification
+# separator Specification
 
 ## Purpose
 
