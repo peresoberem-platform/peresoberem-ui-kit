@@ -5,11 +5,8 @@ import { Avatar, type AvatarSize } from '../index';
 
 const sizes: AvatarSize[] = ['lg', 'md', 'sm'];
 const diameters: Record<AvatarSize, number> = { lg: 80, md: 40, sm: 30 };
-
-function photoSrc(seed: string) {
-  return `https://api.dicebear.com/10.x/rings/svg?seed=${encodeURIComponent(seed)}`;
-}
-
+const annaSrc = 'https://api.dicebear.com/10.x/rings/svg?seed=258f443d';
+const explicitSrc = 'https://api.dicebear.com/10.x/rings/svg?seed=photo';
 const brokenPhoto = 'data:image/png;base64,aaaa';
 const row = { display: 'flex', gap: 12, alignItems: 'center' } as const;
 
@@ -21,14 +18,17 @@ const meta = {
     docs: {
       description: {
         component:
-          'Составной компонент: Avatar, Avatar.Image и Avatar.Fallback. size на корне: lg 80px, md 40px (по умолчанию), sm 30px. Адрес и подпись картинки задаёт Image. Fallback виден, пока картинки нет или она не загрузилась. Круг без картинки берёт --color-subjects-base.',
+          'Один компонент Avatar. name обязателен: доступное имя, инициалы (первая буква одного слова или первые буквы первых двух) и адрес https://api.dicebear.com/10.x/rings/svg?seed=<хэш name>, если src не задан. Непустой src заменяет этот адрес. size: lg 80px, md 40px (по умолчанию), sm 30px. Если картинка не загрузилась, круг --color-subjects-base и буквы.',
       },
     },
   },
   args: {
+    name: 'Анна',
     size: 'md',
   },
   argTypes: {
+    name: { control: 'text' },
+    src: { control: 'text' },
     size: { control: 'select', options: sizes },
   },
 } satisfies Meta<typeof Avatar>;
@@ -38,17 +38,12 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
-  render: (args) => (
-    <Avatar {...args} aria-label="Анна">
-      <Avatar.Image src={photoSrc('Анна')} alt="Анна" />
-      <Avatar.Fallback>А</Avatar.Fallback>
-    </Avatar>
-  ),
+  args: { name: 'Анна', size: 'md' },
   play: async ({ canvas }) => {
     const image = await canvas.findByRole('img', { name: 'Анна' });
     const avatar = image.parentElement as HTMLElement;
     await expect(avatar).toHaveStyle({ width: '40px', height: '40px', borderRadius: '50%' });
-    expect(image).toHaveAttribute('src', photoSrc('Анна'));
+    expect(image).toHaveAttribute('src', annaSrc);
     await waitFor(() => {
       expect(image.complete && image.naturalWidth > 0).toBe(true);
     });
@@ -59,16 +54,15 @@ export const Sizes: Story = {
   render: () => (
     <div style={row}>
       {sizes.map((size) => (
-        <Avatar key={size} size={size}>
-          <Avatar.Image src={photoSrc(size)} alt={size} />
-          <Avatar.Fallback>{size}</Avatar.Fallback>
-        </Avatar>
+        <Avatar key={size} name="Анна" size={size} />
       ))}
     </div>
   ),
   play: async ({ canvas }) => {
-    for (const size of sizes) {
-      const image = await canvas.findByRole('img', { name: size });
+    const images = await canvas.findAllByRole('img', { name: 'Анна' });
+    expect(images).toHaveLength(3);
+    for (const [index, size] of sizes.entries()) {
+      const image = images[index] as HTMLImageElement;
       const avatar = image.parentElement as HTMLElement;
       const diameter = diameters[size];
       await expect(avatar).toHaveStyle({
@@ -76,7 +70,7 @@ export const Sizes: Story = {
         height: `${diameter}px`,
         borderRadius: '50%',
       });
-      expect(image).toHaveAttribute('src', photoSrc(size));
+      expect(image).toHaveAttribute('src', annaSrc);
       await waitFor(() => {
         expect(image.complete && image.naturalWidth > 0).toBe(true);
       });
@@ -85,16 +79,12 @@ export const Sizes: Story = {
 };
 
 export const Photo: Story = {
-  render: () => (
-    <Avatar aria-label="Анна">
-      <Avatar.Image src={photoSrc('Анна')} alt="Анна" />
-      <Avatar.Fallback>А</Avatar.Fallback>
-    </Avatar>
-  ),
+  args: { name: 'Анна', src: explicitSrc },
+  render: (args) => <Avatar name={args.name} size={args.size} src={args.src} />,
   play: async ({ canvas }) => {
-    const image = canvas.getByRole('img', { name: 'Анна' });
+    const image = await canvas.findByRole('img', { name: 'Анна' });
     const avatar = image.parentElement as HTMLElement;
-    expect(image).toHaveAttribute('src', photoSrc('Анна'));
+    expect(image).toHaveAttribute('src', explicitSrc);
     expect(getComputedStyle(image).objectFit).toBe('cover');
     await waitFor(() => {
       expect(image.complete && image.naturalWidth > 0).toBe(true);
@@ -107,38 +97,37 @@ export const Photo: Story = {
 export const Fallback: Story = {
   render: () => (
     <div style={row}>
-      <Avatar aria-label="Анна">
-        <Avatar.Fallback>А</Avatar.Fallback>
-      </Avatar>
-      <Avatar size="lg" aria-label="Крупный">
-        <Avatar.Fallback>К</Avatar.Fallback>
-      </Avatar>
-      <Avatar size="sm" aria-label="Мелкий">
-        <Avatar.Fallback>М</Avatar.Fallback>
-      </Avatar>
+      <Avatar name="Анна" src={brokenPhoto} />
+      <Avatar name="Иван Петров" size="lg" src={brokenPhoto} />
+      <Avatar name="Я" size="sm" src={brokenPhoto} />
     </div>
   ),
   play: async ({ canvas }) => {
+    await waitFor(() => {
+      expect(canvas.getByLabelText('Анна').querySelector('img')).toBeNull();
+    });
     const anna = canvas.getByLabelText('Анна');
-    await expect(anna).toHaveTextContent('А');
     await expect(anna).toHaveStyle({
       backgroundColor: 'rgb(13, 223, 147)',
       color: 'rgb(16, 24, 32)',
       fontWeight: '500',
       fontSize: '16px',
     });
-    await expect(canvas.getByLabelText('Крупный')).toHaveStyle({ fontSize: '32px' });
-    await expect(canvas.getByLabelText('Мелкий')).toHaveStyle({ fontSize: '12px' });
+    await waitFor(() => {
+      expect(canvas.getByLabelText('Иван Петров').textContent).toBe('ИП');
+    });
+    const ivan = canvas.getByLabelText('Иван Петров');
+    await expect(ivan).toHaveStyle({ fontSize: '32px' });
+    await waitFor(() => {
+      expect(canvas.getByLabelText('Я').textContent).toBe('Я');
+    });
+    const ya = canvas.getByLabelText('Я');
+    await expect(ya).toHaveStyle({ fontSize: '12px' });
   },
 };
 
 export const BrokenImage: Story = {
-  render: () => (
-    <Avatar aria-label="Анна">
-      <Avatar.Image src={brokenPhoto} alt="Анна" />
-      <Avatar.Fallback>А</Avatar.Fallback>
-    </Avatar>
-  ),
+  args: { name: 'Анна', src: brokenPhoto },
   play: async ({ canvas }) => {
     const avatar = canvas.getByLabelText('Анна');
     await waitFor(() => {

@@ -20,17 +20,57 @@ const avatar = tv({
   defaultVariants: { size: 'md', photo: false },
 });
 
-type RootProps = ComponentProps<typeof AvatarPrimitive.Root> & {
+const DICEBEAR = 'https://api.dicebear.com/10.x/rings/svg?seed=';
+
+function nameSeed(name: string) {
+  let hash = 2166136261;
+  for (let index = 0; index < name.length; index += 1) {
+    const code = name.charCodeAt(index);
+    hash ^= code & 0xff;
+    hash = Math.imul(hash, 16777619);
+    hash ^= (code >>> 8) & 0xff;
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(16).padStart(8, '0');
+}
+
+function avatarImageSrc(name: string, src?: string) {
+  if (src) return src;
+  return `${DICEBEAR}${nameSeed(name)}`;
+}
+
+function wordInitial(word: string) {
+  const letter = word.match(/\p{L}/u)?.[0];
+  return letter ? letter.toLocaleUpperCase('ru') : '';
+}
+
+function initials(name: string) {
+  return name
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(wordInitial)
+    .join('');
+}
+
+type AvatarProps = Omit<ComponentProps<typeof AvatarPrimitive.Root>, 'children'> & {
+  name: string;
+  src?: string;
   size?: AvatarSize;
 };
 
-const AvatarRoot = forwardRef<HTMLSpanElement, RootProps>(function AvatarRoot(
-  { size = 'md', className, ...rest },
+export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
+  { name, src, size = 'md', className, ...rest },
   ref,
 ) {
+  const imageSrc = avatarImageSrc(name, src);
+  const letters = initials(name);
+
   return (
     <AvatarPrimitive.Root
       ref={ref}
+      aria-label={name}
       className={(state) =>
         avatar({
           size,
@@ -39,29 +79,9 @@ const AvatarRoot = forwardRef<HTMLSpanElement, RootProps>(function AvatarRoot(
         })
       }
       {...rest}
-    />
+    >
+      <AvatarPrimitive.Image alt={name} className="block size-full object-cover" src={imageSrc} />
+      <AvatarPrimitive.Fallback>{letters}</AvatarPrimitive.Fallback>
+    </AvatarPrimitive.Root>
   );
-});
-
-const AvatarImage = forwardRef<HTMLImageElement, ComponentProps<typeof AvatarPrimitive.Image>>(
-  function AvatarImage({ className, ...rest }, ref) {
-    return (
-      <AvatarPrimitive.Image
-        ref={ref}
-        className={['block size-full object-cover', className].filter(Boolean).join(' ')}
-        {...rest}
-      />
-    );
-  },
-);
-
-const AvatarFallback = forwardRef<HTMLSpanElement, ComponentProps<typeof AvatarPrimitive.Fallback>>(
-  function AvatarFallback(props, ref) {
-    return <AvatarPrimitive.Fallback ref={ref} {...props} />;
-  },
-);
-
-export const Avatar = Object.assign(AvatarRoot, {
-  Image: AvatarImage,
-  Fallback: AvatarFallback,
 });

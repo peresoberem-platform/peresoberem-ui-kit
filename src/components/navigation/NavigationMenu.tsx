@@ -500,10 +500,7 @@ function NavigationMenuAccount({
         }}
         {...rest}
       >
-        <Avatar size="md">
-          {src ? <Avatar.Image src={src} alt={alt} /> : null}
-          <Avatar.Fallback>{alt.slice(0, 1)}</Avatar.Fallback>
-        </Avatar>
+        <Avatar name={alt} size="md" src={src} />
       </Root>
       {view !== 'mobile' && accountOpen ? (
         <span className={menuAccountPanel()}>{items}</span>
