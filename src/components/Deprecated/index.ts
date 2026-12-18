@@ -9,7 +9,5 @@ export * from './Text';
 export * from './Menu';
 export * from './Select';
 export * from './Comment';
-export * from './Filter';
-export * from './FilterClear';
 export * from './Notification';
 export * from './CategoryMark';

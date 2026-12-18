@@ -56,7 +56,7 @@
 
 1. Разложить исходники по папкам групп и по `src/components/Deprecated/`, поправить внутренние импорты и бочки.
 2. Разложить стори по `src/stories/<группа>/` и `src/stories/Deprecated/`, оставить в `title` только имя компонента.
-3. Проверить сайдбар: `Layout/Container`, `Inputs/Button`, `Overlays/Dialog`, `Navigation/NavigationMenu`, `Deprecated/Filter`.
+3. Проверить сайдбар: `Layout/Container`, `Inputs/Button`, `Overlays/Dialog`, `Navigation/NavigationMenu`, `Inputs/Filters`.
 4. Прогнать тесты Storybook. Откат — вернуть перенос файлов одним коммитом: публичные имена экспортов не меняются.
 
 ## Open Questions

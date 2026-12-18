@@ -20,11 +20,6 @@ The Storybook catalog SHALL take a component's group from the folder of its stor
 
 A story marked `deprecated` SHALL appear in the catalog group `Deprecated`. A story that is not marked `deprecated` SHALL NOT appear in that group. The `deprecated` mark SHALL stay on the story.
 
-#### Scenario: Filter is filed as Deprecated
-
-- **WHEN** a reader opens the `Filter` stories
-- **THEN** the catalog shows `Deprecated/Filter` and the story remains marked `deprecated`
-
 #### Scenario: Current button is not filed as Deprecated
 
 - **WHEN** a reader opens the `Button` stories

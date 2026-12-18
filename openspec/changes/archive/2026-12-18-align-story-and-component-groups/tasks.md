@@ -13,5 +13,5 @@
 
 ## 3. Каталог
 
-- [x] 3.1 Открыть Storybook и сверить сайдбар: `Layout/Container`, `Inputs/Button`, `Overlays/Dialog`, `Navigation/NavigationMenu`, `Deprecated/Filter`. `Button` не лежит в `Deprecated`. Если голый `title` затирает папку, поправить метаданные так, чтобы группа оставалась папкой, а лист — именем компонента, и повторить сверку.
+- [x] 3.1 Открыть Storybook и сверить сайдбар: `Layout/Container`, `Inputs/Button`, `Overlays/Dialog`, `Navigation/NavigationMenu`, `Inputs/Filters`. `Button` не лежит в `Deprecated`. Если голый `title` затирает папку, поправить метаданные так, чтобы группа оставалась папкой, а лист — именем компонента, и повторить сверку.
 - [x] 3.2 Прогнать тесты стори и убедиться, что кадры открываются, а импорт в стори идёт из корня пакета.

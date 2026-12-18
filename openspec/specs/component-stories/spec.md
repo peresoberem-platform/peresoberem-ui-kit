@@ -81,4 +81,27 @@ For each purpose, the rendered story SHALL keep the appearance Storybook already
 #### Scenario: App bar replaces the header picture
 
 - **WHEN** a reader opens the application bar stories
-- **THEN** the catalog shows `Navigation/AppBar` and does not show `Header`
+- **THEN** the catalog shows `Navigation/NavigationMenu` and does not show `Header`
+
+### Requirement: Catalog group comes from the story folder
+
+The Storybook catalog SHALL take a component's group from the folder of its story. The story title SHALL be the component name alone and SHALL NOT include a group segment.
+
+#### Scenario: Container sits in Layout
+
+- **WHEN** a reader opens the `Container` stories
+- **THEN** the catalog shows `Layout/Container` and the story title is `Container`
+
+#### Scenario: Button sits in Inputs
+
+- **WHEN** a reader opens the `Button` stories
+- **THEN** the catalog shows `Inputs/Button` and the story title is `Button`
+
+### Requirement: Deprecated stories share one temporary group
+
+A story marked `deprecated` SHALL appear in the catalog group `Deprecated`. A story that is not marked `deprecated` SHALL NOT appear in that group. The `deprecated` mark SHALL stay on the story.
+
+#### Scenario: Current button is not filed as Deprecated
+
+- **WHEN** a reader opens the `Button` stories
+- **THEN** the catalog does not place them under `Deprecated`

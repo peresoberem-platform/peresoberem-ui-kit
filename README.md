@@ -60,7 +60,7 @@ the metrics.
 | Comments | `Comment` |
 | Navigation | `Header`, `HeaderLogo`, `HeaderMenuLink`, `BreadcrumbLinks`, `SolutionsTopper`, `Pagination`, `CaretCategoryIcon` |
 | User | `UserBox`, `UserProfileExpertIcon` |
-| Forms and lists | `Select`, `Dropdown`, `Filter`, `FilterClear` |
+| Forms and lists | `Select`, `Dropdown`, `Filters` |
 | Modals | `Dialog` |
 | Overlays | `Tooltip` |
 | Typography | `Text` |
