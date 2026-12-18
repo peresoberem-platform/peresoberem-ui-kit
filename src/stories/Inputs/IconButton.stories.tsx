@@ -1,0 +1,322 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
+
+import ArrowRightIcon from '../../icons/ArrowRight';
+import SettingIcon from '../../icons/Setting';
+import { IconButton, type IconColor } from '../../index';
+
+const colors: IconColor[] = [
+  'subjects',
+  'after',
+  'reasons',
+  'departments',
+  'rules',
+  'ally',
+  'opposite',
+  'solution',
+  'costs',
+  'stages',
+  'result',
+  'main',
+  'yellow',
+  'black',
+  'white',
+  'blueLight',
+  'blue',
+  'emerald',
+];
+
+const meta = {
+  component: IconButton,
+  tags: ['autodocs', 'beta'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main и emerald, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. shape: circle или square, по умолчанию circle, у square радиус 5px. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. iconTone: light или dark, только для filled. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки. component задаёт корень: без него это button, с component пропы вроде href и to уходят этому элементу. Размер глифа задаёт врезка кнопки, цвет — variant, color и iconTone.',
+      },
+    },
+  },
+  args: {
+    icon: <SettingIcon />,
+    variant: 'filled',
+    color: 'main',
+    shape: 'circle',
+    size: 'md',
+    stroke: false,
+    rotated: false,
+    'aria-label': 'Добавить',
+  },
+} satisfies Meta<typeof IconButton>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } as const;
+
+function specifiedBorderWidth(element: Element) {
+  let width = '';
+  for (const sheet of document.styleSheets) {
+    let rules: CSSRuleList;
+    try {
+      rules = sheet.cssRules;
+    } catch {
+      continue;
+    }
+    for (const rule of rules) {
+      if (!(rule instanceof CSSStyleRule) || !element.matches(rule.selectorText)) continue;
+      if (rule.style.borderWidth || rule.style.border) {
+        width = rule.style.cssText.includes('1.5px') ? '1.5px' : rule.style.borderWidth;
+      }
+    }
+  }
+  return width;
+}
+
+export const Playground: Story = {
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: 'Добавить' });
+    await expect(button).toHaveStyle({
+      width: '40px',
+      height: '40px',
+      padding: '5.25px',
+      backgroundColor: 'rgb(252, 215, 87)',
+      color: 'rgb(16, 24, 32)',
+      borderTopWidth: '0px',
+    });
+  },
+};
+
+export const Colors: Story = {
+  render: () => (
+    <div style={row}>
+      {colors.map((color) => (
+        <IconButton key={color} color={color} aria-label={color} icon={<SettingIcon />} />
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'main' })).toHaveStyle({
+      color: 'rgb(16, 24, 32)',
+      backgroundColor: 'rgb(252, 215, 87)',
+    });
+    await expect(canvas.getByRole('button', { name: 'yellow' })).toHaveStyle({
+      color: 'rgb(255, 255, 255)',
+      backgroundColor: 'rgb(252, 215, 87)',
+    });
+    await expect(canvas.getByRole('button', { name: 'white' })).toHaveStyle({
+      color: 'rgb(16, 24, 32)',
+    });
+    await expect(canvas.getByRole('button', { name: 'blue' })).toHaveStyle({
+      backgroundColor: 'rgb(34, 170, 224)',
+      color: 'rgb(16, 24, 32)',
+    });
+    await expect(canvas.getByRole('button', { name: 'blueLight' })).toHaveStyle({
+      backgroundColor: 'rgb(183, 234, 255)',
+      color: 'rgb(16, 24, 32)',
+    });
+    await expect(canvas.getByRole('button', { name: 'emerald' })).toHaveStyle({
+      backgroundColor: 'rgb(0, 149, 122)',
+      color: 'rgb(255, 255, 255)',
+    });
+  },
+};
+
+export const Variants: Story = {
+  render: () => (
+    <div style={row}>
+      <IconButton variant="filled" aria-label="Заливка" icon={<SettingIcon />} />
+      <IconButton variant="outline" color="subjects" aria-label="Контур" icon={<SettingIcon />} />
+      <IconButton variant="outline" color="main" aria-label="Контур main" icon={<SettingIcon />} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Заливка' })).toHaveStyle({
+      backgroundColor: 'rgb(252, 215, 87)',
+      color: 'rgb(16, 24, 32)',
+    });
+    await expect(canvas.getByRole('button', { name: 'Контур' })).toHaveStyle({
+      backgroundColor: 'rgba(0, 0, 0, 0)',
+      color: 'rgb(13, 223, 147)',
+      borderTopWidth: '0px',
+    });
+    await expect(canvas.getByRole('button', { name: 'Контур main' })).toHaveStyle({
+      backgroundColor: 'rgba(0, 0, 0, 0)',
+      color: 'rgb(16, 24, 32)',
+    });
+  },
+};
+
+export const Shapes: Story = {
+  render: () => (
+    <div style={row}>
+      <IconButton shape="circle" aria-label="Круг" icon={<SettingIcon />} />
+      <IconButton shape="square" aria-label="Квадрат" icon={<SettingIcon />} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Квадрат' })).toHaveStyle({
+      width: '40px',
+      height: '40px',
+      borderRadius: '5px',
+    });
+  },
+};
+
+export const Sizes: Story = {
+  render: () => (
+    <div style={row}>
+      <IconButton size="lg" aria-label="Большая" icon={<SettingIcon />} />
+      <IconButton size="md" aria-label="Средняя" icon={<SettingIcon />} />
+      <IconButton size="sm" aria-label="Маленькая" icon={<SettingIcon />} />
+      <IconButton size="xs" aria-label="Очень маленькая" icon={<SettingIcon />} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Большая' })).toHaveStyle({
+      width: '80px',
+      height: '80px',
+      padding: '5.25px',
+    });
+    await expect(canvas.getByRole('button', { name: 'Средняя' })).toHaveStyle({
+      width: '40px',
+      height: '40px',
+      padding: '5.25px',
+    });
+    await expect(canvas.getByRole('button', { name: 'Маленькая' })).toHaveStyle({
+      width: '30px',
+      height: '30px',
+      padding: '5px',
+    });
+    await expect(canvas.getByRole('button', { name: 'Очень маленькая' })).toHaveStyle({
+      width: '20px',
+      height: '20px',
+      padding: '1.25px',
+    });
+
+    const glyph = (name: string) => canvas.getByRole('button', { name }).querySelector('svg')!;
+    await expect(glyph('Большая')).toHaveStyle({ width: '69.5px', height: '69.5px' });
+    await expect(glyph('Средняя')).toHaveStyle({ width: '29.5px', height: '29.5px' });
+    await expect(glyph('Маленькая')).toHaveStyle({ width: '20px', height: '20px' });
+    await expect(glyph('Очень маленькая')).toHaveStyle({ width: '17.5px', height: '17.5px' });
+  },
+};
+
+export const Stroke: Story = {
+  render: () => (
+    <div style={row}>
+      <IconButton aria-label="Без обводки" icon={<SettingIcon />} />
+      <IconButton stroke aria-label="С обводкой" icon={<SettingIcon />} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Без обводки' })).toHaveStyle({
+      borderTopWidth: '0px',
+    });
+    const stroked = canvas.getByRole('button', { name: 'С обводкой' });
+    await expect(stroked).toHaveStyle({
+      borderTopStyle: 'solid',
+      borderTopColor: 'rgb(16, 24, 32)',
+    });
+    await expect(specifiedBorderWidth(stroked)).toBe('1.5px');
+  },
+};
+
+export const Rotated: Story = {
+  render: () => (
+    <div style={row}>
+      <IconButton variant="filled" color="white" aria-label="Прямая" icon={<ArrowRightIcon />} />
+      <IconButton
+        variant="filled"
+        color="white"
+        rotated
+        aria-label="Повёрнутая"
+        icon={<ArrowRightIcon />}
+      />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const turned = canvas.getByRole('button', { name: 'Повёрнутая' }).firstElementChild as HTMLElement;
+    await expect(turned).toHaveStyle({ transform: 'matrix(-1, 0, 0, -1, 0, 0)' });
+  },
+};
+
+export const IconTones: Story = {
+  render: () => (
+    <div style={row}>
+      <IconButton color="subjects" iconTone="light" aria-label="Светлая" icon={<SettingIcon />} />
+      <IconButton color="subjects" iconTone="dark" aria-label="Тёмная" icon={<SettingIcon />} />
+      <IconButton
+        variant="outline"
+        color="subjects"
+        iconTone="light"
+        aria-label="Контур игнорирует тон"
+        icon={<SettingIcon />}
+      />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Тёмная' })).toHaveStyle({
+      color: 'rgb(16, 24, 32)',
+    });
+    await expect(canvas.getByRole('button', { name: 'Контур игнорирует тон' })).toHaveStyle({
+      color: 'rgb(13, 223, 147)',
+    });
+  },
+};
+
+export const AsLink: Story = {
+  args: {
+    component: 'a',
+    href: '/settings',
+    'aria-label': 'Настройки',
+  },
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link', { name: 'Настройки' });
+    await expect(link).toHaveAttribute('href', '/settings');
+    await expect(link).toHaveStyle({ width: '40px', height: '40px' });
+  },
+};
+
+export const Disabled: Story = {
+  render: () => (
+    <div style={row}>
+      <IconButton disabled aria-label="Заливка" icon={<SettingIcon />} />
+      <IconButton variant="outline" color="subjects" disabled aria-label="Контур" icon={<SettingIcon />} />
+      <IconButton
+        variant="outline"
+        color="subjects"
+        stroke
+        disabled
+        aria-label="Контур с обводкой"
+        icon={<SettingIcon />}
+      />
+      <IconButton disabledVariant="muted" disabled aria-label="Приглушённая" icon={<SettingIcon />} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const filled = canvas.getByRole('button', { name: 'Заливка' });
+    await expect(filled).toBeDisabled();
+    await expect(filled).toHaveStyle({
+      backgroundColor: 'rgb(136, 135, 135)',
+      color: 'rgb(255, 255, 255)',
+      borderTopWidth: '0px',
+    });
+
+    const outline = canvas.getByRole('button', { name: 'Контур' });
+    await expect(outline).toBeDisabled();
+    await expect(outline).toHaveStyle({
+      backgroundColor: 'rgba(0, 0, 0, 0)',
+      color: 'rgb(136, 135, 135)',
+      borderTopWidth: '0px',
+    });
+
+    const disabledRing = canvas.getByRole('button', { name: 'Контур с обводкой' });
+    await expect(disabledRing).toHaveStyle({
+      borderTopStyle: 'solid',
+      borderTopColor: 'rgb(136, 135, 135)',
+    });
+    await expect(specifiedBorderWidth(disabledRing)).toBe('1.5px');
+  },
+};
