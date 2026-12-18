@@ -4,7 +4,15 @@ import tailwindcss from '@tailwindcss/vite';
 
 const config: StorybookConfig = {
   "stories": [
-    "../src/stories/**/*.stories.@(js|jsx|mjs|ts|tsx)"
+    {
+      directory: "../src/components",
+      files: "**/*.stories.@(js|jsx|mjs|ts|tsx)",
+    },
+    {
+      directory: "../src/foundations",
+      files: "**/*.stories.@(js|jsx|mjs|ts|tsx)",
+      titlePrefix: "Foundations",
+    },
   ],
   "addons": [
     "@storybook/addon-vitest",

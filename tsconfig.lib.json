@@ -8,7 +8,7 @@
     "declarationDir": "dist"
   },
   "exclude": [
-    "src/stories",
+    "src/components/Deprecated/eventCardData.ts",
     "src/**/*.stories.*",
     "src/App.tsx",
     "src/main.tsx"

@@ -63,7 +63,7 @@ export default defineConfig({
     }),
     dts({
       include: ['src'],
-      exclude: ['src/stories', 'src/**/*.stories.*', 'src/App.*', 'src/main.tsx'],
+      exclude: ['src/**/*.stories.*', 'src/components/Deprecated/eventCardData.ts', 'src/App.*', 'src/main.tsx'],
       tsconfigPath: './tsconfig.lib.json',
       entryRoot: 'src',
     }),

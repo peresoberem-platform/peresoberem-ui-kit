@@ -3,11 +3,11 @@ import { Description, IconGallery, IconItem, Primary, Title } from '@storybook/a
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import type { GlyphProps } from '../../icons';
-import PlusStrokeIcon from '../../icons/PlusStroke';
-import SettingIcon from '../../icons/Setting';
+import type { GlyphProps } from '../icons';
+import PlusStrokeIcon from '../icons/PlusStroke';
+import SettingIcon from '../icons/Setting';
 
-const modules = import.meta.glob('../../icons/*.tsx', { eager: true }) as Record<
+const modules = import.meta.glob('../icons/*.tsx', { eager: true }) as Record<
   string,
   { default?: ComponentType<GlyphProps> }
 >;
