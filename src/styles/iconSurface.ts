@@ -1,9 +1,9 @@
 import type { CSSProperties } from 'react';
-import { tv } from '../../styles/tv';
+import { tv } from './tv';
 
-import '../../styles/icon-surface.css';
+import './icon-surface.css';
 
-import type { IconColor } from '../../icons/color';
+import type { IconColor } from '../icons/color';
 
 type IconButtonSize = 'lg' | 'md' | 'sm' | 'xs';
 type IconButtonVariant = 'filled' | 'outline';
@@ -118,9 +118,9 @@ export const iconSurface = tv({
     },
     disabledLook: {
       filled:
-        'disabled:bg-general-grey disabled:text-general-white disabled:shadow-none',
+        'disabled:bg-general-grey disabled:text-general-white disabled:shadow-none aria-disabled:bg-general-grey aria-disabled:text-general-white aria-disabled:shadow-none',
       outline:
-        'disabled:bg-transparent disabled:text-general-grey disabled:shadow-none',
+        'disabled:bg-transparent disabled:text-general-grey disabled:shadow-none aria-disabled:bg-transparent aria-disabled:text-general-grey aria-disabled:shadow-none',
       muted: '',
       none: '',
     },
@@ -134,18 +134,18 @@ export const iconSurface = tv({
     {
       disabledLook: 'muted',
       variant: 'filled',
-      class: 'disabled:bg-[var(--ib-muted)] disabled:text-general-black',
+      class:
+        'disabled:bg-[var(--ib-muted)] disabled:text-general-black aria-disabled:bg-[var(--ib-muted)] aria-disabled:text-general-black',
     },
     {
       disabledLook: 'muted',
       variant: 'filled',
       tone: 'white',
-      class: 'disabled:text-general-white',
+      class: 'disabled:text-general-white aria-disabled:text-general-white',
     },
     {
       corners: 'label',
-      shape: 'circle',
-      class: 'rounded-full',
+      class: 'rounded-base',
     },
     {
       disabledLook: 'muted',
@@ -156,7 +156,8 @@ export const iconSurface = tv({
     {
       disabledLook: 'muted',
       variant: 'outline',
-      class: 'disabled:bg-transparent disabled:text-[var(--ib-muted)]',
+      class:
+        'disabled:bg-transparent disabled:text-[var(--ib-muted)] aria-disabled:bg-transparent aria-disabled:text-[var(--ib-muted)]',
     },
     {
       disabledLook: 'muted',
@@ -212,7 +213,7 @@ export function iconSurfaceClassName({
 
   return iconSurface({
     ...(sized ? { size } : {}),
-    shape,
+    ...(corners === 'label' ? {} : { shape }),
     color,
     variant,
     stroke,

@@ -6,24 +6,21 @@ import type { IconColor } from '../../icons/color';
 import { textButton } from '../../styles/button';
 import { tv } from '../../styles/tv';
 
-import { iconPaintStyle, iconSurfaceClassName } from './iconSurface';
+import { iconPaintStyle, iconSurfaceClassName } from '../../styles/iconSurface';
 import type {
   IconButtonDisabledVariant,
   IconButtonSecondaryColor,
-  IconButtonShape,
   IconButtonVariant,
 } from './IconButton';
 
 export type ButtonVariant = IconButtonVariant;
 export type ButtonSize = 'lg' | 'md' | 'sm' | 'xs';
-export type ButtonShape = IconButtonShape;
 export type ButtonSecondaryColor = IconButtonSecondaryColor;
 export type ButtonDisabledVariant = IconButtonDisabledVariant;
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   variant?: ButtonVariant;
   color?: IconColor;
-  shape?: ButtonShape;
   stroke?: boolean;
   secondaryColor?: ButtonSecondaryColor;
   disabledVariant?: ButtonDisabledVariant;
@@ -50,7 +47,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   {
     variant = 'filled',
     color = 'main',
-    shape = 'circle',
     stroke = false,
     secondaryColor,
     disabledVariant,
@@ -79,7 +75,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         className: iconSurfaceClassName({
           variant,
           color,
-          shape,
           stroke,
           secondaryColor,
           disabledVariant,

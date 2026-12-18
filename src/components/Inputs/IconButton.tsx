@@ -6,7 +6,7 @@ import { tv } from '../../styles/tv';
 import type { IconColor } from '../../icons/color';
 import { buttonPress, buttonReset } from '../../styles/button';
 
-import { iconPaintStyle, iconSurfaceClassName } from './iconSurface';
+import { iconPaintStyle, iconSurfaceClassName } from '../../styles/iconSurface';
 
 export type { IconColor };
 

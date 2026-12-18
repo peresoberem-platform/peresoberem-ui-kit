@@ -2,10 +2,10 @@
   border: 1.5px solid currentColor;
 }
 
-.icon-stroke-disabled:disabled {
+.icon-stroke-disabled:is(:disabled, [aria-disabled='true']) {
   border: 1.5px solid var(--color-general-grey);
 }
 
-.icon-stroke-muted:disabled {
+.icon-stroke-muted:is(:disabled, [aria-disabled='true']) {
   border: 1.5px solid currentColor;
 }

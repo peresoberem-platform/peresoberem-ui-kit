@@ -1,0 +1,153 @@
+import type { ComponentPropsWithoutRef } from 'react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent } from 'storybook/test';
+
+import { iconColors } from '../../icons/color';
+import SettingIcon from '../../icons/Setting';
+import { IconLink, type IconButtonSize } from '../../index';
+
+const sizes: IconButtonSize[] = ['lg', 'md', 'sm', 'xs'];
+const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } as const;
+
+function RouteAnchor({ to, ...rest }: { to: string } & ComponentPropsWithoutRef<'a'>) {
+  return <a href={to} data-route={to} {...rest} />;
+}
+
+const meta = {
+  component: IconLink,
+  tags: ['autodocs', 'beta'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'size: lg, md, sm, xs, по умолчанию md. variant, color, shape, stroke, secondaryColor и icon совпадают с IconButton. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции, не показывает hover-тень и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
+      },
+    },
+  },
+  args: {
+    icon: <SettingIcon />,
+    href: '#icon',
+    variant: 'filled',
+    color: 'main',
+    shape: 'circle',
+    size: 'md',
+    stroke: false,
+    disabled: false,
+    'aria-label': 'Настройки',
+  },
+} satisfies Meta<typeof IconLink>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link', { name: 'Настройки' });
+    await expect(link.tagName).toBe('A');
+    await expect(link).toHaveAttribute('href', '#icon');
+    await expect(link).toHaveStyle({ width: '40px', height: '40px', backgroundColor: 'rgb(252, 215, 87)' });
+  },
+};
+
+export const Variants: Story = {
+  render: () => (
+    <div style={row}>
+      <IconLink href="#filled" aria-label="filled" icon={<SettingIcon />} />
+      <IconLink href="#outline" variant="outline" color="subjects" aria-label="outline" icon={<SettingIcon />} />
+    </div>
+  ),
+};
+
+export const Sizes: Story = {
+  render: () => (
+    <div style={row}>
+      {sizes.map((size) => (
+        <IconLink key={size} href={`#${size}`} size={size} aria-label={size} icon={<SettingIcon />} />
+      ))}
+    </div>
+  ),
+};
+
+export const Shapes: Story = {
+  render: () => (
+    <div style={row}>
+      <IconLink href="#circle" shape="circle" aria-label="Круг" icon={<SettingIcon />} />
+      <IconLink href="#square" shape="square" aria-label="Квадрат" icon={<SettingIcon />} />
+    </div>
+  ),
+};
+
+export const SecondaryColor: Story = {
+  render: () => (
+    <div style={row}>
+      {iconColors.map((secondaryColor) => (
+        <IconLink
+          key={secondaryColor}
+          href={`#${secondaryColor}`}
+          color="black"
+          secondaryColor={secondaryColor}
+          aria-label={secondaryColor}
+          icon={<SettingIcon />}
+        />
+      ))}
+    </div>
+  ),
+};
+
+export const Colors: Story = {
+  render: () => (
+    <div style={row}>
+      {iconColors.map((color) => (
+        <IconLink key={color} href={`#${color}`} color={color} aria-label={color} icon={<SettingIcon />} />
+      ))}
+    </div>
+  ),
+};
+
+export const Stroke: Story = {
+  render: () => <IconLink href="#stroke" stroke aria-label="Обводка" icon={<SettingIcon />} />,
+};
+
+export const Component: Story = {
+  render: () => <IconLink component={RouteAnchor} to="/settings" aria-label="Маршрут" icon={<SettingIcon />} />,
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link', { name: 'Маршрут' });
+    await expect(link).toHaveAttribute('data-route', '/settings');
+    await expect(link).toHaveAttribute('href', '/settings');
+  },
+};
+
+export const Disabled: Story = {
+  render: () => (
+    <div style={row}>
+      <IconLink href="#sink" disabled aria-label="Заливка" icon={<SettingIcon />} />
+      <IconLink href="#outline" variant="outline" color="subjects" disabled aria-label="Контур" icon={<SettingIcon />} />
+      <IconLink
+        href="#muted"
+        color="subjects"
+        disabled
+        disabledVariant="muted"
+        aria-label="Приглушённая"
+        icon={<SettingIcon />}
+      />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const filled = canvas.getByRole('link', { name: 'Заливка' });
+    await expect(filled).toHaveAttribute('aria-disabled', 'true');
+    await expect(filled.tabIndex).not.toBe(-1);
+    await expect(filled).toHaveStyle({ backgroundColor: 'rgb(136, 135, 135)', color: 'rgb(255, 255, 255)' });
+    await userEvent.click(filled);
+    await expect(window.location.hash).not.toBe('#sink');
+
+    await expect(canvas.getByRole('link', { name: 'Контур' })).toHaveStyle({
+      backgroundColor: 'rgba(0, 0, 0, 0)',
+      color: 'rgb(136, 135, 135)',
+    });
+    await expect(canvas.getByRole('link', { name: 'Приглушённая' })).toHaveStyle({
+      backgroundColor: 'rgb(195, 247, 228)',
+      color: 'rgb(16, 24, 32)',
+    });
+  },
+};

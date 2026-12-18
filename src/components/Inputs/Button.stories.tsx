@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: lg 40px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. variant: filled или outline, по умолчанию filled. color: те же цвета, что у IconButton, по умолчанию main. shape: circle или square, по умолчанию circle; у circle скругление полное, у square радиус 5px. stroke включает обводку цветом подписи. icon необязателен и стоит слева: lg 40px вплотную, md и sm 20px с отступом 5px, xs 20px вплотную. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. fixedSize задаёт ширину 180px у lg и 120px у md, sm и xs. fullWidth растягивает кнопку на родителя. disabledVariant: filled, outline или muted, по умолчанию равен variant.',
+          'size: lg 40px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. variant: filled или outline, по умолчанию filled. color: те же цвета, что у IconButton, по умолчанию main. Угол всегда 10px, пропа формы нет. stroke включает обводку цветом подписи. icon необязателен и стоит слева: lg 40px вплотную, md и sm 20px с отступом 5px, xs 20px вплотную. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. fixedSize задаёт ширину 180px у lg и 120px у md, sm и xs. fullWidth растягивает кнопку на родителя. disabledVariant: filled, outline или muted, по умолчанию равен variant.',
       },
     },
   },
@@ -25,7 +25,6 @@ const meta = {
     children: 'Кнопка',
     variant: 'filled',
     color: 'main',
-    shape: 'circle',
     size: 'md',
     disabled: false,
     fullWidth: false,
@@ -41,7 +40,11 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   play: async ({ canvas }) => {
     const button = canvas.getByRole('button', { name: 'Кнопка' });
-    await expect(button).toHaveStyle({ height: '30px', backgroundColor: 'rgb(252, 215, 87)' });
+    await expect(button).toHaveStyle({
+      height: '30px',
+      backgroundColor: 'rgb(252, 215, 87)',
+      borderRadius: '10px',
+    });
   },
 };
 

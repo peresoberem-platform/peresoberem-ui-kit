@@ -10,7 +10,7 @@ import type {
   IconButtonSize,
   IconButtonVariant,
 } from '../Inputs/IconButton';
-import { iconPaintStyle, iconSurfaceClassName } from '../Inputs/iconSurface';
+import { iconPaintStyle, iconSurfaceClassName } from '../../styles/iconSurface';
 
 const glyph = tv({
   base: 'inline-flex transition-transform duration-200 ease-in-out',
