@@ -1,6 +1,6 @@
 import { Separator as SeparatorPrimitive } from '@base-ui/react/separator';
 import { forwardRef, type HTMLAttributes } from 'react';
-import { tv } from 'tailwind-variants';
+import { tv } from '../../styles/tv';
 
 export type SeparatorOrientation = 'horizontal' | 'vertical';
 export type SeparatorVariant = 'fullWidth' | 'inset' | 'middle' | (string & {});

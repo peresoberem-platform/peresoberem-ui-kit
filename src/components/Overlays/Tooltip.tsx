@@ -16,7 +16,7 @@ import {
   type Ref,
 } from 'react';
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
-import { tv } from 'tailwind-variants';
+import { tv } from '../../styles/tv';
 
 export type TooltipPlacement =
   | 'bottom'
@@ -69,7 +69,7 @@ const bubbleBody = tv({
 });
 
 const bubbleText = tv({
-  base: 'max-w-[320px] text-center font-medium text-[length:var(--font-size-15)] leading-[var(--line-height-18)] break-words text-general-white',
+  base: 'max-w-[320px] text-center font-medium text-15 break-words text-general-white',
 });
 
 const arrowMark = tv({

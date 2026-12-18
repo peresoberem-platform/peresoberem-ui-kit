@@ -1,5 +1,5 @@
 import { forwardRef, type HTMLAttributes } from 'react';
-import { tv } from 'tailwind-variants';
+import { tv } from '../../styles/tv';
 
 export type ContainerMaxWidth = 'sm' | 'md' | 'lg' | 'xl' | false;
 

@@ -7,7 +7,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from 'react';
-import { tv } from 'tailwind-variants';
+import { tv } from '../../styles/tv';
 
 export type StackDirection = 'column-reverse' | 'column' | 'row-reverse' | 'row';
 

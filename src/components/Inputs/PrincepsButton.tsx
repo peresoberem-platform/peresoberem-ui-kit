@@ -1,7 +1,7 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
-import { tv } from 'tailwind-variants';
+import { tv } from '../../styles/tv';
 
 import { buttonDisabledOutline, buttonPress, buttonReset } from '../../styles/button';
 
@@ -19,10 +19,10 @@ const princepsButton = tv({
   base: [
     buttonDisabledOutline(),
     'box-border w-[180px] max-w-full min-w-0 overflow-hidden h-[25px] px-2',
-    'border-[1.5px] border-transparent rounded-small font-sans text-[12px] font-medium leading-none uppercase whitespace-nowrap',
-    'min-[480px]:w-[220px] min-[480px]:h-[30px] min-[480px]:text-[15px]',
-    'min-[720px]:w-[260px] min-[720px]:h-[35px] min-[720px]:text-[18px]',
-    'min-[1080px]:w-[340px] min-[1080px]:h-8 min-[1080px]:px-4 min-[1080px]:rounded-base min-[1080px]:text-[24px]',
+    'border-[1.5px] border-transparent rounded-small font-sans text-12 font-medium leading-none uppercase whitespace-nowrap',
+    'min-[480px]:w-[220px] min-[480px]:h-[30px] min-[480px]:text-15',
+    'min-[720px]:w-[260px] min-[720px]:h-[35px] min-[720px]:text-18',
+    'min-[1080px]:w-[340px] min-[1080px]:h-8 min-[1080px]:px-4 min-[1080px]:rounded-base min-[1080px]:text-24',
   ],
   variants: {
     variant: {

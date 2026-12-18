@@ -1,4 +1,4 @@
-import { tv } from 'tailwind-variants';
+import { tv } from './tv';
 
 export const buttonReset = tv({
   base: [
@@ -59,7 +59,7 @@ export const textButton = tv({
   base: [
     buttonDisabledOutline(),
     'gap-1 min-w-[64px] px-4 border-[1.5px] border-transparent rounded-base',
-    'font-sans text-[15px] font-normal leading-none whitespace-nowrap normal-case',
+    'font-sans text-15 font-normal leading-none whitespace-nowrap normal-case',
   ],
   variants: {
     variant: {
@@ -70,10 +70,10 @@ export const textButton = tv({
       grey: [buttonPress({ shadow: 'onGrey' }), 'bg-general-grey text-general-white'],
     },
     size: {
-      lg: 'h-8 text-[18px]',
+      lg: 'h-8 text-18',
       md: 'h-[30px]',
-      sm: 'h-[30px] text-[15px]',
-      xs: 'h-[25px] rounded-small text-[15px]',
+      sm: 'h-[30px] text-15',
+      xs: 'h-[25px] rounded-small text-15',
     },
     fixedSize: {
       true: '',

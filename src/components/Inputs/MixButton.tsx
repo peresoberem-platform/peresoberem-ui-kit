@@ -1,7 +1,7 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
-import { tv } from 'tailwind-variants';
+import { tv } from '../../styles/tv';
 
 import { buttonDisabledOutline, buttonPress, buttonReset } from '../../styles/button';
 
@@ -20,13 +20,13 @@ const mixButton = tv({
   base: [
     buttonDisabledOutline(),
     'box-border w-[120px] h-[30px] gap-1 px-2 border-[1.5px] border-transparent rounded-base',
-    'font-sans text-[15px] font-normal leading-none whitespace-nowrap normal-case',
+    'font-sans text-15 font-normal leading-none whitespace-nowrap normal-case',
   ],
   variants: {
     size: {
-      lg: 'w-[160px] h-8 text-[18px]',
-      md: 'w-[120px] h-[30px] text-[15px]',
-      sm: 'w-[120px] h-4 text-[15px]',
+      lg: 'w-[160px] h-8 text-18',
+      md: 'w-[120px] h-[30px] text-15',
+      sm: 'w-[120px] h-4 text-15',
     },
     variant: {
       main: [buttonPress(), 'bg-general-grey-light text-general-black'],

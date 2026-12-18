@@ -1,7 +1,7 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import type { ButtonHTMLAttributes, ElementType, ReactNode } from 'react';
 import { forwardRef } from 'react';
-import { tv } from 'tailwind-variants';
+import { tv } from '../../styles/tv';
 
 import type { IconColor } from '../../icons/color';
 import { buttonPress, buttonReset } from '../../styles/button';

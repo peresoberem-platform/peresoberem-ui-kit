@@ -9,7 +9,7 @@ import {
   type HTMLAttributes,
   type ReactNode,
 } from 'react';
-import { tv } from 'tailwind-variants';
+import { tv } from '../../styles/tv';
 
 import { BaseButton } from '../Inputs/BaseButton';
 import { IconButton } from '../Inputs/IconButton';
@@ -97,9 +97,9 @@ const answer = tv({
       skip: '',
     },
     size: {
-      lg: 'h-8 text-[length:var(--font-size-24)]',
-      md: 'h-8 text-[length:var(--font-size-18)]',
-      sm: 'h-[30px] px-3 text-[length:var(--font-size-15)]',
+      lg: 'h-8 text-24',
+      md: 'h-8 text-18',
+      sm: 'h-[30px] px-3 text-15',
     },
     disabled: {
       true: '',

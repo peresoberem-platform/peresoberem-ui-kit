@@ -1,4 +1,4 @@
-import { tv } from 'tailwind-variants';
+import { tv } from '../../styles/tv';
 
 import { buttonReset } from '../../styles/button';
 
@@ -50,7 +50,7 @@ export const menuLogo = tv({
 export const menuMark = tv({ base: 'size-8' });
 
 export const menuWordmark = tv({
-  base: 'font-sans text-[length:var(--font-size-24)] leading-none font-light whitespace-nowrap',
+  base: 'font-sans text-24 leading-none font-light whitespace-nowrap',
   variants: {
     color: {
       emerald: 'text-general-white',
@@ -75,7 +75,7 @@ export const menuExpanded = tv({
 
 export const menuEllipsis = tv({
   extend: buttonReset,
-  base: 'text-[length:var(--font-size-18)] leading-[var(--line-height-22)] no-underline',
+  base: 'text-18 no-underline',
   variants: {
     color: {
       emerald: 'text-general-white',
@@ -91,7 +91,7 @@ export const menuItem = tv({
 export const menuItemControl = tv({
   extend: buttonReset,
   base: [
-    'gap-0 font-sans text-[length:var(--font-size-18)] leading-[var(--line-height-22)] font-light',
+    'gap-0 font-sans text-18 font-light',
     'whitespace-nowrap underline decoration-from-font',
   ],
   variants: {
@@ -133,7 +133,7 @@ export const menuActions = tv({
 
 export const menuButton = tv({
   extend: buttonReset,
-  base: 'min-h-8 rounded-base px-3 font-sans text-[16px] leading-none font-medium whitespace-nowrap',
+  base: 'min-h-8 rounded-base px-3 font-sans text-15 leading-none font-medium whitespace-nowrap',
   variants: {
     tone: {
       contrast: '',
@@ -168,5 +168,5 @@ export const menuAccountRow = tv({
 
 export const menuAccountItem = tv({
   extend: buttonReset,
-  base: 'min-h-[30px] rounded-base bg-general-white px-2 font-sans text-[16px] text-general-emerald',
+  base: 'min-h-[30px] rounded-base bg-general-white px-2 font-sans text-15 text-general-emerald',
 });

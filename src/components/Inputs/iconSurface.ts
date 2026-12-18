@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { tv } from 'tailwind-variants';
+import { tv } from '../../styles/tv';
 
 import '../../styles/icon-surface.css';
 

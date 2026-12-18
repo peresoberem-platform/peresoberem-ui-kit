@@ -1,6 +1,6 @@
 import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar';
 import { forwardRef, type ComponentProps } from 'react';
-import { tv } from 'tailwind-variants';
+import { tv } from '../../styles/tv';
 
 export type AvatarSize = 'lg' | 'md' | 'sm';
 
@@ -9,8 +9,8 @@ const avatar = tv({
   variants: {
     size: {
       lg: 'size-16 text-[32px]',
-      md: 'size-8 text-base',
-      sm: 'size-[30px] text-xs',
+      md: 'size-8 text-[16px]',
+      sm: 'size-[30px] text-[12px]',
     },
     photo: {
       true: 'bg-general-white',

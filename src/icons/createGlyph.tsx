@@ -1,5 +1,5 @@
 import type { ComponentType, CSSProperties, SVGProps } from 'react';
-import { tv } from 'tailwind-variants';
+import { tv } from '../styles/tv';
 
 export type { IconColor } from './color';
 

@@ -1,5 +1,5 @@
 import { useState, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
-import { tv } from 'tailwind-variants';
+import { tv } from '../../styles/tv';
 
 import { formatDateTime } from '../../utils/formatDateTime';
 import NotificationFullIcon from '../../icons/NotificationFull';
