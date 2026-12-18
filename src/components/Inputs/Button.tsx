@@ -7,12 +7,18 @@ import { textButton } from '../../styles/button';
 import { tv } from '../../styles/tv';
 
 import { iconPaintStyle, iconSurfaceClassName } from './iconSurface';
-import type { IconButtonSecondaryColor, IconButtonShape, IconButtonVariant } from './IconButton';
+import type {
+  IconButtonDisabledVariant,
+  IconButtonSecondaryColor,
+  IconButtonShape,
+  IconButtonVariant,
+} from './IconButton';
 
 export type ButtonVariant = IconButtonVariant;
 export type ButtonSize = 'lg' | 'md' | 'sm' | 'xs';
 export type ButtonShape = IconButtonShape;
 export type ButtonSecondaryColor = IconButtonSecondaryColor;
+export type ButtonDisabledVariant = IconButtonDisabledVariant;
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   variant?: ButtonVariant;
@@ -20,6 +26,7 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   shape?: ButtonShape;
   stroke?: boolean;
   secondaryColor?: ButtonSecondaryColor;
+  disabledVariant?: ButtonDisabledVariant;
   size?: ButtonSize;
   fullWidth?: boolean;
   fixedSize?: boolean;
@@ -46,6 +53,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     shape = 'circle',
     stroke = false,
     secondaryColor,
+    disabledVariant,
     size = 'md',
     fullWidth = false,
     fixedSize = false,
@@ -74,10 +82,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
           shape,
           stroke,
           secondaryColor,
+          disabledVariant,
           disabledClass: true,
+          className: [stroke ? '' : 'disabled:border-0', className].filter(Boolean).join(' '),
           corners: 'label',
           sized: false,
-          className,
         }),
       })}
       {...rest}

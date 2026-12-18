@@ -1,5 +1,5 @@
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
-import type { ButtonHTMLAttributes, ElementType, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
 import { tv } from '../../styles/tv';
 
@@ -26,9 +26,6 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   secondaryColor?: IconButtonSecondaryColor;
   disabledVariant?: IconButtonDisabledVariant;
   icon: ReactNode;
-  component?: ElementType;
-  href?: string;
-  to?: string;
 }
 
 const iconButton = tv({
@@ -55,7 +52,6 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
     disabledVariant,
     icon,
     className,
-    component: Component,
     type = 'button',
     style,
     ...rest
@@ -77,14 +73,6 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
   });
 
   const paint = { ...iconPaintStyle(color, secondaryColor), ...style };
-
-  if (Component != null) {
-    return (
-      <Component ref={ref} className={classes} style={paint} {...rest}>
-        <span className={glyph({ rotated })}>{icon}</span>
-      </Component>
-    );
-  }
 
   return (
     <ButtonPrimitive ref={ref} type={type} className={classes} style={paint} {...rest}>

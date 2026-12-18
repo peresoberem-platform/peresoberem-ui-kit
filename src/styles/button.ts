@@ -57,8 +57,8 @@ export const buttonDisabledFade = tv({
 export const textButton = tv({
   extend: buttonReset,
   base: [
-    buttonDisabledOutline(),
     buttonPress(),
+    'disabled:cursor-not-allowed disabled:shadow-none',
     'gap-1 min-w-[64px] px-4 border-[1.5px] border-transparent',
     'font-sans font-normal leading-none whitespace-nowrap normal-case',
   ],

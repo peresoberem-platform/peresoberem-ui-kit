@@ -31,13 +31,10 @@
     "url": "https://github.com/peresoberem-platform/peresoberem-ui-kit.git"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
     "build:lib": "vite build --config vite.lib.config.ts",
     "typecheck": "tsc -b",
     "lint": "eslint .",
     "test": "vitest run",
-    "preview": "vite preview",
     "storybook": "storybook dev -p 6006 --open",
     "build-storybook": "storybook build",
     "icons:generate": "node scripts/generate-icons.mjs"

@@ -1,3 +1,4 @@
+import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import { NavigationMenu as NavigationMenuPrimitive } from '@base-ui/react/navigation-menu';
 import {
   Children,
@@ -18,7 +19,6 @@ import {
 } from 'react';
 
 import { Avatar } from '../Data display/Avatar';
-import { Button } from '../Inputs/Button';
 import { IconButton } from '../Inputs/IconButton';
 import { Stack } from '../Layout/Stack';
 import ArrowDownFullIcon from '../../icons/ArrowDownFull';
@@ -114,7 +114,7 @@ type LinkishProps = {
 function linkRoot(component: ElementType | undefined, href: string | undefined) {
   if (component) return component;
   if (href) return NavigationMenuPrimitive.Link;
-  return Button;
+  return ButtonPrimitive;
 }
 
 const defaultBreakpoints = { md: 768, lg: 1080 };
@@ -314,13 +314,14 @@ function NavigationMenuMenu({ className, children, ...rest }: HTMLAttributes<HTM
         <NavigationMenuPrimitive.List className={menuListReset()}>
           {items[0]}
           {items.length > 1 ? (
-            <Button
+            <ButtonPrimitive
               className={menuEllipsis({ color })}
               aria-label="Ещё"
+              type="button"
               onClick={() => setExpanded(true)}
             >
               …
-            </Button>
+            </ButtonPrimitive>
           ) : null}
         </NavigationMenuPrimitive.List>
       </NavigationMenuPrimitive.Root>
@@ -379,7 +380,7 @@ function NavigationMenuMenuItem({
           sheet: view === 'mobile',
           className,
         })}
-        href={href}
+        {...(href != null ? { href } : {})}
         aria-expanded={list ? open : undefined}
         onClick={(event: MouseEvent<HTMLButtonElement>) => {
           onClick?.(event);
@@ -443,8 +444,6 @@ function NavigationMenuButton({
     return (
       <IconButton
         {...rest}
-        component={component}
-        href={href}
         color={circleColor}
         aria-label={label}
         icon={compactIcon}
@@ -457,7 +456,7 @@ function NavigationMenuButton({
   return (
     <Root
       className={menuButton({ tone, color, className })}
-      href={href}
+      {...(href != null ? { href } : {})}
       {...rest}
     >
       {children}
@@ -491,7 +490,7 @@ function NavigationMenuAccount({
     <span className={menuAccount()}>
       <Root
         className={menuAccountControl({ className })}
-        href={href}
+        {...(href != null ? { href } : {})}
         aria-label={alt}
         aria-expanded={items.length > 0 ? accountOpen : undefined}
         onClick={(event: MouseEvent<HTMLButtonElement>) => {
@@ -524,7 +523,7 @@ function NavigationMenuAccountItem({
 }: NavigationMenuAccountItemProps) {
   const Root = linkRoot(component, href);
   return (
-    <Root className={menuAccountItem({ className })} href={href} {...rest}>
+    <Root className={menuAccountItem({ className })} {...(href != null ? { href } : {})} {...rest}>
       {children}
     </Root>
   );

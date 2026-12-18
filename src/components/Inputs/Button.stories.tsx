@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: lg 40px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. variant: filled или outline, по умолчанию filled. color: те же цвета, что у IconButton, по умолчанию main. shape: circle или square, по умолчанию circle; у circle скругление полное, у square радиус 5px. stroke включает обводку цветом подписи. icon необязателен и стоит слева: lg 40px вплотную, md и sm 20px с отступом 5px, xs 20px вплотную. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. fixedSize задаёт ширину 180px у lg и 120px у md, sm и xs. fullWidth растягивает кнопку на родителя. disabled убирает заливку и рисует серый контур.',
+          'size: lg 40px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. variant: filled или outline, по умолчанию filled. color: те же цвета, что у IconButton, по умолчанию main. shape: circle или square, по умолчанию circle; у circle скругление полное, у square радиус 5px. stroke включает обводку цветом подписи. icon необязателен и стоит слева: lg 40px вплотную, md и sm 20px с отступом 5px, xs 20px вплотную. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. fixedSize задаёт ширину 180px у lg и 120px у md, sm и xs. fullWidth растягивает кнопку на родителя. disabledVariant: filled, outline или muted, по умолчанию равен variant.',
       },
     },
   },
@@ -157,10 +157,39 @@ export const FullWidth: Story = {
 };
 
 export const Disabled: Story = {
-  args: { disabled: true },
+  render: () => (
+    <div style={row}>
+      <Button disabled>Заливка</Button>
+      <Button variant="outline" color="subjects" disabled>
+        Контур
+      </Button>
+      <Button variant="filled" color="subjects" disabledVariant="muted" disabled>
+        Приглушённая
+      </Button>
+    </div>
+  ),
   play: async ({ canvas }) => {
-    const button = canvas.getByRole('button', { name: 'Кнопка' });
-    await expect(button).toBeDisabled();
-    expect(getComputedStyle(button).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    const filled = canvas.getByRole('button', { name: 'Заливка' });
+    await expect(filled).toBeDisabled();
+    await expect(filled).toHaveStyle({
+      backgroundColor: 'rgb(136, 135, 135)',
+      color: 'rgb(255, 255, 255)',
+      borderTopWidth: '0px',
+    });
+
+    const outline = canvas.getByRole('button', { name: 'Контур' });
+    await expect(outline).toBeDisabled();
+    await expect(outline).toHaveStyle({
+      backgroundColor: 'rgba(0, 0, 0, 0)',
+      color: 'rgb(136, 135, 135)',
+      borderTopWidth: '0px',
+    });
+
+    const muted = canvas.getByRole('button', { name: 'Приглушённая' });
+    await expect(muted).toBeDisabled();
+    await expect(muted).toHaveStyle({
+      backgroundColor: 'rgb(195, 247, 228)',
+      color: 'rgb(16, 24, 32)',
+    });
   },
 };

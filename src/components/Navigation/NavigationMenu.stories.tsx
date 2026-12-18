@@ -18,7 +18,7 @@ const menuItems = [
   'Помощь',
 ];
 
-function menu(spacing: number) {
+function menu(spacing: number, trailing?: ReactNode) {
   return (
     <NavigationMenu.Menu>
       <Stack direction="row" spacing={spacing}>
@@ -27,6 +27,7 @@ function menu(spacing: number) {
             {label}
           </NavigationMenu.MenuItem>
         ))}
+        {trailing}
       </Stack>
     </NavigationMenu.Menu>
   );
@@ -76,15 +77,23 @@ export const Full: Story = {
   render: (args) => (
     <NavigationMenu {...args}>
       <NavigationMenu.Logo />
-      {menu(4)}
+      {menu(4, <NavigationMenu.MenuItem>Черновик</NavigationMenu.MenuItem>)}
       {actions}
     </NavigationMenu>
   ),
   play: async ({ canvas }) => {
     setWidth(1081);
     await waitFor(() => expect(canvas.getByRole('img', { name: 'пересоберём' }).getBoundingClientRect().width).toBe(260));
-    await expect(canvas.getByRole('link', { name: 'Проблемы' })).toBeVisible();
-    await expect(canvas.getByRole('button', { name: 'Создай проблему' })).toBeVisible();
+    const link = canvas.getByRole('link', { name: 'Проблемы' });
+    const draft = canvas.getByRole('button', { name: 'Черновик' });
+    const linkStyle = getComputedStyle(link);
+    const draftStyle = getComputedStyle(draft);
+    await expect(draftStyle.backgroundColor).toBe(linkStyle.backgroundColor);
+    await expect(draftStyle.fontSize).toBe(linkStyle.fontSize);
+    await expect(draftStyle.minWidth).not.toBe('64px');
+    const create = canvas.getByRole('button', { name: 'Создай проблему' });
+    await expect(getComputedStyle(create).minWidth).not.toBe('64px');
+    await expect(getComputedStyle(create).backgroundColor).toBe('rgb(255, 255, 255)');
     await expect(canvas.queryByRole('button', { name: 'Анна' })).toBeNull();
   },
 };
@@ -113,7 +122,16 @@ export const Mobile: Story = {
     <NavigationMenu {...args}>
       <NavigationMenu.Logo />
       {menu(2)}
-      {actions}
+      <NavigationMenu.Actions>
+        <NavigationMenu.Button compactIcon={<CreateIcon />} href="#create">
+          Создай проблему
+        </NavigationMenu.Button>
+        <NavigationMenu.Button tone="accent">Войти</NavigationMenu.Button>
+        <IconButton color="emerald" stroke aria-label="Уведомления" icon={<NotificationIcon />} />
+        <NavigationMenu.Account alt="Анна">
+          <NavigationMenu.AccountItem>Профиль</NavigationMenu.AccountItem>
+        </NavigationMenu.Account>
+      </NavigationMenu.Actions>
     </NavigationMenu>
   ),
   play: async ({ canvas }) => {
@@ -122,6 +140,7 @@ export const Mobile: Story = {
     await waitFor(() => expect(logo.getBoundingClientRect().width).toBe(40));
     await expect(logo.getBoundingClientRect().height).toBe(40);
     await expect(canvas.queryByRole('link', { name: 'Проблемы' })).toBeNull();
+    await expect(canvas.queryByRole('link', { name: 'Создай проблему' })).toBeNull();
     const create = canvas.getByRole('button', { name: 'Создай проблему' });
     await expect(create).not.toHaveTextContent('Создай проблему');
     await expect(create.getBoundingClientRect().width).toBe(40);
@@ -145,7 +164,9 @@ export const MovedBreakpoint: Story = {
   ),
   play: async ({ canvas }) => {
     setWidth(1100);
-    await waitFor(() => expect(canvas.getByRole('button', { name: 'Ещё' })).toBeVisible());
+    const more = await waitFor(() => canvas.getByRole('button', { name: 'Ещё' }));
+    await expect(getComputedStyle(more).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    await expect(getComputedStyle(more).minWidth).not.toBe('64px');
     await expect(canvas.getByRole('img', { name: 'пересоберём' }).getBoundingClientRect().width).toBe(40);
   },
 };

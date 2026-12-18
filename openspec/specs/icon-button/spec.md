@@ -56,7 +56,7 @@ The package SHALL NOT export `AddCategoryButton`. `IconButton` stories SHALL NOT
 - **THEN** `AddCategoryButton` is not an export
 
 ### Requirement: Stories show the circle, not the icon catalog
-Stories SHALL use the title `Inputs/IconButton`. They SHALL show the variants together, both shapes, every color including `emerald`, the diameters, `stroke`, `rotated`, `secondaryColor`, disabled variants, and a root that is not a button. The playground SHALL start at `main`. The Docs story SHALL describe the props. There SHALL be no Plus story and no icon catalog.
+Stories SHALL use the title `Inputs/IconButton`. They SHALL show the variants together, both shapes, every color including `emerald`, the diameters, `stroke`, `rotated`, `secondaryColor`, and disabled variants. The playground SHALL start at `main`. The Docs story SHALL describe the props. There SHALL be no Plus story, no icon catalog, and no story whose root is not a button.
 
 #### Scenario: Circle page
 - **WHEN** a reader opens the `IconButton` stories
@@ -72,11 +72,11 @@ Stories SHALL use the title `Inputs/IconButton`. They SHALL show the variants to
 
 #### Scenario: Docs lists the props
 - **WHEN** a reader opens the Docs story
-- **THEN** the page describes `variant`, `shape`, `color`, `stroke`, `rotated`, `secondaryColor`, `disabledVariant`, `size`, `icon`, and `component`
+- **THEN** the page describes `variant`, `shape`, `color`, `stroke`, `rotated`, `secondaryColor`, `disabledVariant`, `size`, and `icon`, and does not describe `component`, `href`, or `to`
 
 #### Scenario: Link root
-- **WHEN** a reader opens the story for another root element
-- **THEN** an `IconButton` with `component` and `href` is an anchor and keeps the circle
+- **WHEN** a reader opens the `IconButton` stories
+- **THEN** every example is a `button` and there is no story with `component` or `href`
 
 ### Requirement: Emerald color
 `color` SHALL accept `emerald` in addition to the existing colors. A filled `emerald` button SHALL use `--color-general-emerald-base` and a white glyph when `secondaryColor` is omitted. An outline `emerald` button SHALL use an emerald glyph. A muted disabled `emerald` button SHALL use `--color-general-emerald-light`. `stroke` on a filled `emerald` button SHALL be white when `secondaryColor` is omitted.
@@ -88,21 +88,6 @@ Stories SHALL use the title `Inputs/IconButton`. They SHALL show the variants to
 #### Scenario: Muted emerald
 - **WHEN** the caller disables a filled `emerald` button with `disabledVariant` `muted`
 - **THEN** the fill is `--color-general-emerald-light`
-
-### Requirement: IconButton can render another element
-`component` SHALL select the root element. When `component` is omitted, the root SHALL be a `button`. When `component` is set, `IconButton` SHALL render that element and SHALL forward the remaining props to it, including `href` and `to`. The accessible name, icon, colors, and disabled state SHALL stay the same.
-
-#### Scenario: Default root is a button
-- **WHEN** the caller omits `component`
-- **THEN** the root is a `button`
-
-#### Scenario: Router link
-- **WHEN** the caller passes `component` and `to`
-- **THEN** the root is that component and it receives `to`
-
-#### Scenario: Anchor
-- **WHEN** the caller passes `component` as an anchor and `href`
-- **THEN** the root is an anchor with that `href`
 
 ### Requirement: Filled or outline
 `variant` SHALL be `filled` or `outline`. The omitted value SHALL be `filled`. `filled` SHALL fill the button with `color`. `outline` SHALL have no fill and an icon in `color`. Neither variant SHALL draw a border unless `stroke` is true.

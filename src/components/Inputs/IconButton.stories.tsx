@@ -33,7 +33,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main и emerald, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. shape: circle или square, по умолчанию circle, у square радиус 5px. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. secondaryColor принимает те же имена, что color, и на filled красит иконку. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки. component задаёт корень: без него это button, с component пропы вроде href и to уходят этому элементу. Размер глифа задаёт врезка кнопки, цвет — variant, color и secondaryColor.',
+          'size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main и emerald, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. shape: circle или square, по умолчанию circle, у square радиус 5px. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. secondaryColor принимает те же имена, что color, и на filled красит иконку. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки. Корень всегда button. Размер глифа задаёт врезка кнопки, цвет — variant, color и secondaryColor.',
       },
     },
   },
@@ -263,19 +263,6 @@ export const Rotated: Story = {
   play: async ({ canvas }) => {
     const turned = canvas.getByRole('button', { name: 'Повёрнутая' }).firstElementChild as HTMLElement;
     await expect(turned).toHaveStyle({ transform: 'matrix(-1, 0, 0, -1, 0, 0)' });
-  },
-};
-
-export const AsLink: Story = {
-  args: {
-    component: 'a',
-    href: '/settings',
-    'aria-label': 'Настройки',
-  },
-  play: async ({ canvas }) => {
-    const link = canvas.getByRole('link', { name: 'Настройки' });
-    await expect(link).toHaveAttribute('href', '/settings');
-    await expect(link).toHaveStyle({ width: '40px', height: '40px' });
   },
 };
 

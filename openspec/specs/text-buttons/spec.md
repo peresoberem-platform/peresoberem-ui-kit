@@ -69,11 +69,23 @@ Without `fixedSize` or `fullWidth`, the width SHALL be the width of the content 
 - **THEN** the button width equals the parent width, and the height and text size stay on the viewport table
 
 ### Requirement: Disabled is a grey outline
-`disabled` on `Button` and `PrincepsButton` SHALL remove the fill, draw a 1.5px general grey base border, and paint the text and icon general grey base. The button SHALL NOT activate. The package SHALL NOT require a separate prop whose only meaning is hover.
+`disabled` on `PrincepsButton` SHALL remove the fill, draw a 1.5px general grey base border, and paint the text general grey base. The button SHALL NOT activate. The package SHALL NOT require a separate prop whose only meaning is hover. `Button` SHALL take `disabledVariant` `filled`, `outline`, or `muted`, defaulting to `variant`, with the same looks as `IconButton`. `Button` SHALL NOT use the `PrincepsButton` grey outline.
 
 #### Scenario: Disabled button
-- **WHEN** the caller marks `Button` or `PrincepsButton` disabled
+- **WHEN** the caller marks `PrincepsButton` disabled
 - **THEN** the grey outline appearance is shown and the button does not activate
+
+#### Scenario: Button filled disabled
+- **WHEN** the caller disables a `filled` `Button` and omits `disabledVariant`
+- **THEN** the fill is general grey base, the label is white, there is no border, and the button does not activate
+
+#### Scenario: Button outline disabled
+- **WHEN** the caller disables an `outline` `Button` and omits `disabledVariant` and `stroke`
+- **THEN** there is no fill, there is no border, the label is general grey base, and the button does not activate
+
+#### Scenario: Button muted disabled
+- **WHEN** the caller disables a `filled` `Button` with `disabledVariant` `muted` and `color` `subjects`
+- **THEN** the fill is subjects light and the label is general black base
 
 #### Scenario: Hover keeps the tone
 - **WHEN** the pointer rests on an enabled button
@@ -91,7 +103,7 @@ The package SHALL export `Button` and `PrincepsButton` as separate components. I
 
 #### Scenario: Button page
 - **WHEN** a reader opens the `Button` stories
-- **THEN** the page title is `Inputs/Button`, the sidebar order starts Playground, Variants, Sizes, Secondary Color, Colors, sizes `lg` `md` `sm` `xs` sit in one row with a leading icon, Secondary Color and Colors each show every `color` name, and a disabled grey outline row is visible
+- **THEN** the page title is `Inputs/Button`, the sidebar order starts Playground, Variants, Sizes, Secondary Color, Colors, sizes `lg` `md` `sm` `xs` sit in one row with a leading icon, Secondary Color and Colors each show every `color` name, and the disabled story shows `filled`, `outline`, and `muted`
 
 #### Scenario: Mix page
 - **WHEN** a reader looks for the `MixButton` stories
@@ -102,11 +114,11 @@ The package SHALL export `Button` and `PrincepsButton` as separate components. I
 - **THEN** that button shows only the label
 
 ### Requirement: Button and MixButton document their props
-The docs page of `Button` SHALL describe `size`, `variant`, `color`, `shape`, `stroke`, `icon`, `secondaryColor`, `fixedSize`, `fullWidth`, and `disabled`. It SHALL NOT describe `MixButton`.
+The docs page of `Button` SHALL describe `size`, `variant`, `color`, `shape`, `stroke`, `icon`, `secondaryColor`, `fixedSize`, `fullWidth`, `disabled`, and `disabledVariant`. It SHALL NOT describe `MixButton`.
 
 #### Scenario: Button docs
 - **WHEN** a reader opens the docs page of `Inputs/Button`
-- **THEN** those props are described, including that `icon` is optional and `secondaryColor` accepts the same names as `color`
+- **THEN** those props are described, including that `icon` is optional, `secondaryColor` accepts the same names as `color`, and `disabledVariant` is `filled`, `outline`, or `muted`
 
 #### Scenario: MixButton docs
 - **WHEN** a reader looks for the docs page of `Inputs/MixButton`

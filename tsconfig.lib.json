@@ -9,8 +9,6 @@
   },
   "exclude": [
     "src/components/Deprecated/eventCardData.ts",
-    "src/**/*.stories.*",
-    "src/App.tsx",
-    "src/main.tsx"
+    "src/**/*.stories.*"
   ]
 }

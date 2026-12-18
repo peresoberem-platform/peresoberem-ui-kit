@@ -194,17 +194,21 @@ export function iconSurfaceClassName({
 }) {
   const look = disabledVariant ?? variant;
   const tone =
-    variant === 'filled'
-      ? secondaryColor == null
-        ? darkGlyph.has(color)
+    look === 'muted' && variant === 'filled'
+      ? secondaryColor === 'white'
+        ? 'white'
+        : 'black'
+      : variant === 'filled'
+        ? secondaryColor == null
+          ? darkGlyph.has(color)
+            ? 'black'
+            : 'white'
+          : secondaryColor === 'white' || secondaryColor === 'black'
+            ? secondaryColor
+            : 'custom'
+        : color === 'main'
           ? 'black'
-          : 'white'
-        : secondaryColor === 'white' || secondaryColor === 'black'
-          ? secondaryColor
-          : 'custom'
-      : color === 'main'
-        ? 'black'
-        : undefined;
+          : undefined;
 
   return iconSurface({
     ...(sized ? { size } : {}),

@@ -1,3 +1,4 @@
+import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import {
   createContext,
@@ -11,7 +12,6 @@ import {
 } from 'react';
 import { tv } from '../../styles/tv';
 
-import { Button } from '../Inputs/Button';
 import { IconButton } from '../Inputs/IconButton';
 import CloseIcon from '../../icons/Close';
 import { buttonPress, buttonText } from '../../styles/button';
@@ -182,14 +182,15 @@ export const DialogButton = forwardRef<HTMLButtonElement, DialogButtonProps>(fun
   const { variant: surface } = useContext(DialogContext);
 
   return (
-    <Button
+    <ButtonPrimitive
       ref={ref}
       className={answer({ surface, variant, size, disabled: Boolean(disabled), className })}
       disabled={disabled}
+      type="button"
       {...rest}
     >
       {children}
-    </Button>
+    </ButtonPrimitive>
   );
 });
 

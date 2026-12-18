@@ -56,7 +56,7 @@ For each purpose, the rendered story SHALL keep the appearance Storybook already
 #### Scenario: Icon button uses the new picture
 
 - **WHEN** a reader opens the `IconButton` stories
-- **THEN** the picture shows `filled` and `outline` together, the colors including `main` and `emerald`, `circle` and `square`, and a root that is not a button
+- **THEN** the picture shows `filled` and `outline` together, the colors including `main` and `emerald`, `circle` and `square`, and every example is a `button`
 
 #### Scenario: Achievement card fits the potential frame
 
@@ -105,3 +105,10 @@ A story marked `deprecated` SHALL appear in the catalog group `Deprecated`. A st
 
 - **WHEN** a reader opens the `Button` stories
 - **THEN** the catalog does not place them under `Deprecated`
+
+### Requirement: Achievement docs stay uncovered
+The achievement card docs page SHALL NOT render a story that starts with the details window already open. The description of the card props SHALL stay visible.
+
+#### Scenario: Docs page has no dialog
+- **WHEN** a reader opens the achievement card docs page
+- **THEN** no details window covers the description, and the window cannot be left open over that page

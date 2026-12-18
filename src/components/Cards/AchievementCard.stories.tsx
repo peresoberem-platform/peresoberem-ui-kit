@@ -94,6 +94,7 @@ export const New: Story = {
 };
 
 export const Open: Story = {
+  parameters: { docs: { disable: true } },
   args: { receivedAt, open: true },
   play: async () => {
     const dialog = screen.getByRole('dialog');
@@ -104,6 +105,7 @@ export const Open: Story = {
 };
 
 export const Close: Story = {
+  parameters: { docs: { disable: true } },
   args: { receivedAt, open: true },
   render: function CloseStory(args) {
     const [open, setOpen] = useState(true);

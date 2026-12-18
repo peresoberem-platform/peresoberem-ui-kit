@@ -284,7 +284,8 @@ export const AnswerButtons: Story = {
   ),
   play: async ({ canvas, userEvent }) => {
     const outside = canvas.getByRole('button', { name: 'Вне' });
-    expect(outside).toHaveStyle({ height: '40px', fontSize: '18px', backgroundColor: 'rgb(255, 242, 203)' });
+    expect(outside).toHaveStyle({ height: '40px', fontSize: '18px', backgroundColor: 'rgb(255, 242, 203)', borderRadius: '10px' });
+    expect(getComputedStyle(outside).minWidth).not.toBe('64px');
     expect(getComputedStyle(outside).textTransform).toBe('uppercase');
 
     await userEvent.click(canvas.getByRole('button', { name: 'Открыть' }));

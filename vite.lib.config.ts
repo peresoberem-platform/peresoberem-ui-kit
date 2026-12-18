@@ -46,8 +46,6 @@ const iconEntries = Object.fromEntries(
 );
 
 export default defineConfig({
-  // В библиотеку public/ копировать не надо: оттуда в dist приезжал vite.svg,
-  // нужный только dev-приложению и Storybook.
   publicDir: false,
   plugins: [
     tailwindcss(),
@@ -63,7 +61,7 @@ export default defineConfig({
     }),
     dts({
       include: ['src'],
-      exclude: ['src/**/*.stories.*', 'src/components/Deprecated/eventCardData.ts', 'src/App.*', 'src/main.tsx'],
+      exclude: ['src/**/*.stories.*', 'src/components/Deprecated/eventCardData.ts'],
       tsconfigPath: './tsconfig.lib.json',
       entryRoot: 'src',
     }),
