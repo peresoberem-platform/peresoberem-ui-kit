@@ -33,7 +33,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main и emerald, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. shape: circle или square, по умолчанию circle, у square радиус 5px. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. iconTone: light или dark, только для filled. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки. component задаёт корень: без него это button, с component пропы вроде href и to уходят этому элементу. Размер глифа задаёт врезка кнопки, цвет — variant, color и iconTone.',
+          'size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main и emerald, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. shape: circle или square, по умолчанию circle, у square радиус 5px. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. secondaryColor принимает те же имена, что color, и на filled красит иконку. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки. component задаёт корень: без него это button, с component пропы вроде href и to уходят этому элементу. Размер глифа задаёт врезка кнопки, цвет — variant, color и secondaryColor.',
       },
     },
   },
@@ -88,41 +88,6 @@ export const Playground: Story = {
   },
 };
 
-export const Colors: Story = {
-  render: () => (
-    <div style={row}>
-      {colors.map((color) => (
-        <IconButton key={color} color={color} aria-label={color} icon={<SettingIcon />} />
-      ))}
-    </div>
-  ),
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: 'main' })).toHaveStyle({
-      color: 'rgb(16, 24, 32)',
-      backgroundColor: 'rgb(252, 215, 87)',
-    });
-    await expect(canvas.getByRole('button', { name: 'yellow' })).toHaveStyle({
-      color: 'rgb(255, 255, 255)',
-      backgroundColor: 'rgb(252, 215, 87)',
-    });
-    await expect(canvas.getByRole('button', { name: 'white' })).toHaveStyle({
-      color: 'rgb(16, 24, 32)',
-    });
-    await expect(canvas.getByRole('button', { name: 'blue' })).toHaveStyle({
-      backgroundColor: 'rgb(34, 170, 224)',
-      color: 'rgb(16, 24, 32)',
-    });
-    await expect(canvas.getByRole('button', { name: 'blueLight' })).toHaveStyle({
-      backgroundColor: 'rgb(183, 234, 255)',
-      color: 'rgb(16, 24, 32)',
-    });
-    await expect(canvas.getByRole('button', { name: 'emerald' })).toHaveStyle({
-      backgroundColor: 'rgb(0, 149, 122)',
-      color: 'rgb(255, 255, 255)',
-    });
-  },
-};
-
 export const Variants: Story = {
   render: () => (
     <div style={row}>
@@ -144,22 +109,6 @@ export const Variants: Story = {
     await expect(canvas.getByRole('button', { name: 'Контур main' })).toHaveStyle({
       backgroundColor: 'rgba(0, 0, 0, 0)',
       color: 'rgb(16, 24, 32)',
-    });
-  },
-};
-
-export const Shapes: Story = {
-  render: () => (
-    <div style={row}>
-      <IconButton shape="circle" aria-label="Круг" icon={<SettingIcon />} />
-      <IconButton shape="square" aria-label="Квадрат" icon={<SettingIcon />} />
-    </div>
-  ),
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: 'Квадрат' })).toHaveStyle({
-      width: '40px',
-      height: '40px',
-      borderRadius: '5px',
     });
   },
 };
@@ -203,6 +152,81 @@ export const Sizes: Story = {
   },
 };
 
+export const SecondaryColor: Story = {
+  render: () => (
+    <div style={row}>
+      {colors.map((secondaryColor) => (
+        <IconButton
+          key={secondaryColor}
+          color="black"
+          secondaryColor={secondaryColor}
+          aria-label={secondaryColor}
+          icon={<SettingIcon />}
+        />
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'white' })).toHaveStyle({
+      color: 'rgb(255, 255, 255)',
+    });
+    await expect(canvas.getByRole('button', { name: 'black' })).toHaveStyle({
+      color: 'rgb(16, 24, 32)',
+    });
+  },
+};
+
+export const Colors: Story = {
+  render: () => (
+    <div style={row}>
+      {colors.map((color) => (
+        <IconButton key={color} color={color} aria-label={color} icon={<SettingIcon />} />
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'main' })).toHaveStyle({
+      color: 'rgb(16, 24, 32)',
+      backgroundColor: 'rgb(252, 215, 87)',
+    });
+    await expect(canvas.getByRole('button', { name: 'yellow' })).toHaveStyle({
+      color: 'rgb(255, 255, 255)',
+      backgroundColor: 'rgb(252, 215, 87)',
+    });
+    await expect(canvas.getByRole('button', { name: 'white' })).toHaveStyle({
+      color: 'rgb(16, 24, 32)',
+    });
+    await expect(canvas.getByRole('button', { name: 'blue' })).toHaveStyle({
+      backgroundColor: 'rgb(34, 170, 224)',
+      color: 'rgb(16, 24, 32)',
+    });
+    await expect(canvas.getByRole('button', { name: 'blueLight' })).toHaveStyle({
+      backgroundColor: 'rgb(183, 234, 255)',
+      color: 'rgb(16, 24, 32)',
+    });
+    await expect(canvas.getByRole('button', { name: 'emerald' })).toHaveStyle({
+      backgroundColor: 'rgb(0, 149, 122)',
+      color: 'rgb(255, 255, 255)',
+    });
+  },
+};
+
+export const Shapes: Story = {
+  render: () => (
+    <div style={row}>
+      <IconButton shape="circle" aria-label="Круг" icon={<SettingIcon />} />
+      <IconButton shape="square" aria-label="Квадрат" icon={<SettingIcon />} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Квадрат' })).toHaveStyle({
+      width: '40px',
+      height: '40px',
+      borderRadius: '5px',
+    });
+  },
+};
+
 export const Stroke: Story = {
   render: () => (
     <div style={row}>
@@ -239,30 +263,6 @@ export const Rotated: Story = {
   play: async ({ canvas }) => {
     const turned = canvas.getByRole('button', { name: 'Повёрнутая' }).firstElementChild as HTMLElement;
     await expect(turned).toHaveStyle({ transform: 'matrix(-1, 0, 0, -1, 0, 0)' });
-  },
-};
-
-export const IconTones: Story = {
-  render: () => (
-    <div style={row}>
-      <IconButton color="subjects" iconTone="light" aria-label="Светлая" icon={<SettingIcon />} />
-      <IconButton color="subjects" iconTone="dark" aria-label="Тёмная" icon={<SettingIcon />} />
-      <IconButton
-        variant="outline"
-        color="subjects"
-        iconTone="light"
-        aria-label="Контур игнорирует тон"
-        icon={<SettingIcon />}
-      />
-    </div>
-  ),
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: 'Тёмная' })).toHaveStyle({
-      color: 'rgb(16, 24, 32)',
-    });
-    await expect(canvas.getByRole('button', { name: 'Контур игнорирует тон' })).toHaveStyle({
-      color: 'rgb(13, 223, 147)',
-    });
   },
 };
 

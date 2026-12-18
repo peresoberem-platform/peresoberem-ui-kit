@@ -8,7 +8,7 @@ import type { IconColor } from '../../icons/color';
 type IconButtonSize = 'lg' | 'md' | 'sm' | 'xs';
 type IconButtonVariant = 'filled' | 'outline';
 type IconButtonShape = 'circle' | 'square';
-type IconButtonIconTone = 'light' | 'dark';
+type SecondaryColor = IconColor;
 type IconButtonDisabledVariant = 'filled' | 'outline' | 'muted';
 
 const darkGlyph: ReadonlySet<IconColor> = new Set(['main', 'white', 'blue', 'blueLight']);
@@ -55,10 +55,11 @@ const paintVar: Record<IconColor, string> = {
   emerald: 'var(--color-general-emerald)',
 };
 
-export function iconPaintStyle(color: IconColor): CSSProperties {
+export function iconPaintStyle(color: IconColor, secondaryColor?: IconColor): CSSProperties {
   return {
     ['--ib-paint' as string]: paintVar[color],
     ['--ib-muted' as string]: mutedVar[color],
+    ...(secondaryColor != null ? { ['--ib-ink' as string]: paintVar[secondaryColor] } : {}),
   };
 }
 
@@ -106,9 +107,14 @@ export const iconSurface = tv({
       true: 'icon-stroke',
       false: '',
     },
+    corners: {
+      icon: '',
+      label: '',
+    },
     tone: {
-      light: 'text-general-white',
-      dark: 'text-general-black',
+      white: 'text-general-white',
+      black: 'text-general-black',
+      custom: 'text-[var(--ib-ink)]',
     },
     disabledLook: {
       filled:
@@ -133,8 +139,13 @@ export const iconSurface = tv({
     {
       disabledLook: 'muted',
       variant: 'filled',
-      tone: 'light',
+      tone: 'white',
       class: 'disabled:text-general-white',
+    },
+    {
+      corners: 'label',
+      shape: 'circle',
+      class: 'rounded-full',
     },
     {
       disabledLook: 'muted',
@@ -162,35 +173,46 @@ export function iconSurfaceClassName({
   color = 'main',
   shape = 'circle',
   stroke = false,
-  iconTone,
+  secondaryColor,
   disabledVariant,
   className,
   disabledClass = false,
+  corners = 'icon',
+  sized = true,
 }: {
   size?: IconButtonSize;
   variant?: IconButtonVariant;
   color?: IconColor;
   shape?: IconButtonShape;
   stroke?: boolean;
-  iconTone?: IconButtonIconTone;
+  secondaryColor?: SecondaryColor;
   disabledVariant?: IconButtonDisabledVariant;
   className?: string;
   disabledClass?: boolean;
+  corners?: 'icon' | 'label';
+  sized?: boolean;
 }) {
   const look = disabledVariant ?? variant;
   const tone =
     variant === 'filled'
-      ? (iconTone ?? (darkGlyph.has(color) ? 'dark' : 'light'))
+      ? secondaryColor == null
+        ? darkGlyph.has(color)
+          ? 'black'
+          : 'white'
+        : secondaryColor === 'white' || secondaryColor === 'black'
+          ? secondaryColor
+          : 'custom'
       : color === 'main'
-        ? 'dark'
+        ? 'black'
         : undefined;
 
   return iconSurface({
-    size,
+    ...(sized ? { size } : {}),
     shape,
     color,
     variant,
     stroke,
+    corners,
     tone,
     disabledLook: disabledClass ? look : 'none',
     className,

@@ -11,7 +11,7 @@ import {
 } from 'react';
 import { tv } from '../../styles/tv';
 
-import { BaseButton } from '../Inputs/BaseButton';
+import { Button } from '../Inputs/Button';
 import { IconButton } from '../Inputs/IconButton';
 import CloseIcon from '../../icons/Close';
 import { buttonPress, buttonText } from '../../styles/button';
@@ -182,14 +182,14 @@ export const DialogButton = forwardRef<HTMLButtonElement, DialogButtonProps>(fun
   const { variant: surface } = useContext(DialogContext);
 
   return (
-    <BaseButton
+    <Button
       ref={ref}
       className={answer({ surface, variant, size, disabled: Boolean(disabled), className })}
       disabled={disabled}
       {...rest}
     >
       {children}
-    </BaseButton>
+    </Button>
   );
 });
 

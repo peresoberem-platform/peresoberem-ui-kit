@@ -2,7 +2,10 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { clsx } from 'clsx';
 import type { HTMLAttributes } from 'react';
 
-import { ControlPanelIcon } from '../Inputs/ControlPanelIcon';
+import InstructionIcon from '../../icons/Instruction';
+import OnlineIcon from '../../icons/Online';
+import TipsOnIcon from '../../icons/TipsOn';
+import { IconButton } from '../Inputs/IconButton';
 
 import styles from './SolutionsSwitch.module.scss';
 
@@ -167,23 +170,23 @@ export const SolutionsSwitch = ({
 
       {showIconPanel && (
         <div className={styles.iconPanel}>
-          <ControlPanelIcon
-            icon="instruction"
+          <IconButton
             className={styles.iconInstruction}
             onClick={onInstructionClick}
             aria-label="Инструкция"
+            icon={<InstructionIcon />}
           />
-          <ControlPanelIcon
-            icon="online"
+          <IconButton
             className={styles.iconOnline}
             onClick={onOnlineClick}
             aria-label="Онлайн"
+            icon={<OnlineIcon />}
           />
-          <ControlPanelIcon
-            icon="tipsOn"
+          <IconButton
             className={styles.iconTips}
             onClick={onTipsClick}
             aria-label="Подсказки"
+            icon={<TipsOnIcon />}
           />
         </div>
       )}

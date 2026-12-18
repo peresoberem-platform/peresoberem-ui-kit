@@ -58,22 +58,16 @@ export const textButton = tv({
   extend: buttonReset,
   base: [
     buttonDisabledOutline(),
-    'gap-1 min-w-[64px] px-4 border-[1.5px] border-transparent rounded-base',
-    'font-sans text-15 font-normal leading-none whitespace-nowrap normal-case',
+    buttonPress(),
+    'gap-1 min-w-[64px] px-4 border-[1.5px] border-transparent',
+    'font-sans font-normal leading-none whitespace-nowrap normal-case',
   ],
   variants: {
-    variant: {
-      main: [buttonPress({ shadow: 'press' }), 'bg-general-yellow text-general-black'],
-      light: [buttonPress({ shadow: 'press' }), 'bg-general-yellow-light text-general-black'],
-      white: [buttonPress({ shadow: 'press' }), 'bg-general-white text-general-black'],
-      black: [buttonPress({ shadow: 'onDark' }), 'bg-general-black text-general-white'],
-      grey: [buttonPress({ shadow: 'onGrey' }), 'bg-general-grey text-general-white'],
-    },
     size: {
       lg: 'h-8 text-18',
-      md: 'h-[30px]',
-      sm: 'h-[30px] text-15',
-      xs: 'h-[25px] rounded-small text-15',
+      md: 'h-[30px] text-15',
+      sm: 'h-[25px] text-15',
+      xs: 'h-4 text-15',
     },
     fixedSize: {
       true: '',
@@ -83,15 +77,18 @@ export const textButton = tv({
       true: 'w-full',
       false: '',
     },
+    leadingIcon: {
+      true: 'pl-0',
+      false: '',
+    },
   },
   compoundVariants: [
     { size: 'md', fixedSize: true, fullWidth: false, class: 'w-[120px]' },
     { size: 'sm', fixedSize: true, fullWidth: false, class: 'w-[120px]' },
     { size: 'xs', fixedSize: true, fullWidth: false, class: 'w-[120px]' },
-    { size: 'lg', fixedSize: true, fullWidth: false, class: 'w-[160px]' },
+    { size: 'lg', fixedSize: true, fullWidth: false, class: 'w-[180px]' },
   ],
   defaultVariants: {
-    variant: 'main',
     size: 'md',
     fixedSize: false,
     fullWidth: false,

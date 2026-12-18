@@ -18,7 +18,7 @@ import {
 } from 'react';
 
 import { Avatar } from '../Data display/Avatar';
-import { BaseButton } from '../Inputs/BaseButton';
+import { Button } from '../Inputs/Button';
 import { IconButton } from '../Inputs/IconButton';
 import { Stack } from '../Layout/Stack';
 import ArrowDownFullIcon from '../../icons/ArrowDownFull';
@@ -114,7 +114,7 @@ type LinkishProps = {
 function linkRoot(component: ElementType | undefined, href: string | undefined) {
   if (component) return component;
   if (href) return NavigationMenuPrimitive.Link;
-  return BaseButton;
+  return Button;
 }
 
 const defaultBreakpoints = { md: 768, lg: 1080 };
@@ -314,13 +314,13 @@ function NavigationMenuMenu({ className, children, ...rest }: HTMLAttributes<HTM
         <NavigationMenuPrimitive.List className={menuListReset()}>
           {items[0]}
           {items.length > 1 ? (
-            <BaseButton
+            <Button
               className={menuEllipsis({ color })}
               aria-label="Ещё"
               onClick={() => setExpanded(true)}
             >
               …
-            </BaseButton>
+            </Button>
           ) : null}
         </NavigationMenuPrimitive.List>
       </NavigationMenuPrimitive.Root>

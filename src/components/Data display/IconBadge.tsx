@@ -5,7 +5,7 @@ import { tv } from '../../styles/tv';
 import type { IconColor } from '../../icons/color';
 
 import type {
-  IconButtonIconTone,
+  IconButtonSecondaryColor,
   IconButtonShape,
   IconButtonSize,
   IconButtonVariant,
@@ -26,7 +26,7 @@ export interface IconBadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'c
   shape?: IconButtonShape;
   stroke?: boolean;
   rotated?: boolean;
-  iconTone?: IconButtonIconTone;
+  secondaryColor?: IconButtonSecondaryColor;
   icon: ReactNode;
 }
 
@@ -38,7 +38,7 @@ export const IconBadge = forwardRef<HTMLSpanElement, IconBadgeProps>(function Ic
     shape = 'circle',
     stroke = false,
     rotated = false,
-    iconTone,
+    secondaryColor,
     icon,
     className,
     style,
@@ -50,14 +50,14 @@ export const IconBadge = forwardRef<HTMLSpanElement, IconBadgeProps>(function Ic
     <span
       ref={ref}
       {...rest}
-      style={{ ...iconPaintStyle(color), ...style }}
+      style={{ ...iconPaintStyle(color, secondaryColor), ...style }}
       className={iconSurfaceClassName({
         size,
         variant,
         color,
         shape,
         stroke,
-        iconTone,
+        secondaryColor,
         className,
       })}
     >

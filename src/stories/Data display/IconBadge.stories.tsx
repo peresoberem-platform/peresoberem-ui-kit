@@ -32,7 +32,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Неинтерактивный значок. size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: семнадцать цветов, по умолчанию main. shape: circle или square, по умолчанию circle. stroke включает обводку цветом иконки. rotated поворачивает иконку на 180°. iconTone: light или dark, только для filled. icon — компонент иконки. Свойств кнопки и disabled нет.',
+          'Неинтерактивный значок. size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: семнадцать цветов, по умолчанию main. shape: circle или square, по умолчанию circle. stroke включает обводку цветом иконки. rotated поворачивает иконку на 180°. secondaryColor: white или black, только для filled. icon — компонент иконки. Свойств кнопки и disabled нет.',
       },
     },
   },
@@ -191,9 +191,9 @@ export const Rotated: Story = {
 export const IconTones: Story = {
   render: () => (
     <div style={row}>
-      <IconBadge data-testid="icon-badge" color="subjects" iconTone="light" icon={<SettingIcon />} />
-      <IconBadge data-testid="icon-badge" color="subjects" iconTone="dark" icon={<SettingIcon />} />
-      <IconBadge data-testid="icon-badge" variant="outline" color="subjects" iconTone="light" icon={<SettingIcon />} />
+      <IconBadge data-testid="icon-badge" color="subjects" secondaryColor="white" icon={<SettingIcon />} />
+      <IconBadge data-testid="icon-badge" color="subjects" secondaryColor="black" icon={<SettingIcon />} />
+      <IconBadge data-testid="icon-badge" variant="outline" color="subjects" secondaryColor="white" icon={<SettingIcon />} />
     </div>
   ),
   play: async ({ canvas }) => {

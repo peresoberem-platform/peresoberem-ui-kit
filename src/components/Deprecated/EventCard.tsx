@@ -231,7 +231,6 @@ export const EventCard = (props: EventCardProps) => {
 
             <div className={styles.announcementFooter}>
               <Button
-                variant="main"
                 className={styles.announcementAction}
                 disabled={actionDisabled}
                 onClick={onAction}

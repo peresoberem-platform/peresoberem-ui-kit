@@ -13,7 +13,7 @@ export type { IconColor };
 export type IconButtonSize = 'lg' | 'md' | 'sm' | 'xs';
 export type IconButtonVariant = 'filled' | 'outline';
 export type IconButtonShape = 'circle' | 'square';
-export type IconButtonIconTone = 'light' | 'dark';
+export type IconButtonSecondaryColor = IconColor;
 export type IconButtonDisabledVariant = 'filled' | 'outline' | 'muted';
 
 export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
@@ -23,7 +23,7 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   shape?: IconButtonShape;
   stroke?: boolean;
   rotated?: boolean;
-  iconTone?: IconButtonIconTone;
+  secondaryColor?: IconButtonSecondaryColor;
   disabledVariant?: IconButtonDisabledVariant;
   icon: ReactNode;
   component?: ElementType;
@@ -51,7 +51,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
     shape = 'circle',
     stroke = false,
     rotated = false,
-    iconTone,
+    secondaryColor,
     disabledVariant,
     icon,
     className,
@@ -69,14 +69,14 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       color,
       shape,
       stroke,
-      iconTone,
+      secondaryColor,
       disabledVariant,
       className,
       disabledClass: true,
     }),
   });
 
-  const paint = { ...iconPaintStyle(color), ...style };
+  const paint = { ...iconPaintStyle(color, secondaryColor), ...style };
 
   if (Component != null) {
     return (

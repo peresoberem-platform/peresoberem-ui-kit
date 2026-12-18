@@ -6,6 +6,7 @@
 
 ## Requirements
 
+
 ### Requirement: The icon is a prop
 `IconButton` SHALL center the icon component passed in `icon`. It SHALL NOT take the glyph as `children`. The glyph SHALL NOT be selected by name.
 
@@ -55,11 +56,11 @@ The package SHALL NOT export `AddCategoryButton`. `IconButton` stories SHALL NOT
 - **THEN** `AddCategoryButton` is not an export
 
 ### Requirement: Stories show the circle, not the icon catalog
-Stories SHALL use the title `Inputs/IconButton`. They SHALL show the variants together, both shapes, every color including `emerald`, the diameters, `stroke`, `rotated`, icon tones, disabled variants, and a root that is not a button. The playground SHALL start at `main`. The Docs story SHALL describe the props. There SHALL be no Plus story and no icon catalog.
+Stories SHALL use the title `Inputs/IconButton`. They SHALL show the variants together, both shapes, every color including `emerald`, the diameters, `stroke`, `rotated`, `secondaryColor`, disabled variants, and a root that is not a button. The playground SHALL start at `main`. The Docs story SHALL describe the props. There SHALL be no Plus story and no icon catalog.
 
 #### Scenario: Circle page
 - **WHEN** a reader opens the `IconButton` stories
-- **THEN** the page title is `Inputs/IconButton`, the colors sit with `SettingIcon`, the four diameters sit in one row, and the icon-name catalog is not on this page
+- **THEN** the page title is `Inputs/IconButton`, the sidebar order starts Playground, Variants, Sizes, Secondary Color, Colors, Secondary Color shows every `color` name on a black fill, Colors shows every `color` name with `SettingIcon`, the four diameters sit in one row, and the icon-name catalog is not on this page
 
 #### Scenario: Variants sit together
 - **WHEN** a reader opens the variants story
@@ -71,17 +72,17 @@ Stories SHALL use the title `Inputs/IconButton`. They SHALL show the variants to
 
 #### Scenario: Docs lists the props
 - **WHEN** a reader opens the Docs story
-- **THEN** the page describes `variant`, `shape`, `color`, `stroke`, `rotated`, `iconTone`, `disabledVariant`, `size`, `icon`, and `component`
+- **THEN** the page describes `variant`, `shape`, `color`, `stroke`, `rotated`, `secondaryColor`, `disabledVariant`, `size`, `icon`, and `component`
 
 #### Scenario: Link root
 - **WHEN** a reader opens the story for another root element
 - **THEN** an `IconButton` with `component` and `href` is an anchor and keeps the circle
 
 ### Requirement: Emerald color
-`color` SHALL accept `emerald` in addition to the existing colors. A filled `emerald` button SHALL use `--color-general-emerald-base` and a white glyph when `iconTone` is omitted. An outline `emerald` button SHALL use an emerald glyph. A muted disabled `emerald` button SHALL use `--color-general-emerald-light`. `stroke` on a filled `emerald` button SHALL be white when `iconTone` is omitted.
+`color` SHALL accept `emerald` in addition to the existing colors. A filled `emerald` button SHALL use `--color-general-emerald-base` and a white glyph when `secondaryColor` is omitted. An outline `emerald` button SHALL use an emerald glyph. A muted disabled `emerald` button SHALL use `--color-general-emerald-light`. `stroke` on a filled `emerald` button SHALL be white when `secondaryColor` is omitted.
 
 #### Scenario: Filled emerald
-- **WHEN** the caller sets `color` to `emerald` on a filled button and omits `iconTone`
+- **WHEN** the caller sets `color` to `emerald` on a filled button and omits `secondaryColor`
 - **THEN** the fill is `--color-general-emerald-base` and the icon is white
 
 #### Scenario: Muted emerald
@@ -176,26 +177,26 @@ Pressing the button SHALL be `:active`. There SHALL be no `touched` prop. `fille
 - **THEN** there is no fill, there is no border, and the icon is rules light
 
 ### Requirement: Filled icon color
-On a non-disabled `filled` button the glyph SHALL use the table color. `iconTone` `light` or `dark` SHALL apply only to `filled` and SHALL force white or general black base. On `outline`, `iconTone` SHALL have no effect. `main`, `blue`, and `blueLight` SHALL use a general black base glyph.
+On a non-disabled `filled` button the glyph SHALL use the table color. `secondaryColor` SHALL accept every `color` name, SHALL apply only to `filled`, and SHALL paint the glyph in that color. On `outline`, `secondaryColor` SHALL have no effect. `main`, `blue`, and `blueLight` SHALL use a general black base glyph. There SHALL be no `iconTone` prop.
 
 #### Scenario: Frame glyph is white
-- **WHEN** the variant is `filled`, `iconTone` is omitted, and `color` is `yellow`
+- **WHEN** the variant is `filled`, `secondaryColor` is omitted, and `color` is `yellow`
 - **THEN** the icon is white
 
 #### Scenario: Saturated colors are white
-- **WHEN** the variant is `filled`, `iconTone` is omitted, and `color` is `subjects`, `after`, `reasons`, `departments`, `rules`, `ally`, `opposite`, `solution`, `costs`, `stages`, `result`, or `black`
+- **WHEN** the variant is `filled`, `secondaryColor` is omitted, and `color` is `subjects`, `after`, `reasons`, `departments`, `rules`, `ally`, `opposite`, `solution`, `costs`, `stages`, `result`, or `black`
 - **THEN** the icon is white
 
 #### Scenario: Main and pale fills keep a dark glyph
-- **WHEN** the variant is `filled`, `iconTone` is omitted, and `color` is `main`, `white`, `blue`, or `blueLight`
+- **WHEN** the variant is `filled`, `secondaryColor` is omitted, and `color` is `main`, `white`, `blue`, or `blueLight`
 - **THEN** the icon is general black base
 
 #### Scenario: Icon tone overrides the table
-- **WHEN** the variant is `filled`, `color` is `subjects`, and `iconTone` is `dark`
+- **WHEN** the variant is `filled`, `color` is `subjects`, and `secondaryColor` is `"black"`
 - **THEN** the icon is general black base
 
 #### Scenario: Outline ignores icon tone
-- **WHEN** the variant is `outline`, `color` is `subjects`, and `iconTone` is `light`
+- **WHEN** the variant is `outline`, `color` is `subjects`, and `secondaryColor` is `"white"`
 - **THEN** the icon is subjects base
 
 ### Requirement: Stroke draws the button border
@@ -206,7 +207,7 @@ On a non-disabled `filled` button the glyph SHALL use the table color. `iconTone
 - **THEN** the button has no border
 
 #### Scenario: Stroke follows the glyph
-- **WHEN** the caller sets `stroke` on a `filled` `yellow` button and omits `iconTone`
+- **WHEN** the caller sets `stroke` on a `filled` `yellow` button and omits `secondaryColor`
 - **THEN** the button border is 1.5px and white
 
 #### Scenario: Main stroke is black
@@ -229,7 +230,7 @@ On a non-disabled `filled` button the glyph SHALL use the table color. `iconTone
 - **THEN** the icon turns back to 0° with a transition
 
 ### Requirement: Muted color pairs
-For `disabledVariant` `muted`, the light tone SHALL be subjects light, after light, reasons light, departments light, rules light, ally light, opposite light, solution light, costs light, stages light, result selected, general yellow light for both `main` and `yellow`, general blue light for both `blue` and `blueLight`, and general grey light for both `black` and `white`. A muted `filled` button SHALL use a general black base icon unless `iconTone` is `light`.
+For `disabledVariant` `muted`, the light tone SHALL be subjects light, after light, reasons light, departments light, rules light, ally light, opposite light, solution light, costs light, stages light, result selected, general yellow light for both `main` and `yellow`, general blue light for both `blue` and `blueLight`, and general grey light for both `black` and `white`. A muted `filled` button SHALL use a general black base icon unless `secondaryColor` is `"white"`.
 
 #### Scenario: Yellow muted
 - **WHEN** the caller disables a `filled` `yellow` button with `disabledVariant` `muted`

@@ -1,10 +1,9 @@
 export * from './Button';
-export * from './MixButton';
 export * from './PrincepsButton';
 export { IconButton } from './IconButton';
 export type {
   IconButtonDisabledVariant,
-  IconButtonIconTone,
+  IconButtonSecondaryColor,
   IconButtonProps,
   IconButtonShape,
   IconButtonSize,
