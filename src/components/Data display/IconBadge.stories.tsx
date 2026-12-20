@@ -2,28 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
 import ArrowRightIcon from '../../icons/ArrowRight';
+import { iconColors } from '../../icons/color';
 import SettingIcon from '../../icons/Setting';
-import { IconBadge, type IconColor } from '../../index';
+import { IconBadge } from '../../index';
 
-const colors: IconColor[] = [
-  'subjects',
-  'after',
-  'reasons',
-  'departments',
-  'rules',
-  'ally',
-  'opposite',
-  'solution',
-  'costs',
-  'stages',
-  'result',
-  'main',
-  'yellow',
-  'black',
-  'white',
-  'blueLight',
-  'blue',
-];
+const colors = iconColors;
 
 const meta = {
   component: IconBadge,
@@ -32,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Неинтерактивный значок. size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: семнадцать цветов, по умолчанию main. shape: circle или square, по умолчанию circle. stroke включает обводку цветом иконки. rotated поворачивает иконку на 180°. secondaryColor: white или black, только для filled. icon — компонент иконки. Свойств кнопки и disabled нет.',
+          'Неинтерактивный значок. size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main и emerald, по умолчанию main. shape: circle или square, по умолчанию circle. stroke включает обводку цветом иконки. rotated поворачивает иконку на 180°. secondaryColor: white или black, только для filled. icon — компонент иконки. Свойств кнопки и disabled нет.',
       },
     },
   },
@@ -95,10 +78,19 @@ export const Colors: Story = {
   render: () => (
     <div style={row}>
       {colors.map((color) => (
-        <IconBadge data-testid="icon-badge" key={color} color={color} icon={<SettingIcon />} />
+        <IconBadge data-testid={color} key={color} color={color} icon={<SettingIcon />} />
       ))}
     </div>
   ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByTestId('emerald')).toHaveStyle({
+      backgroundColor: 'rgb(0, 149, 122)',
+    });
+    expect(colors).toContain('emerald');
+    expect(canvas.getAllByTestId(/^(subjects|after|reasons|departments|rules|ally|opposite|solution|costs|stages|result|main|yellow|black|white|blueLight|blue|emerald)$/)).toHaveLength(
+      colors.length,
+    );
+  },
 };
 
 export const Variants: Story = {

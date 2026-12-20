@@ -3,7 +3,6 @@ export * from './CatalogCard';
 export * from './ProfileCategoryButton';
 export * from './BreadcrumbLinks';
 export * from './SolutionsSwitch';
-export * from './Pagination';
 export * from './Footer';
 export * from './Text';
 export * from './Menu';

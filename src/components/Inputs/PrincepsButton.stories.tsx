@@ -8,6 +8,14 @@ const variants: PrincepsButtonVariant[] = ['main', 'attribute', 'solution'];
 const meta = {
   component: PrincepsButton,
   tags: ['autodocs', 'beta'],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'variant: main, attribute или solution, по умолчанию main. halfSize сужает коробку. disabled снимает заливку, рисует серую обводку 1.5px и не активирует кнопку. children — подпись, Medium, прописными, в одну строку. size, fixedSize и fullWidth нет: коробку задаёт ширина окна.',
+      },
+    },
+  },
   args: {
     children: 'Опубликовать',
     variant: 'main',

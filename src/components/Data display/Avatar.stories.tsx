@@ -39,7 +39,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   args: { name: 'Анна', size: 'md' },
   play: async ({ canvas }) => {
-    const image = await canvas.findByRole('img', { name: 'Анна' });
+    const image = (await canvas.findByRole('img', { name: 'Анна' })) as HTMLImageElement;
     const avatar = image.parentElement as HTMLElement;
     await expect(avatar).toHaveStyle({ width: '40px', height: '40px', borderRadius: '50%' });
     expect(image).toHaveAttribute('src', annaSrc);
@@ -81,7 +81,7 @@ export const Photo: Story = {
   args: { name: 'Анна', src: explicitSrc },
   render: (args) => <Avatar name={args.name} size={args.size} src={args.src} />,
   play: async ({ canvas }) => {
-    const image = await canvas.findByRole('img', { name: 'Анна' });
+    const image = (await canvas.findByRole('img', { name: 'Анна' })) as HTMLImageElement;
     const avatar = image.parentElement as HTMLElement;
     expect(image).toHaveAttribute('src', explicitSrc);
     expect(getComputedStyle(image).objectFit).toBe('cover');

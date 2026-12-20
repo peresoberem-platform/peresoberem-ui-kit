@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { Description, IconGallery, IconItem, Primary, Title } from '@storybook/addon-docs/blocks';
+import { ArgTypes, Description, IconGallery, IconItem, Primary, Title } from '@storybook/addon-docs/blocks';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
@@ -25,6 +25,7 @@ function IconsDocsPage() {
     <>
       <Title />
       <Description />
+      <ArgTypes />
       <IconGallery>
         {icons.map(({ name, Icon }) => (
           <IconItem key={name} name={name}>

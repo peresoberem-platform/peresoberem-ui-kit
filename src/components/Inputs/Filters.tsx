@@ -118,15 +118,7 @@ function FiltersRoot({
 }: FiltersProps) {
   const [uncontrolled, setUncontrolled] = useState<FiltersValue>(defaultValue ?? {});
   const current = value ?? uncontrolled;
-  const currentRef = useRef(current);
-  currentRef.current = current;
-  const onValueChangeRef = useRef(onValueChange);
-  onValueChangeRef.current = onValueChange;
-  const valuePropRef = useRef(value);
-  valuePropRef.current = value;
-
-  const namesRef = useRef(new Set<string>());
-  const [namesVersion, setNamesVersion] = useState(0);
+  const [names, setNames] = useState<string[]>([]);
   const [openName, setOpenName] = useState<string | null>(null);
   const [narrow, setNarrow] = useState(false);
 
@@ -139,35 +131,35 @@ function FiltersRoot({
     return () => query.removeEventListener('change', update);
   }, [collapse]);
 
-  const publish = useCallback((next: FiltersValue) => {
-    if (valuePropRef.current === undefined) setUncontrolled(next);
-    onValueChangeRef.current?.(next);
-  }, []);
+  const publish = useCallback(
+    (next: FiltersValue) => {
+      if (value === undefined) setUncontrolled(next);
+      onValueChange?.(next);
+    },
+    [onValueChange, value],
+  );
 
   const register = useCallback((name: string) => {
-    if (namesRef.current.has(name)) return;
-    namesRef.current.add(name);
-    setNamesVersion((version) => version + 1);
+    setNames((currentNames) => (currentNames.includes(name) ? currentNames : [...currentNames, name]));
   }, []);
 
   const unregister = useCallback((name: string) => {
-    namesRef.current.delete(name);
-    setNamesVersion((version) => version + 1);
+    setNames((currentNames) => currentNames.filter((item) => item !== name));
   }, []);
 
   const setGroup = useCallback(
     (name: string, ids: string[]) => {
-      publish({ ...currentRef.current, [name]: ids });
+      publish({ ...current, [name]: ids });
     },
-    [publish],
+    [current, publish],
   );
 
   const clear = useCallback(() => {
-    const next = { ...currentRef.current };
-    for (const name of namesRef.current) next[name] = [];
+    const next = { ...current };
+    for (const name of names) next[name] = [];
     publish(next);
     setOpenName(null);
-  }, [publish]);
+  }, [current, names, publish]);
 
   const context: FiltersContextValue = {
     value: current,
@@ -178,10 +170,8 @@ function FiltersRoot({
     openName,
     setOpenName,
     clear,
-    hasSelection: [...namesRef.current].some((name) => (current[name]?.length ?? 0) > 0),
+    hasSelection: names.some((name) => (current[name]?.length ?? 0) > 0),
   };
-
-  void namesVersion;
 
   return (
     <FiltersContext.Provider value={context}>
@@ -210,11 +200,12 @@ function itemLabel(children: ReactNode, value: string) {
 
 function FiltersGroup({ name, label, multiple = true, children }: FiltersGroupProps) {
   const filters = useFilters();
+  const { register, unregister } = filters;
 
   useEffect(() => {
-    filters.register(name);
-    return () => filters.unregister(name);
-  }, [filters.register, filters.unregister, name]);
+    register(name);
+    return () => unregister(name);
+  }, [register, unregister, name]);
 
   const popupRef = useRef<HTMLDivElement>(null);
   const selected = filters.value[name] ?? [];

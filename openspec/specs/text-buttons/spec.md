@@ -114,7 +114,7 @@ The package SHALL export `Button` and `PrincepsButton` as separate components. I
 - **THEN** that button shows only the label
 
 ### Requirement: Button and MixButton document their props
-The docs page of `Button` SHALL describe `size`, `variant`, `color`, `stroke`, `icon`, `secondaryColor`, `fixedSize`, `fullWidth`, `disabled`, and `disabledVariant`. It SHALL NOT describe `shape` or `MixButton`.
+The docs page of `Button` SHALL describe `size`, `variant`, `color`, `stroke`, `icon`, `secondaryColor`, `fixedSize`, `fullWidth`, `disabled`, and `disabledVariant`. It SHALL NOT describe `shape` or `MixButton`. The docs page of `PrincepsButton` SHALL describe `variant`, `halfSize`, `disabled`, and the label.
 
 #### Scenario: Button docs
 - **WHEN** a reader opens the docs page of `Inputs/Button`
@@ -135,6 +135,10 @@ The docs page of `Button` SHALL describe `size`, `variant`, `color`, `stroke`, `
 #### Scenario: Story module loads outside Vitest
 - **WHEN** Storybook loads the `PrincepsButton` story module
 - **THEN** the module does not import `vitest/browser`
+
+#### Scenario: Princeps docs
+- **WHEN** a reader opens the docs page of `Inputs/PrincepsButton`
+- **THEN** the page describes `variant`, `halfSize`, `disabled`, and the label
 
 ### Requirement: Button surface matches IconButton
 `Button` SHALL take `variant` `filled` or `outline`, `color` from the `IconButton` color set, and `stroke`. It SHALL NOT take `shape`. Omitted values SHALL be `filled`, `main`, and `stroke` false. Fill, glyph color, and border SHALL follow the `IconButton` rules for those props. Every corner SHALL use a 10px radius. The height SHALL stay on the `Button` size table.

@@ -58,7 +58,7 @@ the metrics.
 | Buttons | `Button`, `IconButton`, `PrincepsButton`, `ProfileCategoryButton` |
 | Cards | `EventCard`, `CatalogCard`, `AchiveCard`, `CardText`, `CardFooterStat` |
 | Comments | `Comment` |
-| Navigation | `Header`, `HeaderLogo`, `HeaderMenuLink`, `BreadcrumbLinks`, `SolutionsTopper`, `Pagination`, `CaretCategoryIcon` |
+| Navigation | `Header`, `HeaderLogo`, `HeaderMenuLink`, `BreadcrumbLinks`, `SolutionsTopper`, `Pagination` (составной ряд: `Item`, `Link`, `Previous`, `Next`, `Ellipsis`), `CaretCategoryIcon` |
 | User | `UserBox`, `UserProfileExpertIcon` |
 | Forms and lists | `Select`, `Dropdown`, `Filters` |
 | Modals | `Dialog` |

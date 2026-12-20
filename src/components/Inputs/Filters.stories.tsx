@@ -101,7 +101,7 @@ export const SingleSelection: Story = {
   },
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole('combobox', { name: 'Все типы Онлайн' }));
-    await userEvent.click(canvas.getByRole('option', { name: 'Офлайн' }));
+    await userEvent.click(await canvas.findByRole('option', { name: 'Офлайн' }));
     await expect(canvas.getByRole('listbox')).toBeVisible();
     await expect(canvas.getByRole('combobox', { name: 'Все типы Офлайн' })).toBeVisible();
     await expect(args.onValueChange).toHaveBeenCalledWith({ mode: ['offline'] });
@@ -152,7 +152,7 @@ export const TwoGroups: Story = {
   },
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole('combobox', { name: 'Категория' }));
-    const rules = canvas.getByRole('option', { name: 'Правила' });
+    const rules = await canvas.findByRole('option', { name: 'Правила' });
     await userEvent.click(rules);
     await expect(rules).toHaveAttribute('aria-selected', 'true');
     await expect(canvas.getByRole('listbox')).toBeVisible();
