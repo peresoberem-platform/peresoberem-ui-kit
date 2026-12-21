@@ -88,6 +88,10 @@ export const iconSurface = tv({
       sm: 'size-[30px] min-w-[30px] min-h-[30px] p-1 text-[20px]',
       xs: 'size-4 min-w-4 min-h-4 p-[1.25px] text-[17.5px]',
     },
+    count: {
+      true: 'group w-auto min-w-0',
+      false: '',
+    },
     shape: {
       circle: 'rounded-[50%]',
       square: 'rounded-small',
@@ -181,6 +185,32 @@ export const iconSurface = tv({
       stroke: true,
       class: 'icon-stroke-muted',
     },
+    {
+      count: true,
+      size: 'lg',
+      class: 'h-16 min-h-16 gap-2 p-2 text-[40px]',
+    },
+    {
+      count: true,
+      size: 'md',
+      class: 'h-8 min-h-8 gap-2 p-2 text-[20px]',
+    },
+    {
+      count: true,
+      size: 'sm',
+      class: 'h-[30px] min-h-[30px] gap-1 p-1 text-[20px]',
+    },
+    {
+      count: true,
+      size: 'xs',
+      class: 'h-4 min-h-4 gap-1 py-0 pr-1 pl-0 text-[20px]',
+    },
+    {
+      count: true,
+      shape: 'circle',
+      corners: 'icon',
+      class: 'rounded-full',
+    },
   ],
 });
 
@@ -196,6 +226,7 @@ export function iconSurfaceClassName({
   disabledClass = false,
   corners = 'icon',
   sized = true,
+  count = false,
 }: {
   size?: IconButtonSize;
   variant?: IconButtonVariant;
@@ -208,6 +239,7 @@ export function iconSurfaceClassName({
   disabledClass?: boolean;
   corners?: 'icon' | 'label';
   sized?: boolean;
+  count?: boolean;
 }) {
   const look = disabledVariant ?? variant;
   const tone =
@@ -236,6 +268,7 @@ export function iconSurfaceClassName({
     corners,
     tone,
     disabledLook: disabledClass ? look : 'none',
+    count,
     className,
   });
 }

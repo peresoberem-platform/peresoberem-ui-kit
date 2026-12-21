@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: lg, md, sm, xs, по умолчанию md. variant, color, shape, stroke, secondaryColor и icon совпадают с IconButton, включая yellowLight, greyLight и grey. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции, не показывает hover-тень и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
+          'size: lg, md, sm, xs, по умолчанию md. variant, color, shape, stroke, secondaryColor, icon и count совпадают с IconButton, включая yellowLight, greyLight и grey. count — необязательное число рядом с иконкой; без пропа числа нет, 0 показывается. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции, не показывает hover-тень и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
       },
     },
   },
@@ -47,6 +47,7 @@ export const Playground: Story = {
     await expect(link.tagName).toBe('A');
     await expect(link).toHaveAttribute('href', '#icon');
     await expect(link).toHaveStyle({ width: '40px', height: '40px', backgroundColor: 'rgb(252, 215, 87)' });
+    await expect(link.querySelector('[data-icon-count]')).toBeNull();
   },
 };
 
@@ -140,6 +141,61 @@ export const Component: Story = {
     const link = canvas.getByRole('link', { name: 'Маршрут' });
     await expect(link).toHaveAttribute('data-route', '/settings');
     await expect(link).toHaveAttribute('href', '/settings');
+  },
+};
+
+export const Count: Story = {
+  render: () => (
+    <div style={row}>
+      <IconLink href="#filled" count={3} aria-label="Заливка 3" icon={<SettingIcon />} />
+      <IconLink href="#outline" variant="outline" color="subjects" count={3} aria-label="Контур 3" icon={<SettingIcon />} />
+      <IconLink href="#wide" count={12} aria-label="Две цифры 12" icon={<SettingIcon />} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const filled = canvas.getByRole('link', { name: 'Заливка 3' });
+    await expect(filled).toHaveStyle({ height: '40px' });
+    await expect(filled.getBoundingClientRect().width).toBeGreaterThan(40);
+    await expect(filled.querySelector('[data-icon-count]')).toHaveTextContent('3');
+    await expect(filled.querySelector('[data-icon-count]')).toHaveStyle({
+      backgroundColor: 'rgb(255, 255, 255)',
+      color: 'rgb(16, 24, 32)',
+    });
+
+    await expect(canvas.getByRole('link', { name: 'Контур 3' }).querySelector('[data-icon-count]')).toHaveStyle({
+      backgroundColor: 'rgb(252, 215, 87)',
+      color: 'rgb(13, 223, 147)',
+    });
+
+    const two = canvas.getByRole('link', { name: 'Две цифры 12' });
+    await expect(two.getBoundingClientRect().width).toBeGreaterThan(filled.getBoundingClientRect().width);
+  },
+};
+
+export const CountDisabled: Story = {
+  render: () => (
+    <div style={row}>
+      <IconLink href="#filled-off" disabled count={3} aria-label="Заливка 3" icon={<SettingIcon />} />
+      <IconLink
+        href="#outline-off"
+        variant="outline"
+        color="subjects"
+        disabled
+        count={3}
+        aria-label="Контур 3"
+        icon={<SettingIcon />}
+      />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'Заливка 3' }).querySelector('[data-icon-count]')).toHaveStyle({
+      backgroundColor: 'rgb(255, 255, 255)',
+      color: 'rgb(136, 135, 135)',
+    });
+    await expect(canvas.getByRole('link', { name: 'Контур 3' }).querySelector('[data-icon-count]')).toHaveStyle({
+      backgroundColor: 'rgb(136, 135, 135)',
+      color: 'rgb(255, 255, 255)',
+    });
   },
 };
 

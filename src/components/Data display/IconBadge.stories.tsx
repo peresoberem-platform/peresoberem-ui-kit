@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Неинтерактивный значок. size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main, emerald, yellowLight, greyLight и grey, по умолчанию main. shape: circle или square, по умолчанию circle. stroke включает обводку цветом иконки. rotated поворачивает иконку на 180°. secondaryColor принимает те же имена, что color, и на filled красит иконку. icon — компонент иконки. Свойств кнопки и disabled нет.',
+          'Неинтерактивный значок. size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main, emerald, yellowLight, greyLight и grey, по умолчанию main. shape: circle или square, по умолчанию circle. stroke включает обводку цветом иконки. rotated поворачивает иконку на 180°. secondaryColor принимает те же имена, что color, и на filled красит иконку. icon — компонент иконки. count — необязательное число рядом с иконкой; без пропа числа нет, 0 показывается. Свойств кнопки и disabled нет.',
       },
     },
   },
@@ -71,6 +71,7 @@ export const Playground: Story = {
     });
     const glyph = badge.querySelector('svg')!;
     await expect(glyph).toHaveStyle({ width: '29.5px', height: '29.5px' });
+    await expect(badge.querySelector('[data-icon-count]')).toBeNull();
   },
 };
 
@@ -195,6 +196,35 @@ export const Rotated: Story = {
   play: async ({ canvas }) => {
     const turned = canvas.getAllByTestId('icon-badge')[1].firstElementChild as HTMLElement;
     await expect(turned).toHaveStyle({ transform: 'matrix(-1, 0, 0, -1, 0, 0)' });
+  },
+};
+
+export const Count: Story = {
+  render: () => (
+    <div style={row}>
+      <IconBadge data-testid="filled" shape="square" count={3} icon={<SettingIcon />} />
+      <IconBadge data-testid="outline" variant="outline" color="subjects" count={3} icon={<SettingIcon />} />
+      <IconBadge data-testid="zero" count={0} icon={<SettingIcon />} />
+      <IconBadge data-testid="wide" count={12} icon={<SettingIcon />} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const filled = canvas.getByTestId('filled');
+    await expect(filled).toHaveStyle({ height: '40px' });
+    await expect(filled.getBoundingClientRect().width).toBeGreaterThan(40);
+    await expect(filled.querySelector('[data-icon-count]')).toHaveTextContent('3');
+    await expect(filled.querySelector('[data-icon-count]')).toHaveStyle({
+      backgroundColor: 'rgb(255, 255, 255)',
+      color: 'rgb(16, 24, 32)',
+    });
+    await expect(canvas.getByTestId('outline').querySelector('[data-icon-count]')).toHaveStyle({
+      backgroundColor: 'rgb(252, 215, 87)',
+      color: 'rgb(13, 223, 147)',
+    });
+    await expect(canvas.getByTestId('zero').querySelector('[data-icon-count]')).toHaveTextContent('0');
+    await expect(canvas.getByTestId('wide').getBoundingClientRect().width).toBeGreaterThan(
+      filled.getBoundingClientRect().width,
+    );
   },
 };
 

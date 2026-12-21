@@ -10,6 +10,7 @@ import type {
   IconButtonSize,
   IconButtonVariant,
 } from '../Inputs/IconButton';
+import { IconSurfaceContent } from '../../styles/iconCount';
 import { iconPaintStyle, iconSurfaceClassName } from '../../styles/iconSurface';
 
 const glyph = tv({
@@ -28,6 +29,7 @@ export interface IconBadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'c
   rotated?: boolean;
   secondaryColor?: IconButtonSecondaryColor;
   icon: ReactNode;
+  count?: number;
 }
 
 export const IconBadge = forwardRef<HTMLSpanElement, IconBadgeProps>(function IconBadge(
@@ -40,6 +42,7 @@ export const IconBadge = forwardRef<HTMLSpanElement, IconBadgeProps>(function Ic
     rotated = false,
     secondaryColor,
     icon,
+    count,
     className,
     style,
     ...rest
@@ -59,9 +62,17 @@ export const IconBadge = forwardRef<HTMLSpanElement, IconBadgeProps>(function Ic
         stroke,
         secondaryColor,
         className,
+        count: count != null,
       })}
     >
-      <span className={glyph({ rotated })}>{icon}</span>
+      <IconSurfaceContent
+        icon={icon}
+        count={count}
+        size={size}
+        shape={shape}
+        variant={variant}
+        glyphClassName={glyph({ rotated })}
+      />
     </span>
   );
 });

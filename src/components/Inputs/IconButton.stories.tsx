@@ -36,7 +36,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main, emerald, yellowLight, greyLight и grey, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. shape: circle или square, по умолчанию circle, у square радиус 5px. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. secondaryColor принимает те же имена, что color, и на filled красит иконку. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки. Корень всегда button. Размер глифа задаёт врезка кнопки, цвет — variant, color и secondaryColor.',
+          'size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main, emerald, yellowLight, greyLight и grey, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. shape: circle или square, по умолчанию circle, у square радиус 5px. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. secondaryColor принимает те же имена, что color, и на filled красит иконку. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки. count — необязательное число рядом с иконкой; без пропа числа нет, 0 показывается. Корень всегда button. Размер глифа задаёт врезка кнопки, цвет — variant, color и secondaryColor.',
       },
     },
   },
@@ -88,6 +88,7 @@ export const Playground: Story = {
       color: 'rgb(16, 24, 32)',
       borderTopWidth: '0px',
     });
+    await expect(button.querySelector('[data-icon-count]')).toBeNull();
   },
 };
 
@@ -290,6 +291,90 @@ export const Rotated: Story = {
   play: async ({ canvas }) => {
     const turned = canvas.getByRole('button', { name: 'Повёрнутая' }).firstElementChild as HTMLElement;
     await expect(turned).toHaveStyle({ transform: 'matrix(-1, 0, 0, -1, 0, 0)' });
+  },
+};
+
+export const Count: Story = {
+  render: () => (
+    <div style={row}>
+      <IconButton count={3} aria-label="Заливка 3" icon={<SettingIcon />} />
+      <IconButton variant="outline" color="subjects" count={3} aria-label="Контур 3" icon={<SettingIcon />} />
+      <IconButton variant="outline" count={3} aria-label="Контур main 3" icon={<SettingIcon />} />
+      <IconButton count={0} aria-label="Ноль 0" icon={<SettingIcon />} />
+      <IconButton count={12} aria-label="Две цифры 12" icon={<SettingIcon />} />
+      <IconButton color="subjects" count={3} aria-label="Subjects 3" icon={<SettingIcon />} />
+      <IconButton shape="square" size="xs" count={3} aria-label="Квадрат 3" icon={<SettingIcon />} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const filled = canvas.getByRole('button', { name: 'Заливка 3' });
+    await expect(filled).toHaveStyle({ width: '70px', height: '40px' });
+    await expect(filled.querySelector('svg')).toHaveStyle({ width: '20px', height: '20px' });
+    const filledCount = filled.querySelector('[data-icon-count]') as HTMLElement;
+    await expect(filledCount).toHaveTextContent('3');
+    await expect(filledCount).toHaveStyle({
+      backgroundColor: 'rgb(255, 255, 255)',
+      color: 'rgb(16, 24, 32)',
+      height: '20px',
+      fontSize: '15px',
+    });
+
+    const outline = canvas.getByRole('button', { name: 'Контур 3' });
+    const outlineCount = outline.querySelector('[data-icon-count]') as HTMLElement;
+    await expect(outline).toHaveStyle({ color: 'rgb(13, 223, 147)' });
+    await expect(outlineCount).toHaveStyle({
+      backgroundColor: 'rgb(252, 215, 87)',
+      color: 'rgb(13, 223, 147)',
+    });
+
+    await expect(
+      canvas.getByRole('button', { name: 'Контур main 3' }).querySelector('[data-icon-count]'),
+    ).toHaveStyle({
+      backgroundColor: 'rgb(252, 215, 87)',
+      color: 'rgb(16, 24, 32)',
+    });
+
+    await expect(canvas.getByRole('button', { name: 'Ноль 0' }).querySelector('[data-icon-count]')).toHaveTextContent(
+      '0',
+    );
+
+    const two = canvas.getByRole('button', { name: 'Две цифры 12' });
+    await expect(two.querySelector('[data-icon-count]')).toHaveTextContent('12');
+    await expect(two.getBoundingClientRect().width).toBeGreaterThan(filled.getBoundingClientRect().width);
+
+    const subjects = canvas.getByRole('button', { name: 'Subjects 3' });
+    await expect(subjects.querySelector('[data-icon-count]')).toHaveStyle({
+      backgroundColor: 'rgb(255, 255, 255)',
+      color: 'rgb(16, 24, 32)',
+    });
+
+    const square = canvas.getByRole('button', { name: 'Квадрат 3' });
+    await expect(square).toHaveStyle({ borderRadius: '5px' });
+    await expect(square.querySelector('[data-icon-count]')).toHaveStyle({ borderRadius: '5px' });
+  },
+};
+
+export const CountDisabled: Story = {
+  render: () => (
+    <div style={row}>
+      <IconButton disabled count={3} aria-label="Заливка 3" icon={<SettingIcon />} />
+      <IconButton variant="outline" color="subjects" disabled count={3} aria-label="Контур 3" icon={<SettingIcon />} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const filled = canvas.getByRole('button', { name: 'Заливка 3' });
+    await expect(filled).toBeDisabled();
+    await expect(filled.querySelector('[data-icon-count]')).toHaveStyle({
+      backgroundColor: 'rgb(255, 255, 255)',
+      color: 'rgb(136, 135, 135)',
+    });
+
+    const outline = canvas.getByRole('button', { name: 'Контур 3' });
+    await expect(outline).toBeDisabled();
+    await expect(outline.querySelector('[data-icon-count]')).toHaveStyle({
+      backgroundColor: 'rgb(136, 135, 135)',
+      color: 'rgb(255, 255, 255)',
+    });
   },
 };
 

@@ -2,6 +2,7 @@ import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
 
 import type { IconColor } from '../../icons/color';
 import { buttonPress, buttonReset } from '../../styles/button';
+import { IconSurfaceContent } from '../../styles/iconCount';
 import { iconPaintStyle, iconSurfaceClassName } from '../../styles/iconSurface';
 import { tv } from '../../styles/tv';
 
@@ -29,6 +30,7 @@ type IconLinkOwn = {
   disabledVariant?: IconButtonDisabledVariant;
   disabled?: boolean;
   icon: ReactNode;
+  count?: number;
 };
 
 export type IconLinkProps<T extends ElementType = 'a'> = IconLinkOwn & {
@@ -46,6 +48,7 @@ export function IconLink<T extends ElementType = 'a'>({
   disabledVariant,
   disabled = false,
   icon,
+  count,
   className,
   style,
   onClick,
@@ -70,6 +73,7 @@ export function IconLink<T extends ElementType = 'a'>({
           secondaryColor,
           disabledVariant,
           disabledClass: true,
+          count: count != null,
           className: [stroke ? '' : 'disabled:border-0 aria-disabled:border-0', className]
             .filter(Boolean)
             .join(' '),
@@ -84,7 +88,16 @@ export function IconLink<T extends ElementType = 'a'>({
         block.onKeyDown(event);
       }}
     >
-      <span className="inline-flex">{icon}</span>
+      <IconSurfaceContent
+        icon={icon}
+        count={count}
+        size={size}
+        shape={shape}
+        variant={variant}
+        disabled={disabled}
+        disabledVariant={disabledVariant}
+        glyphClassName="inline-flex"
+      />
     </Root>
   );
 }

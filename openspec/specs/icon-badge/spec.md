@@ -26,7 +26,7 @@
 - **THEN** that icon is centered in the inset box
 
 ### Requirement: Same visual props as the button
-`IconBadge` SHALL accept `size`, `variant`, `color`, `shape`, `stroke`, `rotated`, and `secondaryColor` with the same values, defaults, diameters, insets, fills, glyph colors, border, and rotation as `IconButton`. `className` SHALL be accepted. There SHALL be no `iconTone` prop.
+`IconBadge` SHALL accept `size`, `variant`, `color`, `shape`, `stroke`, `rotated`, `secondaryColor`, and `count` with the same values, defaults, diameters, insets, fills, glyph colors, border, rotation, and count look as `IconButton`. `className` SHALL be accepted. There SHALL be no `iconTone` prop.
 
 #### Scenario: Default look
 - **WHEN** the caller omits `size`, `variant`, `color`, and `shape`
@@ -44,8 +44,12 @@
 - **WHEN** the caller sets `secondaryColor` to `subjects` on a filled badge
 - **THEN** the icon is subjects base
 
+#### Scenario: Count widens the badge
+- **WHEN** the caller sets `count` to `3` and omits `size`
+- **THEN** the badge is 40px tall, wider than 40px, and shows `3` after the icon
+
 ### Requirement: Stories describe the badge
-Stories SHALL use the title `Data display/IconBadge`. They SHALL show variants, both shapes, every color including `emerald`, diameters, `stroke`, `rotated`, and `secondaryColor`. The Docs story SHALL describe `variant`, `shape`, `color`, `stroke`, `rotated`, `secondaryColor`, `size`, and `icon`.
+Stories SHALL use the title `Data display/IconBadge`. They SHALL show variants, both shapes, every color including `emerald`, diameters, `stroke`, `rotated`, `secondaryColor`, and `count`. The Docs story SHALL describe `variant`, `shape`, `color`, `stroke`, `rotated`, `secondaryColor`, `size`, `icon`, and `count`.
 
 #### Scenario: Docs lists the props
 - **WHEN** a reader opens the Docs story
@@ -54,6 +58,10 @@ Stories SHALL use the title `Data display/IconBadge`. They SHALL show variants, 
 #### Scenario: Colors include emerald
 - **WHEN** a reader opens the colors story
 - **THEN** the story shows every `IconButton` color, including `emerald`
+
+#### Scenario: Count story
+- **WHEN** a reader opens the count story
+- **THEN** a filled badge shows a white plate with a black number and an outline `subjects` badge shows a yellow plate with a subjects-colored number
 
 ### Requirement: Light and grey paints
 `IconBadge` SHALL accept `yellowLight`, `greyLight`, and `grey` with the same fills and glyph colors as `IconButton`. `secondaryColor` SHALL accept these names.
@@ -65,3 +73,26 @@ Stories SHALL use the title `Data display/IconBadge`. They SHALL show variants, 
 #### Scenario: Outline grey
 - **WHEN** the caller sets `variant` to `outline` and `color` to `grey`
 - **THEN** the badge has no fill and the icon is general grey
+
+### Requirement: Count matches IconButton
+`IconBadge` SHALL accept optional `count` of type `number` with the same omitted look, shown number, host growth, plate size, square plate radius, and filled or outline count paints as a non-disabled `IconButton`. `IconBadge` SHALL NOT accept `disabled` or `disabledVariant`.
+
+#### Scenario: Omitted count
+- **WHEN** the caller omits `count`
+- **THEN** the badge shows the icon and does not show a number
+
+#### Scenario: Zero is shown
+- **WHEN** the caller sets `count` to `0`
+- **THEN** the badge shows `0` beside the icon
+
+#### Scenario: Filled count
+- **WHEN** the caller sets `variant` to `filled` and `count` to `3`
+- **THEN** the number is general black on a general white plate
+
+#### Scenario: Outline count
+- **WHEN** the caller sets `variant` to `outline`, `color` to `subjects`, and `count` to `3`
+- **THEN** the number uses the subjects glyph color on a general yellow plate
+
+#### Scenario: Two digits widen the badge
+- **WHEN** the caller sets `count` to `12` on an `md` badge
+- **THEN** the badge is wider than the same badge with `count` `3`
