@@ -5,7 +5,7 @@ import { expect, waitFor } from 'storybook/test';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 
-import { AppBar, Stack } from '../../index';
+import { AppBar } from '../../index';
 import { LogoWordmark, LogoWordmarkWhite } from '@peresoberem-platform/ui-kit/assets';
 import LogoIcon from '@peresoberem-platform/ui-kit/icons/Logo';
 import LogoWhiteIcon from '@peresoberem-platform/ui-kit/icons/LogoWhite';
@@ -149,7 +149,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'color: emerald или white, по умолчанию emerald. breakpoints задаёт md, lg и xl. hideView прячет full, short или mobile. links — массив { name, href?, to?, component? }, name: createProblem, login или notification. account: name, src и isAuthenticated. setAccountMenu переписывает пункты «Профиль», «FAQ» и «Выйти». Части: Brand, Menu, Item, Link, Trigger и Content. На full в Brand ставят надпись: import { LogoWordmark, LogoWordmarkWhite } from \'@peresoberem-platform/ui-kit/assets\'. На short и mobile — круглую марку: import LogoIcon from \'@peresoberem-platform/ui-kit/icons/Logo\' или import LogoWhiteIcon from \'@peresoberem-platform/ui-kit/icons/LogoWhite\'.',
+          'color: emerald или white, по умолчанию emerald. breakpoints задаёт md, lg и xl. hideView прячет full, short или mobile. links — массив { name, href?, to?, component? }, name: createProblem, login или notification. account: name, src и isAuthenticated. setAccountMenu переписывает пункты «Профиль», «FAQ» и «Выйти». Части: Brand, Menu, Item, Link, Trigger и Content. AppBar.Item ставится прямо в AppBar.Menu. На full в Brand ставят надпись: import { LogoWordmark, LogoWordmarkWhite } from \'@peresoberem-platform/ui-kit/assets\'. На short и mobile — круглую марку: import LogoIcon from \'@peresoberem-platform/ui-kit/icons/Logo\' или import LogoWhiteIcon from \'@peresoberem-platform/ui-kit/icons/LogoWhite\'.',
       },
     },
   },
@@ -173,7 +173,6 @@ export const Docs: Story = {
         <LogoIcon />
       </AppBar.Brand>
       <AppBar.Menu>
-        <Stack direction="row" spacing={4}>
           <AppBar.Item>
             <AppBar.Trigger>Миссия</AppBar.Trigger>
             <AppBar.Content>
@@ -193,7 +192,6 @@ export const Docs: Story = {
           <AppBar.Item>
             <AppBar.Link href="#Контакты#">Контакты</AppBar.Link>
           </AppBar.Item>
-        </Stack>
       </AppBar.Menu>
     </AppBar>
   ),
@@ -219,7 +217,6 @@ export const FullSignIn: Story = {
         <LogoIcon />
       </AppBar.Brand>
       <AppBar.Menu>
-        <Stack direction="row" spacing={4}>
           <AppBar.Item>
             <AppBar.Trigger>Миссия</AppBar.Trigger>
             <AppBar.Content>
@@ -241,7 +238,6 @@ export const FullSignIn: Story = {
           <AppBar.Item>
             <AppBar.Link href="#Контакты#">Контакты</AppBar.Link>
           </AppBar.Item>
-        </Stack>
       </AppBar.Menu>
     </AppBar>
   ),
@@ -298,7 +294,6 @@ export const FullGuest: Story = {
         <LogoIcon />
       </AppBar.Brand>
       <AppBar.Menu>
-        <Stack direction="row" spacing={4}>
           <AppBar.Item>
             <AppBar.Trigger>Миссия</AppBar.Trigger>
             <AppBar.Content>
@@ -318,7 +313,6 @@ export const FullGuest: Story = {
           <AppBar.Item>
             <AppBar.Link href="#Контакты#">Контакты</AppBar.Link>
           </AppBar.Item>
-        </Stack>
       </AppBar.Menu>
     </AppBar>
   ),
@@ -355,6 +349,75 @@ export const FullGuest: Story = {
   },
 };
 
+export const FullOverflow: Story = {
+  name: 'Full - Overflow',
+  ...frame(1440, 900),
+  render: (args) => (
+    <AppBar aria-label="Полоса" {...args}>
+      <AppBar.Brand full>
+        <LogoWordmark />
+      </AppBar.Brand>
+      <AppBar.Brand short mobile>
+        <LogoIcon />
+      </AppBar.Brand>
+      <AppBar.Menu>
+        <AppBar.Item>
+          <AppBar.Trigger>Миссия</AppBar.Trigger>
+          <AppBar.Content>
+            <AppBar.Link href="#Открытые#">Открытые</AppBar.Link>
+            <AppBar.Link href="#Маршрут#">Маршрут</AppBar.Link>
+          </AppBar.Content>
+        </AppBar.Item>
+        <AppBar.Item>
+          <AppBar.Link href="#Кейсы#">Кейсы</AppBar.Link>
+        </AppBar.Item>
+        <AppBar.Item>
+          <AppBar.Link href="#Мероприятия#">Мероприятия</AppBar.Link>
+        </AppBar.Item>
+        <AppBar.Item>
+          <AppBar.Link href="#Команда#">Команда</AppBar.Link>
+        </AppBar.Item>
+        <AppBar.Item>
+          <AppBar.Link href="#Контакты#">Контакты</AppBar.Link>
+        </AppBar.Item>
+        <AppBar.Item>
+          <AppBar.Link href="#Партнёры#">Партнёры</AppBar.Link>
+        </AppBar.Item>
+        <AppBar.Item>
+          <AppBar.Link href="#Новости#">Новости</AppBar.Link>
+        </AppBar.Item>
+        <AppBar.Item>
+          <AppBar.Link href="#Вакансии#">Вакансии</AppBar.Link>
+        </AppBar.Item>
+        <AppBar.Item>
+          <AppBar.Link href="#Отчёты#">Отчёты</AppBar.Link>
+        </AppBar.Item>
+        <AppBar.Item>
+          <AppBar.Link href="#Помощь#">Помощь</AppBar.Link>
+        </AppBar.Item>
+        <AppBar.Item>
+          <AppBar.Link href="#Сообщество#">Сообщество</AppBar.Link>
+        </AppBar.Item>
+        <AppBar.Item>
+          <AppBar.Link href="#Документы#">Документы</AppBar.Link>
+        </AppBar.Item>
+      </AppBar.Menu>
+    </AppBar>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await expect(window.innerWidth).toBe(1440);
+    const guest = canvas.getByRole('banner', { name: 'Полоса' });
+    const scroll = guest.querySelector('[data-menu-scroll]') as HTMLElement;
+    await expect(scroll.scrollWidth).toBeGreaterThan(scroll.clientWidth);
+    await expect(getComputedStyle(scroll).scrollbarWidth).toBe('none');
+    const create = guest.querySelector('a[href="#create#"]') as HTMLElement;
+    await expect(scroll.getBoundingClientRect().right).toBeLessThanOrEqual(create.getBoundingClientRect().left);
+    await userEvent.click(missionTrigger(guest));
+    await waitFor(() => expect(guest.querySelector('a[href="#Открытые#"]')).not.toBeNull());
+    await expect(guest.querySelector('a[href="#Маршрут#"]')).not.toBeNull();
+  },
+};
+
 export const ShortSignIn: Story = {
   name: 'Short - SignIn',
   ...frame(1080, 800),
@@ -371,7 +434,6 @@ export const ShortSignIn: Story = {
         <LogoIcon />
       </AppBar.Brand>
       <AppBar.Menu>
-        <Stack direction="row" spacing={4}>
           <AppBar.Item>
             <AppBar.Trigger>Миссия</AppBar.Trigger>
             <AppBar.Content>
@@ -391,7 +453,6 @@ export const ShortSignIn: Story = {
           <AppBar.Item>
             <AppBar.Link href="#Контакты#">Контакты</AppBar.Link>
           </AppBar.Item>
-        </Stack>
       </AppBar.Menu>
     </AppBar>
   ),
@@ -438,7 +499,6 @@ export const ShortGuest: Story = {
         <LogoIcon />
       </AppBar.Brand>
       <AppBar.Menu>
-        <Stack direction="row" spacing={4}>
           <AppBar.Item>
             <AppBar.Trigger>Миссия</AppBar.Trigger>
             <AppBar.Content>
@@ -458,7 +518,6 @@ export const ShortGuest: Story = {
           <AppBar.Item>
             <AppBar.Link href="#Контакты#">Контакты</AppBar.Link>
           </AppBar.Item>
-        </Stack>
       </AppBar.Menu>
     </AppBar>
   ),
@@ -512,7 +571,6 @@ export const MobileSignIn: Story = {
         <LogoIcon />
       </AppBar.Brand>
       <AppBar.Menu>
-        <Stack direction="row" spacing={4}>
           <AppBar.Item>
             <AppBar.Trigger>Миссия</AppBar.Trigger>
             <AppBar.Content>
@@ -538,7 +596,6 @@ export const MobileSignIn: Story = {
           <AppBar.Item>
             <AppBar.Link href="#Контакты#">Контакты</AppBar.Link>
           </AppBar.Item>
-        </Stack>
       </AppBar.Menu>
     </AppBar>
   ),
@@ -655,7 +712,6 @@ export const MobileGuest: Story = {
         <LogoIcon />
       </AppBar.Brand>
       <AppBar.Menu>
-        <Stack direction="row" spacing={4}>
           <AppBar.Item>
             <AppBar.Trigger>Миссия</AppBar.Trigger>
             <AppBar.Content>
@@ -675,7 +731,6 @@ export const MobileGuest: Story = {
           <AppBar.Item>
             <AppBar.Link href="#Контакты#">Контакты</AppBar.Link>
           </AppBar.Item>
-        </Stack>
       </AppBar.Menu>
     </AppBar>
   ),
@@ -765,7 +820,6 @@ export const WhiteFull: Story = {
         <LogoWhiteIcon />
       </AppBar.Brand>
       <AppBar.Menu>
-        <Stack direction="row" spacing={4}>
           <AppBar.Item>
             <AppBar.Trigger>Миссия</AppBar.Trigger>
             <AppBar.Content>
@@ -785,7 +839,6 @@ export const WhiteFull: Story = {
           <AppBar.Item>
             <AppBar.Link href="#Контакты#">Контакты</AppBar.Link>
           </AppBar.Item>
-        </Stack>
       </AppBar.Menu>
     </AppBar>
   ),
@@ -829,7 +882,6 @@ export const WhiteShort: Story = {
         <LogoWhiteIcon />
       </AppBar.Brand>
       <AppBar.Menu>
-        <Stack direction="row" spacing={4}>
           <AppBar.Item>
             <AppBar.Trigger>Миссия</AppBar.Trigger>
             <AppBar.Content>
@@ -849,7 +901,6 @@ export const WhiteShort: Story = {
           <AppBar.Item>
             <AppBar.Link href="#Контакты#">Контакты</AppBar.Link>
           </AppBar.Item>
-        </Stack>
       </AppBar.Menu>
     </AppBar>
   ),
@@ -885,7 +936,6 @@ export const WhiteMobile: Story = {
         <LogoWhiteIcon />
       </AppBar.Brand>
       <AppBar.Menu>
-        <Stack direction="row" spacing={4}>
           <AppBar.Item>
             <AppBar.Trigger>Миссия</AppBar.Trigger>
             <AppBar.Content>
@@ -905,7 +955,6 @@ export const WhiteMobile: Story = {
           <AppBar.Item>
             <AppBar.Link href="#Контакты#">Контакты</AppBar.Link>
           </AppBar.Item>
-        </Stack>
       </AppBar.Menu>
     </AppBar>
   ),

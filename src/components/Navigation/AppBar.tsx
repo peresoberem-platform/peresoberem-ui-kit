@@ -50,6 +50,7 @@ import {
   menuExpanded,
   menuItem,
   menuItemControl,
+  menuItems,
   menuList,
   menuListReset,
   menuHost,
@@ -58,6 +59,7 @@ import {
   menuRestore,
   menuRoot,
   menuRow,
+  menuScroll,
   menuSheet,
   menuSlideClip,
   menuSpacer,
@@ -162,8 +164,18 @@ function targetProps(target: AppBarLinkTarget | undefined) {
 
 function renderMenuStack(children: ReactNode, direction: 'row' | 'column', spacing: number) {
   const stack = findPart(children, Stack);
-  if (!stack) return children;
-  return cloneElement(stack, { direction, spacing } as { direction: 'row' | 'column'; spacing: number });
+  if (stack) {
+    return cloneElement(stack, { direction, spacing } as { direction: 'row' | 'column'; spacing: number });
+  }
+  return <div className={menuItems({ direction })}>{children}</div>;
+}
+
+function renderFullMenu(children: ReactNode) {
+  return (
+    <div className={menuScroll()} data-menu-scroll="">
+      {renderMenuStack(children, 'row', 4)}
+    </div>
+  );
 }
 
 function brandMatches(brand: ReactElement, view: AppBarView) {
@@ -659,7 +671,7 @@ function AppBarMenu({ className, children }: HTMLAttributes<HTMLElement>) {
 
   return (
     <NavigationMenuPrimitive.Root key={menuEpoch} className={menuRow({ className })}>
-      <NavigationMenuPrimitive.List className={menuListReset()}>{children}</NavigationMenuPrimitive.List>
+      <NavigationMenuPrimitive.List className={menuListReset()}>{renderFullMenu(children)}</NavigationMenuPrimitive.List>
       <MenuPopup />
     </NavigationMenuPrimitive.Root>
   );

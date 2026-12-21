@@ -92,7 +92,7 @@ export const menuSlideClip = tv({
   base: 'overflow-hidden',
 });
 
-export const menuSpacer = tv({ base: 'min-w-0 flex-1' });
+export const menuSpacer = tv({ base: 'min-w-0 shrink' });
 
 export const menuBrand = tv({
   base: 'inline-flex h-8 shrink-0 items-center',
@@ -126,6 +126,21 @@ export const menuRow = tv({
     },
   },
   defaultVariants: { compact: false },
+});
+
+export const menuItems = tv({
+  base: 'flex',
+  variants: {
+    direction: {
+      row: 'w-max min-w-full flex-row items-center gap-4',
+      column: 'w-full flex-col gap-1',
+    },
+  },
+  defaultVariants: { direction: 'row' },
+});
+
+export const menuScroll = tv({
+  base: 'min-w-0 w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
 });
 
 export const menuExpanded = tv({

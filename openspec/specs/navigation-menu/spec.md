@@ -91,16 +91,24 @@ The bar SHALL choose `full` when the viewport is wider than `lg`, `short` when t
 - **WHEN** the caller places one `Brand` with `full` and another with `short` and `mobile`
 - **THEN** the full view shows the first brand and the short and mobile views show the second
 
-### Requirement: Menu is a stack of items
-`AppBar.Menu` SHALL render the `Stack` the caller places inside it. Each menu entry SHALL be an `AppBar.Item` inside that stack. On a full top bar the items SHALL sit in a row with a 20px gap. On `full` and `short` the menu SHALL have 5px margin on the left and right. On `full` every menu item SHALL stay visible and the menu SHALL NOT be clipped by width. A leaf item SHALL contain `AppBar.Link`.
+### Requirement: Menu lays out its items
+`AppBar.Menu` SHALL lay out the `AppBar.Item` children the caller places inside it. The caller SHALL NOT need a `Stack` for that layout. When the caller still wraps those items in a `Stack`, the bar SHALL still lay them out the same way. On a full top bar the items SHALL sit in a row with a 20px gap. On `full` and `short` the menu SHALL have 5px margin on the left and right. On `full` the menu SHALL occupy the space between the brand and the actions. When that row is longer than the free space, the menu SHALL scroll horizontally, SHALL NOT show a scrollbar, and SHALL NOT overlap the action buttons. A leaf item SHALL contain `AppBar.Link`.
 
 #### Scenario: Caller stacks the items
 - **WHEN** `AppBar.Menu` contains a row `Stack` of two `AppBar.Item` elements on a full top bar
 - **THEN** those two items are in a row and the gap between them is 20px
 
+#### Scenario: Caller places items without a stack
+- **WHEN** `AppBar.Menu` contains two `AppBar.Item` elements and no `Stack` on a full top bar
+- **THEN** those two items are in a row and the gap between them is 20px
+
 #### Scenario: Full menu stays visible
-- **WHEN** the view is `full` and the menu has several items
-- **THEN** every item is visible and the menu is not clipped by width
+- **WHEN** the view is `full` and the menu items fit between the brand and the actions
+- **THEN** every item is visible and no item overlaps an action button
+
+#### Scenario: Full menu scrolls when the row is too long
+- **WHEN** the view is `full` and the menu items are longer than the space between the brand and the actions
+- **THEN** the menu scrolls horizontally, shows no scrollbar, and no item overlaps an action button
 
 #### Scenario: Menu side margin
 - **WHEN** the view is `full` or `short`
@@ -158,7 +166,7 @@ An `AppBar.Item` that contains `AppBar.Trigger` and `AppBar.Content` SHALL show 
 - **THEN** the item shows no caret
 
 ### Requirement: Compact menu shows an ellipsis
-On `short` `AppBar.Menu` SHALL show the first menu item and an ellipsis. The caller SHALL NOT pass the ellipsis. The ellipsis SHALL be underlined like the other menu items. The ellipsis item SHALL NOT show a list marker. Activating the ellipsis SHALL expand the menu row to 600px and SHALL let that row scroll horizontally. The expanded row SHALL NOT show a scrollbar. The gap between items in that row SHALL be 20px.
+On `short` `AppBar.Menu` SHALL show the first menu item and an ellipsis. The caller SHALL NOT pass the ellipsis. The ellipsis SHALL be underlined like the other menu items. The ellipsis item SHALL NOT show a list marker. Activating the ellipsis SHALL expand the menu row to 600px and SHALL let that row scroll horizontally. The expanded row SHALL lay out the `AppBar.Item` children itself. The expanded row SHALL NOT show a scrollbar. The gap between items in that row SHALL be 20px.
 
 #### Scenario: Ellipsis before expand
 - **WHEN** the view is `short` and the menu has more than one item
@@ -172,8 +180,12 @@ On `short` `AppBar.Menu` SHALL show the first menu item and an ellipsis. The cal
 - **WHEN** the caller activates that ellipsis
 - **THEN** the menu row is 600px wide, scrolls horizontally, and shows no scrollbar
 
+#### Scenario: Expanded short row keeps the item gap
+- **WHEN** the caller activates the ellipsis on a short bar whose `AppBar.Menu` holds `AppBar.Item` children and no `Stack`
+- **THEN** neighboring items in the expanded row have a 20px gap
+
 ### Requirement: Bottom menu opens above the bar
-On `mobile` the bar SHALL sit at the bottom of the viewport. The menu items SHALL stay hidden until the caller opens the menu. The open list SHALL sit above the bar, SHALL scroll vertically, and SHALL be at most 380px tall. The menu sheet SHALL slide up from the bottom when it opens and SHALL slide down when it closes. The bottom bar SHALL keep its shadow, and that shadow SHALL fall on the open sheet.
+On `mobile` the bar SHALL sit at the bottom of the viewport. The menu items SHALL stay hidden until the caller opens the menu. The open list SHALL sit above the bar, SHALL scroll vertically, and SHALL be at most 380px tall. The open list SHALL lay out the `AppBar.Item` children in a column. The caller SHALL NOT need a `Stack` for that column. The menu sheet SHALL slide up from the bottom when it opens and SHALL slide down when it closes. The bottom bar SHALL keep its shadow, and that shadow SHALL fall on the open sheet.
 
 #### Scenario: Closed mobile bar hides links
 - **WHEN** the view is `mobile` and the menu is closed
@@ -206,6 +218,10 @@ On `mobile` the bar SHALL sit at the bottom of the viewport. The menu items SHAL
 #### Scenario: Mobile bar sits at the bottom
 - **WHEN** the view is `mobile`
 - **THEN** the bar is at the bottom of the viewport
+
+#### Scenario: Mobile items stand in a column
+- **WHEN** the mobile menu is open and `AppBar.Menu` holds `AppBar.Item` children and no `Stack`
+- **THEN** those items stand in a column in the open list
 
 ### Requirement: Account items follow the view
 On `full` and `short`, activating the account SHALL open a popup aligned to the end of the avatar. The popup SHALL be 160px wide, with 10px padding, 10px radius, and 5px gap. Each item SHALL show a 40px icon and its label. On `mobile`, activating the account SHALL slide those items up from the bottom in a row above the bar and SHALL leave the brand and the close control in the bar. The bar shadow SHALL fall on that open row.
@@ -254,7 +270,7 @@ The menu control, the close control, and the collapse control SHALL be part of `
 - **THEN** it is white on the emerald bar and emerald on the white bar
 
 ### Requirement: Stories show the bar
-The docs page SHALL be titled `Navigation/AppBar`. Stories SHALL be `Full - SignIn`, `Full - Guest`, `Short - SignIn`, `Short - Guest`, `Mobile - SignIn`, `Mobile - Guest`, `White - full`, `White - short`, and `White - mobile`. Each story SHALL write one `AppBar` tree in place. Story headings SHALL be «Миссия», «Кейсы», «Мероприятия», «Команда», and «Контакты». Every story, including `Docs`, SHALL put «Открытые» and «Маршрут» under «Миссия». Story navbar links SHALL end with `#`.
+The docs page SHALL be titled `Navigation/AppBar`. Stories SHALL be `Full - SignIn`, `Full - Guest`, `Full - Overflow`, `Short - SignIn`, `Short - Guest`, `Mobile - SignIn`, `Mobile - Guest`, `White - full`, `White - short`, and `White - mobile`. Each story SHALL write one `AppBar` tree in place. Each story SHALL place `AppBar.Item` directly inside `AppBar.Menu` and SHALL NOT wrap those items in `Stack`. Story headings SHALL be «Миссия», «Кейсы», «Мероприятия», «Команда», and «Контакты». `Full - Overflow` SHALL keep those five headings and SHALL add further items until the row is longer than the free space. Every story, including `Docs`, SHALL put «Открытые» and «Маршрут» under «Миссия». Story navbar links SHALL end with `#`. The Docs page SHALL describe that `AppBar.Item` is placed directly in `AppBar.Menu`.
 
 #### Scenario: Catalog name
 - **WHEN** a reader opens the application bar stories
@@ -268,6 +284,10 @@ The docs page SHALL be titled `Navigation/AppBar`. Stories SHALL be `Full - Sign
 - **WHEN** a reader opens a bar story module
 - **THEN** that story writes the `AppBar` tree itself and does not call a helper that hides that tree
 
+#### Scenario: Story menu has no stack
+- **WHEN** a reader opens a bar story module
+- **THEN** `AppBar.Item` sits directly in `AppBar.Menu` and that tree has no `Stack`
+
 #### Scenario: Story links stay in Storybook
 - **WHEN** a reader activates a navbar link in a bar story
 - **THEN** the address ends with `#` and Storybook stays on the same story
@@ -275,6 +295,14 @@ The docs page SHALL be titled `Navigation/AppBar`. Stories SHALL be `Full - Sign
 #### Scenario: Story menu has a nested branch
 - **WHEN** a reader opens a bar story and opens «Миссия»
 - **THEN** the nested list shows «Открытые» and «Маршрут»
+
+#### Scenario: Overflow story scrolls the full menu
+- **WHEN** a reader opens `Full - Overflow`
+- **THEN** the full menu scrolls horizontally, shows no scrollbar, and no item overlaps an action button
+
+#### Scenario: Docs name the menu children
+- **WHEN** a reader opens the `Navigation/AppBar` Docs page
+- **THEN** the page says that `AppBar.Item` is placed directly in `AppBar.Menu`
 
 ### Requirement: Links name the bar actions
 `links` SHALL be an array of objects. Each object SHALL have `name` `createProblem`, `login`, or `notification`, and MAY have `href`, `to`, and `component`. The bar SHALL draw those actions itself. The caller SHALL NOT pass create, login, or notification as children.
