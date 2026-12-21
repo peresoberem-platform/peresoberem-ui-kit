@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
+import { esmExternalRequirePlugin } from 'rolldown/plugins';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import svgr from 'vite-plugin-svgr';
@@ -48,6 +49,9 @@ const iconEntries = Object.fromEntries(
 export default defineConfig({
   publicDir: false,
   plugins: [
+    esmExternalRequirePlugin({
+      external: ['react', 'react-dom', 'react/jsx-runtime'],
+    }),
     tailwindcss(),
     react(),
     svgr({
@@ -78,9 +82,6 @@ export default defineConfig({
       formats: ['es', 'cjs'],
       fileName: (format, entryName) => `${entryName}.${format === 'cjs' ? 'cjs' : 'js'}`,
       cssFileName: 'index',
-    },
-    rollupOptions: {
-      external: ['react', 'react-dom', 'react/jsx-runtime'],
     },
     cssCodeSplit: false,
     outDir: 'dist',
