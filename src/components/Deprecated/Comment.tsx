@@ -6,7 +6,7 @@ import EditIcon from '../../icons/Edit';
 import { Avatar } from '../Data display/Avatar';
 import { CardFooterStat } from './CardFooterStat';
 import { IconButton } from '../Inputs/IconButton';
-import { Text } from './Text';
+import { CardText } from './CardText';
 import { UserBox } from '../Utils/UserBox';
 
 import styles from './Comment.module.scss';
@@ -107,13 +107,14 @@ export const Comment = ({
         }
       />
 
-      <Text variant="textProblemCompact"
+      <CardText
+        variant="textProblemCompact"
         ref={textRef}
         className={styles.text}
         lineClamp={expanded ? undefined : (lineClamp ?? undefined)}
       >
         {text}
-      </Text>
+      </CardText>
 
       {lineClamp != null && (isTruncated || expanded) && (
         <button
@@ -122,7 +123,7 @@ export const Comment = ({
           aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}
         >
-          <Text variant="linksAccent" as="span">{expanded ? collapseLabel : readMoreLabel}</Text>
+          <span className={styles.linksAccent}>{expanded ? collapseLabel : readMoreLabel}</span>
         </button>
       )}
 
@@ -139,7 +140,7 @@ export const Comment = ({
 
         {!hideReply && (
           <button type="button" className={styles.reply} onClick={onReplyClick}>
-            <Text variant="titleAccent" as="span">{replyLabel}</Text>
+            <span className={styles.titleAccent}>{replyLabel}</span>
           </button>
         )}
       </div>

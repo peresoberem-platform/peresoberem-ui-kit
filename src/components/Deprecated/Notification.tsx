@@ -8,7 +8,7 @@ import KnockIcon from '../../icons/Knock';
 import LikeIcon from '../../icons/Like';
 
 import styles from './Notification.module.scss';
-import { Text } from './Text';
+import { CardText } from './CardText';
 
 export type NotificationType =
   | 'like'
@@ -66,9 +66,9 @@ function renderUsers(users: NotificationUser[], extraCount?: number): ReactNode 
   if (extraCount != null && extraCount > 0) {
     return (
       <>
-        <Text variant="titleS" as="span">{users[0].name}</Text>
+        <CardText variant="titleS" as="span">{users[0].name}</CardText>
         {' и еще '}
-        <Text variant="titleS" as="span">{extraCount}</Text>
+        <CardText variant="titleS" as="span">{extraCount}</CardText>
         {' участника'}
       </>
     );
@@ -76,13 +76,13 @@ function renderUsers(users: NotificationUser[], extraCount?: number): ReactNode 
   if (users.length >= 2) {
     return (
       <>
-        <Text variant="titleS" as="span">{users[0].name}</Text>
+        <CardText variant="titleS" as="span">{users[0].name}</CardText>
         {' и '}
-        <Text variant="titleS" as="span">{users[1].name}</Text>
+        <CardText variant="titleS" as="span">{users[1].name}</CardText>
       </>
     );
   }
-  return <Text variant="titleS" as="span">{users[0].name}</Text>;
+  return <CardText variant="titleS" as="span">{users[0].name}</CardText>;
 }
 
 function Avatar({ user }: { user: NotificationUser }) {
@@ -122,10 +122,10 @@ export const Notification = ({
               {' • '}
               {titleHref ? (
                 <a href={titleHref} className={styles.titleLink}>
-                  <Text variant="titleS" as="span">{title}</Text>
+                  <CardText variant="titleS" as="span">{title}</CardText>
                 </a>
               ) : (
-                <Text variant="titleS" as="span">{title}</Text>
+                <CardText variant="titleS" as="span">{title}</CardText>
               )}
             </>
           )}
@@ -148,20 +148,20 @@ export const Notification = ({
           <div className={styles.content}>
             {user && (
               <div className={styles.headerMeta}>
-                <Text variant="titleS" as="span" className={nameClass}>{user.name}</Text>
-                {karma && <><span className={dotClass}>•</span><Text variant="linksAccent" as="span" className={styles.white}>{karma}</Text></>}
-                {date  && <><span className={dotClass}>•</span><Text variant="textAttribute" as="span" className={dateClass}>{date}</Text></>}
+                <CardText variant="titleS" as="span" className={nameClass}>{user.name}</CardText>
+                {karma && <><span className={dotClass}>•</span><span className={clsx(styles.linksAccent, styles.white)}>{karma}</span></>}
+                {date  && <><span className={dotClass}>•</span><CardText variant="textAttribute" as="span" className={dateClass}>{date}</CardText></>}
               </div>
             )}
             {(body || ruleTitle) && <div className={styles.divider} aria-hidden />}
-            {body && <Text variant="textAttribute" as="p" className={bodyClass}>{body}</Text>}
+            {body && <CardText variant="textAttribute" as="p" className={bodyClass}>{body}</CardText>}
             {ruleTitle && (
               ruleHref ? (
                 <a href={ruleHref} className={styles.ruleLink}>
-                  <Text variant="linksAccent" as="span" className={styles.white}>{ruleTitle}</Text>
+                  <span className={clsx(styles.linksAccent, styles.white)}>{ruleTitle}</span>
                 </a>
               ) : (
-                <Text variant="linksAccent" as="span" className={styles.white}>{ruleTitle}</Text>
+                <span className={clsx(styles.linksAccent, styles.white)}>{ruleTitle}</span>
               )
             )}
           </div>
@@ -179,16 +179,16 @@ export const Notification = ({
           <div className={styles.content}>
             {user && (
               <div className={styles.headerMeta}>
-                <Text variant="titleS" as="span">{user.name}</Text>
-                {karma && <><span className={styles.dot}>•</span><Text variant="text" as="span">{karma}</Text></>}
-                {date  && <><span className={styles.dot}>•</span><Text variant="textAttribute" as="span">{date}</Text></>}
+                <CardText variant="titleS" as="span">{user.name}</CardText>
+                {karma && <><span className={styles.dot}>•</span><span className={styles.bodyText}>{karma}</span></>}
+                {date  && <><span className={styles.dot}>•</span><CardText variant="textAttribute" as="span">{date}</CardText></>}
               </div>
             )}
             <div className={styles.divider} aria-hidden />
-            {body && <Text variant="textAttribute" as="p">{body}</Text>}
-            <Text variant="buttonsBasicS" as="p" className={styles.warning}>
+            {body && <CardText variant="textAttribute" as="p">{body}</CardText>}
+            <p className={clsx(styles.buttonsBasicS, styles.warning)}>
               Пожалуйста, будьте внимательны, переходя в другие мессенджеры или сервисы: оценивайте возможные риски и не раскрывайте личную информацию.
-            </Text>
+            </p>
           </div>
         </div>
       </div>
@@ -203,13 +203,13 @@ export const Notification = ({
         <div className={styles.content}>
           {(platformUser || karma || date) && (
             <div className={styles.headerMeta}>
-              {platformUser && <Text variant="titleS" as="span">{platformUser.name}</Text>}
-              {karma && <><span className={styles.dot}>•</span><Text variant="text" as="span">{karma}</Text></>}
-              {date  && <><span className={styles.dot}>•</span><Text variant="textAttribute" as="span">{date}</Text></>}
+              {platformUser && <CardText variant="titleS" as="span">{platformUser.name}</CardText>}
+              {karma && <><span className={styles.dot}>•</span><span className={styles.bodyText}>{karma}</span></>}
+              {date  && <><span className={styles.dot}>•</span><CardText variant="textAttribute" as="span">{date}</CardText></>}
             </div>
           )}
           {body && <div className={styles.divider} aria-hidden />}
-          {body && <Text variant="textAttribute" as="p">{body}</Text>}
+          {body && <CardText variant="textAttribute" as="p">{body}</CardText>}
         </div>
       </div>
     </div>

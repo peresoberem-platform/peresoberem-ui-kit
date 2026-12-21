@@ -5,7 +5,7 @@ import CommentsIcon from '../../icons/Comments';
 import DislikeIcon from '../../icons/Dislike';
 import DoublelikeIcon from '../../icons/Doublelike';
 import LikeIcon from '../../icons/Like';
-import { Text } from './Text';
+import { CardText } from './CardText';
 
 import styles from './CardFooterStat.module.scss';
 
@@ -41,7 +41,7 @@ export const CardFooterStat = ({ type, count, label, onClick, className }: CardF
   const content = (
     <>
       {!isComments && statIcon[type]}
-      <Text variant="titleS" as="span">{count}</Text>
+      <CardText variant="titleS" as="span">{count}</CardText>
       {isComments && statIcon[type]}
     </>
   );

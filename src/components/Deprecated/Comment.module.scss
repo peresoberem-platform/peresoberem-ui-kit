@@ -58,3 +58,20 @@
   cursor: pointer;
   white-space: nowrap;
 }
+
+.linksAccent,
+.titleAccent {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 18px;
+}
+
+.linksAccent {
+  color: var(--color-general-blue, #22aae0);
+}
+
+.titleAccent {
+  color: #22aae0;
+}

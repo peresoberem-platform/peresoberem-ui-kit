@@ -5,7 +5,6 @@ import { formatDateTime } from '../../utils/formatDateTime';
 import NotificationFullIcon from '../../icons/NotificationFull';
 import { IconBadge } from '../Data display/IconBadge';
 import { Dialog } from '../Overlays/Dialog';
-import { Text } from '../Deprecated/Text';
 
 export interface AchievementCardProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'title' | 'onClick'> {
   src?: string;
@@ -25,14 +24,15 @@ const card = tv({
     image: 'block w-full h-32 object-cover pointer-events-none rounded-none',
     fog: 'absolute inset-0 bg-general-black mix-blend-color pointer-events-none',
     badge: 'absolute top-1 right-1 pointer-events-none',
-    title: 'w-full shrink-0 uppercase box-content overflow-hidden leading-5 line-clamp-2',
-    date: 'w-full shrink-0 text-center overflow-hidden leading-5 whitespace-nowrap text-ellipsis',
+    title:
+      'm-0 w-full shrink-0 font-sans text-15 font-medium text-general-black uppercase box-content overflow-hidden leading-5 line-clamp-2',
+    date: 'm-0 w-full shrink-0 font-sans text-15 font-[200] text-general-grey text-center overflow-hidden leading-5 whitespace-nowrap text-ellipsis',
     description:
-      'w-full shrink-0 text-center overflow-hidden line-clamp-3 [text-box-trim:trim-both] [text-box-edge:cap_alphabetic]',
+      'm-0 w-full shrink-0 font-sans text-15 font-[200] text-general-grey text-center overflow-hidden line-clamp-3 [text-box-trim:trim-both] [text-box-edge:cap_alphabetic]',
     dialogImage: 'block w-full aspect-square object-cover pointer-events-none rounded-base',
-    dialogTitle: 'w-full uppercase',
-    dialogDate: 'w-full text-center',
-    dialogDescription: 'w-full text-center text-general-black',
+    dialogTitle: 'm-0 w-full font-sans text-18 font-medium text-general-black uppercase',
+    dialogDate: 'm-0 w-full font-sans text-15 font-[200] text-general-grey text-center',
+    dialogDescription: 'm-0 w-full font-sans text-15 font-[200] text-center text-general-black',
   },
   variants: {
     received: {
@@ -86,39 +86,21 @@ export const AchievementCard = ({
           <IconBadge className={styles.badge()} color="yellow" icon={<NotificationFullIcon />} aria-hidden />
         )}
 
-        <Text variant="titleS" as="span" className={styles.title()}>
-          {title}
-        </Text>
+        <span className={styles.title()}>{title}</span>
 
         {received ? (
-          <Text variant="textAttribute" as="span" align="center" className={styles.date()}>
-            {dateLabel}
-          </Text>
+          <span className={styles.date()}>{dateLabel}</span>
         ) : (
-          description != null && (
-            <Text variant="textAttribute" as="span" align="center" className={styles.description()}>
-              {description}
-            </Text>
-          )
+          description != null && <span className={styles.description()}>{description}</span>
         )}
       </button>
 
       <Dialog isOpen={isOpen} onClose={handleClose} showCloseIcon maxWidth="md">
         <Dialog.Body>
           {src != null && <img className={styles.dialogImage()} src={src} alt="" />}
-          <Text variant="titleM" as="h2" className={styles.dialogTitle()}>
-            {title}
-          </Text>
-          {received && (
-            <Text variant="textAttribute" as="p" align="center" className={styles.dialogDate()}>
-              {dateLabel}
-            </Text>
-          )}
-          {description != null && (
-            <Text variant="textAttribute" as="p" align="center" className={styles.dialogDescription()}>
-              {description}
-            </Text>
-          )}
+          <h2 className={styles.dialogTitle()}>{title}</h2>
+          {received && <p className={styles.dialogDate()}>{dateLabel}</p>}
+          {description != null && <p className={styles.dialogDescription()}>{description}</p>}
         </Dialog.Body>
       </Dialog>
     </>

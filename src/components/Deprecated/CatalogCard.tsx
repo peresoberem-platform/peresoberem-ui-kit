@@ -2,7 +2,7 @@ import { clsx } from 'clsx';
 import type { HTMLAttributes, ReactNode } from 'react';
 
 import { Button } from '../Inputs/Button';
-import { Text } from './Text';
+import { CardText } from './CardText';
 import { UserBox } from '../Utils/UserBox';
 
 import { CardFooterStat } from './CardFooterStat';
@@ -45,9 +45,9 @@ export const CatalogCard = ({
       <div className={styles.top}>
         <UserBox className={styles.user} size="sm" name={userName} />
 
-        <Text variant="titleS" as="h3" align="start" className={styles.title} lineClamp={titleLineClamp}>
+        <CardText variant="titleS" as="h3" align="start" className={styles.title} lineClamp={titleLineClamp}>
           {title}
-        </Text>
+        </CardText>
       </div>
 
       <div className={styles.bottom}>
@@ -55,9 +55,9 @@ export const CatalogCard = ({
           <div className={styles.react}>
             <CardFooterStat type="like" count={likeCount} onClick={onLikeClick} />
             {hasMoreReactions && (
-              <Text variant="titleS" as="span" aria-hidden>
+              <CardText variant="titleS" as="span" aria-hidden>
                 ...
-              </Text>
+              </CardText>
             )}
           </div>
 

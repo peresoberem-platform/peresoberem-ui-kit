@@ -130,6 +130,33 @@
   color: var(--color-general-vermilion, #E05122) !important;
 }
 
+.linksAccent {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-general-blue, #22aae0);
+}
+
+.bodyText {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 200;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-general-black);
+}
+
+.buttonsBasicS {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-general-black, #101820);
+}
+
 .ruleLink {
   text-decoration: none;
 }
