@@ -299,7 +299,7 @@ When `component` is omitted, the action root SHALL be an anchor and `href` SHALL
 - **THEN** the action renders that element and passes `to` to it
 
 ### Requirement: Built-in actions match the bar
-On `full`, create SHALL be a 40px labeled link with the text «Создай проблему». On an emerald bar that link SHALL be white with emerald text. On a white bar it SHALL be emerald with white text. Login SHALL be a 40px yellow link with emerald text «Войти» on either bar. Notification SHALL be a 40px outline circle.
+On `full`, create SHALL be a labeled link of size `xl`: 40px tall with 18px text and the text «Создай проблему». On an emerald bar that link SHALL be white with emerald text. On a white bar it SHALL be emerald with white text. Login SHALL be a yellow link of size `xl` with emerald text «Войти» on either bar. Notification SHALL be a 40px outline circle.
 
 #### Scenario: Create on an emerald full bar
 - **WHEN** the view is `full`, `color` is omitted, and the caller omits `account.isAuthenticated`
@@ -307,7 +307,7 @@ On `full`, create SHALL be a 40px labeled link with the text «Создай пр
 
 #### Scenario: Login stays yellow
 - **WHEN** login is shown on an emerald bar and on a white bar
-- **THEN** its fill is general yellow and its text is emerald
+- **THEN** its fill is general yellow, its text is emerald, and the link is 40px tall
 
 ### Requirement: Compact create is an icon link
 On `short` and `mobile`, create SHALL be a 40px circle link with the create icon. Its accessible name SHALL be «Создай проблему». `full` SHALL keep the text and SHALL NOT show that circle.

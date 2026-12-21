@@ -5,8 +5,9 @@ import { iconColors } from '../../icons/color';
 import SettingIcon from '../../icons/Setting';
 import { Button, type ButtonSize } from '../../index';
 
-const sizes: ButtonSize[] = ['lg', 'md', 'sm', 'xs'];
-const heights: Record<ButtonSize, string> = { lg: '40px', md: '30px', sm: '25px', xs: '20px' };
+const sizes: ButtonSize[] = ['xl', 'lg', 'md', 'sm', 'xs'];
+const heights: Record<ButtonSize, string> = { xl: '40px', lg: '30px', md: '30px', sm: '25px', xs: '20px' };
+const textSizes: Record<ButtonSize, string> = { xl: '18px', lg: '18px', md: '15px', sm: '15px', xs: '15px' };
 
 const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } as const;
 
@@ -17,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: lg 40px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. variant: filled или outline, по умолчанию filled. color: те же цвета, что у IconButton, по умолчанию main. Угол всегда 10px, пропа формы нет. stroke включает обводку цветом подписи. icon необязателен и стоит слева: lg 40px вплотную, md и sm 20px с отступом 5px, xs 20px вплотную. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. fixedSize задаёт ширину 180px у lg и 120px у md, sm и xs. fullWidth растягивает кнопку на родителя. disabledVariant: filled, outline или muted, по умолчанию равен variant.',
+          'size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у IconButton, включая yellowLight, greyLight и grey, по умолчанию main. Угол всегда 10px, пропа формы нет. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false и сохраняет регистр подписи. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. fixedSize задаёт ширину 180px у xl и 120px у lg, md, sm и xs. fullWidth растягивает кнопку на родителя. disabledVariant: filled, outline или muted, по умолчанию равен variant.',
       },
     },
   },
@@ -44,7 +45,9 @@ export const Playground: Story = {
       height: '30px',
       backgroundColor: 'rgb(252, 215, 87)',
       borderRadius: '10px',
+      fontWeight: '400',
     });
+    expect(button.querySelector('svg')).toBeNull();
   },
 };
 
@@ -59,7 +62,7 @@ export const Variants: Story = {
   ),
 };
 
-const iconBox: Record<ButtonSize, number> = { lg: 40, md: 20, sm: 20, xs: 20 };
+const iconBox: Record<ButtonSize, number> = { xl: 40, lg: 20, md: 20, sm: 20, xs: 20 };
 
 export const Sizes: Story = {
   render: () => (
@@ -74,12 +77,18 @@ export const Sizes: Story = {
   play: async ({ canvas }) => {
     for (const size of sizes) {
       const button = canvas.getByRole('button', { name: size });
-      await expect(button).toHaveStyle({ height: heights[size] });
+      await expect(button).toHaveStyle({ height: heights[size], fontSize: textSizes[size] });
       const slot = button.querySelector('span');
       const glyph = slot?.firstElementChild as HTMLElement | null;
       expect(slot?.offsetWidth).toBe(iconBox[size]);
       expect(glyph?.offsetWidth).toBe(iconBox[size]);
       expect(glyph?.offsetHeight).toBe(iconBox[size]);
+      expect(slot!.getBoundingClientRect().left).toBeLessThan(
+        button.getBoundingClientRect().left + button.offsetWidth / 2,
+      );
+      if (size === 'lg' || size === 'md') {
+        expect(Math.round(slot!.getBoundingClientRect().left - button.getBoundingClientRect().left)).toBe(5);
+      }
     }
   },
 };
@@ -94,6 +103,10 @@ export const WithIcon: Story = {
   play: async ({ canvas }) => {
     const withIcon = canvas.getByRole('button', { name: 'С иконкой' });
     expect(withIcon.querySelector('svg')).not.toBeNull();
+    const slot = withIcon.querySelector('span')!;
+    expect(slot.getBoundingClientRect().left).toBeLessThan(
+      withIcon.getBoundingClientRect().left + withIcon.offsetWidth / 2,
+    );
     expect(canvas.getByRole('button', { name: 'Без иконки' }).querySelector('svg')).toBeNull();
   },
 };
@@ -128,6 +141,74 @@ export const Colors: Story = {
       ))}
     </div>
   ),
+  play: async ({ canvas }) => {
+    for (const color of iconColors) {
+      expect(canvas.getByRole('button', { name: color })).toBeTruthy();
+    }
+    await expect(canvas.getByRole('button', { name: 'yellowLight' })).toHaveStyle({
+      backgroundColor: 'rgb(255, 242, 203)',
+      color: 'rgb(16, 24, 32)',
+    });
+    await expect(canvas.getByRole('button', { name: 'greyLight' })).toHaveStyle({
+      backgroundColor: 'rgb(230, 230, 230)',
+      color: 'rgb(16, 24, 32)',
+    });
+    await expect(canvas.getByRole('button', { name: 'grey' })).toHaveStyle({
+      backgroundColor: 'rgb(136, 135, 135)',
+      color: 'rgb(255, 255, 255)',
+    });
+  },
+};
+
+export const IconPosition: Story = {
+  render: () => (
+    <div style={row}>
+      <Button icon={<SettingIcon />}>Слева</Button>
+      <Button icon={<SettingIcon />} iconPosition="end">
+        Справа
+      </Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const start = canvas.getByRole('button', { name: 'Слева' });
+    const end = canvas.getByRole('button', { name: 'Справа' });
+    const startSlot = start.querySelector('span')!;
+    const endSlot = end.querySelector('span')!;
+    expect(startSlot.getBoundingClientRect().left).toBeLessThan(start.getBoundingClientRect().left + start.offsetWidth / 2);
+    expect(endSlot.getBoundingClientRect().left).toBeGreaterThan(end.getBoundingClientRect().left + end.offsetWidth / 2);
+    expect(endSlot.offsetWidth).toBe(20);
+    expect(Math.round(end.getBoundingClientRect().right - endSlot.getBoundingClientRect().right)).toBe(5);
+  },
+};
+
+export const Weight: Story = {
+  render: () => (
+    <div style={row}>
+      <Button weight="light">light</Button>
+      <Button weight="normal">normal</Button>
+      <Button weight="medium">medium</Button>
+      <Button weight="large">large</Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'light' })).toHaveStyle({ fontWeight: '300', fontSize: '15px' });
+    await expect(canvas.getByRole('button', { name: 'normal' })).toHaveStyle({ fontWeight: '400', fontSize: '15px' });
+    await expect(canvas.getByRole('button', { name: 'medium' })).toHaveStyle({ fontWeight: '500', fontSize: '15px' });
+    await expect(canvas.getByRole('button', { name: 'large' })).toHaveStyle({ fontWeight: '700', fontSize: '15px' });
+  },
+};
+
+export const Uppercase: Story = {
+  render: () => (
+    <div style={row}>
+      <Button>Как есть</Button>
+      <Button uppercase>Как есть капс</Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Как есть' })).toHaveStyle({ textTransform: 'none' });
+    await expect(canvas.getByRole('button', { name: 'Как есть капс' })).toHaveStyle({ textTransform: 'uppercase' });
+  },
 };
 
 export const FixedSize: Story = {
@@ -141,8 +222,8 @@ export const FixedSize: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    expect(canvas.getByRole('button', { name: 'lg' }).offsetWidth).toBe(180);
-    for (const size of ['md', 'sm', 'xs'] as const) {
+    expect(canvas.getByRole('button', { name: 'xl' }).offsetWidth).toBe(180);
+    for (const size of ['lg', 'md', 'sm', 'xs'] as const) {
       expect(canvas.getByRole('button', { name: size }).offsetWidth).toBe(120);
     }
   },

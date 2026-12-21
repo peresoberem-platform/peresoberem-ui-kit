@@ -65,6 +65,7 @@
   --shadow-press-on-grey: var(--shadow-press-on-grey);
 
   --font-sans: var(--font-sans);
+  --font-weight-large: var(--font-weight-large);
   --spacing: var(--spacing);
 
   --text-*: initial;

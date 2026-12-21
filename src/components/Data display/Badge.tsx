@@ -6,18 +6,37 @@ import { textButton } from '../../styles/button';
 import { iconPaintStyle, iconSurfaceClassName } from '../../styles/iconSurface';
 import { tv } from '../../styles/tv';
 
-import type { ButtonSecondaryColor, ButtonSize, ButtonVariant } from '../Inputs/Button';
+import type {
+  ButtonIconPosition,
+  ButtonSecondaryColor,
+  ButtonSize,
+  ButtonVariant,
+  ButtonWeight,
+} from '../Inputs/Button';
 
 const iconSlot = tv({
   base: 'inline-flex shrink-0 items-center justify-center',
   variants: {
     size: {
-      lg: 'size-8 text-[40px]',
-      md: 'ml-[5px] size-4 text-[20px]',
-      sm: 'ml-[5px] size-4 text-[20px]',
+      xl: 'size-8 text-[40px]',
+      lg: 'size-4 text-[20px]',
+      md: 'size-4 text-[20px]',
+      sm: 'size-4 text-[20px]',
       xs: 'size-4 text-[20px]',
     },
+    iconPosition: {
+      start: '',
+      end: '',
+    },
   },
+  compoundVariants: [
+    { size: 'lg', iconPosition: 'start', class: 'ml-[5px]' },
+    { size: 'md', iconPosition: 'start', class: 'ml-[5px]' },
+    { size: 'sm', iconPosition: 'start', class: 'ml-[5px]' },
+    { size: 'lg', iconPosition: 'end', class: 'mr-[5px]' },
+    { size: 'md', iconPosition: 'end', class: 'mr-[5px]' },
+    { size: 'sm', iconPosition: 'end', class: 'mr-[5px]' },
+  ],
 });
 
 export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
@@ -27,6 +46,9 @@ export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'child
   secondaryColor?: ButtonSecondaryColor;
   size?: ButtonSize;
   icon?: ReactNode;
+  iconPosition?: ButtonIconPosition;
+  weight?: ButtonWeight;
+  uppercase?: boolean;
   children: ReactNode;
 }
 
@@ -38,6 +60,9 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
     secondaryColor,
     size = 'md',
     icon,
+    iconPosition = 'start',
+    weight = 'normal',
+    uppercase = false,
     children,
     className,
     style,
@@ -45,6 +70,8 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   },
   ref,
 ) {
+  const iconNode = icon != null ? <span className={iconSlot({ size, iconPosition })}>{icon}</span> : null;
+
   return (
     <span
       ref={ref}
@@ -52,7 +79,10 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
       style={{ ...iconPaintStyle(color, secondaryColor), ...style }}
       className={textButton({
         size,
-        leadingIcon: icon != null,
+        weight,
+        uppercase,
+        leadingIcon: icon != null && iconPosition === 'start',
+        trailingIcon: icon != null && iconPosition === 'end',
         className: iconSurfaceClassName({
           variant,
           color,
@@ -64,8 +94,9 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
         }),
       })}
     >
-      {icon != null ? <span className={iconSlot({ size })}>{icon}</span> : null}
+      {iconPosition === 'end' ? null : iconNode}
       {children}
+      {iconPosition === 'end' ? iconNode : null}
     </span>
   );
 });

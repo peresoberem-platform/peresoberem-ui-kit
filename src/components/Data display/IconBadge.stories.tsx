@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Неинтерактивный значок. size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main и emerald, по умолчанию main. shape: circle или square, по умолчанию circle. stroke включает обводку цветом иконки. rotated поворачивает иконку на 180°. secondaryColor: white или black, только для filled. icon — компонент иконки. Свойств кнопки и disabled нет.',
+          'Неинтерактивный значок. size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main, emerald, yellowLight, greyLight и grey, по умолчанию main. shape: circle или square, по умолчанию circle. stroke включает обводку цветом иконки. rotated поворачивает иконку на 180°. secondaryColor принимает те же имена, что color, и на filled красит иконку. icon — компонент иконки. Свойств кнопки и disabled нет.',
       },
     },
   },
@@ -87,9 +87,27 @@ export const Colors: Story = {
       backgroundColor: 'rgb(0, 149, 122)',
     });
     expect(colors).toContain('emerald');
-    expect(canvas.getAllByTestId(/^(subjects|after|reasons|departments|rules|ally|opposite|solution|costs|stages|result|main|yellow|black|white|blueLight|blue|emerald)$/)).toHaveLength(
+    expect(canvas.getAllByTestId(/^(subjects|after|reasons|departments|rules|ally|opposite|solution|costs|stages|result|main|yellow|black|white|blueLight|blue|emerald|yellowLight|greyLight|grey)$/)).toHaveLength(
       colors.length,
     );
+    await expect(canvas.getByTestId('yellowLight')).toHaveStyle({
+      backgroundColor: 'rgb(255, 242, 203)',
+      color: 'rgb(16, 24, 32)',
+    });
+    await expect(canvas.getByTestId('grey')).toHaveStyle({
+      backgroundColor: 'rgb(136, 135, 135)',
+      color: 'rgb(255, 255, 255)',
+    });
+  },
+};
+
+export const OutlineGrey: Story = {
+  render: () => <IconBadge data-testid="outline-grey" variant="outline" color="grey" icon={<SettingIcon />} />,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByTestId('outline-grey')).toHaveStyle({
+      backgroundColor: 'rgba(0, 0, 0, 0)',
+      color: 'rgb(136, 135, 135)',
+    });
   },
 };
 

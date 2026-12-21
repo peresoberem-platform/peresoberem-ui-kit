@@ -7,9 +7,11 @@ import { tv } from '../../styles/tv';
 
 import type {
   ButtonDisabledVariant,
+  ButtonIconPosition,
   ButtonSecondaryColor,
   ButtonSize,
   ButtonVariant,
+  ButtonWeight,
 } from '../Inputs/Button';
 import { blockDisabledActivation, linkHover } from './surfaceLink';
 
@@ -17,12 +19,25 @@ const iconSlot = tv({
   base: 'inline-flex shrink-0 items-center justify-center',
   variants: {
     size: {
-      lg: 'size-8 text-[40px]',
-      md: 'ml-[5px] size-4 text-[20px]',
-      sm: 'ml-[5px] size-4 text-[20px]',
+      xl: 'size-8 text-[40px]',
+      lg: 'size-4 text-[20px]',
+      md: 'size-4 text-[20px]',
+      sm: 'size-4 text-[20px]',
       xs: 'size-4 text-[20px]',
     },
+    iconPosition: {
+      start: '',
+      end: '',
+    },
   },
+  compoundVariants: [
+    { size: 'lg', iconPosition: 'start', class: 'ml-[5px]' },
+    { size: 'md', iconPosition: 'start', class: 'ml-[5px]' },
+    { size: 'sm', iconPosition: 'start', class: 'ml-[5px]' },
+    { size: 'lg', iconPosition: 'end', class: 'mr-[5px]' },
+    { size: 'md', iconPosition: 'end', class: 'mr-[5px]' },
+    { size: 'sm', iconPosition: 'end', class: 'mr-[5px]' },
+  ],
 });
 
 type ButtonLinkOwn = {
@@ -36,6 +51,9 @@ type ButtonLinkOwn = {
   fullWidth?: boolean;
   fixedSize?: boolean;
   icon?: ReactNode;
+  iconPosition?: ButtonIconPosition;
+  weight?: ButtonWeight;
+  uppercase?: boolean;
   children: ReactNode;
 };
 
@@ -55,6 +73,9 @@ export function ButtonLink<T extends ElementType = 'a'>({
   fullWidth = false,
   fixedSize = false,
   icon,
+  iconPosition = 'start',
+  weight = 'normal',
+  uppercase = false,
   children,
   className,
   style,
@@ -64,6 +85,7 @@ export function ButtonLink<T extends ElementType = 'a'>({
 }: ButtonLinkProps<T>) {
   const Root = component ?? 'a';
   const block = blockDisabledActivation(disabled);
+  const iconNode = icon != null ? <span className={iconSlot({ size, iconPosition })}>{icon}</span> : null;
 
   return (
     <Root
@@ -74,7 +96,10 @@ export function ButtonLink<T extends ElementType = 'a'>({
         size,
         fixedSize,
         fullWidth,
-        leadingIcon: icon != null,
+        weight,
+        uppercase,
+        leadingIcon: icon != null && iconPosition === 'start',
+        trailingIcon: icon != null && iconPosition === 'end',
         className: iconSurfaceClassName({
           variant,
           color,
@@ -103,8 +128,9 @@ export function ButtonLink<T extends ElementType = 'a'>({
         block.onKeyDown(event);
       }}
     >
-      {icon != null ? <span className={iconSlot({ size })}>{icon}</span> : null}
+      {iconPosition === 'end' ? null : iconNode}
       {children}
+      {iconPosition === 'end' ? iconNode : null}
     </Root>
   );
 }

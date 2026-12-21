@@ -380,7 +380,7 @@ const AppBarRoot = forwardRef<HTMLElement, AppBarProps>(function AppBar(
     ) : showCreate ? (
       <ButtonLink
         {...targetProps(createLink)}
-        size="lg"
+        size="xl"
         color={createColor}
         secondaryColor={createInk}
       >
@@ -389,7 +389,7 @@ const AppBarRoot = forwardRef<HTMLElement, AppBarProps>(function AppBar(
     ) : null;
 
   const loginControl = showLogin ? (
-    <ButtonLink {...targetProps(loginLink)} size="lg" color="main" secondaryColor="emerald">
+    <ButtonLink {...targetProps(loginLink)} size="xl" color="main" secondaryColor="emerald">
       Войти
     </ButtonLink>
   ) : null;

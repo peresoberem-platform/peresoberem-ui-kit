@@ -60,11 +60,12 @@ export const textButton = tv({
     buttonPress(),
     'disabled:cursor-not-allowed disabled:shadow-none',
     'gap-1 min-w-[64px] px-4 border-[1.5px] border-transparent',
-    'font-sans font-normal leading-none whitespace-nowrap normal-case',
+    'font-sans leading-none whitespace-nowrap',
   ],
   variants: {
     size: {
-      lg: 'h-8 text-18',
+      xl: 'h-8 text-18',
+      lg: 'h-[30px] text-18',
       md: 'h-[30px] text-15',
       sm: 'h-[25px] text-15',
       xs: 'h-4 text-15',
@@ -81,16 +82,33 @@ export const textButton = tv({
       true: 'pl-0',
       false: '',
     },
+    trailingIcon: {
+      true: 'pr-0',
+      false: '',
+    },
+    weight: {
+      light: 'font-light',
+      normal: 'font-normal',
+      medium: 'font-medium',
+      large: 'font-large',
+    },
+    uppercase: {
+      true: 'uppercase',
+      false: 'normal-case',
+    },
   },
   compoundVariants: [
+    { size: 'lg', fixedSize: true, fullWidth: false, class: 'w-[120px]' },
     { size: 'md', fixedSize: true, fullWidth: false, class: 'w-[120px]' },
     { size: 'sm', fixedSize: true, fullWidth: false, class: 'w-[120px]' },
     { size: 'xs', fixedSize: true, fullWidth: false, class: 'w-[120px]' },
-    { size: 'lg', fixedSize: true, fullWidth: false, class: 'w-[180px]' },
+    { size: 'xl', fixedSize: true, fullWidth: false, class: 'w-[180px]' },
   ],
   defaultVariants: {
     size: 'md',
     fixedSize: false,
     fullWidth: false,
+    weight: 'normal',
+    uppercase: false,
   },
 });

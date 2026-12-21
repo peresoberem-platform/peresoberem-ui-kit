@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: lg, md, sm, xs, по умолчанию md. variant, color, shape, stroke, secondaryColor и icon совпадают с IconButton. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции, не показывает hover-тень и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
+          'size: lg, md, sm, xs, по умолчанию md. variant, color, shape, stroke, secondaryColor и icon совпадают с IconButton, включая yellowLight, greyLight и grey. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции, не показывает hover-тень и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
       },
     },
   },
@@ -103,6 +103,31 @@ export const Colors: Story = {
       ))}
     </div>
   ),
+  play: async ({ canvas }) => {
+    for (const color of iconColors) {
+      expect(canvas.getByRole('link', { name: color })).toBeTruthy();
+    }
+    await expect(canvas.getByRole('link', { name: 'yellowLight' })).toHaveStyle({
+      backgroundColor: 'rgb(255, 242, 203)',
+      color: 'rgb(16, 24, 32)',
+    });
+    await expect(canvas.getByRole('link', { name: 'grey' })).toHaveStyle({
+      backgroundColor: 'rgb(136, 135, 135)',
+      color: 'rgb(255, 255, 255)',
+    });
+  },
+};
+
+export const OutlineGrey: Story = {
+  render: () => (
+    <IconLink href="#grey-outline" variant="outline" color="grey" aria-label="Контур grey" icon={<SettingIcon />} />
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'Контур grey' })).toHaveStyle({
+      backgroundColor: 'rgba(0, 0, 0, 0)',
+      color: 'rgb(136, 135, 135)',
+    });
+  },
 };
 
 export const Stroke: Story = {

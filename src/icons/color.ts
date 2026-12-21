@@ -17,6 +17,9 @@ export const iconColors = [
   'blueLight',
   'blue',
   'emerald',
+  'yellowLight',
+  'greyLight',
+  'grey',
 ] as const;
 
 export type IconColor = (typeof iconColors)[number];
@@ -40,4 +43,7 @@ export const iconColorVar: Record<IconColor, string> = {
   blueLight: 'var(--color-general-blue-light)',
   blue: 'var(--color-general-blue)',
   emerald: 'var(--color-general-emerald)',
+  yellowLight: 'var(--color-general-yellow-light)',
+  greyLight: 'var(--color-general-grey-light)',
+  grey: 'var(--color-general-grey)',
 };

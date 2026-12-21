@@ -11,7 +11,14 @@ type IconButtonShape = 'circle' | 'square';
 type SecondaryColor = IconColor;
 type IconButtonDisabledVariant = 'filled' | 'outline' | 'muted';
 
-const darkGlyph: ReadonlySet<IconColor> = new Set(['main', 'white', 'blue', 'blueLight']);
+const darkGlyph: ReadonlySet<IconColor> = new Set([
+  'main',
+  'white',
+  'blue',
+  'blueLight',
+  'yellowLight',
+  'greyLight',
+]);
 
 const mutedVar: Record<IconColor, string> = {
   subjects: 'var(--color-subjects-light)',
@@ -32,6 +39,9 @@ const mutedVar: Record<IconColor, string> = {
   blueLight: 'var(--color-general-blue-light)',
   blue: 'var(--color-general-blue-light)',
   emerald: 'var(--color-general-emerald-light)',
+  yellowLight: 'var(--color-general-yellow-light)',
+  greyLight: 'var(--color-general-grey-light)',
+  grey: 'var(--color-general-grey-light)',
 };
 
 const paintVar: Record<IconColor, string> = {
@@ -53,6 +63,9 @@ const paintVar: Record<IconColor, string> = {
   blueLight: 'var(--color-general-blue-light)',
   blue: 'var(--color-general-blue)',
   emerald: 'var(--color-general-emerald)',
+  yellowLight: 'var(--color-general-yellow-light)',
+  greyLight: 'var(--color-general-grey-light)',
+  grey: 'var(--color-general-grey)',
 };
 
 export function iconPaintStyle(color: IconColor, secondaryColor?: IconColor): CSSProperties {
@@ -98,6 +111,9 @@ export const iconSurface = tv({
       blueLight: paint('--color-general-blue-light', '--color-general-blue-light'),
       blue: paint('--color-general-blue', '--color-general-blue-light'),
       emerald: paint('--color-general-emerald', '--color-general-emerald-light'),
+      yellowLight: paint('--color-general-yellow-light', '--color-general-yellow-light'),
+      greyLight: paint('--color-general-grey-light', '--color-general-grey-light'),
+      grey: paint('--color-general-grey', '--color-general-grey-light'),
     },
     variant: {
       filled: 'bg-[var(--ib-paint)]',

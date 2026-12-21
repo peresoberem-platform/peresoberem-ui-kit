@@ -6,8 +6,9 @@ import { iconColors } from '../../icons/color';
 import SettingIcon from '../../icons/Setting';
 import { ButtonLink, type ButtonSize } from '../../index';
 
-const sizes: ButtonSize[] = ['lg', 'md', 'sm', 'xs'];
-const heights: Record<ButtonSize, string> = { lg: '40px', md: '30px', sm: '25px', xs: '20px' };
+const sizes: ButtonSize[] = ['xl', 'lg', 'md', 'sm', 'xs'];
+const heights: Record<ButtonSize, string> = { xl: '40px', lg: '30px', md: '30px', sm: '25px', xs: '20px' };
+const textSizes: Record<ButtonSize, string> = { xl: '18px', lg: '18px', md: '15px', sm: '15px', xs: '15px' };
 const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } as const;
 
 function RouteAnchor({ to, ...rest }: { to: string } & ComponentPropsWithoutRef<'a'>) {
@@ -21,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: lg 40px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. variant, color, stroke, icon, secondaryColor, fixedSize и fullWidth совпадают с Button. Угол всегда 10px, пропа формы нет. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
+          'size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant, color, stroke, icon, iconPosition, weight, uppercase, secondaryColor, fixedSize и fullWidth совпадают с Button. iconPosition: start или end, по умолчанию start. weight: light, normal, medium или large, по умолчанию normal. uppercase по умолчанию false. Угол всегда 10px, пропа формы нет. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
       },
     },
   },
@@ -78,12 +79,15 @@ export const Sizes: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    const iconBox: Record<ButtonSize, number> = { lg: 40, md: 20, sm: 20, xs: 20 };
+    const iconBox: Record<ButtonSize, number> = { xl: 40, lg: 20, md: 20, sm: 20, xs: 20 };
     for (const size of sizes) {
       const link = canvas.getByRole('link', { name: size });
-      await expect(link).toHaveStyle({ height: heights[size] });
+      await expect(link).toHaveStyle({ height: heights[size], fontSize: textSizes[size] });
       const slot = link.querySelector('span');
       expect(slot?.getBoundingClientRect().width).toBe(iconBox[size]);
+      if (size === 'lg' || size === 'md') {
+        expect(Math.round(slot!.getBoundingClientRect().left - link.getBoundingClientRect().left)).toBe(5);
+      }
     }
   },
 };
@@ -110,17 +114,69 @@ export const Colors: Story = {
       ))}
     </div>
   ),
+  play: async ({ canvas }) => {
+    for (const color of iconColors) {
+      expect(canvas.getByRole('link', { name: color })).toBeTruthy();
+    }
+    await expect(canvas.getByRole('link', { name: 'yellowLight' })).toHaveStyle({
+      backgroundColor: 'rgb(255, 242, 203)',
+      color: 'rgb(16, 24, 32)',
+    });
+  },
 };
 
 export const WithIcon: Story = {
   render: () => (
-    <ButtonLink href="#icon" size="lg" icon={<SettingIcon />}>
+    <ButtonLink href="#icon" size="xl" icon={<SettingIcon />}>
       С иконкой
     </ButtonLink>
   ),
   play: async ({ canvas }) => {
     const slot = canvas.getByRole('link', { name: 'С иконкой' }).querySelector('span');
     expect(slot?.getBoundingClientRect().width).toBe(40);
+  },
+};
+
+export const IconPosition: Story = {
+  render: () => (
+    <ButtonLink href="#end" icon={<SettingIcon />} iconPosition="end">
+      Справа
+    </ButtonLink>
+  ),
+  play: async ({ canvas }) => {
+    const link = canvas.getByRole('link', { name: 'Справа' });
+    const slot = link.querySelector('span')!;
+    expect(slot.getBoundingClientRect().left).toBeGreaterThan(link.getBoundingClientRect().left + link.offsetWidth / 2);
+    expect(slot.getBoundingClientRect().width).toBe(20);
+    expect(Math.round(link.getBoundingClientRect().right - slot.getBoundingClientRect().right)).toBe(5);
+  },
+};
+
+export const Weight: Story = {
+  render: () => (
+    <div style={row}>
+      <ButtonLink href="#light" weight="light">
+        light
+      </ButtonLink>
+      <ButtonLink href="#large" weight="large">
+        large
+      </ButtonLink>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'light' })).toHaveStyle({ fontWeight: '300' });
+    await expect(canvas.getByRole('link', { name: 'large' })).toHaveStyle({ fontWeight: '700' });
+  },
+};
+
+export const Uppercase: Story = {
+  render: () => (
+    <ButtonLink href="#upper" uppercase>
+      Как есть
+    </ButtonLink>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'Как есть' })).toHaveStyle({ textTransform: 'uppercase' });
   },
 };
 

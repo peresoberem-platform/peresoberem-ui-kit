@@ -5,8 +5,9 @@ import { iconColors } from '../../icons/color';
 import SettingIcon from '../../icons/Setting';
 import { Badge, type ButtonSize } from '../../index';
 
-const sizes: ButtonSize[] = ['lg', 'md', 'sm', 'xs'];
-const heights: Record<ButtonSize, string> = { lg: '40px', md: '30px', sm: '25px', xs: '20px' };
+const sizes: ButtonSize[] = ['xl', 'lg', 'md', 'sm', 'xs'];
+const heights: Record<ButtonSize, string> = { xl: '40px', lg: '30px', md: '30px', sm: '25px', xs: '20px' };
+const textSizes: Record<ButtonSize, string> = { xl: '18px', lg: '18px', md: '15px', sm: '15px', xs: '15px' };
 const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } as const;
 
 const meta = {
@@ -16,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: lg 40px, md 30px, sm 25px, xs 20px, по умолчанию md. variant: filled или outline, по умолчанию filled. color: те же цвета, что у Button, по умолчанию main. Угол всегда 10px, пропа формы нет. stroke включает обводку цветом подписи. icon необязателен и стоит слева: lg 40px вплотную, md и sm 20px с отступом 5px, xs 20px вплотную. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. Ширина следует подписи. Корень — span: без фокуса, hover и disabled.',
+          'size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у Button, включая yellowLight, greyLight и grey, по умолчанию main. Угол всегда 10px, пропа формы нет. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. Ширина следует подписи. Корень — span: без фокуса, hover и disabled.',
       },
     },
   },
@@ -68,12 +69,15 @@ export const Sizes: Story = {
     </div>
   ),
   play: async ({ canvas }) => {
-    const iconBox: Record<ButtonSize, number> = { lg: 40, md: 20, sm: 20, xs: 20 };
+    const iconBox: Record<ButtonSize, number> = { xl: 40, lg: 20, md: 20, sm: 20, xs: 20 };
     for (const size of sizes) {
       const badge = canvas.getByText(size);
-      await expect(badge).toHaveStyle({ height: heights[size] });
+      await expect(badge).toHaveStyle({ height: heights[size], fontSize: textSizes[size] });
       const slot = badge.querySelector('span');
       expect(slot?.getBoundingClientRect().width).toBe(iconBox[size]);
+      if (size === 'lg' || size === 'md') {
+        expect(Math.round(slot!.getBoundingClientRect().left - badge.getBoundingClientRect().left)).toBe(5);
+      }
     }
   },
 };
@@ -100,6 +104,15 @@ export const Colors: Story = {
       ))}
     </div>
   ),
+  play: async ({ canvas }) => {
+    for (const color of iconColors) {
+      expect(canvas.getByText(color)).toBeTruthy();
+    }
+    await expect(canvas.getByText('yellowLight')).toHaveStyle({
+      backgroundColor: 'rgb(255, 242, 203)',
+      color: 'rgb(16, 24, 32)',
+    });
+  },
 };
 
 export const Stroke: Story = {
@@ -118,5 +131,40 @@ export const WithIcon: Story = {
     const short = canvas.getByText('Коротко');
     const long = canvas.getByText('Длинная подпись значка');
     expect(long.getBoundingClientRect().width).toBeGreaterThan(short.getBoundingClientRect().width);
+  },
+};
+
+export const IconPosition: Story = {
+  render: () => (
+    <Badge icon={<SettingIcon />} iconPosition="end">
+      Справа
+    </Badge>
+  ),
+  play: async ({ canvas }) => {
+    const badge = canvas.getByText('Справа');
+    const slot = badge.querySelector('span')!;
+    expect(slot.getBoundingClientRect().left).toBeGreaterThan(badge.getBoundingClientRect().left + badge.offsetWidth / 2);
+    expect(slot.getBoundingClientRect().width).toBe(20);
+    expect(Math.round(badge.getBoundingClientRect().right - slot.getBoundingClientRect().right)).toBe(5);
+  },
+};
+
+export const Weight: Story = {
+  render: () => (
+    <div style={row}>
+      <Badge weight="light">light</Badge>
+      <Badge weight="large">large</Badge>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('light')).toHaveStyle({ fontWeight: '300' });
+    await expect(canvas.getByText('large')).toHaveStyle({ fontWeight: '700' });
+  },
+};
+
+export const Uppercase: Story = {
+  render: () => <Badge uppercase>Как есть</Badge>,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('Как есть')).toHaveStyle({ textTransform: 'uppercase' });
   },
 };

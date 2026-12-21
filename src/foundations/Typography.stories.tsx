@@ -13,6 +13,7 @@ const weights = [
   { name: 'font-light', value: '300', sample: 'Лёгкий' },
   { name: 'font-normal', value: '400', sample: 'Обычный' },
   { name: 'font-medium', value: '500', sample: 'Средний' },
+  { name: 'font-large', value: '700', sample: 'Крупный вес' },
 ] as const;
 
 function Typography() {
@@ -39,7 +40,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Шрифт sans. Стили text-12 (12/15), text-15 (15/18), text-18 (18/20), text-24 (24/26), text-36 (36/40) ставят кегль и высоту строки. Вес отдельно: font-light 300, font-normal 400, font-medium 500.',
+          'Шрифт sans. Стили text-12 (12/15), text-15 (15/18), text-18 (18/20), text-24 (24/26), text-36 (36/40) ставят кегль и высоту строки. Вес отдельно: font-light 300, font-normal 400, font-medium 500, font-large 700.',
       },
     },
   },

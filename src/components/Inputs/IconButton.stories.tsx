@@ -24,6 +24,9 @@ const colors: IconColor[] = [
   'blueLight',
   'blue',
   'emerald',
+  'yellowLight',
+  'greyLight',
+  'grey',
 ];
 
 const meta = {
@@ -33,7 +36,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main и emerald, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. shape: circle или square, по умолчанию circle, у square радиус 5px. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. secondaryColor принимает те же имена, что color, и на filled красит иконку. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки. Корень всегда button. Размер глифа задаёт врезка кнопки, цвет — variant, color и secondaryColor.',
+          'size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main, emerald, yellowLight, greyLight и grey, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. shape: circle или square, по умолчанию circle, у square радиус 5px. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. secondaryColor принимает те же имена, что color, и на filled красит иконку. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки. Корень всегда button. Размер глифа задаёт врезка кнопки, цвет — variant, color и secondaryColor.',
       },
     },
   },
@@ -207,6 +210,30 @@ export const Colors: Story = {
     await expect(canvas.getByRole('button', { name: 'emerald' })).toHaveStyle({
       backgroundColor: 'rgb(0, 149, 122)',
       color: 'rgb(255, 255, 255)',
+    });
+    await expect(canvas.getByRole('button', { name: 'yellowLight' })).toHaveStyle({
+      backgroundColor: 'rgb(255, 242, 203)',
+      color: 'rgb(16, 24, 32)',
+    });
+    await expect(canvas.getByRole('button', { name: 'greyLight' })).toHaveStyle({
+      backgroundColor: 'rgb(230, 230, 230)',
+      color: 'rgb(16, 24, 32)',
+    });
+    await expect(canvas.getByRole('button', { name: 'grey' })).toHaveStyle({
+      backgroundColor: 'rgb(136, 135, 135)',
+      color: 'rgb(255, 255, 255)',
+    });
+  },
+};
+
+export const OutlineGrey: Story = {
+  render: () => (
+    <IconButton variant="outline" color="grey" aria-label="Контур grey" icon={<SettingIcon />} />
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Контур grey' })).toHaveStyle({
+      backgroundColor: 'rgba(0, 0, 0, 0)',
+      color: 'rgb(136, 135, 135)',
     });
   },
 };
