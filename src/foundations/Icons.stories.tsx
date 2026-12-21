@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
 import type { GlyphProps } from '../icons';
-import PlusStrokeIcon from '../icons/PlusStroke';
+import PlusFullIcon from '../icons/PlusFull';
 import SettingIcon from '../icons/Setting';
 
 const modules = import.meta.glob('../icons/*.tsx', { eager: true }) as Record<
@@ -39,18 +39,18 @@ function IconsDocsPage() {
 }
 
 const meta = {
-  component: PlusStrokeIcon,
+  component: PlusFullIcon,
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
       description: {
         component:
-          'Пропы: className и style. Размер задаёт бокс родителя, цвет монохромного глифа — цвет текста родителя. Свойств name, type, size и color нет. Импорт: import PlusStrokeIcon from \'@peresoberem-platform/ui-kit/icons/PlusStroke\'.',
+          'Пропы: className и style. Размер задаёт бокс родителя, цвет монохромного глифа — цвет текста родителя. Свойств name, type, size и color нет. Импорт: import PlusFullIcon from \'@peresoberem-platform/ui-kit/icons/PlusFull\'.',
       },
       page: IconsDocsPage,
     },
   },
-} satisfies Meta<typeof PlusStrokeIcon>;
+} satisfies Meta<typeof PlusFullIcon>;
 
 export default meta;
 
@@ -60,10 +60,10 @@ export const Playground: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 16 }}>
       <span data-testid="white" style={{ color: 'rgb(255, 255, 255)', background: 'rgb(16, 24, 32)' }}>
-        <PlusStrokeIcon />
+        <PlusFullIcon />
       </span>
       <span data-testid="grey" style={{ color: 'rgb(136, 135, 135)' }}>
-        <PlusStrokeIcon />
+        <PlusFullIcon />
       </span>
       <span data-testid="boxed" style={{ fontSize: 24 }}>
         <SettingIcon />

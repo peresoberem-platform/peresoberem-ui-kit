@@ -7,12 +7,16 @@ import {
   type ReactNode,
 } from 'react';
 
-import ArrowLeftStrokeIcon from '../../icons/ArrowLeftStroke';
-import ArrowRightStrokeIcon from '../../icons/ArrowRightStroke';
-import { buttonReset } from '../../styles/button';
+import ArrowLeftFullIcon from '../../icons/ArrowLeftFull';
+import ArrowRightFullIcon from '../../icons/ArrowRightFull';
+import { buttonPress, buttonReset } from '../../styles/button';
+import { IconSurfaceContent } from '../../styles/iconCount';
+import { iconPaintStyle, iconSurfaceClassName } from '../../styles/iconSurface';
 import { tv } from '../../styles/tv';
 
-import { blockDisabledActivation } from './surfaceLink';
+import { IconButton } from '../Inputs/IconButton';
+
+import { blockDisabledActivation, linkHover } from './surfaceLink';
 
 const root = tv({
   base: 'font-sans text-general-black',
@@ -42,13 +46,17 @@ const pageChip = tv({
   defaultVariants: { current: false },
 });
 
-const stepChip = tv({
+const stepLink = tv({
   extend: buttonReset,
-  base: [
-    'size-4 text-[20px] text-general-black no-underline hover:no-underline',
-    'aria-disabled:cursor-not-allowed aria-disabled:text-general-grey aria-disabled:no-underline',
-  ],
+  base: [buttonPress(), linkHover, 'border-none no-underline text-inherit'],
 });
+
+const stepSurface = {
+  size: 'xs',
+  variant: 'outline',
+  color: 'black',
+  stroke: true,
+} as const;
 
 const gap = tv({
   base: 'inline-flex h-4 min-w-4 items-center justify-center font-sans text-15 font-medium text-general-black',
@@ -155,6 +163,73 @@ function PaginationItem<T extends ElementType = 'button'>({
   const block = blockDisabledActivation(disabled);
   const isStep = type === 'previous' || type === 'next';
   const nativeButton = component == null;
+  const stepIcon = type === 'previous' ? <ArrowLeftFullIcon /> : <ArrowRightFullIcon />;
+  const stepLabel =
+    type === 'previous'
+      ? (ariaLabel ?? 'Предыдущая страница')
+      : type === 'next'
+        ? (ariaLabel ?? 'Следующая страница')
+        : ariaLabel;
+
+  if (isStep && nativeButton) {
+    return (
+      <IconButton
+        {...rest}
+        size={stepSurface.size}
+        variant={stepSurface.variant}
+        color={stepSurface.color}
+        stroke={stepSurface.stroke}
+        icon={stepIcon}
+        aria-label={stepLabel}
+        className={className}
+        {...(disabled ? { 'aria-disabled': true } : {})}
+        onClick={(event: MouseEvent<HTMLButtonElement>) => {
+          onClick?.(event);
+          block.onClick(event);
+        }}
+        onKeyDown={(event) => {
+          onKeyDown?.(event);
+          block.onKeyDown(event);
+        }}
+      />
+    );
+  }
+
+  if (isStep) {
+    return (
+      <Root
+        {...rest}
+        {...(disabled ? { 'aria-disabled': true } : {})}
+        {...(stepLabel != null ? { 'aria-label': stepLabel } : {})}
+        style={iconPaintStyle(stepSurface.color)}
+        className={stepLink({
+          className: iconSurfaceClassName({
+            ...stepSurface,
+            disabledClass: true,
+            disabledVariant: 'outline',
+            className,
+          }),
+        })}
+        onClick={(event: MouseEvent<HTMLElement>) => {
+          onClick?.(event);
+          block.onClick(event);
+        }}
+        onKeyDown={(event) => {
+          onKeyDown?.(event);
+          block.onKeyDown(event);
+        }}
+      >
+        <IconSurfaceContent
+          icon={stepIcon}
+          size={stepSurface.size}
+          variant={stepSurface.variant}
+          disabled={disabled}
+          disabledVariant="outline"
+          glyphClassName="inline-flex"
+        />
+      </Root>
+    );
+  }
 
   return (
     <Root
@@ -162,10 +237,8 @@ function PaginationItem<T extends ElementType = 'button'>({
       {...(nativeButton ? { type: 'button' } : {})}
       {...(selected ? { 'aria-current': 'page' } : {})}
       {...(disabled ? { 'aria-disabled': true } : {})}
-      {...(type === 'previous' ? { 'aria-label': ariaLabel ?? 'Предыдущая страница' } : {})}
-      {...(type === 'next' ? { 'aria-label': ariaLabel ?? 'Следующая страница' } : {})}
-      {...(type === 'page' && ariaLabel != null ? { 'aria-label': ariaLabel } : {})}
-      className={isStep ? stepChip({ className }) : pageChip({ current: selected, className })}
+      {...(ariaLabel != null ? { 'aria-label': ariaLabel } : {})}
+      className={pageChip({ current: selected, className })}
       onClick={(event: MouseEvent<HTMLElement>) => {
         onClick?.(event);
         block.onClick(event);
@@ -175,13 +248,7 @@ function PaginationItem<T extends ElementType = 'button'>({
         block.onKeyDown(event);
       }}
     >
-      {type === 'previous' ? (
-        <ArrowLeftStrokeIcon />
-      ) : type === 'next' ? (
-        <ArrowRightStrokeIcon />
-      ) : (
-        <span className={ink()}>{page}</span>
-      )}
+      <span className={ink()}>{page}</span>
     </Root>
   );
 }

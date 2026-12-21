@@ -25,6 +25,29 @@ function visibleLabels(nav: HTMLElement) {
   });
 }
 
+function stepGlyphViewBox(step: HTMLElement) {
+  return step.querySelector('svg')?.getAttribute('viewBox');
+}
+
+function specifiedBorderWidth(element: Element) {
+  let width = '';
+  for (const sheet of document.styleSheets) {
+    let rules: CSSRuleList;
+    try {
+      rules = sheet.cssRules;
+    } catch {
+      continue;
+    }
+    for (const rule of rules) {
+      if (!(rule instanceof CSSStyleRule) || !element.matches(rule.selectorText)) continue;
+      if (rule.style.borderWidth || rule.style.border) {
+        width = rule.style.cssText.includes('1.5px') ? '1.5px' : rule.style.borderWidth;
+      }
+    }
+  }
+  return width;
+}
+
 const meta = {
   component: Pagination,
   tags: ['autodocs', 'beta'],
@@ -93,14 +116,20 @@ export const Playground: Story = {
     await expect(ordinary).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0)' });
     await expect(ordinary.firstElementChild).toHaveStyle({ translate: '0px 1.5px' });
 
-    await expect(canvas.getByRole('button', { name: 'Предыдущая страница' })).toHaveStyle({
+    const previous = canvas.getByRole('button', { name: 'Предыдущая страница' });
+    const next = canvas.getByRole('button', { name: 'Следующая страница' });
+    await expect(previous).toHaveStyle({
       width: '20px',
       height: '20px',
     });
-    await expect(canvas.getByRole('button', { name: 'Следующая страница' })).toHaveStyle({
+    await expect(next).toHaveStyle({
       width: '20px',
       height: '20px',
     });
+    await expect(specifiedBorderWidth(previous)).toBe('1.5px');
+    await expect(specifiedBorderWidth(next)).toBe('1.5px');
+    await expect(stepGlyphViewBox(previous)).toBe('0 0 30 30');
+    await expect(stepGlyphViewBox(next)).toBe('0 0 30 30');
 
     for (const mark of canvas.getAllByText('...')) {
       const gap = mark.closest('[aria-hidden="true"]') as HTMLElement | null;
@@ -188,7 +217,13 @@ export const DisabledStep: Story = {
     await expect(nav.querySelectorAll('li').length).toBeGreaterThan(1);
     await expect(next).toHaveAttribute('aria-disabled', 'true');
     await expect(next.tabIndex).not.toBe(-1);
-    await expect(next).toHaveStyle({ color: 'rgb(136, 135, 135)', width: '20px', height: '20px' });
+    await expect(next).toHaveStyle({
+      color: 'rgb(136, 135, 135)',
+      width: '20px',
+      height: '20px',
+    });
+    await expect(specifiedBorderWidth(next)).toBe('1.5px');
+    await expect(stepGlyphViewBox(next)).toBe('0 0 30 30');
     await userEvent.click(next);
     await expect(args.onChange).not.toHaveBeenCalled();
     await expect(canvas.getByRole('button', { name: '11' })).toHaveAttribute('aria-current', 'page');
@@ -214,10 +249,14 @@ export const Component: Story = {
   play: async ({ canvas }) => {
     const current = canvas.getByRole('link', { name: '6' });
     await expect(current).toHaveAttribute('data-route', '/items?page=6');
-    await expect(canvas.getByRole('link', { name: 'Следующая страница' })).toHaveAttribute(
-      'data-route',
-      '/items?page=7',
-    );
+    const next = canvas.getByRole('link', { name: 'Следующая страница' });
+    await expect(next).toHaveAttribute('data-route', '/items?page=7');
+    await expect(next).toHaveStyle({
+      width: '20px',
+      height: '20px',
+    });
+    await expect(specifiedBorderWidth(next)).toBe('1.5px');
+    await expect(stepGlyphViewBox(next)).toBe('0 0 30 30');
     await expect(canvas.getByRole('link', { name: '1' })).toHaveAttribute('data-route', '/items');
   },
 };

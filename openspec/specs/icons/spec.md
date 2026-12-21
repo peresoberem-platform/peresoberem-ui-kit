@@ -14,8 +14,8 @@ Each remaining SVG SHALL be a component with a default export. The component nam
 - **THEN** the component draws `seach.svg`
 
 #### Scenario: Typed component
-- **WHEN** the caller renders `PlusStrokeIcon`
-- **THEN** the component draws `plus-stroke.svg`
+- **WHEN** the caller renders `PlusFullIcon`
+- **THEN** the component draws `plus-full.svg`
 
 #### Scenario: No name or type prop
 - **WHEN** a consumer reads the props of an icon component
@@ -30,7 +30,11 @@ A consumer SHALL import an icon as a default export from `@peresoberem-platform/
 
 #### Scenario: Stroke plus
 - **WHEN** a consumer writes `import PlusStrokeIcon from '@peresoberem-platform/ui-kit/icons/PlusStroke'`
-- **THEN** the default export is the `PlusStrokeIcon` component
+- **THEN** that module is not part of the package
+
+#### Scenario: Full plus
+- **WHEN** a consumer writes `import PlusFullIcon from '@peresoberem-platform/ui-kit/icons/PlusFull'`
+- **THEN** the default export is the `PlusFullIcon` component
 
 #### Scenario: Line search
 - **WHEN** a consumer writes `import SeachIcon from '@peresoberem-platform/ui-kit/icons/Seach'`
@@ -97,11 +101,11 @@ The `Foundations/Icons` docs page SHALL describe `className` and `style`, the de
 - **THEN** there is no canvas catalog story and no separate gallery page
 
 ### Requirement: Playground renders one icon
-Playground SHALL render one icon component. The title SHALL be `Foundations/Icons`. There SHALL be no `stories` group.
+Playground SHALL render one icon component. The title SHALL be `Foundations/Icons`. There SHALL be no `stories` group. The playground icon SHALL be `PlusFullIcon`.
 
 #### Scenario: Playground
 - **WHEN** a reader opens Playground
-- **THEN** one icon component is shown and it takes the parent text color
+- **THEN** `PlusFullIcon` is shown and it takes the parent text color
 
 ### Requirement: Money icon
 The catalog SHALL include a monochrome `MoneyIcon` drawn from `money.svg`. The kept file SHALL be the largest Icon Money frame. The consumer SHALL import it as a default export from `@peresoberem-platform/ui-kit/icons/Money`. The glyph SHALL follow the parent text color.
@@ -113,3 +117,40 @@ The catalog SHALL include a monochrome `MoneyIcon` drawn from `money.svg`. The k
 #### Scenario: Parent color
 - **WHEN** the parent of `MoneyIcon` sets its text color to white
 - **THEN** that icon is white
+
+### Requirement: Ringed stroke glyphs leave the catalog
+The catalog SHALL NOT include `ArrowLeftStrokeIcon`, `ArrowRightStrokeIcon`, `ArrowBackStrokeIcon`, `ArrowDownStrokeIcon`, `HamburgerStrokeIcon`, `CreateStrokeIcon`, `QueStrokeIcon`, `NotificationStrokeIcon`, `ArrowUpStrokeIcon`, `SeachStrokeIcon`, `RollUpStrokeIcon`, `PlusStrokeIcon`, or `TipsOnColorIcon`. A consumer SHALL NOT import those names.
+
+#### Scenario: Removed deep import
+- **WHEN** a consumer writes `import PlusStrokeIcon from '@peresoberem-platform/ui-kit/icons/PlusStroke'`
+- **THEN** that module is not part of the package
+
+#### Scenario: Gallery omits the removed glyphs
+- **WHEN** a reader opens the docs page of `Foundations/Icons`
+- **THEN** the gallery does not list `PlusStroke`, `ArrowLeftStroke`, or `TipsOnColor`
+
+### Requirement: Line counterparts stay in the catalog
+The catalog SHALL still include `ArrowLeftIcon`, `ArrowRightIcon`, `ArrowLeftFullIcon`, `ArrowRightFullIcon`, `ArrowBackIcon`, `ArrowDownIcon`, `HamburgerIcon`, `CreateIcon`, `QueIcon`, `NotificationIcon`, `ArrowUpIcon`, `SeachIcon`, `RollUpIcon`, `PlusFullIcon`, `TipsOnIcon`, and `ChooseStrokeIcon`.
+
+#### Scenario: Line arrow remains
+- **WHEN** a consumer writes `import ArrowLeftIcon from '@peresoberem-platform/ui-kit/icons/ArrowLeft'`
+- **THEN** the default export is the `ArrowLeftIcon` component
+
+#### Scenario: Full arrow remains
+- **WHEN** a consumer writes `import ArrowLeftFullIcon from '@peresoberem-platform/ui-kit/icons/ArrowLeftFull'`
+- **THEN** the default export is the `ArrowLeftFullIcon` component
+
+#### Scenario: Choose stroke remains
+- **WHEN** a consumer writes `import ChooseStrokeIcon from '@peresoberem-platform/ui-kit/icons/ChooseStroke'`
+- **THEN** the default export is the `ChooseStrokeIcon` component
+
+#### Scenario: Gallery keeps the remaining glyphs
+- **WHEN** a reader opens the docs page of `Foundations/Icons`
+- **THEN** the gallery lists `PlusFull`, `ArrowLeft`, `ArrowLeftFull`, and `ChooseStroke`
+
+### Requirement: Docs example is the full plus
+The `Foundations/Icons` docs description SHALL name the deep import of `PlusFullIcon` from `@peresoberem-platform/ui-kit/icons/PlusFull`. It SHALL NOT name `PlusStrokeIcon`.
+
+#### Scenario: Docs import example
+- **WHEN** a reader opens the docs page of `Foundations/Icons`
+- **THEN** the description shows `import PlusFullIcon from '@peresoberem-platform/ui-kit/icons/PlusFull'`

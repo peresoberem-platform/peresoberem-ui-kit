@@ -36,16 +36,16 @@ A story SHALL show the states a consumer can reach: default, lasting kinds the c
 
 ### Requirement: Accepted appearance stays
 
-For each purpose, the rendered story SHALL keep the appearance Storybook already shows for that purpose. Renaming a component or folding a duplicate into one export MUST NOT change that picture. The window, `IconButton`, the achievement card, `UserBox`, `AppBar`, and `Stack` are the exceptions.
+For each purpose, the rendered story SHALL keep the appearance Storybook already shows for that purpose. Renaming a component or folding a duplicate into one export MUST NOT change that picture. The window, `IconButton`, the achievement card, `UserBox`, `AppBar`, `Stack`, and `Pagination` are the exceptions.
 
 #### Scenario: Same purpose, same picture
 
-- **WHEN** a purpose that already has an accepted story is shown under its public name, and that purpose is not the window, not `IconButton`, not the achievement card, not `UserBox`, not `AppBar`, and not `Stack`
+- **WHEN** a purpose that already has an accepted story is shown under its public name, and that purpose is not the window, not `IconButton`, not the achievement card, not `UserBox`, not `AppBar`, not `Stack`, and not `Pagination`
 - **THEN** the rendered result matches the previously accepted appearance of that purpose
 
 #### Scenario: Duplicate frames collapse without a new look
 
-- **WHEN** two previous stories were the same purpose, and that purpose is not the window, not `IconButton`, not the achievement card, not `UserBox`, not `AppBar`, and not `Stack`
+- **WHEN** two previous stories were the same purpose, and that purpose is not the window, not `IconButton`, not the achievement card, not `UserBox`, not `AppBar`, not `Stack`, and not `Pagination`
 - **THEN** the remaining story shows both lasting kinds, and each kind keeps its previous appearance
 
 #### Scenario: Window opens as Dialog
@@ -82,6 +82,11 @@ For each purpose, the rendered story SHALL keep the appearance Storybook already
 
 - **WHEN** a reader opens the application bar stories
 - **THEN** the catalog shows `Navigation/NavigationMenu` and does not show `Header`
+
+#### Scenario: Pagination steps use the stroked icon button
+
+- **WHEN** a reader opens the `Pagination` stories
+- **THEN** previous and next are 20px stroked `IconButton` hosts with `ArrowLeftFullIcon` and `ArrowRightFullIcon`
 
 ### Requirement: Catalog group comes from the story folder
 

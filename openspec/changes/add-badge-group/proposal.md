@@ -13,7 +13,8 @@
 - `padding` — число шагов по 5px вокруг детей. По умолчанию `0`.
 - `Separator` стоит только там, где его передали ребёнком. Группа не вставляет разделитель между каждой парой.
 - Смешанный зазор собирается вложенным прозрачным `BadgeGroup` со своим `spacing`.
-- `Stack` и `Separator` не меняются.
+- В каталог входят линейные `PlusIcon` и `MinusIcon` без кольца. Стори `BadgeGroup` ставят их в кнопки плюс и минус вместо `PlusFullIcon` и `CutDownIcon`.
+- `Stack` и `Separator` не меняются. `PlusFullIcon` остаётся.
 
 ## Capabilities
 
@@ -23,8 +24,12 @@
 
 ### Modified Capabilities
 
+- `icons`: каталог получает линейные `PlusIcon` и `MinusIcon` без кольца
+
 ## Impact
 
 - Новый экспорт из корня пакета и стори `BadgeGroup`.
 - Публичный API `Stack`, `Separator`, `Badge`, `CounterBadge`, `IconButton` и `IconBadge` не меняется.
 - Потребитель сам передаёт `Separator` между нужными детьми и вкладывает группу, если зазоры в ряду разные.
+- Новые глубокие импорты `@peresoberem-platform/ui-kit/icons/Plus` и `@peresoberem-platform/ui-kit/icons/Minus`.
+- Галерея `Foundations/Icons` показывает `Plus` и `Minus`.

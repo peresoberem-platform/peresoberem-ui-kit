@@ -123,3 +123,10 @@ The docs page SHALL be titled `BadgeGroup` and SHALL sit under `Layout`. It SHAL
 #### Scenario: Reader opens the docs
 - **WHEN** a reader opens the `BadgeGroup` docs
 - **THEN** the page describes `color`, `variant`, `radius`, `stroke`, `spacing`, and `padding`, and the stories show a transparent group, a filled plaque, a stroke, spacing, padding, a chosen separator, and a nested group
+
+### Requirement: Stories use plus and minus icons
+Plus and minus buttons in the `BadgeGroup` stories SHALL use `PlusIcon` and `MinusIcon`. They SHALL NOT use `PlusFullIcon` or `CutDownIcon`.
+
+#### Scenario: Plus and minus glyphs
+- **WHEN** a reader looks at a `BadgeGroup` story that shows plus and minus
+- **THEN** those buttons use `PlusIcon` and `MinusIcon`
