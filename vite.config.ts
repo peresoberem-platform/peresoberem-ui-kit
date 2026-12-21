@@ -2,6 +2,7 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import svgr from 'vite-plugin-svgr';
 import tailwindcss from '@tailwindcss/vite';
+import { packageAliases } from './packageAliases.ts';
 
 // https://vite.dev/config/
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
@@ -22,6 +23,9 @@ export default defineConfig({
       },
     }),
   ],
+  resolve: {
+    alias: packageAliases,
+  },
   test: {
     projects: [
     {

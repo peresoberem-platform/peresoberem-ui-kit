@@ -21,6 +21,11 @@
       "types": "./dist/icons/*.d.ts",
       "import": "./dist/icons/*.js",
       "require": "./dist/icons/*.cjs"
+    },
+    "./assets": {
+      "types": "./dist/assets/index.d.ts",
+      "import": "./dist/assets/index.js",
+      "require": "./dist/assets/index.cjs"
     }
   },
   "files": [

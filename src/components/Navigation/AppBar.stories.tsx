@@ -6,10 +6,9 @@ import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 
 import { AppBar, Stack } from '../../index';
-import LogoIcon from '../../icons/Logo';
-import LogoWhiteIcon from '../../icons/LogoWhite';
-import LogoWordmark from '../../assets/logo-wordmark.svg?react';
-import LogoWordmarkWhite from '../../assets/logo-wordmark-white.svg?react';
+import { LogoWordmark, LogoWordmarkWhite } from '@peresoberem-platform/ui-kit/assets';
+import LogoIcon from '@peresoberem-platform/ui-kit/icons/Logo';
+import LogoWhiteIcon from '@peresoberem-platform/ui-kit/icons/LogoWhite';
 
 const guestLinks = [
   { name: 'createProblem' as const, href: '#create#' },
@@ -147,6 +146,12 @@ const meta = {
   tags: ['autodocs', 'beta'],
   parameters: {
     layout: 'fullscreen',
+    docs: {
+      description: {
+        component:
+          'color: emerald или white, по умолчанию emerald. breakpoints задаёт md, lg и xl. hideView прячет full, short или mobile. links — массив { name, href?, to?, component? }, name: createProblem, login или notification. account: name, src и isAuthenticated. setAccountMenu переписывает пункты «Профиль», «FAQ» и «Выйти». Части: Brand, Menu, Item, Link, Trigger и Content. На full в Brand ставят надпись: import { LogoWordmark, LogoWordmarkWhite } from \'@peresoberem-platform/ui-kit/assets\'. На short и mobile — круглую марку: import LogoIcon from \'@peresoberem-platform/ui-kit/icons/Logo\' или import LogoWhiteIcon from \'@peresoberem-platform/ui-kit/icons/LogoWhite\'.',
+      },
+    },
   },
   args: {
     color: 'emerald',

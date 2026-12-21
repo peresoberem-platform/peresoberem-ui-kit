@@ -114,7 +114,7 @@ export const menuMark = tv({
 });
 
 export const menuWordmark = tv({
-  base: 'inline-flex h-[24.55px] w-[140.078px] [&_img]:block [&_img]:size-full [&_svg]:block [&_svg]:size-full',
+  base: 'inline-flex h-[24.55px] w-[140.078px] [&_img]:block [&_img]:size-full [&_span]:size-full [&_svg]:block [&_svg]:size-full',
 });
 
 export const menuRow = tv({

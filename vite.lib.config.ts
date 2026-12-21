@@ -72,6 +72,7 @@ export default defineConfig({
     lib: {
       entry: {
         index: `${import.meta.dirname}/src/index.ts`,
+        'assets/index': `${import.meta.dirname}/src/assets/index.ts`,
         ...iconEntries,
       },
       formats: ['es', 'cjs'],

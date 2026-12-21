@@ -1,6 +1,7 @@
 import type { StorybookConfig } from '@storybook/react-vite';
 import svgr from 'vite-plugin-svgr';
 import tailwindcss from '@tailwindcss/vite';
+import { packageAliases } from '../packageAliases.ts';
 
 const config: StorybookConfig = {
   "stories": [
@@ -32,6 +33,10 @@ const config: StorybookConfig = {
         },
       },
     })];
+    config.resolve = {
+      ...config.resolve,
+      alias: packageAliases,
+    };
     return config;
   },
 };
