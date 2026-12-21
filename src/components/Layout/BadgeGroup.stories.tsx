@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import CutDownIcon from '../../icons/CutDown';
+import MinusIcon from '../../icons/Minus';
 import MoneyIcon from '../../icons/Money';
-import PlusFullIcon from '../../icons/PlusFull';
+import PlusIcon from '../../icons/Plus';
 import { BadgeGroup, CounterBadge, IconButton, Separator } from '../../index';
 
 const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } as const;
@@ -25,34 +25,6 @@ function specifiedBorderWidth(element: Element) {
     }
   }
   return width;
-}
-
-function MinusButton() {
-  return (
-    <IconButton
-      size="xs"
-      variant="outline"
-      color="main"
-      aria-label="Уменьшить"
-      icon={<CutDownIcon />}
-    />
-  );
-}
-
-function PlusButton() {
-  return (
-    <IconButton
-      size="xs"
-      variant="outline"
-      color="main"
-      aria-label="Увеличить"
-      icon={<PlusFullIcon />}
-    />
-  );
-}
-
-function Amount() {
-  return <CounterBadge value={500} icon={<MoneyIcon />} iconPosition="end" color="yellowLight" size="xs" />;
 }
 
 const meta = {
@@ -80,8 +52,8 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: (args) => (
     <BadgeGroup {...args} aria-label="Прозрачная группа">
-      <MinusButton />
-      <PlusButton />
+      <IconButton size="xs" variant="outline" color="main" aria-label="Уменьшить" icon={<MinusIcon />} />
+      <IconButton size="xs" variant="outline" color="main" aria-label="Увеличить" icon={<PlusIcon />} />
     </BadgeGroup>
   ),
   play: async ({ canvas }) => {
@@ -103,9 +75,9 @@ export const Playground: Story = {
 export const Filled: Story = {
   render: () => (
     <BadgeGroup color="main" padding={1} spacing={2} aria-label="Жёлтая плашка">
-      <Amount />
-      <MinusButton />
-      <PlusButton />
+      <CounterBadge value={500} icon={<MoneyIcon />} iconPosition="end" color="yellowLight" size="xs" />
+      <IconButton size="xs" variant="outline" color="main" aria-label="Уменьшить" icon={<MinusIcon />} />
+      <IconButton size="xs" variant="outline" color="main" aria-label="Увеличить" icon={<PlusIcon />} />
     </BadgeGroup>
   ),
   play: async ({ canvas }) => {
@@ -123,14 +95,14 @@ export const Stroke: Story = {
   render: () => (
     <div style={row}>
       <BadgeGroup stroke aria-label="Прозрачная с обводкой">
-        <MinusButton />
-        <PlusButton />
+        <IconButton size="xs" variant="outline" color="main" aria-label="Уменьшить" icon={<MinusIcon />} />
+        <IconButton size="xs" variant="outline" color="main" aria-label="Увеличить" icon={<PlusIcon />} />
       </BadgeGroup>
       <BadgeGroup color="main" stroke padding={1} aria-label="Жёлтая с обводкой">
-        <Amount />
+        <CounterBadge value={500} icon={<MoneyIcon />} iconPosition="end" color="yellowLight" size="xs" />
       </BadgeGroup>
       <BadgeGroup variant="outline" color="subjects" aria-label="Контур subjects">
-        <Amount />
+        <CounterBadge value={500} icon={<MoneyIcon />} iconPosition="end" color="yellowLight" size="xs" />
       </BadgeGroup>
     </div>
   ),
@@ -158,12 +130,12 @@ export const Spacing: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <BadgeGroup spacing={2} aria-label="Зазор два шага">
-        <MinusButton />
-        <PlusButton />
+        <IconButton size="xs" variant="outline" color="main" aria-label="Уменьшить" icon={<MinusIcon />} />
+        <IconButton size="xs" variant="outline" color="main" aria-label="Увеличить" icon={<PlusIcon />} />
       </BadgeGroup>
       <BadgeGroup spacing={-1} aria-label="Отрицательный зазор">
-        <MinusButton />
-        <PlusButton />
+        <IconButton size="xs" variant="outline" color="main" aria-label="Уменьшить" icon={<MinusIcon />} />
+        <IconButton size="xs" variant="outline" color="main" aria-label="Увеличить" icon={<PlusIcon />} />
       </BadgeGroup>
     </div>
   ),
@@ -188,13 +160,13 @@ export const Padding: Story = {
   render: () => (
     <div style={row}>
       <BadgeGroup color="main" padding={1} aria-label="Паддинг один шаг">
-        <Amount />
+        <CounterBadge value={500} icon={<MoneyIcon />} iconPosition="end" color="yellowLight" size="xs" />
       </BadgeGroup>
       <BadgeGroup color="main" padding={2} aria-label="Паддинг два шага">
-        <Amount />
+        <CounterBadge value={500} icon={<MoneyIcon />} iconPosition="end" color="yellowLight" size="xs" />
       </BadgeGroup>
       <BadgeGroup color="main" padding={-2} aria-label="Отрицательный паддинг">
-        <Amount />
+        <CounterBadge value={500} icon={<MoneyIcon />} iconPosition="end" color="yellowLight" size="xs" />
       </BadgeGroup>
     </div>
   ),
@@ -217,16 +189,16 @@ export const WithSeparator: Story = {
   render: () => (
     <div style={row}>
       <BadgeGroup spacing={1} aria-label="С разделителем">
-        <MinusButton />
+        <IconButton size="xs" variant="outline" color="main" aria-label="Уменьшить" icon={<MinusIcon />} />
         <Separator />
-        <PlusButton />
-        <Amount />
+        <IconButton size="xs" variant="outline" color="main" aria-label="Увеличить" icon={<PlusIcon />} />
+        <CounterBadge value={500} icon={<MoneyIcon />} iconPosition="end" color="yellowLight" size="xs" />
       </BadgeGroup>
       <BadgeGroup aria-label="Без разделителя">
-        <MinusButton />
+        <IconButton size="xs" variant="outline" color="main" aria-label="Уменьшить" icon={<MinusIcon />} />
         {null}
-        <PlusButton />
-        <Amount />
+        <IconButton size="xs" variant="outline" color="main" aria-label="Увеличить" icon={<PlusIcon />} />
+        <CounterBadge value={500} icon={<MoneyIcon />} iconPosition="end" color="yellowLight" size="xs" />
       </BadgeGroup>
     </div>
   ),
@@ -249,11 +221,18 @@ export const WithSeparator: Story = {
 export const Nested: Story = {
   render: () => (
     <BadgeGroup color="main" padding={2} spacing={2} aria-label="Внешняя группа">
-      <Amount />
+      <CounterBadge
+        value={500}
+        icon={<MoneyIcon />}
+        iconPosition="end"
+        variant="outline"
+        color="black"
+        size="xs"
+      />
       <BadgeGroup spacing={1} aria-label="Внутренняя группа">
-        <MinusButton />
+        <IconButton size="xs" variant="outline" color="main" aria-label="Уменьшить" icon={<MinusIcon />} />
         <Separator />
-        <PlusButton />
+        <IconButton size="xs" variant="outline" color="main" aria-label="Увеличить" icon={<PlusIcon />} />
       </BadgeGroup>
     </BadgeGroup>
   ),
@@ -270,6 +249,7 @@ export const Nested: Story = {
       paddingTop: '0px',
       backgroundColor: 'rgba(0, 0, 0, 0)',
     });
+    await expect(amount).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0)' });
     expect(inner.getBoundingClientRect().left - amount.getBoundingClientRect().right).toBe(10);
     expect(separator.getBoundingClientRect().left - minus.getBoundingClientRect().right).toBe(5);
   },
@@ -278,7 +258,7 @@ export const Nested: Story = {
 export const Radius: Story = {
   render: () => (
     <BadgeGroup color="main" radius="small" padding={1} aria-label="Малый радиус">
-      <Amount />
+      <CounterBadge value={500} icon={<MoneyIcon />} iconPosition="end" color="yellowLight" size="xs" />
     </BadgeGroup>
   ),
   play: async ({ canvas }) => {

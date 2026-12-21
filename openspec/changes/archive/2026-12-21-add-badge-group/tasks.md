@@ -18,7 +18,7 @@
 
 ## 4. Plus and minus icons
 
-- [ ] 4.1 Add linear `plus.svg` and `minus.svg` without a ring, then run `pnpm icons:generate`. Verify `PlusIcon` and `MinusIcon` exist and `import PlusIcon from '@peresoberem-platform/ui-kit/icons/Plus'` and `import MinusIcon from '@peresoberem-platform/ui-kit/icons/Minus'` resolve. `PlusFullIcon` stays.
-- [ ] 4.2 Show `Plus` and `Minus` in the `Foundations/Icons` gallery. Verify the docs page lists both names.
-- [ ] 4.3 Replace `PlusFullIcon` and `CutDownIcon` in the `BadgeGroup` stories with `PlusIcon` and `MinusIcon`. Verify those stories no longer import `PlusFullIcon` or `CutDownIcon`.
-- [ ] 4.4 Run `pnpm typecheck`, `pnpm test`, and the `BadgeGroup` and `Foundations/Icons` story tests. Verify all succeed.
+- [x] 4.1 Add linear `plus.svg` and `minus.svg` without a ring, then run `pnpm icons:generate`. Verify `PlusIcon` and `MinusIcon` exist and `import PlusIcon from '@peresoberem-platform/ui-kit/icons/Plus'` and `import MinusIcon from '@peresoberem-platform/ui-kit/icons/Minus'` resolve. `PlusFullIcon` stays.
+- [x] 4.2 Show `Plus` and `Minus` in the `Foundations/Icons` gallery. Verify the docs page lists both names.
+- [x] 4.3 Replace `PlusFullIcon` and `CutDownIcon` in the `BadgeGroup` stories with `PlusIcon` and `MinusIcon`. Verify those stories no longer import `PlusFullIcon` or `CutDownIcon`.
+- [x] 4.4 Run `pnpm typecheck`, `pnpm test`, and the `BadgeGroup` and `Foundations/Icons` story tests. Verify all succeed.

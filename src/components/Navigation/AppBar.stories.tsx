@@ -144,7 +144,7 @@ async function clickOutside(userEvent: { click: (element: HTMLElement) => Promis
 
 const meta = {
   component: AppBar,
-  tags: ['autodocs', 'alpha'],
+  tags: ['autodocs', 'beta'],
   parameters: {
     layout: 'fullscreen',
   },
