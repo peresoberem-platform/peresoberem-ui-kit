@@ -19,10 +19,10 @@
 - **THEN** there is an `icon` prop and no prop that selects a glyph by name
 
 ### Requirement: Four diameters
-The button SHALL be a `circle` or a `square` with size `lg`, `md`, `sm`, or `xs`. The omitted size SHALL be `md`. The omitted shape SHALL be `circle`. Without `count`, the sides SHALL be 80px, 40px, 30px, and 20px. `square` SHALL use a 5px corner radius. `circle` SHALL be a circle. The button SHALL NOT accept `fullWidth`. When `count` is passed, the height SHALL stay that side and the width SHALL follow the count rule.
+The button SHALL take size `lg`, `md`, `sm`, or `xs`. The omitted size SHALL be `md`. Without `count`, the sides SHALL be 80px, 40px, 30px, and 20px. The omitted radius SHALL make the button a circle. The button SHALL NOT accept `fullWidth` or `shape`. When `count` is passed, the height SHALL stay that side and the width SHALL follow the count rule.
 
 #### Scenario: Default diameter
-- **WHEN** the caller omits the size, the shape, and `count`
+- **WHEN** the caller omits the size, the radius, and `count`
 - **THEN** the button is a circle 40px wide and 40px tall
 
 #### Scenario: Other diameters
@@ -30,12 +30,35 @@ The button SHALL be a `circle` or a `square` with size `lg`, `md`, `sm`, or `xs`
 - **THEN** the button is 80px, 30px, or 20px across, in that order
 
 #### Scenario: Square
-- **WHEN** the caller sets `shape` to `square`, the size to `md`, and omits `count`
+- **WHEN** the caller sets `radius` to `small`, the size to `md`, and omits `count`
 - **THEN** the button is 40px wide and 40px tall and its corner radius is 5px
 
 #### Scenario: Count keeps the height
 - **WHEN** the caller sets `size` to `md` and `count` to `3`
 - **THEN** the button is 40px tall and wider than 40px
+
+### Requirement: Radius overrides the corner
+`IconButton` SHALL accept optional `radius` `small`, `base`, `large`, or `circle`. Those values SHALL use the theme radii 5px, 10px, 20px, and full circle. The omitted radius SHALL keep the standard corner of the button. A passed radius SHALL set every corner and SHALL replace that standard. The button SHALL NOT accept `shape`.
+
+#### Scenario: Omitted radius stays a circle
+- **WHEN** the caller omits `radius` and `count`
+- **THEN** the button is a circle
+
+#### Scenario: Small radius
+- **WHEN** the caller sets `radius` to `small` and omits `count`
+- **THEN** every corner radius is 5px
+
+#### Scenario: Base radius
+- **WHEN** the caller sets `radius` to `base` and omits `count`
+- **THEN** every corner radius is 10px
+
+#### Scenario: Large radius
+- **WHEN** the caller sets `radius` to `large` and omits `count`
+- **THEN** every corner radius is 20px
+
+#### Scenario: Circle on a wide host
+- **WHEN** the caller sets `radius` to `circle`, `size` to `md`, and `count` to `3`
+- **THEN** the button is 40px tall, wider than 40px, and keeps fully rounded ends
 
 ### Requirement: Icon inset
 `lg` and `md` SHALL inset the icon by 5.25px. `sm` SHALL inset it by 5px. `xs` SHALL inset it by 1.25px. `lg` is absent from the frame and SHALL use the `md` inset. The glyph’s used width and height SHALL be the side minus that inset on both sides, and that size SHALL NOT be 1rem. The icon component SHALL NOT replace that size. When `count` is passed, the glyph box SHALL be 40px on `lg`, 20px on `md`, 20px on `sm`, and 20px on `xs`.
@@ -64,7 +87,7 @@ The package SHALL NOT export `AddCategoryButton`. `IconButton` stories SHALL NOT
 - **THEN** `AddCategoryButton` is not an export
 
 ### Requirement: Stories show the circle, not the icon catalog
-Stories SHALL use the title `Inputs/IconButton`. They SHALL show the variants together, both shapes, every color including `emerald`, the diameters, `stroke`, `rotated`, `secondaryColor`, disabled variants, and `count` including a two-digit number and `0`. The playground SHALL start at `main`. The Docs story SHALL describe the props. There SHALL be no Plus story, no icon catalog, and no story whose root is not a button.
+Stories SHALL use the title `Inputs/IconButton`. They SHALL show the variants together, every `radius` value, every color including `emerald`, the diameters, `stroke`, `rotated`, `secondaryColor`, disabled variants, and `count` including a two-digit number and `0`. The playground SHALL start at `main`. The Docs story SHALL describe the props. There SHALL be no Plus story, no icon catalog, and no story whose root is not a button.
 
 #### Scenario: Circle page
 - **WHEN** a reader opens the `IconButton` stories
@@ -80,7 +103,7 @@ Stories SHALL use the title `Inputs/IconButton`. They SHALL show the variants to
 
 #### Scenario: Docs lists the props
 - **WHEN** a reader opens the Docs story
-- **THEN** the page describes `variant`, `shape`, `color`, `stroke`, `rotated`, `secondaryColor`, `disabledVariant`, `size`, `icon`, and `count`, and does not describe `component`, `href`, or `to`
+- **THEN** the page describes `variant`, `radius`, `color`, `stroke`, `rotated`, `secondaryColor`, `disabledVariant`, `size`, `icon`, and `count`, and does not describe `shape`, `component`, `href`, or `to`
 
 #### Scenario: Link root
 - **WHEN** a reader opens the `IconButton` stories
@@ -276,10 +299,10 @@ For `disabledVariant` `muted`, the light tone SHALL be subjects light, after lig
 - **THEN** the button shows `12` beside the icon
 
 ### Requirement: Count grows the host
-When `count` is passed, the host height SHALL stay the side of `size`. The width SHALL grow with the number of digits. A one-digit `md` host SHALL be 70px wide and 40px tall. A two-digit number SHALL make the host wider than the one-digit host of the same size. `circle` SHALL keep fully rounded ends. `square` SHALL keep a 5px corner radius. The count plate SHALL sit after the icon.
+When `count` is passed, the host height SHALL stay the side of `size`. The width SHALL grow with the number of digits. A one-digit `md` host SHALL be 70px wide and 40px tall. A two-digit number SHALL make the host wider than the one-digit host of the same size. An omitted radius or `circle` SHALL keep fully rounded ends. `small`, `base`, and `large` SHALL keep that token’s corner radius. The count plate SHALL sit after the icon.
 
 #### Scenario: Medium one digit
-- **WHEN** the caller sets `size` to `md` and `count` to `3` and omits `shape`
+- **WHEN** the caller sets `size` to `md` and `count` to `3` and omits `radius`
 - **THEN** the button is 70px wide and 40px tall and shows `3` after the icon
 
 #### Scenario: Two digits widen the host
@@ -287,11 +310,11 @@ When `count` is passed, the host height SHALL stay the side of `size`. The width
 - **THEN** the button is wider than the same button with `count` `3`
 
 #### Scenario: Square count
-- **WHEN** the caller sets `shape` to `square`, `size` to `md`, and `count` to `3`
+- **WHEN** the caller sets `radius` to `small`, `size` to `md`, and `count` to `3`
 - **THEN** the button is 40px tall, wider than 40px, its corner radius is 5px, and the count plate corner radius is 5px
 
 ### Requirement: Count plate follows size
-The count plate’s minimum width SHALL equal its height. On `lg` the plate SHALL be 40px tall with 18px text. On `md` the plate SHALL be 20px tall with 15px text. On `sm` the plate SHALL be 20px tall with 15px text. On `xs` the plate SHALL be 20px tall with 12px text. When `shape` is `square`, the count plate SHALL use a 5px corner radius on every size.
+The count plate’s minimum width SHALL equal its height. On `lg` the plate SHALL be 40px tall with 18px text. On `md` the plate SHALL be 20px tall with 15px text. On `sm` the plate SHALL be 20px tall with 15px text. On `xs` the plate SHALL be 20px tall with 12px text. When the host radius is `small`, `base`, or `large`, the count plate SHALL use that same radius on every size. When the host radius is omitted or `circle`, the plate SHALL use 20px on `lg`, 10px on `md` and `sm`, and 5px on `xs`.
 
 #### Scenario: Medium plate
 - **WHEN** the caller sets `size` to `md` and `count` to `3`
@@ -306,8 +329,12 @@ The count plate’s minimum width SHALL equal its height. On `lg` the plate SHAL
 - **THEN** the host is 80px tall, the plate is 40px tall, and the number is 18px
 
 #### Scenario: Square plate radius
-- **WHEN** the caller sets `shape` to `square`, `size` to `xs`, and `count` to `3`
+- **WHEN** the caller sets `radius` to `small`, `size` to `xs`, and `count` to `3`
 - **THEN** the count plate corner radius is 5px
+
+#### Scenario: Base plate radius
+- **WHEN** the caller sets `radius` to `base`, `size` to `xs`, and `count` to `3`
+- **THEN** the count plate corner radius is 10px
 
 ### Requirement: Count paint follows variant
 On a non-disabled `filled` button the count plate SHALL be general white and the number SHALL be general black. On a non-disabled `outline` button the count plate SHALL be general yellow and the number SHALL use the same color as the glyph. `color` and `secondaryColor` SHALL NOT paint a filled plate or a filled number. `secondaryColor` SHALL NOT paint an outline count. Press SHALL keep those count paints.

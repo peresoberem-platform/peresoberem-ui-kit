@@ -58,6 +58,7 @@
   --radius-small: var(--radius-small);
   --radius-base: var(--radius-base);
   --radius-large: var(--radius-large);
+  --radius-circle: var(--radius-circle);
 
   --shadow-press: var(--shadow-press);
   --shadow-press-strong: var(--shadow-press-strong);

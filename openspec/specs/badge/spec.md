@@ -14,10 +14,10 @@
 - **THEN** the root is a `span` and it is not in the tab order
 
 ### Requirement: Same labeled surface as Button
-`Badge` SHALL accept `size`, `variant`, `color`, `stroke`, `secondaryColor`, an optional `icon`, `iconPosition`, `weight`, and `uppercase` with the same values, defaults, heights, fills, label colors, label weight, casing, border, corner radius, and icon inset as `Button`. It SHALL NOT accept `shape`, `disabled`, `disabledVariant`, `fullWidth`, `fixedSize`, or `rotated`. The width SHALL follow the label.
+`Badge` SHALL accept `size`, `variant`, `color`, `stroke`, `secondaryColor`, `radius`, an optional `icon`, `iconPosition`, `weight`, and `uppercase` with the same values, defaults, heights, fills, label colors, label weight, casing, border, corner radius, and icon inset as `Button`. It SHALL NOT accept `shape`, `disabled`, `disabledVariant`, `fullWidth`, `fixedSize`, or `rotated`. The width SHALL follow the label.
 
 #### Scenario: Default look
-- **WHEN** the caller omits `size`, `variant`, `color`, and `stroke`
+- **WHEN** the caller omits `size`, `variant`, `color`, `stroke`, and `radius`
 - **THEN** the badge is filled with general yellow base, the label is general black base, the height is 30px, and every corner radius is 10px
 
 #### Scenario: Outline subjects
@@ -36,8 +36,12 @@
 - **WHEN** the caller passes `icon` at size `md` and sets `iconPosition` to `end`
 - **THEN** the icon sits after the label in a 20px box inset by 5px
 
+#### Scenario: Small radius
+- **WHEN** the caller sets `radius` to `small`
+- **THEN** every corner radius is 5px
+
 ### Requirement: Stories describe the badge
-Stories SHALL use the title `Data display/Badge`. They SHALL show variants, colors, sizes, `stroke`, `secondaryColor`, an optional icon, `iconPosition`, `weight`, and `uppercase`. The Docs story SHALL describe `size`, `variant`, `color`, `stroke`, `secondaryColor`, `icon`, `iconPosition`, `weight`, and `uppercase`. It SHALL NOT describe `shape`.
+Stories SHALL use the title `Data display/Badge`. They SHALL show variants, colors, sizes, `stroke`, `secondaryColor`, every `radius` value, an optional icon, `iconPosition`, `weight`, and `uppercase`. The Docs story SHALL describe `size`, `variant`, `color`, `stroke`, `secondaryColor`, `radius`, `icon`, `iconPosition`, `weight`, and `uppercase`. It SHALL NOT describe `shape`.
 
 #### Scenario: Docs lists the props
 - **WHEN** a reader opens the Docs story

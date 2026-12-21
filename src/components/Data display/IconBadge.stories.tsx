@@ -15,7 +15,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Неинтерактивный значок. size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main, emerald, yellowLight, greyLight и grey, по умолчанию main. shape: circle или square, по умолчанию circle. stroke включает обводку цветом иконки. rotated поворачивает иконку на 180°. secondaryColor принимает те же имена, что color, и на filled красит иконку. icon — компонент иконки. count — необязательное число рядом с иконкой; без пропа числа нет, 0 показывается. Свойств кнопки и disabled нет.',
+          'Неинтерактивный значок. size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main, emerald, yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа значок остаётся кругом. stroke включает обводку цветом иконки. rotated поворачивает иконку на 180°. secondaryColor принимает те же имена, что color, и на filled красит иконку. icon — компонент иконки. count — необязательное число рядом с иконкой; без пропа числа нет, 0 показывается. Свойств кнопки и disabled нет.',
       },
     },
   },
@@ -23,7 +23,6 @@ const meta = {
     icon: <SettingIcon />,
     variant: 'filled',
     color: 'main',
-    shape: 'circle',
     size: 'md',
     stroke: false,
     rotated: false,
@@ -67,6 +66,7 @@ export const Playground: Story = {
       padding: '5.25px',
       backgroundColor: 'rgb(252, 215, 87)',
       color: 'rgb(16, 24, 32)',
+      borderRadius: '50%',
       borderTopWidth: '0px',
     });
     const glyph = badge.querySelector('svg')!;
@@ -133,20 +133,33 @@ export const Variants: Story = {
   },
 };
 
-export const Shapes: Story = {
+export const Radius: Story = {
   render: () => (
     <div style={row}>
-      <IconBadge data-testid="icon-badge" shape="circle" icon={<SettingIcon />} />
-      <IconBadge data-testid="icon-badge" shape="square" icon={<SettingIcon />} />
+      <IconBadge data-testid="small" radius="small" icon={<SettingIcon />} />
+      <IconBadge data-testid="base" radius="base" icon={<SettingIcon />} />
+      <IconBadge data-testid="large" radius="large" icon={<SettingIcon />} />
+      <IconBadge data-testid="circle" radius="circle" icon={<SettingIcon />} />
+      <IconBadge data-testid="pill" radius="circle" count={3} icon={<SettingIcon />} />
     </div>
   ),
   play: async ({ canvas }) => {
-    const badges = canvas.getAllByTestId('icon-badge');
-    await expect(badges[1]).toHaveStyle({
+    await expect(canvas.getByTestId('small')).toHaveStyle({
       width: '40px',
       height: '40px',
       borderRadius: '5px',
     });
+    await expect(canvas.getByTestId('base')).toHaveStyle({ borderRadius: '10px' });
+    await expect(canvas.getByTestId('large')).toHaveStyle({ borderRadius: '20px' });
+    await expect(canvas.getByTestId('circle')).toHaveStyle({
+      width: '40px',
+      height: '40px',
+      borderRadius: '50%',
+    });
+    const pill = canvas.getByTestId('pill');
+    await expect(pill).toHaveStyle({ height: '40px' });
+    expect(pill.getBoundingClientRect().width).toBeGreaterThan(40);
+    expect(parseFloat(getComputedStyle(pill).borderRadius)).toBeGreaterThanOrEqual(20);
   },
 };
 
@@ -202,7 +215,7 @@ export const Rotated: Story = {
 export const Count: Story = {
   render: () => (
     <div style={row}>
-      <IconBadge data-testid="filled" shape="square" count={3} icon={<SettingIcon />} />
+      <IconBadge data-testid="filled" radius="small" count={3} icon={<SettingIcon />} />
       <IconBadge data-testid="outline" variant="outline" color="subjects" count={3} icon={<SettingIcon />} />
       <IconBadge data-testid="zero" count={0} icon={<SettingIcon />} />
       <IconBadge data-testid="wide" count={12} icon={<SettingIcon />} />

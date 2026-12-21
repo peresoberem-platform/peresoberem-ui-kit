@@ -36,7 +36,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main, emerald, yellowLight, greyLight и grey, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. shape: circle или square, по умолчанию circle, у square радиус 5px. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. secondaryColor принимает те же имена, что color, и на filled красит иконку. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки. count — необязательное число рядом с иконкой; без пропа числа нет, 0 показывается. Корень всегда button. Размер глифа задаёт врезка кнопки, цвет — variant, color и secondaryColor.',
+          'size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main, emerald, yellowLight, greyLight и grey, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. radius: small, base, large или circle; без пропа кнопка остаётся кругом. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. secondaryColor принимает те же имена, что color, и на filled красит иконку. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки. count — необязательное число рядом с иконкой; без пропа числа нет, 0 показывается. Корень всегда button. Размер глифа задаёт врезка кнопки, цвет — variant, color и secondaryColor.',
       },
     },
   },
@@ -44,7 +44,6 @@ const meta = {
     icon: <SettingIcon />,
     variant: 'filled',
     color: 'main',
-    shape: 'circle',
     size: 'md',
     stroke: false,
     rotated: false,
@@ -86,6 +85,7 @@ export const Playground: Story = {
       padding: '5.25px',
       backgroundColor: 'rgb(252, 215, 87)',
       color: 'rgb(16, 24, 32)',
+      borderRadius: '50%',
       borderTopWidth: '0px',
     });
     await expect(button.querySelector('[data-icon-count]')).toBeNull();
@@ -239,19 +239,30 @@ export const OutlineGrey: Story = {
   },
 };
 
-export const Shapes: Story = {
+export const Radius: Story = {
   render: () => (
     <div style={row}>
-      <IconButton shape="circle" aria-label="Круг" icon={<SettingIcon />} />
-      <IconButton shape="square" aria-label="Квадрат" icon={<SettingIcon />} />
+      <IconButton radius="small" aria-label="small" icon={<SettingIcon />} />
+      <IconButton radius="base" aria-label="base" icon={<SettingIcon />} />
+      <IconButton radius="large" aria-label="large" icon={<SettingIcon />} />
+      <IconButton radius="circle" aria-label="circle" icon={<SettingIcon />} />
+      <IconButton radius="circle" count={3} aria-label="circle count 3" icon={<SettingIcon />} />
     </div>
   ),
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: 'Квадрат' })).toHaveStyle({
+    await expect(canvas.getByRole('button', { name: 'small' })).toHaveStyle({
       width: '40px',
       height: '40px',
       borderRadius: '5px',
     });
+    await expect(canvas.getByRole('button', { name: 'base' })).toHaveStyle({ borderRadius: '10px' });
+    await expect(canvas.getByRole('button', { name: 'large' })).toHaveStyle({ borderRadius: '20px' });
+    const circle = canvas.getByRole('button', { name: 'circle' });
+    await expect(circle).toHaveStyle({ width: '40px', height: '40px', borderRadius: '50%' });
+    const pill = canvas.getByRole('button', { name: 'circle count 3' });
+    await expect(pill).toHaveStyle({ height: '40px' });
+    expect(pill.getBoundingClientRect().width).toBeGreaterThan(40);
+    expect(parseFloat(getComputedStyle(pill).borderRadius)).toBeGreaterThanOrEqual(20);
   },
 };
 
@@ -303,7 +314,8 @@ export const Count: Story = {
       <IconButton count={0} aria-label="Ноль 0" icon={<SettingIcon />} />
       <IconButton count={12} aria-label="Две цифры 12" icon={<SettingIcon />} />
       <IconButton color="subjects" count={3} aria-label="Subjects 3" icon={<SettingIcon />} />
-      <IconButton shape="square" size="xs" count={3} aria-label="Квадрат 3" icon={<SettingIcon />} />
+      <IconButton radius="small" size="xs" count={3} aria-label="Квадрат 3" icon={<SettingIcon />} />
+      <IconButton size="xs" count={3} aria-label="Круг xs 3" icon={<SettingIcon />} />
     </div>
   ),
   play: async ({ canvas }) => {
@@ -351,6 +363,9 @@ export const Count: Story = {
     const square = canvas.getByRole('button', { name: 'Квадрат 3' });
     await expect(square).toHaveStyle({ borderRadius: '5px' });
     await expect(square.querySelector('[data-icon-count]')).toHaveStyle({ borderRadius: '5px' });
+
+    const circleXs = canvas.getByRole('button', { name: 'Круг xs 3' });
+    await expect(circleXs.querySelector('[data-icon-count]')).toHaveStyle({ borderRadius: '5px' });
   },
 };
 

@@ -56,7 +56,7 @@ For each purpose, the rendered story SHALL keep the appearance Storybook already
 #### Scenario: Icon button uses the new picture
 
 - **WHEN** a reader opens the `IconButton` stories
-- **THEN** the picture shows `filled` and `outline` together, the colors including `main` and `emerald`, `circle` and `square`, and every example is a `button`
+- **THEN** the picture shows `filled` and `outline` together, the colors including `main` and `emerald`, every `radius` value, and every example is a `button`
 
 #### Scenario: Achievement card fits the potential frame
 

@@ -3,13 +3,12 @@ import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
 import type { IconColor } from '../../icons/color';
 import { buttonPress, buttonReset } from '../../styles/button';
 import { IconSurfaceContent } from '../../styles/iconCount';
-import { iconPaintStyle, iconSurfaceClassName } from '../../styles/iconSurface';
+import { iconPaintStyle, iconSurfaceClassName, type SurfaceRadius } from '../../styles/iconSurface';
 import { tv } from '../../styles/tv';
 
 import type {
   IconButtonDisabledVariant,
   IconButtonSecondaryColor,
-  IconButtonShape,
   IconButtonSize,
   IconButtonVariant,
 } from '../Inputs/IconButton';
@@ -24,7 +23,7 @@ type IconLinkOwn = {
   size?: IconButtonSize;
   variant?: IconButtonVariant;
   color?: IconColor;
-  shape?: IconButtonShape;
+  radius?: SurfaceRadius;
   stroke?: boolean;
   secondaryColor?: IconButtonSecondaryColor;
   disabledVariant?: IconButtonDisabledVariant;
@@ -42,7 +41,7 @@ export function IconLink<T extends ElementType = 'a'>({
   size = 'md',
   variant = 'filled',
   color = 'main',
-  shape = 'circle',
+  radius,
   stroke = false,
   secondaryColor,
   disabledVariant,
@@ -68,7 +67,7 @@ export function IconLink<T extends ElementType = 'a'>({
           size,
           variant,
           color,
-          shape,
+          radius,
           stroke,
           secondaryColor,
           disabledVariant,
@@ -92,7 +91,7 @@ export function IconLink<T extends ElementType = 'a'>({
         icon={icon}
         count={count}
         size={size}
-        shape={shape}
+        radius={radius}
         variant={variant}
         disabled={disabled}
         disabledVariant={disabledVariant}

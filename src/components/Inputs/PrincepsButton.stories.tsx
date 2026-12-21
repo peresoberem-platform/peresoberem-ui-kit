@@ -12,7 +12,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'variant: main, attribute или solution, по умолчанию main. halfSize сужает коробку. disabled снимает заливку, рисует серую обводку 1.5px и не активирует кнопку. children — подпись, Medium, прописными, в одну строку. size, fixedSize и fullWidth нет: коробку задаёт ширина окна.',
+          'variant: main, attribute или solution, по умолчанию main. halfSize сужает коробку. radius: small, base, large или circle; без пропа угол берётся из ширины окна. disabled снимает заливку, рисует серую обводку 1.5px и не активирует кнопку. children — подпись, Medium, прописными, в одну строку. size, fixedSize и fullWidth нет: коробку задаёт ширина окна.',
       },
     },
   },
@@ -104,6 +104,19 @@ export const MobileHalf: Story = {
     await checkBox(canvas.getByRole('button', { name: 'прислать' }), 390, 135, 30, '10px', '5px', '12px');
     if (!import.meta.env.VITEST) return;
     const { page } = await import('vitest/browser');
+    await page.viewport(1280, 720);
+  },
+};
+
+export const Radius: Story = {
+  args: { radius: 'large', children: 'опубликовать' },
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole('button', { name: 'опубликовать' });
+    await expect(button).toHaveStyle({ borderRadius: '20px' });
+    if (!import.meta.env.VITEST) return;
+    const { page } = await import('vitest/browser');
+    await page.viewport(390, 800);
+    expectBox(button, 180, 25, '10px', '20px', '12px');
     await page.viewport(1280, 720);
   },
 };

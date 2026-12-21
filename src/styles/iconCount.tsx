@@ -2,9 +2,10 @@ import type { ReactNode } from 'react';
 
 import { tv } from './tv';
 
+import type { SurfaceRadius } from './iconSurface';
+
 type IconButtonSize = 'lg' | 'md' | 'sm' | 'xs';
 type IconButtonVariant = 'filled' | 'outline';
-type IconButtonShape = 'circle' | 'square';
 type IconButtonDisabledVariant = 'filled' | 'outline' | 'muted';
 
 const plate = tv({
@@ -16,9 +17,11 @@ const plate = tv({
       sm: 'h-4 min-w-4 text-15',
       xs: 'h-4 min-w-4 text-12',
     },
-    shape: {
+    radius: {
+      small: 'rounded-small',
+      base: 'rounded-base',
+      large: 'rounded-large',
       circle: '',
-      square: 'rounded-small',
     },
     paint: {
       filled: 'bg-general-white text-general-black',
@@ -30,10 +33,10 @@ const plate = tv({
     },
   },
   compoundVariants: [
-    { shape: 'circle', size: 'lg', class: 'rounded-large' },
-    { shape: 'circle', size: 'md', class: 'rounded-base' },
-    { shape: 'circle', size: 'sm', class: 'rounded-base' },
-    { shape: 'circle', size: 'xs', class: 'rounded-small' },
+    { radius: 'circle', size: 'lg', class: 'rounded-large' },
+    { radius: 'circle', size: 'md', class: 'rounded-base' },
+    { radius: 'circle', size: 'sm', class: 'rounded-base' },
+    { radius: 'circle', size: 'xs', class: 'rounded-small' },
   ],
 });
 
@@ -55,14 +58,14 @@ export function countPaint({
 export function IconCountPlate({
   count,
   size,
-  shape = 'circle',
+  radius = 'circle',
   variant,
   disabled,
   disabledVariant,
 }: {
   count: number;
   size: IconButtonSize;
-  shape?: IconButtonShape;
+  radius?: SurfaceRadius;
   variant: IconButtonVariant;
   disabled?: boolean;
   disabledVariant?: IconButtonDisabledVariant;
@@ -72,7 +75,7 @@ export function IconCountPlate({
       data-icon-count=""
       className={plate({
         size,
-        shape,
+        radius: radius === 'circle' ? 'circle' : radius,
         paint: countPaint({ variant, disabled, disabledVariant }),
       })}
     >
@@ -85,7 +88,7 @@ export function IconSurfaceContent({
   icon,
   count,
   size,
-  shape = 'circle',
+  radius = 'circle',
   variant,
   disabled,
   disabledVariant,
@@ -94,7 +97,7 @@ export function IconSurfaceContent({
   icon: ReactNode;
   count?: number;
   size: IconButtonSize;
-  shape?: IconButtonShape;
+  radius?: SurfaceRadius;
   variant: IconButtonVariant;
   disabled?: boolean;
   disabledVariant?: IconButtonDisabledVariant;
@@ -107,7 +110,7 @@ export function IconSurfaceContent({
         <IconCountPlate
           count={count}
           size={size}
-          shape={shape}
+          radius={radius}
           variant={variant}
           disabled={disabled}
           disabledVariant={disabledVariant}

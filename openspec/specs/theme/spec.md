@@ -15,7 +15,7 @@ The package SHALL ship component appearance in `style.css` and the shared theme 
 
 #### Scenario: Host uses the theme
 - **WHEN** a consumer connects `theme.css` in the host stylesheet
-- **THEN** the host can use the kit paint names, the sans font, the type styles `text-12`, `text-15`, `text-18`, `text-24`, and `text-36`, the 5px spacing scale, and the screen thresholds `md`, `lg`, and `xl`
+- **THEN** the host can use the kit paint names, the radius names `small`, `base`, `large`, and `circle`, the sans font, the type styles `text-12`, `text-15`, `text-18`, `text-24`, and `text-36`, the 5px spacing scale, and the screen thresholds `md`, `lg`, and `xl`
 
 ### Requirement: Screen thresholds
 The theme SHALL name the narrow range `sm` and SHALL NOT give it a minimum width. `md` SHALL start at 768px, `lg` at 1080px, and `xl` at 1440px, each inclusive. A width of 767px SHALL be `sm`. A width of 768px SHALL be `md`.
@@ -62,7 +62,7 @@ The theme SHALL provide `general-black` and `general-white` at 25% and at 50% op
 - **THEN** its color is the 50% white paint, not a separate raw color
 
 ### Requirement: Shared measures
-The theme SHALL keep radii 5px, 10px, 20px, and full circle, the sans font, and the press transition. It SHALL add a 1.5px border width and font weights 300, 400, 500, and 700. It SHALL add one focus ring of 2px in `general-emerald` with a 2px offset. Button heights and dialog widths SHALL NOT become theme tokens. Type size and line height live in the type scale, not as a separate list of pairs.
+The theme SHALL keep radii 5px, 10px, 20px, and full circle, named `small`, `base`, `large`, and `circle`, the sans font, and the press transition. It SHALL add a 1.5px border width and font weights 300, 400, 500, and 700. It SHALL add one focus ring of 2px in `general-emerald` with a 2px offset. Button heights and dialog widths SHALL NOT become theme tokens. Type size and line height live in the type scale, not as a separate list of pairs.
 
 #### Scenario: Border width
 - **WHEN** a consumer reads the shared border width
@@ -75,6 +75,10 @@ The theme SHALL keep radii 5px, 10px, 20px, and full circle, the sans font, and 
 #### Scenario: Large weight
 - **WHEN** a consumer reads the font weight scale
 - **THEN** 700 is present beside 300, 400, and 500
+
+#### Scenario: Circle radius name
+- **WHEN** a consumer reads the radius named `circle`
+- **THEN** the value is a full circle
 
 ### Requirement: No theme roles yet
 The theme SHALL NOT define `primary` or `background` roles and SHALL NOT switch paints for a dark theme.

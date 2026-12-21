@@ -20,7 +20,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: lg, md, sm, xs, по умолчанию md. variant, color, shape, stroke, secondaryColor, icon и count совпадают с IconButton, включая yellowLight, greyLight и grey. count — необязательное число рядом с иконкой; без пропа числа нет, 0 показывается. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции, не показывает hover-тень и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
+          'size: lg, md, sm, xs, по умолчанию md. variant, color, radius, stroke, secondaryColor, icon и count совпадают с IconButton, включая yellowLight, greyLight и grey. radius: small, base, large или circle; без пропа ссылка остаётся кругом. count — необязательное число рядом с иконкой; без пропа числа нет, 0 показывается. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции, не показывает hover-тень и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
       },
     },
   },
@@ -29,7 +29,6 @@ const meta = {
     href: '#icon',
     variant: 'filled',
     color: 'main',
-    shape: 'circle',
     size: 'md',
     stroke: false,
     disabled: false,
@@ -70,13 +69,34 @@ export const Sizes: Story = {
   ),
 };
 
-export const Shapes: Story = {
+export const Radius: Story = {
   render: () => (
     <div style={row}>
-      <IconLink href="#circle" shape="circle" aria-label="Круг" icon={<SettingIcon />} />
-      <IconLink href="#square" shape="square" aria-label="Квадрат" icon={<SettingIcon />} />
+      <IconLink href="#small" radius="small" aria-label="small" icon={<SettingIcon />} />
+      <IconLink href="#base" radius="base" aria-label="base" icon={<SettingIcon />} />
+      <IconLink href="#large" radius="large" aria-label="large" icon={<SettingIcon />} />
+      <IconLink href="#circle" radius="circle" aria-label="circle" icon={<SettingIcon />} />
+      <IconLink href="#pill" radius="circle" count={3} aria-label="circle count 3" icon={<SettingIcon />} />
     </div>
   ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'small' })).toHaveStyle({
+      width: '40px',
+      height: '40px',
+      borderRadius: '5px',
+    });
+    await expect(canvas.getByRole('link', { name: 'base' })).toHaveStyle({ borderRadius: '10px' });
+    await expect(canvas.getByRole('link', { name: 'large' })).toHaveStyle({ borderRadius: '20px' });
+    await expect(canvas.getByRole('link', { name: 'circle' })).toHaveStyle({
+      width: '40px',
+      height: '40px',
+      borderRadius: '50%',
+    });
+    const pill = canvas.getByRole('link', { name: 'circle count 3' });
+    await expect(pill).toHaveStyle({ height: '40px' });
+    expect(pill.getBoundingClientRect().width).toBeGreaterThan(40);
+    expect(parseFloat(getComputedStyle(pill).borderRadius)).toBeGreaterThanOrEqual(20);
+  },
 };
 
 export const SecondaryColor: Story = {

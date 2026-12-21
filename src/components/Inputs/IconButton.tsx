@@ -7,13 +7,12 @@ import type { IconColor } from '../../icons/color';
 import { buttonPress, buttonReset } from '../../styles/button';
 
 import { IconSurfaceContent } from '../../styles/iconCount';
-import { iconPaintStyle, iconSurfaceClassName } from '../../styles/iconSurface';
+import { iconPaintStyle, iconSurfaceClassName, type SurfaceRadius } from '../../styles/iconSurface';
 
-export type { IconColor };
+export type { IconColor, SurfaceRadius };
 
 export type IconButtonSize = 'lg' | 'md' | 'sm' | 'xs';
 export type IconButtonVariant = 'filled' | 'outline';
-export type IconButtonShape = 'circle' | 'square';
 export type IconButtonSecondaryColor = IconColor;
 export type IconButtonDisabledVariant = 'filled' | 'outline' | 'muted';
 
@@ -21,7 +20,7 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   size?: IconButtonSize;
   variant?: IconButtonVariant;
   color?: IconColor;
-  shape?: IconButtonShape;
+  radius?: SurfaceRadius;
   stroke?: boolean;
   rotated?: boolean;
   secondaryColor?: IconButtonSecondaryColor;
@@ -47,7 +46,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
     size = 'md',
     variant = 'filled',
     color = 'main',
-    shape = 'circle',
+    radius,
     stroke = false,
     rotated = false,
     secondaryColor,
@@ -67,7 +66,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       size,
       variant,
       color,
-      shape,
+      radius,
       stroke,
       secondaryColor,
       disabledVariant,
@@ -85,7 +84,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
         icon={icon}
         count={count}
         size={size}
-        shape={shape}
+        radius={radius}
         variant={variant}
         disabled={disabled}
         disabledVariant={disabledVariant}

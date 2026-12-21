@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у IconButton, включая yellowLight, greyLight и grey, по умолчанию main. Угол всегда 10px, пропа формы нет. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false и сохраняет регистр подписи. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. fixedSize задаёт ширину 180px у xl и 120px у lg, md, sm и xs. fullWidth растягивает кнопку на родителя. disabledVariant: filled, outline или muted, по умолчанию равен variant.',
+          'size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у IconButton, включая yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа угол 10px. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false и сохраняет регистр подписи. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. fixedSize задаёт ширину 180px у xl и 120px у lg, md, sm и xs. fullWidth растягивает кнопку на родителя. disabledVariant: filled, outline или muted, по умолчанию равен variant.',
       },
     },
   },
@@ -237,6 +237,26 @@ export const FullWidth: Story = {
   ),
   play: async ({ canvas }) => {
     expect(canvas.getByRole('button', { name: 'На всю ширину' }).offsetWidth).toBe(320);
+  },
+};
+
+export const Radius: Story = {
+  render: () => (
+    <div style={row}>
+      <Button>стандарт</Button>
+      <Button radius="small">small</Button>
+      <Button radius="base">base</Button>
+      <Button radius="large">large</Button>
+      <Button radius="circle">circle</Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'стандарт' })).toHaveStyle({ borderRadius: '10px' });
+    await expect(canvas.getByRole('button', { name: 'small' })).toHaveStyle({ borderRadius: '5px' });
+    await expect(canvas.getByRole('button', { name: 'base' })).toHaveStyle({ borderRadius: '10px' });
+    await expect(canvas.getByRole('button', { name: 'large' })).toHaveStyle({ borderRadius: '20px' });
+    const circle = canvas.getByRole('button', { name: 'circle' });
+    expect(parseFloat(getComputedStyle(circle).borderRadius)).toBeGreaterThanOrEqual(circle.offsetHeight / 2);
   },
 };
 

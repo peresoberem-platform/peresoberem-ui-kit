@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant, color, stroke, icon, iconPosition, weight, uppercase, secondaryColor, fixedSize и fullWidth совпадают с Button. iconPosition: start или end, по умолчанию start. weight: light, normal, medium или large, по умолчанию normal. uppercase по умолчанию false. Угол всегда 10px, пропа формы нет. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
+          'size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant, color, radius, stroke, icon, iconPosition, weight, uppercase, secondaryColor, fixedSize и fullWidth совпадают с Button. radius: small, base, large или circle; без пропа угол 10px. iconPosition: start или end, по умолчанию start. weight: light, normal, medium или large, по умолчанию normal. uppercase по умолчанию false. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
       },
     },
   },
@@ -214,6 +214,34 @@ export const Component: Story = {
   play: async ({ canvas }) => {
     const link = canvas.getByRole('link', { name: 'Маршрут' });
     await expect(link).toHaveAttribute('data-route', '/about');
+  },
+};
+
+export const Radius: Story = {
+  render: () => (
+    <div style={row}>
+      <ButtonLink href="#default">стандарт</ButtonLink>
+      <ButtonLink href="#small" radius="small">
+        small
+      </ButtonLink>
+      <ButtonLink href="#base" radius="base">
+        base
+      </ButtonLink>
+      <ButtonLink href="#large" radius="large">
+        large
+      </ButtonLink>
+      <ButtonLink href="#circle" radius="circle">
+        circle
+      </ButtonLink>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'стандарт' })).toHaveStyle({ borderRadius: '10px' });
+    await expect(canvas.getByRole('link', { name: 'small' })).toHaveStyle({ borderRadius: '5px' });
+    await expect(canvas.getByRole('link', { name: 'base' })).toHaveStyle({ borderRadius: '10px' });
+    await expect(canvas.getByRole('link', { name: 'large' })).toHaveStyle({ borderRadius: '20px' });
+    const circle = canvas.getByRole('link', { name: 'circle' });
+    expect(parseFloat(getComputedStyle(circle).borderRadius)).toBeGreaterThanOrEqual(circle.offsetHeight / 2);
   },
 };
 

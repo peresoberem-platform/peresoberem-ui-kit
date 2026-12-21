@@ -7,10 +7,10 @@
 ## Requirements
 
 ### Requirement: Same labeled surface as Button
-`ButtonLink` SHALL accept `size`, `variant`, `color`, `stroke`, `secondaryColor`, an optional `icon`, `iconPosition`, `weight`, `uppercase`, `fullWidth`, and `fixedSize` with the same values, defaults, heights, fills, label colors, label weight, casing, border, corner radius, icon inset, and width rules as `Button`. It SHALL NOT accept `shape` or `rotated`. The package root SHALL export `ButtonLink`.
+`ButtonLink` SHALL accept `size`, `variant`, `color`, `stroke`, `secondaryColor`, `radius`, an optional `icon`, `iconPosition`, `weight`, `uppercase`, `fullWidth`, and `fixedSize` with the same values, defaults, heights, fills, label colors, label weight, casing, border, corner radius, icon inset, and width rules as `Button`. It SHALL NOT accept `shape` or `rotated`. The package root SHALL export `ButtonLink`.
 
 #### Scenario: Default look
-- **WHEN** the caller omits `size`, `variant`, `color`, and `stroke`
+- **WHEN** the caller omits `size`, `variant`, `color`, `stroke`, and `radius`
 - **THEN** the link is filled with general yellow base, the label is general black base, the height is 30px, and every corner radius is 10px
 
 #### Scenario: Leading icon
@@ -28,6 +28,10 @@
 #### Scenario: Full width wins
 - **WHEN** the caller sets both `fixedSize` and `fullWidth`
 - **THEN** the link fills the parent
+
+#### Scenario: Small radius
+- **WHEN** the caller sets `radius` to `small`
+- **THEN** every corner radius is 5px
 
 ### Requirement: No underline
 `ButtonLink` SHALL NOT draw an underline under the label. The line SHALL stay absent on hover and when the link is disabled.
@@ -63,7 +67,7 @@ When `component` is omitted, the root SHALL be an anchor and `href` SHALL be its
 - **THEN** the fill is subjects light, the label is general black base, and activation does not navigate
 
 ### Requirement: Stories describe the button link
-Stories SHALL use the title `Navigation/ButtonLink`. They SHALL show variants, colors, sizes, an optional icon, `iconPosition`, `weight`, `uppercase`, `secondaryColor`, `fullWidth`, `fixedSize`, `href`, `component`, and the disabled variants. The Docs story SHALL describe `size`, `variant`, `color`, `stroke`, `icon`, `iconPosition`, `weight`, `uppercase`, `secondaryColor`, `fixedSize`, `fullWidth`, `href`, `component`, `disabled`, and `disabledVariant`. It SHALL NOT describe `shape`.
+Stories SHALL use the title `Navigation/ButtonLink`. They SHALL show variants, colors, sizes, an optional icon, `iconPosition`, `weight`, `uppercase`, `secondaryColor`, every `radius` value, `fullWidth`, `fixedSize`, `href`, `component`, and the disabled variants. The Docs story SHALL describe those props, including `radius`, and SHALL NOT describe `shape`.
 
 #### Scenario: Docs lists the props
 - **WHEN** a reader opens the Docs story

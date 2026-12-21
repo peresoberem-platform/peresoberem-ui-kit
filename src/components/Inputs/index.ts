@@ -6,7 +6,7 @@ export type {
   IconButtonDisabledVariant,
   IconButtonSecondaryColor,
   IconButtonProps,
-  IconButtonShape,
+  SurfaceRadius,
   IconButtonSize,
   IconButtonVariant,
   IconColor,

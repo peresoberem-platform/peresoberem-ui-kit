@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
 
 import type { IconColor } from '../../icons/color';
 import { textButton } from '../../styles/button';
-import { iconPaintStyle, iconSurfaceClassName } from '../../styles/iconSurface';
+import { iconPaintStyle, iconSurfaceClassName, type SurfaceRadius } from '../../styles/iconSurface';
 import { tv } from '../../styles/tv';
 
 import type {
@@ -43,6 +43,7 @@ const iconSlot = tv({
 type ButtonLinkOwn = {
   variant?: ButtonVariant;
   color?: IconColor;
+  radius?: SurfaceRadius;
   stroke?: boolean;
   secondaryColor?: ButtonSecondaryColor;
   disabledVariant?: ButtonDisabledVariant;
@@ -65,6 +66,7 @@ export function ButtonLink<T extends ElementType = 'a'>({
   component,
   variant = 'filled',
     color = 'main',
+    radius,
     stroke = false,
   secondaryColor,
   disabledVariant,
@@ -103,6 +105,7 @@ export function ButtonLink<T extends ElementType = 'a'>({
         className: iconSurfaceClassName({
           variant,
           color,
+          radius,
           stroke,
           secondaryColor,
           disabledVariant,

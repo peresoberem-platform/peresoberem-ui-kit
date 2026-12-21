@@ -3,7 +3,7 @@ import { forwardRef } from 'react';
 
 import type { IconColor } from '../../icons/color';
 import { textButton } from '../../styles/button';
-import { iconPaintStyle, iconSurfaceClassName } from '../../styles/iconSurface';
+import { iconPaintStyle, iconSurfaceClassName, type SurfaceRadius } from '../../styles/iconSurface';
 import { tv } from '../../styles/tv';
 
 import type {
@@ -42,6 +42,7 @@ const iconSlot = tv({
 export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
   variant?: ButtonVariant;
   color?: IconColor;
+  radius?: SurfaceRadius;
   stroke?: boolean;
   secondaryColor?: ButtonSecondaryColor;
   size?: ButtonSize;
@@ -56,6 +57,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   {
     variant = 'filled',
     color = 'main',
+    radius,
     stroke = false,
     secondaryColor,
     size = 'md',
@@ -86,6 +88,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
         className: iconSurfaceClassName({
           variant,
           color,
+          radius,
           stroke,
           secondaryColor,
           className: ['cursor-default min-w-0 hover:shadow-none', className].filter(Boolean).join(' '),

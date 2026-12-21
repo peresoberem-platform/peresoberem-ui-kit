@@ -7,7 +7,7 @@ import type { IconColor } from '../icons/color';
 
 type IconButtonSize = 'lg' | 'md' | 'sm' | 'xs';
 type IconButtonVariant = 'filled' | 'outline';
-type IconButtonShape = 'circle' | 'square';
+export type SurfaceRadius = 'small' | 'base' | 'large' | 'circle';
 type SecondaryColor = IconColor;
 type IconButtonDisabledVariant = 'filled' | 'outline' | 'muted';
 
@@ -92,9 +92,11 @@ export const iconSurface = tv({
       true: 'group w-auto min-w-0',
       false: '',
     },
-    shape: {
-      circle: 'rounded-[50%]',
-      square: 'rounded-small',
+    radius: {
+      small: 'rounded-small',
+      base: 'rounded-base',
+      large: 'rounded-large',
+      circle: 'rounded-circle',
     },
     color: {
       subjects: paint('--color-subjects-base', '--color-subjects-light'),
@@ -164,8 +166,14 @@ export const iconSurface = tv({
       class: 'disabled:text-general-white aria-disabled:text-general-white',
     },
     {
+      radius: 'circle',
+      count: true,
+      class: 'rounded-full',
+    },
+    {
+      radius: 'circle',
       corners: 'label',
-      class: 'rounded-base',
+      class: 'rounded-full',
     },
     {
       disabledLook: 'muted',
@@ -205,12 +213,6 @@ export const iconSurface = tv({
       size: 'xs',
       class: 'h-4 min-h-4 gap-1 py-0 pr-1 pl-0 text-[20px]',
     },
-    {
-      count: true,
-      shape: 'circle',
-      corners: 'icon',
-      class: 'rounded-full',
-    },
   ],
 });
 
@@ -218,7 +220,7 @@ export function iconSurfaceClassName({
   size = 'md',
   variant = 'filled',
   color = 'main',
-  shape = 'circle',
+  radius,
   stroke = false,
   secondaryColor,
   disabledVariant,
@@ -231,7 +233,7 @@ export function iconSurfaceClassName({
   size?: IconButtonSize;
   variant?: IconButtonVariant;
   color?: IconColor;
-  shape?: IconButtonShape;
+  radius?: SurfaceRadius;
   stroke?: boolean;
   secondaryColor?: SecondaryColor;
   disabledVariant?: IconButtonDisabledVariant;
@@ -261,7 +263,7 @@ export function iconSurfaceClassName({
 
   return iconSurface({
     ...(sized ? { size } : {}),
-    ...(corners === 'label' ? {} : { shape }),
+    radius: radius ?? (corners === 'label' ? 'base' : 'circle'),
     color,
     variant,
     stroke,

@@ -26,10 +26,10 @@
 - **THEN** that icon is centered in the inset box
 
 ### Requirement: Same visual props as the button
-`IconBadge` SHALL accept `size`, `variant`, `color`, `shape`, `stroke`, `rotated`, `secondaryColor`, and `count` with the same values, defaults, diameters, insets, fills, glyph colors, border, rotation, and count look as `IconButton`. `className` SHALL be accepted. There SHALL be no `iconTone` prop.
+`IconBadge` SHALL accept `size`, `variant`, `color`, `radius`, `stroke`, `rotated`, `secondaryColor`, and `count` with the same values, defaults, diameters, insets, fills, glyph colors, border, rotation, corner radii, and count look as `IconButton`. `className` SHALL be accepted. There SHALL be no `iconTone` prop. `IconBadge` SHALL NOT accept `shape`.
 
 #### Scenario: Default look
-- **WHEN** the caller omits `size`, `variant`, `color`, and `shape`
+- **WHEN** the caller omits `size`, `variant`, `color`, and `radius`
 - **THEN** the badge is a filled circle 40px across in general yellow base with a general black base icon
 
 #### Scenario: Outline subjects
@@ -48,8 +48,12 @@
 - **WHEN** the caller sets `count` to `3` and omits `size`
 - **THEN** the badge is 40px tall, wider than 40px, and shows `3` after the icon
 
+#### Scenario: Small radius
+- **WHEN** the caller sets `radius` to `small` and omits `count`
+- **THEN** every corner radius is 5px
+
 ### Requirement: Stories describe the badge
-Stories SHALL use the title `Data display/IconBadge`. They SHALL show variants, both shapes, every color including `emerald`, diameters, `stroke`, `rotated`, `secondaryColor`, and `count`. The Docs story SHALL describe `variant`, `shape`, `color`, `stroke`, `rotated`, `secondaryColor`, `size`, `icon`, and `count`.
+Stories SHALL use the title `Data display/IconBadge`. They SHALL show variants, every `radius` value, every color including `emerald`, diameters, `stroke`, `rotated`, `secondaryColor`, and `count`. The Docs story SHALL describe `variant`, `radius`, `color`, `stroke`, `rotated`, `secondaryColor`, `size`, `icon`, and `count`. It SHALL NOT describe `shape`.
 
 #### Scenario: Docs lists the props
 - **WHEN** a reader opens the Docs story
@@ -75,7 +79,7 @@ Stories SHALL use the title `Data display/IconBadge`. They SHALL show variants, 
 - **THEN** the badge has no fill and the icon is general grey
 
 ### Requirement: Count matches IconButton
-`IconBadge` SHALL accept optional `count` of type `number` with the same omitted look, shown number, host growth, plate size, square plate radius, and filled or outline count paints as a non-disabled `IconButton`. `IconBadge` SHALL NOT accept `disabled` or `disabledVariant`.
+`IconBadge` SHALL accept optional `count` of type `number` with the same omitted look, shown number, host growth, plate size, plate radius, and filled or outline count paints as a non-disabled `IconButton`. `IconBadge` SHALL NOT accept `disabled` or `disabledVariant`.
 
 #### Scenario: Omitted count
 - **WHEN** the caller omits `count`

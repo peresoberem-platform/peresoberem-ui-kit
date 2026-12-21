@@ -6,12 +6,11 @@ import type { IconColor } from '../../icons/color';
 
 import type {
   IconButtonSecondaryColor,
-  IconButtonShape,
   IconButtonSize,
   IconButtonVariant,
 } from '../Inputs/IconButton';
 import { IconSurfaceContent } from '../../styles/iconCount';
-import { iconPaintStyle, iconSurfaceClassName } from '../../styles/iconSurface';
+import { iconPaintStyle, iconSurfaceClassName, type SurfaceRadius } from '../../styles/iconSurface';
 
 const glyph = tv({
   base: 'inline-flex transition-transform duration-200 ease-in-out',
@@ -24,7 +23,7 @@ export interface IconBadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'c
   size?: IconButtonSize;
   variant?: IconButtonVariant;
   color?: IconColor;
-  shape?: IconButtonShape;
+  radius?: SurfaceRadius;
   stroke?: boolean;
   rotated?: boolean;
   secondaryColor?: IconButtonSecondaryColor;
@@ -37,7 +36,7 @@ export const IconBadge = forwardRef<HTMLSpanElement, IconBadgeProps>(function Ic
     size = 'md',
     variant = 'filled',
     color = 'main',
-    shape = 'circle',
+    radius,
     stroke = false,
     rotated = false,
     secondaryColor,
@@ -58,7 +57,7 @@ export const IconBadge = forwardRef<HTMLSpanElement, IconBadgeProps>(function Ic
         size,
         variant,
         color,
-        shape,
+        radius,
         stroke,
         secondaryColor,
         className,
@@ -69,7 +68,7 @@ export const IconBadge = forwardRef<HTMLSpanElement, IconBadgeProps>(function Ic
         icon={icon}
         count={count}
         size={size}
-        shape={shape}
+        radius={radius}
         variant={variant}
         glyphClassName={glyph({ rotated })}
       />

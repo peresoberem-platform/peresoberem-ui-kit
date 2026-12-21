@@ -17,7 +17,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у Button, включая yellowLight, greyLight и grey, по умолчанию main. Угол всегда 10px, пропа формы нет. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. Ширина следует подписи. Корень — span: без фокуса, hover и disabled.',
+          'size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у Button, включая yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа угол 10px. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. Ширина следует подписи. Корень — span: без фокуса, hover и disabled.',
       },
     },
   },
@@ -159,6 +159,26 @@ export const Weight: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByText('light')).toHaveStyle({ fontWeight: '300' });
     await expect(canvas.getByText('large')).toHaveStyle({ fontWeight: '700' });
+  },
+};
+
+export const Radius: Story = {
+  render: () => (
+    <div style={row}>
+      <Badge>стандарт</Badge>
+      <Badge radius="small">small</Badge>
+      <Badge radius="base">base</Badge>
+      <Badge radius="large">large</Badge>
+      <Badge radius="circle">circle</Badge>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('стандарт')).toHaveStyle({ borderRadius: '10px' });
+    await expect(canvas.getByText('small')).toHaveStyle({ borderRadius: '5px' });
+    await expect(canvas.getByText('base')).toHaveStyle({ borderRadius: '10px' });
+    await expect(canvas.getByText('large')).toHaveStyle({ borderRadius: '20px' });
+    const circle = canvas.getByText('circle');
+    expect(parseFloat(getComputedStyle(circle).borderRadius)).toBeGreaterThanOrEqual(circle.offsetHeight / 2);
   },
 };
 

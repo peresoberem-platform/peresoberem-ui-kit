@@ -46,7 +46,7 @@ Without `fixedSize` or `fullWidth`, the width SHALL be the width of the content 
 - **THEN** the button fills the width of its parent and keeps the height of its size
 
 ### Requirement: Princeps box follows the viewport
-`PrincepsButton` SHALL use a box chosen by the viewport width and by `halfSize`. Its width SHALL be that box and SHALL NOT exceed its parent. It SHALL NOT take `size`, `fixedSize`, or `fullWidth`. The label SHALL be Medium, uppercase, and on one line. Tones SHALL be `main`, `attribute`, and `solution`. When the parent is narrower, height, horizontal padding, corner radius, and text size SHALL stay on the viewport table.
+`PrincepsButton` SHALL use a box chosen by the viewport width and by `halfSize`. Its width SHALL be that box and SHALL NOT exceed its parent. It SHALL NOT take `size`, `fixedSize`, or `fullWidth`. The label SHALL be Medium, uppercase, and on one line. Tones SHALL be `main`, `attribute`, and `solution`. When the parent is narrower, height, horizontal padding, and text size SHALL stay on the viewport table. When `radius` is omitted, corner radius SHALL stay on the viewport table.
 
 #### Scenario: Wide screen
 - **WHEN** the viewport is at least 1080px wide and the parent is at least as wide as the box
@@ -103,7 +103,7 @@ The package SHALL export `Button` and `PrincepsButton` as separate components. I
 - **THEN** `Button` and `PrincepsButton` are present and `MixButton` and `AddCategoryButton` are not
 
 ### Requirement: Stories are a grid on the component page
-`Button` stories SHALL use the title `Inputs/Button`. `PrincepsButton` stories SHALL use the title `Inputs/PrincepsButton`. There SHALL be no `Inputs/MixButton` page. The `Button` page SHALL show variants, colors, sizes, an optional icon, `iconPosition`, `weight`, `uppercase`, `secondaryColor`, and the disabled state. It SHALL NOT show a shape story. The playground size SHALL start at `md`. The story order SHALL be Playground, Variants, Sizes, Secondary Color, Colors, then the remaining stories. Secondary Color and Colors SHALL each show every `color` name, including `yellowLight`, `greyLight`, and `grey`.
+`Button` stories SHALL use the title `Inputs/Button`. `PrincepsButton` stories SHALL use the title `Inputs/PrincepsButton`. There SHALL be no `Inputs/MixButton` page. The `Button` page SHALL show variants, colors, sizes, an optional icon, `iconPosition`, `weight`, `uppercase`, `secondaryColor`, every `radius` value, and the disabled state. The playground size SHALL start at `md`. The story order SHALL be Playground, Variants, Sizes, Secondary Color, Colors, then the remaining stories. Secondary Color and Colors SHALL each show every `color` name, including `yellowLight`, `greyLight`, and `grey`.
 
 #### Scenario: Button page
 - **WHEN** a reader opens the `Button` stories
@@ -118,11 +118,11 @@ The package SHALL export `Button` and `PrincepsButton` as separate components. I
 - **THEN** that button shows only the label
 
 ### Requirement: Button and MixButton document their props
-The docs page of `Button` SHALL describe `size`, `variant`, `color`, `stroke`, `icon`, `iconPosition`, `weight`, `uppercase`, `secondaryColor`, `fixedSize`, `fullWidth`, `disabled`, and `disabledVariant`. It SHALL NOT describe `shape` or `MixButton`. The docs page of `PrincepsButton` SHALL describe `variant`, `halfSize`, `disabled`, and the label.
+The docs page of `Button` SHALL describe `size`, `variant`, `color`, `stroke`, `icon`, `iconPosition`, `weight`, `uppercase`, `secondaryColor`, `radius`, `fixedSize`, `fullWidth`, `disabled`, and `disabledVariant`. It SHALL NOT describe `shape` or `MixButton`. The docs page of `PrincepsButton` SHALL describe `variant`, `halfSize`, `radius`, `disabled`, and the label.
 
 #### Scenario: Button docs
 - **WHEN** a reader opens the docs page of `Inputs/Button`
-- **THEN** those props are described, including that `icon` is optional, `iconPosition` is `start` or `end`, `weight` is `light`, `normal`, `medium`, or `large`, `uppercase` defaults to false, `secondaryColor` accepts the same names as `color`, and `disabledVariant` is `filled`, `outline`, or `muted`
+- **THEN** those props are described, including that `icon` is optional, `iconPosition` is `start` or `end`, `weight` is `light`, `normal`, `medium`, or `large`, `uppercase` defaults to false, `secondaryColor` accepts the same names as `color`, `radius` is `small`, `base`, `large`, or `circle`, and `disabledVariant` is `filled`, `outline`, or `muted`
 
 #### Scenario: MixButton docs
 - **WHEN** a reader looks for the docs page of `Inputs/MixButton`
@@ -142,18 +142,44 @@ The docs page of `Button` SHALL describe `size`, `variant`, `color`, `stroke`, `
 
 #### Scenario: Princeps docs
 - **WHEN** a reader opens the docs page of `Inputs/PrincepsButton`
-- **THEN** the page describes `variant`, `halfSize`, `disabled`, and the label
+- **THEN** the page describes `variant`, `halfSize`, `radius`, `disabled`, and the label
 
 ### Requirement: Button surface matches IconButton
-`Button` SHALL take `variant` `filled` or `outline`, `color` from the `IconButton` color set, and `stroke`. It SHALL NOT take `shape`. Omitted values SHALL be `filled`, `main`, and `stroke` false. Fill, glyph color, and border SHALL follow the `IconButton` rules for those props. Every corner SHALL use a 10px radius. The height SHALL stay on the `Button` size table.
+`Button` SHALL take `variant` `filled` or `outline`, `color` from the `IconButton` color set, `stroke`, and `radius`. It SHALL NOT take `shape`. Omitted values SHALL be `filled`, `main`, and `stroke` false. Fill, glyph color, and border SHALL follow the `IconButton` rules for those props. When `radius` is omitted, every corner SHALL use a 10px radius. The height SHALL stay on the `Button` size table.
 
 #### Scenario: Default surface
-- **WHEN** the caller omits `variant`, `color`, and `stroke`
+- **WHEN** the caller omits `variant`, `color`, `stroke`, and `radius`
 - **THEN** the button is filled with general yellow base, the label is general black base, and every corner radius is 10px
 
 #### Scenario: Outline subjects
 - **WHEN** the caller sets `variant` to `outline` and `color` to `subjects`
 - **THEN** the button has no fill and the label is subjects base
+
+### Requirement: Radius overrides the labeled corner
+`Button` SHALL accept optional `radius` `small`, `base`, `large`, or `circle`. Those values SHALL use the theme radii 5px, 10px, 20px, and full circle. The omitted radius SHALL keep a 10px corner. A passed radius SHALL set every corner. `circle` on a wide button SHALL keep fully rounded ends. `Button` SHALL NOT accept `shape`.
+
+#### Scenario: Omitted radius stays 10px
+- **WHEN** the caller omits `radius`
+- **THEN** every corner radius is 10px
+
+#### Scenario: Small radius
+- **WHEN** the caller sets `radius` to `small`
+- **THEN** every corner radius is 5px
+
+#### Scenario: Circle ends
+- **WHEN** the caller sets `radius` to `circle` on an `md` button
+- **THEN** the button keeps fully rounded ends
+
+### Requirement: Princeps radius overrides the viewport corner
+`PrincepsButton` SHALL accept optional `radius` `small`, `base`, `large`, or `circle`. Those values SHALL use the theme radii 5px, 10px, 20px, and full circle. When `radius` is omitted, the corner SHALL stay on the viewport table. When `radius` is passed, every corner SHALL use that token on every viewport width. Height, padding, and text size SHALL stay on the viewport table.
+
+#### Scenario: Omitted radius follows the viewport
+- **WHEN** the caller omits `radius` and the viewport is at least 1080px wide
+- **THEN** every corner radius is 10px
+
+#### Scenario: Passed radius ignores the viewport corner
+- **WHEN** the caller sets `radius` to `large` and the viewport is under 480px
+- **THEN** every corner radius is 20px and the height stays on the viewport table
 
 ### Requirement: Optional leading icon
 `icon` SHALL be optional. When it is omitted, the button SHALL show only the label. When it is set and `iconPosition` is `start` or omitted, the icon SHALL sit at the leading edge before the label. `xl` SHALL use a 40px box flush to the leading edge. `lg`, `md`, and `sm` SHALL use a 20px box inset by 5px. `xs` SHALL use a 20px box flush to the leading edge.
