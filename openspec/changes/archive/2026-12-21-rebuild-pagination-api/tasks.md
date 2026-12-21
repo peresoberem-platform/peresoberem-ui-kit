@@ -16,7 +16,7 @@
 
 ## 3. Integration
 
-- [ ] 3.1 Run `pnpm typecheck` and `pnpm lint` and verify both pass
+- [x] 3.1 Run `pnpm typecheck` and `pnpm lint` and verify both pass
 - [x] 3.2 Open the Storybook review for the Pagination stories and verify the frames show the computed row, hover is visible, the disabled step is grey without a leftover focus ring, and Docs source matches the consumer call
 
 ## Workflow follow-up

@@ -1,4 +1,4 @@
-export { NavigationMenu } from './NavigationMenu';
+export { AppBar } from './AppBar';
 export { IconLink } from './IconLink';
 export type { IconLinkProps } from './IconLink';
 export { ButtonLink } from './ButtonLink';
@@ -11,13 +11,15 @@ export type {
   PaginationRenderItemParams,
 } from './Pagination';
 export type {
-  NavigationMenuAccountItemProps,
-  NavigationMenuAccountProps,
-  NavigationMenuButtonProps,
-  NavigationMenuBreakpoints,
-  NavigationMenuButtonTone,
-  NavigationMenuColor,
-  NavigationMenuMenuItemProps,
-  NavigationMenuProps,
-  NavigationMenuView,
-} from './NavigationMenu';
+  AppBarAccount,
+  AppBarAccountMenuItem,
+  AppBarActionLink,
+  AppBarBrandProps,
+  AppBarBreakpoints,
+  AppBarColor,
+  AppBarLinkName,
+  AppBarLinkProps,
+  AppBarLinkTarget,
+  AppBarProps,
+  AppBarView,
+} from './AppBar';
