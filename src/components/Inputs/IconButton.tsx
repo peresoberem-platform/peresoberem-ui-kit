@@ -6,8 +6,8 @@ import { tv } from '../../styles/tv';
 import type { IconColor } from '../../icons/color';
 import { buttonPress, buttonReset } from '../../styles/button';
 
-import { IconSurfaceContent } from '../../styles/iconCount';
-import { iconPaintStyle, iconSurfaceClassName, type SurfaceRadius } from '../../styles/iconSurface';
+import { paintStyle, type SurfaceRadius } from '../../surfaces/paint';
+import { IconSurfaceContent, iconSurfaceClassName } from '../../surfaces/iconSurface';
 
 export type { IconColor, SurfaceRadius };
 
@@ -32,13 +32,6 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
 const iconButton = tv({
   extend: buttonReset,
   base: [buttonPress(), 'border-none no-underline text-inherit disabled:cursor-not-allowed disabled:shadow-none'],
-});
-
-const glyph = tv({
-  base: 'inline-flex transition-transform duration-200 ease-in-out',
-  variants: {
-    rotated: { true: '[transform:rotate(180deg)]', false: '' },
-  },
 });
 
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
@@ -76,7 +69,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
     }),
   });
 
-  const paint = { ...iconPaintStyle(color, secondaryColor), ...style };
+  const paint = { ...paintStyle(color, secondaryColor), ...style };
 
   return (
     <ButtonPrimitive ref={ref} type={type} className={classes} style={paint} disabled={disabled} {...rest}>
@@ -88,7 +81,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
         variant={variant}
         disabled={disabled}
         disabledVariant={disabledVariant}
-        glyphClassName={glyph({ rotated })}
+        rotated={rotated}
       />
     </ButtonPrimitive>
   );

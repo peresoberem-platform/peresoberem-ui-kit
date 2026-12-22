@@ -1,15 +1,13 @@
 import type { CSSProperties } from 'react';
-import { tv } from './tv';
-
-import './icon-surface.css';
 
 import type { IconColor } from '../icons/color';
+import { tv } from '../styles/tv';
 
-type IconButtonSize = 'lg' | 'md' | 'sm' | 'xs';
-type IconButtonVariant = 'filled' | 'outline';
 export type SurfaceRadius = 'small' | 'base' | 'large' | 'circle';
-type SecondaryColor = IconColor;
-type IconButtonDisabledVariant = 'filled' | 'outline' | 'muted';
+export type SurfaceVariant = 'filled' | 'outline';
+export type SurfaceDisabledVariant = 'filled' | 'outline' | 'muted';
+export type SurfaceSize = 'lg' | 'md' | 'sm' | 'xs';
+export type SurfaceCorners = 'icon' | 'label';
 
 const darkGlyph: ReadonlySet<IconColor> = new Set([
   'main',
@@ -68,7 +66,7 @@ const paintVar: Record<IconColor, string> = {
   grey: 'var(--color-general-grey)',
 };
 
-export function iconPaintStyle(color: IconColor, secondaryColor?: IconColor): CSSProperties {
+export function paintStyle(color: IconColor, secondaryColor?: IconColor): CSSProperties {
   return {
     ['--ib-paint' as string]: paintVar[color],
     ['--ib-muted' as string]: mutedVar[color],
@@ -76,62 +74,47 @@ export function iconPaintStyle(color: IconColor, secondaryColor?: IconColor): CS
   };
 }
 
-const paint = (base: string, muted: string) =>
-  `[--ib-paint:var(${base})] [--ib-muted:var(${muted})]`;
+export function resolveSurfaceTone({
+  variant,
+  color,
+  secondaryColor,
+  disabledVariant,
+  disabledClass = false,
+}: {
+  variant: SurfaceVariant;
+  color: IconColor;
+  secondaryColor?: IconColor;
+  disabledVariant?: SurfaceDisabledVariant;
+  disabledClass?: boolean;
+}) {
+  const look = disabledVariant ?? variant;
+  if (disabledClass && look === 'muted' && variant === 'filled') {
+    return secondaryColor === 'white' ? 'white' : 'black';
+  }
+  if (variant === 'filled') {
+    if (secondaryColor == null) return darkGlyph.has(color) ? 'black' : 'white';
+    if (secondaryColor === 'white' || secondaryColor === 'black') return secondaryColor;
+    return 'custom';
+  }
+  return color === 'main' ? 'black' : undefined;
+}
 
-export const iconSurface = tv({
-  base: 'box-border inline-flex items-center justify-center leading-none',
+export const paintSurface = tv({
+  base: 'box-border',
   variants: {
-    size: {
-      lg: 'size-16 min-w-16 min-h-16 p-[5.25px] text-[69.5px]',
-      md: 'size-8 min-w-8 min-h-8 p-[5.25px] text-[29.5px]',
-      sm: 'size-[30px] min-w-[30px] min-h-[30px] p-1 text-[20px]',
-      xs: 'size-4 min-w-4 min-h-4 p-[1.25px] text-[17.5px]',
-    },
-    count: {
-      true: 'group w-auto min-w-0',
-      false: '',
-    },
     radius: {
       small: 'rounded-small',
       base: 'rounded-base',
       large: 'rounded-large',
       circle: 'rounded-circle',
     },
-    color: {
-      subjects: paint('--color-subjects-base', '--color-subjects-light'),
-      after: paint('--color-after-base', '--color-after-light'),
-      reasons: paint('--color-reasons-base', '--color-reasons-light'),
-      departments: paint('--color-departments-base', '--color-departments-light'),
-      rules: paint('--color-rules-base', '--color-rules-light'),
-      ally: paint('--color-ally-base', '--color-ally-light'),
-      opposite: paint('--color-opposite-base', '--color-opposite-light'),
-      solution: paint('--color-solution-base', '--color-solution-light'),
-      costs: paint('--color-costs-base', '--color-costs-light'),
-      stages: paint('--color-stages-base', '--color-stages-light'),
-      result: paint('--color-result-base', '--color-result-selected'),
-      main: paint('--color-general-yellow', '--color-general-yellow-light'),
-      yellow: paint('--color-general-yellow', '--color-general-yellow-light'),
-      black: paint('--color-general-black', '--color-general-grey-light'),
-      white: paint('--color-general-white', '--color-general-grey-light'),
-      blueLight: paint('--color-general-blue-light', '--color-general-blue-light'),
-      blue: paint('--color-general-blue', '--color-general-blue-light'),
-      emerald: paint('--color-general-emerald', '--color-general-emerald-light'),
-      yellowLight: paint('--color-general-yellow-light', '--color-general-yellow-light'),
-      greyLight: paint('--color-general-grey-light', '--color-general-grey-light'),
-      grey: paint('--color-general-grey', '--color-general-grey-light'),
-    },
     variant: {
       filled: 'bg-[var(--ib-paint)]',
       outline: 'bg-transparent text-[var(--ib-paint)]',
     },
     stroke: {
-      true: 'icon-stroke',
-      false: '',
-    },
-    corners: {
-      icon: '',
-      label: '',
+      true: 'border-rule border-solid border-current',
+      false: 'border-none',
     },
     tone: {
       white: 'text-general-white',
@@ -146,12 +129,17 @@ export const iconSurface = tv({
       muted: '',
       none: '',
     },
+    corners: {
+      icon: '',
+      label: '',
+    },
   },
   compoundVariants: [
     {
       disabledLook: 'outline',
       stroke: true,
-      class: 'icon-stroke-disabled',
+      class:
+        'disabled:border-general-grey aria-disabled:border-general-grey',
     },
     {
       disabledLook: 'muted',
@@ -166,58 +154,20 @@ export const iconSurface = tv({
       class: 'disabled:text-general-white aria-disabled:text-general-white',
     },
     {
-      radius: 'circle',
-      count: true,
-      class: 'rounded-full',
-    },
-    {
-      radius: 'circle',
-      corners: 'label',
-      class: 'rounded-full',
-    },
-    {
-      disabledLook: 'muted',
-      variant: 'filled',
-      stroke: true,
-      class: 'icon-stroke-muted',
-    },
-    {
       disabledLook: 'muted',
       variant: 'outline',
       class:
         'disabled:bg-transparent disabled:text-[var(--ib-muted)] aria-disabled:bg-transparent aria-disabled:text-[var(--ib-muted)]',
     },
     {
-      disabledLook: 'muted',
-      variant: 'outline',
-      stroke: true,
-      class: 'icon-stroke-muted',
-    },
-    {
-      count: true,
-      size: 'lg',
-      class: 'h-16 min-h-16 gap-2 p-2 text-[40px]',
-    },
-    {
-      count: true,
-      size: 'md',
-      class: 'h-8 min-h-8 gap-2 p-2 text-[20px]',
-    },
-    {
-      count: true,
-      size: 'sm',
-      class: 'h-[30px] min-h-[30px] gap-1 p-1 text-[20px]',
-    },
-    {
-      count: true,
-      size: 'xs',
-      class: 'h-4 min-h-4 gap-1 py-0 pr-1 pl-0 text-[20px]',
+      radius: 'circle',
+      corners: 'label',
+      class: 'rounded-full',
     },
   ],
 });
 
-export function iconSurfaceClassName({
-  size = 'md',
+export function paintSurfaceClassName({
   variant = 'filled',
   color = 'main',
   radius,
@@ -227,50 +177,33 @@ export function iconSurfaceClassName({
   className,
   disabledClass = false,
   corners = 'icon',
-  sized = true,
-  count = false,
 }: {
-  size?: IconButtonSize;
-  variant?: IconButtonVariant;
+  variant?: SurfaceVariant;
   color?: IconColor;
   radius?: SurfaceRadius;
   stroke?: boolean;
-  secondaryColor?: SecondaryColor;
-  disabledVariant?: IconButtonDisabledVariant;
+  secondaryColor?: IconColor;
+  disabledVariant?: SurfaceDisabledVariant;
   className?: string;
   disabledClass?: boolean;
-  corners?: 'icon' | 'label';
-  sized?: boolean;
-  count?: boolean;
+  corners?: SurfaceCorners;
 }) {
   const look = disabledVariant ?? variant;
-  const tone =
-    look === 'muted' && variant === 'filled'
-      ? secondaryColor === 'white'
-        ? 'white'
-        : 'black'
-      : variant === 'filled'
-        ? secondaryColor == null
-          ? darkGlyph.has(color)
-            ? 'black'
-            : 'white'
-          : secondaryColor === 'white' || secondaryColor === 'black'
-            ? secondaryColor
-            : 'custom'
-        : color === 'main'
-          ? 'black'
-          : undefined;
-
-  return iconSurface({
-    ...(sized ? { size } : {}),
-    radius: radius ?? (corners === 'label' ? 'base' : 'circle'),
+  const tone = resolveSurfaceTone({
+    variant,
     color,
+    secondaryColor,
+    disabledVariant,
+    disabledClass,
+  });
+
+  return paintSurface({
+    radius: radius ?? (corners === 'label' ? 'base' : 'circle'),
     variant,
     stroke,
-    corners,
     tone,
     disabledLook: disabledClass ? look : 'none',
-    count,
+    corners,
     className,
   });
 }

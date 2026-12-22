@@ -2,7 +2,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
 
 import type { IconColor } from '../../icons/color';
-import { iconPaintStyle, iconSurfaceClassName, type SurfaceRadius } from '../../styles/iconSurface';
+import { paintStyle, paintSurfaceClassName, type SurfaceRadius } from '../../surfaces/paint';
 import { tv } from '../../styles/tv';
 
 import type {
@@ -16,15 +16,15 @@ import type {
 const counterBadge = tv({
   base: [
     'box-border inline-flex items-center justify-center m-0',
-    'border-[1.5px] border-transparent font-sans leading-none whitespace-nowrap',
+    'font-sans leading-none whitespace-nowrap',
     'cursor-default min-w-0',
   ],
   variants: {
     size: {
       xl: 'h-8 gap-2 px-2 text-24',
-      lg: 'h-[30px] gap-2 px-2 text-24',
-      md: 'h-[30px] gap-1 px-2 text-18',
-      sm: 'h-[30px] gap-1 px-1 text-15',
+      lg: 'h-6 gap-2 px-2 text-24',
+      md: 'h-6 gap-1 px-2 text-18',
+      sm: 'h-6 gap-1 px-1 text-15',
       xs: 'h-4 gap-1 px-1 text-15',
     },
     weight: {
@@ -93,12 +93,12 @@ export const CounterBadge = forwardRef<HTMLSpanElement, CounterBadgeProps>(funct
     <span
       ref={ref}
       {...rest}
-      style={{ ...iconPaintStyle(color, secondaryColor), ...style }}
+      style={{ ...paintStyle(color, secondaryColor), ...style }}
       className={counterBadge({
         size,
         weight,
         uppercase,
-        className: iconSurfaceClassName({
+        className: paintSurfaceClassName({
           variant,
           color,
           radius: resolvedRadius,
@@ -106,7 +106,6 @@ export const CounterBadge = forwardRef<HTMLSpanElement, CounterBadgeProps>(funct
           secondaryColor,
           className,
           corners: 'label',
-          sized: false,
         }),
       })}
     >

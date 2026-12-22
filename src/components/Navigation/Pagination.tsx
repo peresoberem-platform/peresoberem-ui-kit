@@ -10,8 +10,8 @@ import {
 import ArrowLeftFullIcon from '../../icons/ArrowLeftFull';
 import ArrowRightFullIcon from '../../icons/ArrowRightFull';
 import { buttonPress, buttonReset } from '../../styles/button';
-import { IconSurfaceContent } from '../../styles/iconCount';
-import { iconPaintStyle, iconSurfaceClassName } from '../../styles/iconSurface';
+import { paintStyle } from '../../surfaces/paint';
+import { IconSurfaceContent, iconSurfaceClassName } from '../../surfaces/iconSurface';
 import { tv } from '../../styles/tv';
 
 import { IconButton } from '../Inputs/IconButton';
@@ -60,10 +60,6 @@ const stepSurface = {
 
 const gap = tv({
   base: 'inline-flex h-4 min-w-4 items-center justify-center font-sans text-15 font-medium text-general-black',
-});
-
-const ink = tv({
-  base: 'translate-y-[1.5px]',
 });
 
 export type PaginationItemType = 'page' | 'previous' | 'next' | 'start-ellipsis' | 'end-ellipsis';
@@ -154,7 +150,7 @@ function PaginationItem<T extends ElementType = 'button'>({
   if (type === 'start-ellipsis' || type === 'end-ellipsis') {
     return (
       <span className={gap({ className })} aria-hidden>
-        <span className={ink()}>...</span>
+        ...
       </span>
     );
   }
@@ -201,7 +197,7 @@ function PaginationItem<T extends ElementType = 'button'>({
         {...rest}
         {...(disabled ? { 'aria-disabled': true } : {})}
         {...(stepLabel != null ? { 'aria-label': stepLabel } : {})}
-        style={iconPaintStyle(stepSurface.color)}
+        style={paintStyle(stepSurface.color)}
         className={stepLink({
           className: iconSurfaceClassName({
             ...stepSurface,
@@ -225,7 +221,7 @@ function PaginationItem<T extends ElementType = 'button'>({
           variant={stepSurface.variant}
           disabled={disabled}
           disabledVariant="outline"
-          glyphClassName="inline-flex"
+          animateGlyph={false}
         />
       </Root>
     );
@@ -248,7 +244,7 @@ function PaginationItem<T extends ElementType = 'button'>({
         block.onKeyDown(event);
       }}
     >
-      <span className={ink()}>{page}</span>
+      {page}
     </Root>
   );
 }

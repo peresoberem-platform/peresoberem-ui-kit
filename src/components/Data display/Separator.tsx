@@ -15,8 +15,8 @@ const separator = tv({
   base: 'box-border shrink-0 m-0 border-none bg-general-grey',
   variants: {
     orientation: {
-      horizontal: 'w-full h-[1.5px]',
-      vertical: 'w-[1.5px] h-full',
+      horizontal: 'w-full h-rule',
+      vertical: 'w-rule h-full',
     },
     flexItem: {
       true: 'self-stretch h-auto',

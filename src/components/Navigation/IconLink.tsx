@@ -2,8 +2,8 @@ import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
 
 import type { IconColor } from '../../icons/color';
 import { buttonPress, buttonReset } from '../../styles/button';
-import { IconSurfaceContent } from '../../styles/iconCount';
-import { iconPaintStyle, iconSurfaceClassName, type SurfaceRadius } from '../../styles/iconSurface';
+import { paintStyle, type SurfaceRadius } from '../../surfaces/paint';
+import { IconSurfaceContent, iconSurfaceClassName } from '../../surfaces/iconSurface';
 import { tv } from '../../styles/tv';
 
 import type {
@@ -61,7 +61,7 @@ export function IconLink<T extends ElementType = 'a'>({
     <Root
       {...rest}
       {...(disabled ? { 'aria-disabled': true } : {})}
-      style={{ ...iconPaintStyle(color, secondaryColor), ...style }}
+      style={{ ...paintStyle(color, secondaryColor), ...style }}
       className={iconLink({
         className: iconSurfaceClassName({
           size,
@@ -95,7 +95,7 @@ export function IconLink<T extends ElementType = 'a'>({
         variant={variant}
         disabled={disabled}
         disabledVariant={disabledVariant}
-        glyphClassName="inline-flex"
+        animateGlyph={false}
       />
     </Root>
   );

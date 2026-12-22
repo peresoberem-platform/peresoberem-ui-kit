@@ -68,6 +68,8 @@
   --font-sans: var(--font-sans);
   --font-weight-large: var(--font-weight-large);
   --spacing: var(--spacing);
+  --spacing-rule: var(--border-width);
+  --border-width-rule: var(--border-width);
 
   --text-*: initial;
   --text-12: 12px;

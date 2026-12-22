@@ -1,6 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
-import { tv } from '../../styles/tv';
 
 import type { IconColor } from '../../icons/color';
 
@@ -9,15 +8,8 @@ import type {
   IconButtonSize,
   IconButtonVariant,
 } from '../Inputs/IconButton';
-import { IconSurfaceContent } from '../../styles/iconCount';
-import { iconPaintStyle, iconSurfaceClassName, type SurfaceRadius } from '../../styles/iconSurface';
-
-const glyph = tv({
-  base: 'inline-flex transition-transform duration-200 ease-in-out',
-  variants: {
-    rotated: { true: '[transform:rotate(180deg)]', false: '' },
-  },
-});
+import { paintStyle, type SurfaceRadius } from '../../surfaces/paint';
+import { IconSurfaceContent, iconSurfaceClassName } from '../../surfaces/iconSurface';
 
 export interface IconBadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
   size?: IconButtonSize;
@@ -52,7 +44,7 @@ export const IconBadge = forwardRef<HTMLSpanElement, IconBadgeProps>(function Ic
     <span
       ref={ref}
       {...rest}
-      style={{ ...iconPaintStyle(color, secondaryColor), ...style }}
+      style={{ ...paintStyle(color, secondaryColor), ...style }}
       className={iconSurfaceClassName({
         size,
         variant,
@@ -70,7 +62,7 @@ export const IconBadge = forwardRef<HTMLSpanElement, IconBadgeProps>(function Ic
         size={size}
         radius={radius}
         variant={variant}
-        glyphClassName={glyph({ rotated })}
+        rotated={rotated}
       />
     </span>
   );

@@ -31,6 +31,17 @@ A page item SHALL be at least 20px wide, 20px tall, with 5px horizontal padding,
 - **WHEN** the caller renders a page item that is not current
 - **THEN** the item is 20px tall, has a 5px radius, and has no fill
 
+### Requirement: Page marks sit on the chip center
+A page number and a gap mark SHALL sit on the vertical center of their 20px chip. The package SHALL NOT shift that text down 1.5px.
+
+#### Scenario: Ordinary number
+- **WHEN** the caller renders a page item that is not current
+- **THEN** the page number sits on the vertical center of the 20px chip and is not shifted down 1.5px
+
+#### Scenario: Gap mark
+- **WHEN** the computed window includes a skipped range
+- **THEN** the gap mark sits on the vertical center of its 20px chip and is not shifted down 1.5px
+
 ### Requirement: Hover and current fills stay
 Hover on an ordinary page item SHALL use general grey light. A current page item SHALL use general yellow and SHALL keep that fill on hover. The current item SHALL expose `aria-current="page"`.
 

@@ -9,6 +9,43 @@ import { IconLink, type IconButtonSize } from '../../index';
 const sizes: IconButtonSize[] = ['lg', 'md', 'sm', 'xs'];
 const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } as const;
 
+function specifiedBorderWidth(element: Element) {
+  let width = '';
+
+  const visit = (rules: CSSRuleList) => {
+    for (const rule of rules) {
+      if (rule instanceof CSSStyleRule) {
+        try {
+          if (!element.matches(rule.selectorText)) continue;
+        } catch {
+          continue;
+        }
+        const specified = rule.style.borderTopWidth || rule.style.borderWidth;
+        if (specified) width = resolveSpecifiedLength(element, specified);
+        else if (rule.style.border.includes('1.5px')) width = '1.5px';
+        continue;
+      }
+      if ('cssRules' in rule) visit((rule as CSSGroupingRule).cssRules);
+    }
+  };
+
+  for (const sheet of document.styleSheets) {
+    try {
+      visit(sheet.cssRules);
+    } catch {
+      continue;
+    }
+  }
+
+  return width;
+}
+
+function resolveSpecifiedLength(element: Element, value: string) {
+  const variable = /^var\((--[^,\s)]+)/.exec(value.trim())?.[1];
+  if (variable == null) return value;
+  return getComputedStyle(element).getPropertyValue(variable).trim() || value;
+}
+
 function RouteAnchor({ to, ...rest }: { to: string } & ComponentPropsWithoutRef<'a'>) {
   return <a href={to} data-route={to} {...rest} />;
 }
@@ -152,7 +189,23 @@ export const OutlineGrey: Story = {
 };
 
 export const Stroke: Story = {
-  render: () => <IconLink href="#stroke" stroke aria-label="Обводка" icon={<SettingIcon />} />,
+  render: () => (
+    <div style={row}>
+      <IconLink href="#plain" aria-label="Без обводки" icon={<SettingIcon />} />
+      <IconLink href="#stroke" stroke aria-label="Обводка" icon={<SettingIcon />} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'Без обводки' })).toHaveStyle({
+      borderTopWidth: '0px',
+    });
+    const stroked = canvas.getByRole('link', { name: 'Обводка' });
+    await expect(stroked).toHaveStyle({
+      borderTopStyle: 'solid',
+      borderTopColor: 'rgb(16, 24, 32)',
+    });
+    await expect(specifiedBorderWidth(stroked)).toBe('1.5px');
+  },
 };
 
 export const Component: Story = {

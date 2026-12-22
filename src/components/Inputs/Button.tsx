@@ -3,10 +3,10 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
 
 import type { IconColor } from '../../icons/color';
-import { textButton } from '../../styles/button';
-import { tv } from '../../styles/tv';
+import { buttonSurfaceClassName } from '../../surfaces/buttonSurface';
+import { LabelSurfaceContent } from '../../surfaces/labelSurface';
+import { paintStyle, type SurfaceRadius } from '../../surfaces/paint';
 
-import { iconPaintStyle, iconSurfaceClassName, type SurfaceRadius } from '../../styles/iconSurface';
 import type {
   IconButtonDisabledVariant,
   IconButtonSecondaryColor,
@@ -37,31 +37,6 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   children: ReactNode;
 }
 
-const iconSlot = tv({
-  base: 'inline-flex shrink-0 items-center justify-center',
-  variants: {
-    size: {
-      xl: 'size-8 text-[40px]',
-      lg: 'size-4 text-[20px]',
-      md: 'size-4 text-[20px]',
-      sm: 'size-4 text-[20px]',
-      xs: 'size-4 text-[20px]',
-    },
-    iconPosition: {
-      start: '',
-      end: '',
-    },
-  },
-  compoundVariants: [
-    { size: 'lg', iconPosition: 'start', class: 'ml-[5px]' },
-    { size: 'md', iconPosition: 'start', class: 'ml-[5px]' },
-    { size: 'sm', iconPosition: 'start', class: 'ml-[5px]' },
-    { size: 'lg', iconPosition: 'end', class: 'mr-[5px]' },
-    { size: 'md', iconPosition: 'end', class: 'mr-[5px]' },
-    { size: 'sm', iconPosition: 'end', class: 'mr-[5px]' },
-  ],
-});
-
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
     variant = 'filled',
@@ -85,14 +60,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   },
   ref,
 ) {
-  const iconNode = icon != null ? <span className={iconSlot({ size, iconPosition })}>{icon}</span> : null;
-
   return (
     <ButtonPrimitive
       ref={ref}
       type={type}
-      style={{ ...iconPaintStyle(color, secondaryColor), ...style }}
-      className={textButton({
+      style={{ ...paintStyle(color, secondaryColor), ...style }}
+      className={buttonSurfaceClassName({
         size,
         fixedSize,
         fullWidth,
@@ -100,24 +73,20 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         uppercase,
         leadingIcon: icon != null && iconPosition === 'start',
         trailingIcon: icon != null && iconPosition === 'end',
-        className: iconSurfaceClassName({
-          variant,
-          color,
-          radius,
-          stroke,
-          secondaryColor,
-          disabledVariant,
-          disabledClass: true,
-          className: [stroke ? '' : 'disabled:border-0', className].filter(Boolean).join(' '),
-          corners: 'label',
-          sized: false,
-        }),
+        variant,
+        color,
+        radius,
+        stroke,
+        secondaryColor,
+        disabledVariant,
+        disabledClass: true,
+        className: [stroke ? '' : 'disabled:border-0', className].filter(Boolean).join(' '),
       })}
       {...rest}
     >
-      {iconPosition === 'end' ? null : iconNode}
-      {children}
-      {iconPosition === 'end' ? iconNode : null}
+      <LabelSurfaceContent icon={icon} iconPosition={iconPosition} size={size}>
+        {children}
+      </LabelSurfaceContent>
     </ButtonPrimitive>
   );
 });

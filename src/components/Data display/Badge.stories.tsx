@@ -3,12 +3,49 @@ import { expect } from 'storybook/test';
 
 import { iconColors } from '../../icons/color';
 import SettingIcon from '../../icons/Setting';
-import { Badge, type ButtonSize } from '../../index';
+import { Badge, Button, type ButtonSize } from '../../index';
 
 const sizes: ButtonSize[] = ['xl', 'lg', 'md', 'sm', 'xs'];
 const heights: Record<ButtonSize, string> = { xl: '40px', lg: '30px', md: '30px', sm: '25px', xs: '20px' };
 const textSizes: Record<ButtonSize, string> = { xl: '18px', lg: '18px', md: '15px', sm: '15px', xs: '15px' };
 const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } as const;
+
+function specifiedBorderWidth(element: Element) {
+  let width = '';
+
+  const visit = (rules: CSSRuleList) => {
+    for (const rule of rules) {
+      if (rule instanceof CSSStyleRule) {
+        try {
+          if (!element.matches(rule.selectorText)) continue;
+        } catch {
+          continue;
+        }
+        const specified = rule.style.borderTopWidth || rule.style.borderWidth;
+        if (specified) width = resolveSpecifiedLength(element, specified);
+        else if (rule.style.border.includes('1.5px')) width = '1.5px';
+        continue;
+      }
+      if ('cssRules' in rule) visit((rule as CSSGroupingRule).cssRules);
+    }
+  };
+
+  for (const sheet of document.styleSheets) {
+    try {
+      visit(sheet.cssRules);
+    } catch {
+      continue;
+    }
+  }
+
+  return width;
+}
+
+function resolveSpecifiedLength(element: Element, value: string) {
+  const variable = /^var\((--[^,\s)]+)/.exec(value.trim())?.[1];
+  if (variable == null) return value;
+  return getComputedStyle(element).getPropertyValue(variable).trim() || value;
+}
 
 const meta = {
   component: Badge,
@@ -66,13 +103,27 @@ export const Sizes: Story = {
           {size}
         </Badge>
       ))}
+      {sizes.map((size) => (
+        <Button key={`button-${size}`} size={size} icon={<SettingIcon />}>
+          кнопка {size}
+        </Button>
+      ))}
     </div>
   ),
   play: async ({ canvas }) => {
     const iconBox: Record<ButtonSize, number> = { xl: 40, lg: 20, md: 20, sm: 20, xs: 20 };
     for (const size of sizes) {
       const badge = canvas.getByText(size);
+      const button = canvas.getByRole('button', { name: `кнопка ${size}` });
       await expect(badge).toHaveStyle({ height: heights[size], fontSize: textSizes[size] });
+      await expect(badge).toHaveStyle({
+        height: getComputedStyle(button).height,
+        fontSize: getComputedStyle(button).fontSize,
+        backgroundColor: getComputedStyle(button).backgroundColor,
+        borderRadius: getComputedStyle(button).borderRadius,
+        paddingLeft: getComputedStyle(button).paddingLeft,
+        paddingRight: getComputedStyle(button).paddingRight,
+      });
       const slot = badge.querySelector('span');
       expect(slot?.getBoundingClientRect().width).toBe(iconBox[size]);
       if (size === 'lg' || size === 'md') {
@@ -116,7 +167,21 @@ export const Colors: Story = {
 };
 
 export const Stroke: Story = {
-  render: () => <Badge stroke>Обводка</Badge>,
+  render: () => (
+    <div style={row}>
+      <Badge>Без обводки</Badge>
+      <Badge stroke>Обводка</Badge>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('Без обводки')).toHaveStyle({ borderTopWidth: '0px' });
+    const stroked = canvas.getByText('Обводка');
+    await expect(stroked).toHaveStyle({
+      borderTopStyle: 'solid',
+      borderTopColor: 'rgb(16, 24, 32)',
+    });
+    await expect(specifiedBorderWidth(stroked)).toBe('1.5px');
+  },
 };
 
 export const WithIcon: Story = {

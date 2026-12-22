@@ -5,4 +5,3 @@
 @import "../theme.css";
 
 @source "../";
-@source inline("p-[5.25px] p-[1.25px] text-[69.5px] text-[29.5px] text-[20px] text-[17.5px] size-[30px] min-w-[30px] min-h-[30px] border-[1.5px] translate-y-[1.5px] bg-[var(--ib-paint)] text-[var(--ib-paint)] disabled:bg-[var(--ib-muted)] disabled:text-[var(--ib-muted)] disabled:border-[1.5px]");

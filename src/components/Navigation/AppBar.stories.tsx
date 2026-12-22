@@ -689,6 +689,7 @@ export const MobileSignIn: Story = {
     await waitFor(() => expect(signed.querySelector('[data-menu-sheet]')).toBeNull());
     await userEvent.click(signed.querySelector('button[aria-label="Анна"]') as HTMLElement);
     const profile = await waitFor(() => signed.querySelector('a[href="#profile"]') as HTMLElement);
+    await expect(profile).toHaveStyle({ height: '30px' });
     const accountRow = signed.querySelector('[data-account-row]') as HTMLElement;
     await expectFillSlides(accountRow, 'rgb(0, 149, 122)');
     await expectSlideSettled(accountRow);

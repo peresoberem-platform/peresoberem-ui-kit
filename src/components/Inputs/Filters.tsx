@@ -6,7 +6,6 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -66,17 +65,17 @@ const badge = tv({
   },
 });
 
-const ink = tv({
-  base: 'translate-y-[1.5px]',
-});
-
 const icon = tv({
   base: 'inline-flex size-[20px] shrink-0 items-center justify-center text-[20px] text-general-black',
 });
 
+const positioner = tv({
+  base: 'z-[100]',
+});
+
 const popup = tv({
   base: [
-    'z-[100] flex flex-col items-start gap-[5px] rounded-base bg-general-white p-[10px]',
+    'flex flex-col items-start gap-[5px] rounded-base bg-general-white p-[10px]',
     'font-sans text-15 leading-[18px] font-light text-general-black italic',
     'shadow-[0_0_4px_0_var(--color-general-black-25)] outline-none',
   ],
@@ -207,7 +206,6 @@ function FiltersGroup({ name, label, multiple = true, children }: FiltersGroupPr
     return () => unregister(name);
   }, [register, unregister, name]);
 
-  const popupRef = useRef<HTMLDivElement>(null);
   const selected = filters.value[name] ?? [];
   const open = filters.openName === name;
   const counted = filters.collapsed && selected.length > 0;
@@ -215,54 +213,52 @@ function FiltersGroup({ name, label, multiple = true, children }: FiltersGroupPr
   const accessibleName = [label, ...shown].join(' ');
 
   return (
-    <div ref={popupRef} className="relative">
     <Select.Root
-        multiple={multiple}
-        modal={false}
-        value={multiple ? selected : selected[0] ?? null}
-        open={open}
-        onOpenChange={(nextOpen, details) => {
-          if (!multiple && !nextOpen && details.reason === 'item-press') {
-            filters.setOpenName(name);
-            return;
+      multiple={multiple}
+      modal={false}
+      value={multiple ? selected : selected[0] ?? null}
+      open={open}
+      onOpenChange={(nextOpen, details) => {
+        if (!multiple && !nextOpen && details.reason === 'item-press') {
+          filters.setOpenName(name);
+          return;
+        }
+        filters.setOpenName(nextOpen ? name : filters.openName === name ? null : filters.openName);
+      }}
+      onValueChange={(next) => {
+        if (multiple) {
+          filters.setGroup(name, [...(next as readonly string[])]);
+          return;
+        }
+        const id = next as string | null;
+        filters.setGroup(name, !id || id === selected[0] ? [] : [id]);
+      }}
+    >
+      <Select.Trigger className={trigger()} aria-label={accessibleName}>
+        {label}
+        <Select.Value>
+          {() =>
+            shown.length === 0 ? null : (
+              <span className={badges()}>
+                {shown.map((text) => (
+                  <span key={text} className={badge({ count: counted })}>
+                    {text}
+                  </span>
+                ))}
+              </span>
+            )
           }
-          filters.setOpenName(nextOpen ? name : filters.openName === name ? null : filters.openName);
-        }}
-        onValueChange={(next) => {
-          if (multiple) {
-            filters.setGroup(name, [...(next as readonly string[])]);
-            return;
-          }
-          const id = next as string | null;
-          filters.setGroup(name, !id || id === selected[0] ? [] : [id]);
-        }}
-      >
-        <Select.Trigger className={trigger()} aria-label={accessibleName}>
-          <span className={ink()}>{label}</span>
-          <Select.Value>
-            {() =>
-              shown.length === 0 ? null : (
-                <span className={badges()}>
-                  {shown.map((text) => (
-                    <span key={text} className={badge({ count: counted })}>
-                      <span className={ink()}>{text}</span>
-                    </span>
-                  ))}
-                </span>
-              )
-            }
-          </Select.Value>
-          <Select.Icon className={icon({ className: open ? 'rotate-180' : undefined })}>
-            <ArrowDownFullIcon />
-          </Select.Icon>
-        </Select.Trigger>
-        <Select.Portal container={popupRef}>
-          <Select.Positioner sideOffset={4} align="start">
-            <Select.Popup className={popup()}>{children}</Select.Popup>
-          </Select.Positioner>
-        </Select.Portal>
-      </Select.Root>
-    </div>
+        </Select.Value>
+        <Select.Icon className={icon({ className: open ? 'rotate-180' : undefined })}>
+          <ArrowDownFullIcon />
+        </Select.Icon>
+      </Select.Trigger>
+      <Select.Portal>
+        <Select.Positioner sideOffset={4} align="start" alignItemWithTrigger={false} className={positioner()}>
+          <Select.Popup className={popup()}>{children}</Select.Popup>
+        </Select.Positioner>
+      </Select.Portal>
+    </Select.Root>
   );
 }
 
@@ -274,7 +270,7 @@ export type FiltersItemProps = {
 function FiltersItem({ value, children }: FiltersItemProps) {
   return (
     <Select.Item value={value} className={item()} label={children}>
-      <span className={ink()}>{children}</span>
+      {children}
     </Select.Item>
   );
 }
@@ -288,7 +284,7 @@ function FiltersClear({ children }: FiltersClearProps) {
   if (!filters.hasSelection) return null;
   return (
     <button type="button" className={clearButton()} onClick={filters.clear}>
-      <span className={ink()}>{children}</span>
+      {children}
       <CloseIcon className="text-[20px]" />
     </button>
   );

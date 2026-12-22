@@ -4,7 +4,7 @@ import { forwardRef } from 'react';
 import { tv } from '../../styles/tv';
 
 import { buttonDisabledOutline, buttonPress, buttonReset } from '../../styles/button';
-import type { SurfaceRadius } from '../../styles/iconSurface';
+import type { SurfaceRadius } from './IconButton';
 
 export type PrincepsButtonVariant = 'main' | 'attribute' | 'solution';
 

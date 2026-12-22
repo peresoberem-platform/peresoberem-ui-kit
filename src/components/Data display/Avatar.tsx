@@ -10,7 +10,7 @@ const avatar = tv({
     size: {
       lg: 'size-16 text-[32px]',
       md: 'size-8 text-[16px]',
-      sm: 'size-[30px] text-[12px]',
+      sm: 'size-6 text-[12px]',
     },
     photo: {
       true: 'bg-general-white',

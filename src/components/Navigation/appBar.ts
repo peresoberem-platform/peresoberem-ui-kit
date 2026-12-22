@@ -271,7 +271,7 @@ export const menuAccountItem = tv({
       white: 'text-general-emerald',
     },
     mobile: {
-      true: 'h-[30px] px-1 text-15',
+      true: 'h-6 px-1 text-15',
       false: 'min-h-8 w-full justify-start text-18',
     },
   },

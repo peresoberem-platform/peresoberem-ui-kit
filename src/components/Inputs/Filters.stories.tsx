@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn } from 'storybook/test';
+import { expect, fn, screen } from 'storybook/test';
 
 import { Filters, type FiltersValue } from '../../index';
 
@@ -101,8 +101,8 @@ export const SingleSelection: Story = {
   },
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole('combobox', { name: 'Все типы Онлайн' }));
-    await userEvent.click(await canvas.findByRole('option', { name: 'Офлайн' }));
-    await expect(canvas.getByRole('listbox')).toBeVisible();
+    await userEvent.click(await screen.findByRole('option', { name: 'Офлайн' }));
+    await expect(screen.getByRole('listbox')).toBeVisible();
     await expect(canvas.getByRole('combobox', { name: 'Все типы Офлайн' })).toBeVisible();
     await expect(args.onValueChange).toHaveBeenCalledWith({ mode: ['offline'] });
   },
@@ -152,15 +152,74 @@ export const TwoGroups: Story = {
   },
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole('combobox', { name: 'Категория' }));
-    const rules = await canvas.findByRole('option', { name: 'Правила' });
+    const rules = await screen.findByRole('option', { name: 'Правила' });
     await userEvent.click(rules);
     await expect(rules).toHaveAttribute('aria-selected', 'true');
-    await expect(canvas.getByRole('listbox')).toBeVisible();
+    await expect(screen.getByRole('listbox')).toBeVisible();
     await expect(canvas.getByRole('combobox', { name: 'Категория Правила' })).toBeVisible();
     await expect(args.onValueChange).toHaveBeenCalledWith({ mode: [], category: ['rules'] });
 
     await userEvent.click(canvas.getByRole('button', { name: 'Очистить' }));
     await expect(canvas.queryByRole('button', { name: 'Очистить' })).toBeNull();
     await expect(args.onValueChange).toHaveBeenCalledWith({ mode: [], category: [] });
+  },
+};
+
+export const OpenBelow: Story = {
+  args: { value: { mode: [] }, onValueChange },
+  render: (args) => (
+    <Filters {...args}>
+      <Filters.Group name="mode" label="Все типы">
+        <Filters.Item value="online">Онлайн</Filters.Item>
+        <Filters.Item value="offline">Офлайн</Filters.Item>
+      </Filters.Group>
+    </Filters>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const trigger = canvas.getByRole('combobox', { name: 'Все типы' });
+    await userEvent.click(trigger);
+    const list = await screen.findByRole('listbox');
+    await expect(list).toBeVisible();
+    await expect(trigger).toBeVisible();
+    const triggerBox = trigger.getBoundingClientRect();
+    const listBox = list.getBoundingClientRect();
+    await expect(listBox.top).toBeGreaterThanOrEqual(triggerBox.bottom);
+    await expect(listBox.top - triggerBox.bottom).toBe(4);
+  },
+};
+
+export const OverRelative: Story = {
+  args: { onValueChange },
+  render: (args) => {
+    const [value, setValue] = useState<FiltersValue>({ mode: [] });
+    return (
+      <div>
+        <Filters
+          {...args}
+          value={value}
+          onValueChange={(next) => {
+            args.onValueChange?.(next);
+            setValue(next);
+          }}
+        >
+          <Filters.Group name="mode" label="Все типы">
+            <Filters.Item value="online">Онлайн</Filters.Item>
+            <Filters.Item value="offline">Офлайн</Filters.Item>
+          </Filters.Group>
+        </Filters>
+        <div className="relative mt-2 h-20 bg-general-yellow p-2">Соседний блок</div>
+      </div>
+    );
+  },
+  play: async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Все типы' }));
+    const online = await screen.findByRole('option', { name: 'Онлайн' });
+    await expect(online).toBeVisible();
+    const box = online.getBoundingClientRect();
+    const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+    await expect(online.contains(hit) || hit === online).toBe(true);
+    await userEvent.click(online);
+    await expect(online).toHaveAttribute('aria-selected', 'true');
+    await expect(args.onValueChange).toHaveBeenCalledWith({ mode: ['online'] });
   },
 };

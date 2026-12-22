@@ -31,21 +31,39 @@ function stepGlyphViewBox(step: HTMLElement) {
 
 function specifiedBorderWidth(element: Element) {
   let width = '';
+
+  const visit = (rules: CSSRuleList) => {
+    for (const rule of rules) {
+      if (rule instanceof CSSStyleRule) {
+        try {
+          if (!element.matches(rule.selectorText)) continue;
+        } catch {
+          continue;
+        }
+        const specified = rule.style.borderTopWidth || rule.style.borderWidth;
+        if (specified) width = resolveSpecifiedLength(element, specified);
+        else if (rule.style.border.includes('1.5px')) width = '1.5px';
+        continue;
+      }
+      if ('cssRules' in rule) visit((rule as CSSGroupingRule).cssRules);
+    }
+  };
+
   for (const sheet of document.styleSheets) {
-    let rules: CSSRuleList;
     try {
-      rules = sheet.cssRules;
+      visit(sheet.cssRules);
     } catch {
       continue;
     }
-    for (const rule of rules) {
-      if (!(rule instanceof CSSStyleRule) || !element.matches(rule.selectorText)) continue;
-      if (rule.style.borderWidth || rule.style.border) {
-        width = rule.style.cssText.includes('1.5px') ? '1.5px' : rule.style.borderWidth;
-      }
-    }
   }
+
   return width;
+}
+
+function resolveSpecifiedLength(element: Element, value: string) {
+  const variable = /^var\((--[^,\s)]+)/.exec(value.trim())?.[1];
+  if (variable == null) return value;
+  return getComputedStyle(element).getPropertyValue(variable).trim() || value;
 }
 
 const meta = {
@@ -114,7 +132,8 @@ export const Playground: Story = {
     const ordinary = canvas.getByRole('button', { name: '1' });
     await expect(ordinary).not.toHaveAttribute('aria-current');
     await expect(ordinary).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0)' });
-    await expect(ordinary.firstElementChild).toHaveStyle({ translate: '0px 1.5px' });
+    await expect(['none', '0px', '0px 0px']).toContain(getComputedStyle(ordinary).translate);
+    await expect(ordinary.firstElementChild).toBeNull();
 
     const previous = canvas.getByRole('button', { name: 'Предыдущая страница' });
     const next = canvas.getByRole('button', { name: 'Следующая страница' });

@@ -5,6 +5,7 @@ export const tv = createTV({
     extend: {
       classGroups: {
         'font-size': [{ text: ['12', '15', '18', '24', '36'] }],
+        'border-w': [{ border: ['rule'] }],
       },
     },
     override: {

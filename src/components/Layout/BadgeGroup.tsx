@@ -9,7 +9,7 @@ import {
 } from 'react';
 
 import type { IconColor } from '../../icons/color';
-import { iconPaintStyle, iconSurfaceClassName, type SurfaceRadius } from '../../styles/iconSurface';
+import { paintStyle, paintSurfaceClassName, type SurfaceRadius } from '../../surfaces/paint';
 import { tv } from '../../styles/tv';
 
 import type { ButtonVariant } from '../Inputs/Button';
@@ -38,7 +38,7 @@ const badgeGroup = tv({
       circle: 'rounded-full',
     },
     stroke: {
-      true: 'icon-stroke',
+      true: 'border-rule border-solid border-current',
       false: '',
     },
     painted: {
@@ -93,13 +93,12 @@ export const BadgeGroup = forwardRef<HTMLDivElement, BadgeGroupProps>(function B
   const items = Children.toArray(children).map(renderChild);
 
   const surfaceClass = painted
-    ? iconSurfaceClassName({
+    ? paintSurfaceClassName({
         variant,
         color,
         radius: resolvedRadius,
         stroke,
         corners: 'label',
-        sized: false,
         className,
       })
     : badgeGroup({
@@ -115,7 +114,7 @@ export const BadgeGroup = forwardRef<HTMLDivElement, BadgeGroupProps>(function B
       ref={ref}
       {...rest}
       style={{
-        ...(painted ? iconPaintStyle(color) : {}),
+        ...(painted ? paintStyle(color) : {}),
         ...style,
         gap: `calc(var(--spacing) * ${gap})`,
         padding: `calc(var(--spacing) * ${inset})`,
