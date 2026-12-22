@@ -614,7 +614,7 @@ function AppBarView({
   return (
     <AppBarContext.Provider value={value}>
       <div
-        className={menuHost({ mobile: bottom })}
+        className={menuHost()}
         {...(paintSsr
           ? defaultCss
             ? { 'data-appbar-ssr': '', 'data-view': view }

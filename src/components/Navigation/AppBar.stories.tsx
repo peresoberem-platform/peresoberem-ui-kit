@@ -709,40 +709,57 @@ export const MobileGuest: Story = {
   name: 'Mobile - Guest',
   ...frame(767, 800),
   render: (args) => (
-    <AppBar aria-label="Полоса" {...args}>
-      <AppBar.Brand full>
-        <LogoWordmark />
-      </AppBar.Brand>
-      <AppBar.Brand short mobile>
-        <LogoIcon />
-      </AppBar.Brand>
-      <AppBar.Menu>
-          <AppBar.Item>
-            <AppBar.Trigger>Миссия</AppBar.Trigger>
-            <AppBar.Content>
-              <AppBar.Link href="#Открытые#">Открытые</AppBar.Link>
-              <AppBar.Link href="#Маршрут#">Маршрут</AppBar.Link>
-            </AppBar.Content>
-          </AppBar.Item>
-          <AppBar.Item>
-            <AppBar.Link href="#Кейсы#">Кейсы</AppBar.Link>
-          </AppBar.Item>
-          <AppBar.Item>
-            <AppBar.Link href="#Мероприятия#">Мероприятия</AppBar.Link>
-          </AppBar.Item>
-          <AppBar.Item>
-            <AppBar.Link href="#Команда#">Команда</AppBar.Link>
-          </AppBar.Item>
-          <AppBar.Item>
-            <AppBar.Link href="#Контакты#">Контакты</AppBar.Link>
-          </AppBar.Item>
-      </AppBar.Menu>
-    </AppBar>
+    <>
+      <AppBar aria-label="Полоса" {...args}>
+        <AppBar.Brand full>
+          <LogoWordmark />
+        </AppBar.Brand>
+        <AppBar.Brand short mobile>
+          <LogoIcon />
+        </AppBar.Brand>
+        <AppBar.Menu>
+            <AppBar.Item>
+              <AppBar.Trigger>Миссия</AppBar.Trigger>
+              <AppBar.Content>
+                <AppBar.Link href="#Открытые#">Открытые</AppBar.Link>
+                <AppBar.Link href="#Маршрут#">Маршрут</AppBar.Link>
+              </AppBar.Content>
+            </AppBar.Item>
+            <AppBar.Item>
+              <AppBar.Link href="#Кейсы#">Кейсы</AppBar.Link>
+            </AppBar.Item>
+            <AppBar.Item>
+              <AppBar.Link href="#Мероприятия#">Мероприятия</AppBar.Link>
+            </AppBar.Item>
+            <AppBar.Item>
+              <AppBar.Link href="#Команда#">Команда</AppBar.Link>
+            </AppBar.Item>
+            <AppBar.Item>
+              <AppBar.Link href="#Контакты#">Контакты</AppBar.Link>
+            </AppBar.Item>
+        </AppBar.Menu>
+      </AppBar>
+      <button type="button">Страница</button>
+    </>
   ),
   play: async ({ canvas, userEvent }) => {
     await expect(window.innerWidth).toBe(767);
     const guest = await waitFor(() => visibleBanner(canvas));
+    const barHost = guest.parentElement as HTMLElement;
+    await expect(barHost.getBoundingClientRect().height).toBeLessThan(window.innerHeight);
     await expect(guest.getBoundingClientRect().bottom).toBe(window.innerHeight);
+    const page = canvas.getByRole('button', { name: 'Страница' });
+    await expect(page).toBeVisible();
+    await expect(page.getBoundingClientRect().bottom).toBeLessThanOrEqual(guest.getBoundingClientRect().top);
+    const pageBox = page.getBoundingClientRect();
+    await expect(document.elementFromPoint(pageBox.left + 4, pageBox.top + 4)).toBe(page);
+    let pagePressed = false;
+    page.addEventListener('click', () => {
+      pagePressed = true;
+    });
+    await userEvent.click(page);
+    await expect(pagePressed).toBe(true);
+    await expect(guest.contains(page)).toBe(false);
     await expect(getComputedStyle(guest).backgroundColor).toBe('rgba(0, 0, 0, 0)');
     await expect(getComputedStyle(mobileBar(guest)).backgroundColor).toBe('rgb(0, 149, 122)');
     const logo = guest.querySelector('[aria-label="пересоберём"]') as HTMLElement;
@@ -765,6 +782,12 @@ export const MobileGuest: Story = {
     await expect(getComputedStyle(guest.querySelector('div') as HTMLElement).paddingLeft).toBe('20px');
     await userEvent.click(hamburger);
     const trigger = await waitFor(() => missionTrigger(guest));
+    const sheet = guest.querySelector('[data-menu-sheet]') as HTMLElement;
+    await waitFor(() => expect(sheet.getBoundingClientRect().bottom).toBe(mobileBar(guest).getBoundingClientRect().top));
+    const sheetBox = sheet.getBoundingClientRect();
+    const sheetHit = document.elementFromPoint(sheetBox.left + 8, sheetBox.top + 8);
+    await expect(sheetHit).not.toBeNull();
+    await expect(sheet.contains(sheetHit) || sheetHit === sheet).toBe(true);
     await expect(caretPath(trigger)).toBe(rightCaret);
     await userEvent.click(trigger);
     await waitFor(() => expect(guest.querySelector('a[href="#Открытые#"]')).toBeVisible());
@@ -779,6 +802,21 @@ export const MobileGuest: Story = {
     });
     await userEvent.click(guest.querySelector('button[aria-label="Закрыть"]') as HTMLElement);
     await waitFor(() => expect(guest.querySelector('[data-menu-sheet]')).toBeNull());
+    await userEvent.click(canvas.getByRole('button', { name: 'Свернуть' }));
+    const restore = await waitFor(() => {
+      const button = canvas.getByRole('button', { name: 'Показать' });
+      expect(getComputedStyle(button.parentElement as HTMLElement).pointerEvents).not.toBe('none');
+      expect(getComputedStyle(button.parentElement as HTMLElement).opacity).toBe('1');
+      return button;
+    });
+    await expect(canvas.queryByRole('banner', { name: 'Полоса' })).toBeNull();
+    const collapsedPageBox = page.getBoundingClientRect();
+    await expect(document.elementFromPoint(collapsedPageBox.left + 4, collapsedPageBox.top + 4)).toBe(page);
+    pagePressed = false;
+    await userEvent.click(page);
+    await expect(pagePressed).toBe(true);
+    await userEvent.click(restore);
+    await waitFor(() => expect(visibleBanner(canvas)).toBeVisible());
     await hideAndRestore(canvas, userEvent);
     const host = document.createElement('div');
     document.body.append(host);

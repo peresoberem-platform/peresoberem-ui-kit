@@ -4,13 +4,6 @@ import { buttonReset } from '../../styles/button';
 
 export const menuHost = tv({
   base: 'relative w-full',
-  variants: {
-    mobile: {
-      true: 'min-h-dvh',
-      false: '',
-    },
-  },
-  defaultVariants: { mobile: false },
 });
 
 export const menuRoot = tv({

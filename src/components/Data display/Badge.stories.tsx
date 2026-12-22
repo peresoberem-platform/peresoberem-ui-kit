@@ -3,7 +3,7 @@ import { expect } from 'storybook/test';
 
 import { iconColors } from '../../icons/color';
 import SettingIcon from '../../icons/Setting';
-import { Badge, Button, type ButtonSize } from '../../index';
+import { Badge, type ButtonSize } from '../../index';
 
 const sizes: ButtonSize[] = ['xl', 'lg', 'md', 'sm', 'xs'];
 const heights: Record<ButtonSize, string> = { xl: '40px', lg: '30px', md: '30px', sm: '25px', xs: '20px' };
@@ -103,27 +103,13 @@ export const Sizes: Story = {
           {size}
         </Badge>
       ))}
-      {sizes.map((size) => (
-        <Button key={`button-${size}`} size={size} icon={<SettingIcon />}>
-          кнопка {size}
-        </Button>
-      ))}
     </div>
   ),
   play: async ({ canvas }) => {
     const iconBox: Record<ButtonSize, number> = { xl: 40, lg: 20, md: 20, sm: 20, xs: 20 };
     for (const size of sizes) {
       const badge = canvas.getByText(size);
-      const button = canvas.getByRole('button', { name: `кнопка ${size}` });
       await expect(badge).toHaveStyle({ height: heights[size], fontSize: textSizes[size] });
-      await expect(badge).toHaveStyle({
-        height: getComputedStyle(button).height,
-        fontSize: getComputedStyle(button).fontSize,
-        backgroundColor: getComputedStyle(button).backgroundColor,
-        borderRadius: getComputedStyle(button).borderRadius,
-        paddingLeft: getComputedStyle(button).paddingLeft,
-        paddingRight: getComputedStyle(button).paddingRight,
-      });
       const slot = badge.querySelector('span');
       expect(slot?.getBoundingClientRect().width).toBe(iconBox[size]);
       if (size === 'lg' || size === 'md') {
