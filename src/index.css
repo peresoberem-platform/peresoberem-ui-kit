@@ -105,3 +105,21 @@
   --focus-ring: 2px solid var(--color-general-emerald);
   --focus-ring-offset: 2px;
 }
+
+@media (max-width: 767px) {
+  [data-appbar-ssr]:not([data-view='mobile']) {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1080px) {
+  [data-appbar-ssr]:not([data-view='short']) {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1081px) {
+  [data-appbar-ssr]:not([data-view='full']) {
+    display: none !important;
+  }
+}

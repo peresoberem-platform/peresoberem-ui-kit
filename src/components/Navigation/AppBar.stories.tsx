@@ -61,6 +61,10 @@ class ErrorProbe extends Component<{ children: ReactNode }, { message: string }>
   }
 }
 
+function visibleBanner(canvas: { getByRole: (role: string, options?: { name?: string; hidden?: boolean }) => HTMLElement }) {
+  return canvas.getByRole('banner', { name: 'Полоса', hidden: false });
+}
+
 function missionTrigger(root: ParentNode) {
   return [...root.querySelectorAll('button')].find((node) => node.textContent?.includes('Миссия')) as HTMLElement;
 }
@@ -129,7 +133,7 @@ async function hideAndRestore(
   await expect(getComputedStyle(restore).borderTopStyle).toBe('solid');
   await expect(getComputedStyle(restore.parentElement as HTMLElement).transitionDuration).toBe('0.3s');
   await userEvent.click(restore);
-  await waitFor(() => expect(canvas.getByRole('banner', { name: 'Полоса' })).toBeVisible());
+  await waitFor(() => expect(visibleBanner(canvas)).toBeVisible());
 }
 
 async function clickOutside(userEvent: { click: (element: HTMLElement) => Promise<void> }) {
@@ -243,7 +247,7 @@ export const FullSignIn: Story = {
   ),
   play: async ({ canvas, userEvent }) => {
     await expect(window.innerWidth).toBe(1440);
-    const signed = canvas.getByRole('banner', { name: 'Полоса' });
+    const signed = visibleBanner(canvas);
     await expect(signed.querySelector('button[aria-label="Анна"]')).not.toBeNull();
     const avatar = await waitFor(() => {
       const image = signed.querySelector('button[aria-label="Анна"] img');
@@ -318,7 +322,7 @@ export const FullGuest: Story = {
   ),
   play: async ({ canvas, userEvent }) => {
     await expect(window.innerWidth).toBe(1440);
-    const guest = canvas.getByRole('banner', { name: 'Полоса' });
+    const guest = visibleBanner(canvas);
     const logo = guest.querySelector('[aria-label="пересоберём"]') as HTMLElement;
     await waitFor(() => expect(logo.getBoundingClientRect().width).toBe(260));
     await expect(logo.getBoundingClientRect().height).toBe(40);
@@ -406,7 +410,7 @@ export const FullOverflow: Story = {
   ),
   play: async ({ canvas, userEvent }) => {
     await expect(window.innerWidth).toBe(1440);
-    const guest = canvas.getByRole('banner', { name: 'Полоса' });
+    const guest = visibleBanner(canvas);
     const scroll = guest.querySelector('[data-menu-scroll]') as HTMLElement;
     await expect(scroll.scrollWidth).toBeGreaterThan(scroll.clientWidth);
     await expect(getComputedStyle(scroll).scrollbarWidth).toBe('none');
@@ -458,7 +462,7 @@ export const ShortSignIn: Story = {
   ),
   play: async ({ canvas, userEvent }) => {
     await expect(window.innerWidth).toBe(1080);
-    const signed = await waitFor(() => canvas.getByRole('banner', { name: 'Полоса' }));
+    const signed = await waitFor(() => visibleBanner(canvas));
     const logo = signed.querySelector('[aria-label="пересоберём"]') as HTMLElement;
     await expect((logo.querySelector('span') as HTMLElement).getBoundingClientRect().width).toBe(40);
     await expect(getComputedStyle(logo).paddingRight).toBe('5px');
@@ -523,7 +527,7 @@ export const ShortGuest: Story = {
   ),
   play: async ({ canvas, userEvent }) => {
     await expect(window.innerWidth).toBe(1080);
-    const guest = await waitFor(() => canvas.getByRole('banner', { name: 'Полоса' }));
+    const guest = await waitFor(() => visibleBanner(canvas));
     const logo = guest.querySelector('[aria-label="пересоберём"]') as HTMLElement;
     await expect((logo.querySelector('span') as HTMLElement).getBoundingClientRect().width).toBe(40);
     await expect(getComputedStyle(logo).paddingRight).toBe('5px');
@@ -601,7 +605,7 @@ export const MobileSignIn: Story = {
   ),
   play: async ({ canvas, userEvent }) => {
     await expect(window.innerWidth).toBe(767);
-    const signed = await waitFor(() => canvas.getByRole('banner', { name: 'Полоса' }));
+    const signed = await waitFor(() => visibleBanner(canvas));
     await expect(signed.getBoundingClientRect().bottom).toBe(window.innerHeight);
     await expect(getComputedStyle(signed).backgroundColor).toBe('rgba(0, 0, 0, 0)');
     await expect(getComputedStyle(mobileBar(signed)).backgroundColor).toBe('rgb(0, 149, 122)');
@@ -737,7 +741,7 @@ export const MobileGuest: Story = {
   ),
   play: async ({ canvas, userEvent }) => {
     await expect(window.innerWidth).toBe(767);
-    const guest = await waitFor(() => canvas.getByRole('banner', { name: 'Полоса' }));
+    const guest = await waitFor(() => visibleBanner(canvas));
     await expect(guest.getBoundingClientRect().bottom).toBe(window.innerHeight);
     await expect(getComputedStyle(guest).backgroundColor).toBe('rgba(0, 0, 0, 0)');
     await expect(getComputedStyle(mobileBar(guest)).backgroundColor).toBe('rgb(0, 149, 122)');
@@ -845,7 +849,7 @@ export const WhiteFull: Story = {
   ),
   play: async ({ canvas, userEvent }) => {
     await expect(window.innerWidth).toBe(1440);
-    const white = canvas.getByRole('banner', { name: 'Полоса' });
+    const white = visibleBanner(canvas);
     await expect(getComputedStyle(white).backgroundColor).toBe('rgb(255, 255, 255)');
     const logo = white.querySelector('[aria-label="пересоберём"]') as HTMLElement;
     await expect(logo.getBoundingClientRect().width).toBe(260);
@@ -907,7 +911,7 @@ export const WhiteShort: Story = {
   ),
   play: async ({ canvas }) => {
     await expect(window.innerWidth).toBe(1080);
-    const white = await waitFor(() => canvas.getByRole('banner', { name: 'Полоса' }));
+    const white = await waitFor(() => visibleBanner(canvas));
     await expect(getComputedStyle(white).backgroundColor).toBe('rgb(255, 255, 255)');
     const logo = white.querySelector('[aria-label="пересоберём"]') as HTMLElement;
     await expect((logo.querySelector('span') as HTMLElement).getBoundingClientRect().width).toBe(40);
@@ -961,7 +965,7 @@ export const WhiteMobile: Story = {
   ),
   play: async ({ canvas, userEvent }) => {
     await expect(window.innerWidth).toBe(767);
-    const white = await waitFor(() => canvas.getByRole('banner', { name: 'Полоса' }));
+    const white = await waitFor(() => visibleBanner(canvas));
     await expect(getComputedStyle(white).backgroundColor).toBe('rgba(0, 0, 0, 0)');
     await expect(getComputedStyle(mobileBar(white)).backgroundColor).toBe('rgb(255, 255, 255)');
     const logo = white.querySelector('[aria-label="пересоберём"]') as HTMLElement;

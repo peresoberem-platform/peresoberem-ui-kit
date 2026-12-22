@@ -8,12 +8,15 @@ import {
   isValidElement,
   useContext,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type AnchorHTMLAttributes,
   type ElementType,
   type HTMLAttributes,
+  type ForwardedRef,
   type ReactElement,
   type ReactNode,
   type RefObject,
@@ -189,17 +192,6 @@ const defaultBreakpoints = { md: 768, lg: 1080 };
 
 const viewOrder: AppBarView[] = ['mobile', 'short', 'full'];
 
-function useViewportWidth() {
-  const [width, setWidth] = useState(() => (typeof window === 'undefined' ? 1081 : window.innerWidth));
-  useEffect(() => {
-    const update = () => setWidth(window.innerWidth);
-    update();
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
-  }, []);
-  return width;
-}
-
 function resolveView(width: number, md: number, lg: number, hideView: readonly AppBarView[] | undefined) {
   const hidden = new Set(hideView ?? []);
   if (viewOrder.every((view) => hidden.has(view))) {
@@ -215,6 +207,54 @@ function resolveView(width: number, md: number, lg: number, hideView: readonly A
     if (!hidden.has(viewOrder[next])) return viewOrder[next];
   }
   throw new Error('AppBar hideView blocks every view');
+}
+
+function viewRanges(md: number, lg: number) {
+  return [
+    { query: `(max-width: ${md - 1}px)`, sample: md - 1 },
+    { query: `(min-width: ${md}px) and (max-width: ${lg}px)`, sample: md },
+    { query: `(min-width: ${lg + 1}px)`, sample: lg + 1 },
+  ] as const;
+}
+
+function reachableViews(md: number, lg: number, hideView: readonly AppBarView[] | undefined) {
+  return [...new Set(viewRanges(md, lg).map(({ sample }) => resolveView(sample, md, lg, hideView)))];
+}
+
+function resolveViewFromMedia(md: number, lg: number, hideView: readonly AppBarView[] | undefined) {
+  const ranges = viewRanges(md, lg);
+  const matched = ranges.find(({ query }) => window.matchMedia(query).matches) ?? ranges[2];
+  return resolveView(matched.sample, md, lg, hideView);
+}
+
+function subscribeViewQueries(md: number, lg: number, onChange: () => void) {
+  const lists = viewRanges(md, lg).map(({ query }) => window.matchMedia(query));
+  for (const list of lists) list.addEventListener('change', onChange);
+  return () => {
+    for (const list of lists) list.removeEventListener('change', onChange);
+  };
+}
+
+function useAppBarView(md: number, lg: number, hideView: readonly AppBarView[] | undefined) {
+  const hideKey = (hideView ?? []).join(',');
+  return useSyncExternalStore<AppBarView | null>(
+    (onChange) => subscribeViewQueries(md, lg, onChange),
+    () => resolveViewFromMedia(md, lg, hideKey ? (hideKey.split(',') as AppBarView[]) : hideView),
+    () => null,
+  );
+}
+
+function usesDefaultViewCss(md: number, lg: number, hideView: readonly AppBarView[] | undefined) {
+  return md === defaultBreakpoints.md && lg === defaultBreakpoints.lg && (hideView == null || hideView.length === 0);
+}
+
+function hideCss(key: string, md: number, lg: number, hideView: readonly AppBarView[] | undefined) {
+  return viewRanges(md, lg)
+    .map(({ query, sample }) => {
+      const view = resolveView(sample, md, lg, hideView);
+      return `@media ${query}{[data-appbar="${key}"][data-view]:not([data-view="${view}"]){display:none!important}}`;
+    })
+    .join('');
 }
 
 function defaultAccountMenu(): AppBarAccountMenuItem[] {
@@ -248,10 +288,13 @@ const AppBarRoot = forwardRef<HTMLElement, AppBarProps>(function AppBar(
   },
   ref,
 ) {
-  const width = useViewportWidth();
   const md = breakpoints?.md ?? defaultBreakpoints.md;
   const lg = breakpoints?.lg ?? defaultBreakpoints.lg;
-  const view = resolveView(width, md, lg, hideView);
+  const currentView = useAppBarView(md, lg, hideView);
+  const views = currentView === null ? reachableViews(md, lg, hideView) : [currentView];
+  const cssKey = useId();
+  const defaultCss = usesDefaultViewCss(md, lg, hideView);
+  const generatedCss = currentView === null && !defaultCss ? hideCss(cssKey, md, lg, hideView) : null;
   const [menuOpen, setMenuOpenState] = useState(false);
   const [accountOpen, setAccountOpenState] = useState(false);
   const [shortExpanded, setShortExpanded] = useState(false);
@@ -263,11 +306,10 @@ const AppBarRoot = forwardRef<HTMLElement, AppBarProps>(function AppBar(
   const [menuSheetShown, setMenuSheetShown] = useState(false);
   const [accountRowMounted, setAccountRowMounted] = useState(false);
   const [accountRowShown, setAccountRowShown] = useState(false);
-  const hostRef = useRef<HTMLElement | null>(null);
-  const bottom = view === 'mobile';
-  const sheetOpen = bottom && (menuOpen || accountOpen || menuSheetMounted || accountRowMounted);
+  const hostsRef = useRef(new Set<HTMLElement>());
   const accountItems = setAccountMenu ? setAccountMenu(defaultAccountMenu()) : defaultAccountMenu();
   const isAuthenticated = account?.isAuthenticated === true;
+  const { id: callerId, ...headerRest } = rest;
 
   const setMenuOpen = (open: boolean) => {
     setMenuOpenState(open);
@@ -341,13 +383,144 @@ const AppBarRoot = forwardRef<HTMLElement, AppBarProps>(function AppBar(
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Node | null;
       if (!target) return;
-      if (hostRef.current?.contains(target)) return;
+      for (const host of hostsRef.current) {
+        if (host.contains(target)) return;
+      }
       closeOpenMenus();
     };
     document.addEventListener('pointerdown', onPointerDown);
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, []);
 
+  return (
+    <>
+      {generatedCss ? <style dangerouslySetInnerHTML={{ __html: generatedCss }} /> : null}
+      {views.map((view) => (
+        <AppBarView
+          key={view}
+          view={view}
+          paintSsr={currentView === null}
+          defaultCss={defaultCss}
+          cssKey={cssKey}
+          takeRootRef={currentView === view}
+          rootRef={ref}
+          callerId={callerId}
+          hostsRef={hostsRef}
+          color={color}
+          className={className}
+          headerRest={headerRest}
+          links={links}
+          account={account}
+          accountItems={accountItems}
+          isAuthenticated={isAuthenticated}
+          menuOpen={menuOpen}
+          accountOpen={accountOpen}
+          shortExpanded={shortExpanded}
+          menuEpoch={menuEpoch}
+          collapsed={collapsed}
+          restorePhase={restorePhase}
+          sheetValue={sheetValue}
+          menuSheetMounted={menuSheetMounted}
+          menuSheetShown={menuSheetShown}
+          accountRowMounted={accountRowMounted}
+          accountRowShown={accountRowShown}
+          setMenuOpen={setMenuOpen}
+          setAccountOpen={setAccountOpen}
+          setShortExpanded={setShortExpanded}
+          closeSheetBranch={closeSheetBranch}
+          setCollapsed={setCollapsed}
+          setRestorePhase={setRestorePhase}
+          setSheetValue={setSheetValue}
+          setMenuSheetMounted={setMenuSheetMounted}
+          setAccountRowMounted={setAccountRowMounted}
+        >
+          {children}
+        </AppBarView>
+      ))}
+    </>
+  );
+});
+
+type AppBarViewProps = {
+  view: AppBarView;
+  paintSsr: boolean;
+  defaultCss: boolean;
+  cssKey: string;
+  takeRootRef: boolean;
+  rootRef: ForwardedRef<HTMLElement>;
+  callerId?: string;
+  hostsRef: RefObject<Set<HTMLElement>>;
+  color: AppBarColor;
+  className?: string;
+  headerRest: HTMLAttributes<HTMLElement>;
+  links?: AppBarActionLink[];
+  account?: AppBarAccount;
+  accountItems: AppBarAccountMenuItem[];
+  isAuthenticated: boolean;
+  menuOpen: boolean;
+  accountOpen: boolean;
+  shortExpanded: boolean;
+  menuEpoch: number;
+  collapsed: boolean;
+  restorePhase: 'hidden' | 'entering' | 'shown' | 'leaving';
+  sheetValue: string | null;
+  menuSheetMounted: boolean;
+  menuSheetShown: boolean;
+  accountRowMounted: boolean;
+  accountRowShown: boolean;
+  setMenuOpen: (open: boolean) => void;
+  setAccountOpen: (open: boolean) => void;
+  setShortExpanded: (open: boolean) => void;
+  closeSheetBranch: () => void;
+  setCollapsed: (collapsed: boolean) => void;
+  setRestorePhase: (phase: 'hidden' | 'entering' | 'shown' | 'leaving') => void;
+  setSheetValue: (value: string | null) => void;
+  setMenuSheetMounted: (mounted: boolean) => void;
+  setAccountRowMounted: (mounted: boolean) => void;
+  children: ReactNode;
+};
+
+function AppBarView({
+  view,
+  paintSsr,
+  defaultCss,
+  cssKey,
+  takeRootRef,
+  rootRef,
+  callerId,
+  hostsRef,
+  color,
+  className,
+  headerRest,
+  links,
+  account,
+  accountItems,
+  isAuthenticated,
+  menuOpen,
+  accountOpen,
+  shortExpanded,
+  menuEpoch,
+  collapsed,
+  restorePhase,
+  sheetValue,
+  menuSheetMounted,
+  menuSheetShown,
+  accountRowMounted,
+  accountRowShown,
+  setMenuOpen,
+  setAccountOpen,
+  setShortExpanded,
+  closeSheetBranch,
+  setCollapsed,
+  setRestorePhase,
+  setSheetValue,
+  setMenuSheetMounted,
+  setAccountRowMounted,
+  children,
+}: AppBarViewProps) {
+  const hostRef = useRef<HTMLElement | null>(null);
+  const bottom = view === 'mobile';
+  const sheetOpen = bottom && (menuOpen || accountOpen || menuSheetMounted || accountRowMounted);
   const value = useMemo(
     () => ({
       color,
@@ -362,7 +535,7 @@ const AppBarRoot = forwardRef<HTMLElement, AppBarProps>(function AppBar(
       setShortExpanded,
       closeSheetBranch,
     }),
-    [color, view, menuOpen, accountOpen, shortExpanded, menuEpoch],
+    [color, view, menuOpen, accountOpen, shortExpanded, menuEpoch, setMenuOpen, setAccountOpen, setShortExpanded, closeSheetBranch],
   );
 
   const brand = collectDirect(children, AppBarBrand).find((item) => brandMatches(item, view));
@@ -440,13 +613,24 @@ const AppBarRoot = forwardRef<HTMLElement, AppBarProps>(function AppBar(
 
   return (
     <AppBarContext.Provider value={value}>
-      <div className={menuHost({ mobile: bottom })}>
+      <div
+        className={menuHost({ mobile: bottom })}
+        {...(paintSsr
+          ? defaultCss
+            ? { 'data-appbar-ssr': '', 'data-view': view }
+            : { 'data-appbar': cssKey, 'data-view': view }
+          : {})}
+      >
       <header
         ref={(node) => {
+          if (hostRef.current) hostsRef.current.delete(hostRef.current);
           hostRef.current = node;
-          if (typeof ref === 'function') ref(node);
-          else if (ref) ref.current = node;
+          if (node) hostsRef.current.add(node);
+          if (!takeRootRef) return;
+          if (typeof rootRef === 'function') rootRef(node);
+          else if (rootRef) rootRef.current = node;
         }}
+        id={takeRootRef ? callerId : undefined}
         className={menuRoot({
           color,
           placement: bottom ? 'bottom' : 'top',
@@ -457,7 +641,7 @@ const AppBarRoot = forwardRef<HTMLElement, AppBarProps>(function AppBar(
         onTransitionEnd={(event) => {
           if (event.target === event.currentTarget && collapsed) setRestorePhase('entering');
         }}
-        {...rest}
+        {...headerRest}
       >
         {bottom && menuSheetMounted && menu ? (
           <div className={menuSlideClip()}>
@@ -579,7 +763,7 @@ const AppBarRoot = forwardRef<HTMLElement, AppBarProps>(function AppBar(
     </div>
     </AppBarContext.Provider>
   );
-});
+}
 
 function AccountMenuLink({ item, mobile = false }: { item: AppBarAccountMenuItem; mobile?: boolean }) {
   const { color } = useAppBar();
