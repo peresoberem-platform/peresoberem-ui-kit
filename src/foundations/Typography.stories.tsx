@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
 const styles = [
+  { name: 'text-10', size: '10px', line: '12px', sample: 'Мелкий' },
   { name: 'text-12', size: '12px', line: '15px', sample: 'Подпись' },
   { name: 'text-15', size: '15px', line: '18px', sample: 'Текст' },
   { name: 'text-18', size: '18px', line: '20px', sample: 'Основной' },
@@ -40,7 +41,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Шрифт sans. Стили text-12 (12/15), text-15 (15/18), text-18 (18/20), text-24 (24/26), text-36 (36/40) ставят кегль и высоту строки. Вес отдельно: font-light 300, font-normal 400, font-medium 500, font-large 700.',
+          'Шрифт sans. Стили text-10 (10/12), text-12 (12/15), text-15 (15/18), text-18 (18/20), text-24 (24/26), text-36 (36/40) ставят кегль и высоту строки. Вес отдельно: font-light 300, font-normal 400, font-medium 500, font-large 700.',
       },
     },
   },

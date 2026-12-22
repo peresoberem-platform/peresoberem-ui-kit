@@ -72,6 +72,8 @@
   --border-width-rule: var(--border-width);
 
   --text-*: initial;
+  --text-10: 10px;
+  --text-10--line-height: 12px;
   --text-12: 12px;
   --text-12--line-height: 15px;
   --text-15: 15px;
