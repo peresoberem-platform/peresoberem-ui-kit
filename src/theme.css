@@ -64,6 +64,7 @@
   --shadow-press-strong: var(--shadow-press-strong);
   --shadow-press-on-dark: var(--shadow-press-on-dark);
   --shadow-press-on-grey: var(--shadow-press-on-grey);
+  --shadow-raised: var(--shadow-raised);
 
   --font-sans: var(--font-sans);
   --font-weight-large: var(--font-weight-large);

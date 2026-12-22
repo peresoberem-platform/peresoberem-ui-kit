@@ -78,6 +78,7 @@
   --shadow-press-strong: inset 0 4px 4px var(--color-general-black-25);
   --shadow-press-on-dark: inset 0 2px 2px var(--color-general-white-50);
   --shadow-press-on-grey: inset 0 2px 2px var(--color-general-black-50);
+  --shadow-raised: 0 0 6px var(--color-general-black-25);
 
   --transition-press: box-shadow 0.15s ease;
 
