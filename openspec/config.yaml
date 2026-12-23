@@ -1,16 +1,85 @@
 schema: spec-driven
 
 context: |
+  Development uses GitHub pull requests targeting dev.
+  Each change is developed on feature/<change> or fix/<change> in its own linked Git worktree.
+  Archive only after its implementation PR is merged into dev.
+  Archive in a separate linked worktree on chore/archive-<change>.
+  Archive PRs must contain changes exclusively under openspec/.
+  Do not directly commit to or push dev or main; never force-push.
+  Workflow scripts are authoritative: stop on nonzero exit; do not bypass failed checks.
 
-  Потребитель получает компоненты из корня пакета и стили отдельным файлом.
-  Макет — Figma. Тексты интерфейса на русском. Шрифты в пакет не входят.
+lifecycle:
+  actions:
+    feature-start:
+      title: Prepare feature worktree
+      instructions: |
+        Use the resolved OpenSpec change name (kebab-case). From the current linked
+        worktree root, run bash openspec/scripts/feature-start.sh "<change-name>",
+        replacing the placeholder with the actual change name.
+        Do this before creating any change files. If it fails, stop and report why.
+        Do not create a worktree, switch branches yourself, or bypass the script.
+        After success, continue generating planning artifacts only; do not implement yet.
 
-rules:
-  proposal:
-    - Описывай проблему и нужное поведение, а не нынешнюю реализацию
-  specs:
-    - Требование — поведение для потребителя пакета
-  design:
-    - Существующий приём можно заменить
-  tasks:
-    - Готовность видна по публичному API и стори
+    feature-finish:
+      title: Review and submit implementation PR
+      instructions: |
+        Only perform this action after explicit user approval of the submission.
+        Fetch origin and check that origin/dev is an ancestor of HEAD. If it is not,
+        merge origin/dev without rewriting history, resolve conflicts only with user
+        approval, and review the result before running checks. Do not push yet.
+        Read the current change artifacts; verify implementation against requirements,
+        ensure all tasks are completed legitimately, and run relevant tests, lint,
+        type checks and build using the project's documented commands.
+        Review the full diff. If a check fails, stop and report it.
+        Show the final diff summary and obtain approval to commit and push if not
+        already explicitly granted for this reviewed result.
+        Commit only reviewed changes belonging to this change; do not stage
+        unrelated files or secrets. Use Conventional Commits.
+        Run bash openspec/scripts/feature-finish.sh "<change-name>", with the actual
+        name, from the linked worktree root. Stop on nonzero exit.
+        If origin/dev moved after review, the script will refuse to push. Synchronize,
+        rerun checks and obtain approval of the updated result before retrying.
+        Report the PR URL.
+        Never merge or archive the implementation PR automatically.
+
+    archive-start:
+      title: Prepare archive worktree
+      instructions: |
+        Use a separate linked Git worktree created from dev, not the implementation
+        worktree. Run bash openspec/scripts/archive-start.sh "<change-name>" with
+        the actual change name, before modifying specs or moving the change.
+        Stop on failure; do not perform archive edits, switch branches yourself,
+        or bypass the check for a merged implementation PR or another open archive PR.
+        After success, sync the delta specs into the canonical specs and archive
+        the change. Change files only under openspec/.
+
+    archive-finish:
+      title: Review and submit archive PR
+      instructions: |
+        Only perform this action after explicit user approval of the submission.
+        Verify that all tasks are completed, all delta requirements have been
+        correctly synchronized to canonical specs (or the change legitimately has
+        no spec deltas), and the change is in the dated archive.
+        Review the full PR and working-tree diff; stop if any changes outside
+        openspec/ exist. If specs have not been synced, stop and report the problem.
+        Run bash openspec/scripts/archive-finish.sh "<change-name>" with the actual
+        name from the linked worktree root. It validates, commits and submits the
+        archive PR. Stop on nonzero exit. Report the PR URL; never merge it automatically.
+
+  triggers:
+    - on: change.create.before
+      action: feature-start
+      mode: auto
+
+    - on: change.apply.completed
+      action: feature-finish
+      mode: suggest
+
+    - on: change.archive.before
+      action: archive-start
+      mode: auto
+
+    - on: change.archive.completed
+      action: archive-finish
+      mode: suggest
