@@ -20,6 +20,7 @@ export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'child
   stroke?: boolean;
   secondaryColor?: ButtonSecondaryColor;
   size?: ButtonSize;
+  square?: boolean;
   icon?: ReactNode;
   iconPosition?: ButtonIconPosition;
   weight?: ButtonWeight;
@@ -35,6 +36,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
     stroke = false,
     secondaryColor,
     size = 'md',
+    square = false,
     icon,
     iconPosition = 'start',
     weight = 'normal',
@@ -53,6 +55,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
       style={{ ...paintStyle(color, secondaryColor), ...style }}
       className={labelSurfaceClassName({
         size,
+        square,
         weight,
         uppercase,
         leadingIcon: icon != null && iconPosition === 'start',

@@ -32,6 +32,7 @@ export const labelSurface = tv({
       true: 'pr-0',
       false: '',
     },
+    square: { true: 'min-w-0 shrink-0 px-0' },
     weight: {
       light: 'font-light',
       normal: 'font-normal',
@@ -43,6 +44,12 @@ export const labelSurface = tv({
       false: 'normal-case',
     },
   },
+  compoundVariants: [
+    { size: ['lg', 'md'], square: true, class: 'w-6' },
+    { size: 'xl', square: true, class: 'w-8' },
+    { size: 'xs', square: true, class: 'w-4' },
+    { size: 'sm', square: true, class: 'w-[25px]' },
+  ],
   defaultVariants: {
     size: 'md',
     leadingIcon: false,
@@ -102,6 +109,7 @@ export function LabelSurfaceContent({
 
 export function labelSurfaceClassName({
   size = 'md',
+  square = false,
   variant = 'filled',
   color = 'main',
   radius,
@@ -116,6 +124,7 @@ export function labelSurfaceClassName({
   trailingIcon = false,
 }: {
   size?: LabelSize;
+  square?: boolean;
   variant?: SurfaceVariant;
   color?: IconColor;
   radius?: SurfaceRadius;
@@ -131,6 +140,7 @@ export function labelSurfaceClassName({
 }) {
   return labelSurface({
     size,
+    square,
     weight,
     uppercase,
     leadingIcon,

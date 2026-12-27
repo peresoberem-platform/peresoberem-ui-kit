@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant, color, radius, stroke, icon, iconPosition, weight, uppercase, secondaryColor, fixedSize и fullWidth совпадают с Button. radius: small, base, large или circle; без пропа угол 10px. iconPosition: start или end, по умолчанию start. weight: light, normal, medium или large, по умолчанию normal. uppercase по умолчанию false. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
+          'square фиксирует ширину по высоте выбранного размера. По умолчанию false. При square режимы fullWidth и fixedSize уступают ему по приоритету. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant, color, radius, stroke, icon, iconPosition, weight, uppercase, secondaryColor, fixedSize и fullWidth совпадают с Button. radius: small, base, large или circle; без пропа угол 10px. iconPosition: start или end, по умолчанию start. weight: light, normal, medium или large, по умолчанию normal. uppercase по умолчанию false. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
       },
     },
   },
@@ -32,6 +32,7 @@ const meta = {
     variant: 'filled',
     color: 'main',
     size: 'md',
+    square: false,
     disabled: false,
     fullWidth: false,
     fixedSize: false,
@@ -184,7 +185,7 @@ export const FixedSize: Story = {
   render: () => (
     <div style={row}>
       {sizes.map((size) => (
-        <ButtonLink key={size} href={`#fixed-${size}`} size={size} fixedSize>
+        <ButtonLink key={size} href={`#fixed-${size}`} size={size} fixedSize square={false}>
           {size}
         </ButtonLink>
       ))}
@@ -279,5 +280,22 @@ export const Disabled: Story = {
       backgroundColor: 'rgb(195, 247, 228)',
       color: 'rgb(16, 24, 32)',
     });
+  },
+};
+
+export const Square: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 8, width: 100 }}>
+      {sizes.map((size) => (
+        <ButtonLink key={size} data-testid={size} size={size} square href="#square" fixedSize fullWidth>{size === 'xs' ? '123456' : '7'}</ButtonLink>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const size of sizes) {
+      const root = canvas.getByTestId(size);
+      const side = parseFloat(heights[size]);
+      expect(root.getBoundingClientRect()).toMatchObject({ width: side, height: side });
+    }
   },
 };

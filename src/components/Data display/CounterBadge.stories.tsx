@@ -27,7 +27,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'value — обязательное число, показывается как есть, включая 0. size: xl 40px и 24px, lg 30px и 24px, md 30px и 18px, sm 30px и 15px, xs 20px и 15px, по умолчанию md. Паддинг 10px на xl, lg и md, 5px на sm и xs. Зазор 10px на xl и lg, иначе 5px. Иконка всегда в боксе 20px. variant: filled или outline, по умолчанию filled. color: те же цвета, что у Badge, по умолчанию greyLight. radius: small, base, large или circle; без пропа угол 10px, на sm 5px. stroke включает обводку цветом числа. icon необязателен. iconPosition: start или end, по умолчанию start. weight: light 300, normal 400, medium 500 или large 700, по умолчанию medium. uppercase по умолчанию false. secondaryColor принимает те же имена, что color, и на filled красит число и иконку. Ширина следует числу. Корень — span: без фокуса, hover и disabled.',
+          'square фиксирует ширину по высоте выбранного размера. По умолчанию false. value — обязательное число, показывается как есть, включая 0. size: xl 40px и 24px, lg 30px и 24px, md 30px и 18px, sm 30px и 15px, xs 20px и 15px, по умолчанию md. Паддинг 10px на xl, lg и md, 5px на sm и xs. Зазор 10px на xl и lg, иначе 5px. Иконка всегда в боксе 20px. variant: filled или outline, по умолчанию filled. color: те же цвета, что у Badge, по умолчанию greyLight. radius: small, base, large или circle; без пропа угол 10px, на sm 5px. stroke включает обводку цветом числа. icon необязателен. iconPosition: start или end, по умолчанию start. weight: light 300, normal 400, medium 500 или large 700, по умолчанию medium. uppercase по умолчанию false. secondaryColor принимает те же имена, что color, и на filled красит число и иконку. По умолчанию ширина следует числу. Корень — span: без фокуса, hover и disabled.',
       },
     },
   },
@@ -36,6 +36,7 @@ const meta = {
     variant: 'filled',
     color: 'greyLight',
     size: 'md',
+    square: false,
     stroke: false,
   },
 } satisfies Meta<typeof CounterBadge>;
@@ -225,5 +226,22 @@ export const Zero: Story = {
   render: () => <CounterBadge value={0} />,
   play: async ({ canvas }) => {
     await expect(badgeOf(canvas.getByText('0', { selector: 'span > span' }))).toBeVisible();
+  },
+};
+
+export const Square: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 8, width: 100 }}>
+      {sizes.map((size) => (
+        <CounterBadge key={size} data-testid={size} size={size} square value={size === 'xs' ? 123456 : 7} />
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const size of sizes) {
+      const root = canvas.getByTestId(size);
+      const side = parseFloat(heights[size]);
+      expect(root.getBoundingClientRect()).toMatchObject({ width: side, height: side });
+    }
   },
 };

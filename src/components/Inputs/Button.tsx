@@ -28,6 +28,7 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   secondaryColor?: ButtonSecondaryColor;
   disabledVariant?: ButtonDisabledVariant;
   size?: ButtonSize;
+  square?: boolean;
   fullWidth?: boolean;
   fixedSize?: boolean;
   icon?: ReactNode;
@@ -46,6 +47,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     secondaryColor,
     disabledVariant,
     size = 'md',
+    square = false,
     fullWidth = false,
     fixedSize = false,
     icon,
@@ -67,6 +69,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       style={{ ...paintStyle(color, secondaryColor), ...style }}
       className={buttonSurfaceClassName({
         size,
+        square,
         fixedSize,
         fullWidth,
         weight,
