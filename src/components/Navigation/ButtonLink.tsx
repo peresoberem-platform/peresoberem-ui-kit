@@ -1,9 +1,9 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
 
 import type { IconColor } from '../../icons/color';
-import { buttonSurfaceClassName } from '../../surfaces/buttonSurface';
-import { LabelSurfaceContent } from '../../surfaces/labelSurface';
-import { paintStyle, type SurfaceRadius } from '../../surfaces/paint';
+import { buttonSurfaceClassName } from '../../styles/surfaces/buttonSurface.styles';
+import { LabelSurfaceContent } from '../../surfaces/LabelSurfaceContent';
+import { paintStyle, type SurfaceRadius } from '../../styles/surfaces/surface.styles';
 
 import type {
   ButtonDisabledVariant,
@@ -24,6 +24,7 @@ type ButtonLinkOwn = {
   disabledVariant?: ButtonDisabledVariant;
   disabled?: boolean;
   size?: ButtonSize;
+  square?: boolean;
   fullWidth?: boolean;
   fixedSize?: boolean;
   icon?: ReactNode;
@@ -47,6 +48,7 @@ export function ButtonLink<T extends ElementType = 'a'>({
   disabledVariant,
   disabled = false,
   size = 'md',
+  square = false,
   fullWidth = false,
   fixedSize = false,
   icon,
@@ -70,6 +72,7 @@ export function ButtonLink<T extends ElementType = 'a'>({
       style={{ ...paintStyle(color, secondaryColor), ...style }}
       className={buttonSurfaceClassName({
         size,
+        square,
         fixedSize,
         fullWidth,
         weight,

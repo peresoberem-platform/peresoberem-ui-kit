@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant, color, radius, stroke, icon, iconPosition, weight, uppercase, secondaryColor, fixedSize и fullWidth совпадают с Button. radius: small, base, large или circle; без пропа угол 10px. iconPosition: start или end, по умолчанию start. weight: light, normal, medium или large, по умолчанию normal. uppercase по умолчанию false. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
+          'square задаёт ширину по высоте выбранного размера и убирает боковые отступы. Скругление задаёт radius. При square ширина имеет приоритет над fixedSize и fullWidth. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant, color, radius, stroke, icon, iconPosition, weight, uppercase, secondaryColor, fixedSize и fullWidth совпадают с Button. radius: small, base, large или circle; без пропа угол 10px. iconPosition: start или end, по умолчанию start. weight: light, normal, medium или large, по умолчанию normal. uppercase по умолчанию false. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
       },
     },
   },
@@ -32,6 +32,7 @@ const meta = {
     variant: 'filled',
     color: 'main',
     size: 'md',
+    square: false,
     disabled: false,
     fullWidth: false,
     fixedSize: false,
@@ -279,5 +280,32 @@ export const Disabled: Story = {
       backgroundColor: 'rgb(195, 247, 228)',
       color: 'rgb(16, 24, 32)',
     });
+  },
+};
+
+export const Square: Story = {
+  render: () => (
+    <div style={row}>
+      {sizes.map((size, index) => (
+        <ButtonLink key={size} href="#square" square size={size} radius="small" fixedSize={index === 1 || index === 3} fullWidth={index === 2 || index === 3}>
+          {index + 1}
+        </ButtonLink>
+      ))}
+      <ButtonLink href="#square">Текст</ButtonLink>
+      <ButtonLink href="#square" square={false}>Текст</ButtonLink>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const [index, size] of sizes.entries()) {
+      await expect(canvas.getByText(String(index + 1))).toHaveStyle({
+        width: heights[size], height: heights[size], fontSize: textSizes[size],
+        borderRadius: '5px', paddingLeft: '0px', paddingRight: '0px',
+        alignItems: 'center', justifyContent: 'center',
+      });
+    }
+    const [regular, explicitFalse] = canvas.getAllByText('Текст');
+    const regularBox = regular.getBoundingClientRect();
+    await expect(regularBox.width).toBeGreaterThan(regularBox.height);
+    await expect(explicitFalse.getBoundingClientRect().width).toBe(regularBox.width);
   },
 };

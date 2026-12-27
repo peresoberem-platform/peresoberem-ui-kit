@@ -9,9 +9,10 @@ import {
 
 import ArrowLeftFullIcon from '../../icons/ArrowLeftFull';
 import ArrowRightFullIcon from '../../icons/ArrowRightFull';
-import { buttonPress, buttonReset } from '../../styles/button';
-import { paintStyle } from '../../surfaces/paint';
-import { IconSurfaceContent, iconSurfaceClassName } from '../../surfaces/iconSurface';
+import { buttonPress, buttonReset } from '../../styles/buttonBase.styles';
+import { paintStyle } from '../../styles/surfaces/surface.styles';
+import { iconSurfaceClassName } from '../../styles/surfaces/iconSurface.styles';
+import { IconSurfaceContent } from '../../surfaces/IconSurfaceContent';
 import { tv } from '../../styles/tv';
 
 import { IconButton } from '../Inputs/IconButton';

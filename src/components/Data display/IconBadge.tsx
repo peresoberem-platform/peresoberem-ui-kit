@@ -8,8 +8,9 @@ import type {
   IconButtonSize,
   IconButtonVariant,
 } from '../Inputs/IconButton';
-import { paintStyle, type SurfaceRadius } from '../../surfaces/paint';
-import { IconSurfaceContent, iconSurfaceClassName } from '../../surfaces/iconSurface';
+import { paintStyle, type SurfaceRadius } from '../../styles/surfaces/surface.styles';
+import { iconSurfaceClassName } from '../../styles/surfaces/iconSurface.styles';
+import { IconSurfaceContent } from '../../surfaces/IconSurfaceContent';
 
 export interface IconBadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
   size?: IconButtonSize;

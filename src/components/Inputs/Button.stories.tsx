@@ -18,7 +18,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у IconButton, включая yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа угол 10px. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false и сохраняет регистр подписи. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. fixedSize задаёт ширину 180px у xl и 120px у lg, md, sm и xs. fullWidth растягивает кнопку на родителя. disabledVariant: filled, outline или muted, по умолчанию равен variant.',
+          'square задаёт ширину по высоте выбранного размера и убирает боковые отступы. Скругление задаёт radius. При square ширина имеет приоритет над fixedSize и fullWidth. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у IconButton, включая yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа угол 10px. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false и сохраняет регистр подписи. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. fixedSize задаёт ширину 180px у xl и 120px у lg, md, sm и xs. fullWidth растягивает кнопку на родителя. disabledVariant: filled, outline или muted, по умолчанию равен variant.',
       },
     },
   },
@@ -27,6 +27,7 @@ const meta = {
     variant: 'filled',
     color: 'main',
     size: 'md',
+    square: false,
     disabled: false,
     fullWidth: false,
     fixedSize: false,
@@ -295,5 +296,32 @@ export const Disabled: Story = {
       backgroundColor: 'rgb(195, 247, 228)',
       color: 'rgb(16, 24, 32)',
     });
+  },
+};
+
+export const Square: Story = {
+  render: () => (
+    <div style={row}>
+      {sizes.map((size, index) => (
+        <Button key={size} square size={size} radius="small" fixedSize={index === 1 || index === 3} fullWidth={index === 2 || index === 3}>
+          {index + 1}
+        </Button>
+      ))}
+      <Button>Текст</Button>
+      <Button square={false}>Текст</Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const [index, size] of sizes.entries()) {
+      await expect(canvas.getByText(String(index + 1))).toHaveStyle({
+        width: heights[size], height: heights[size], fontSize: textSizes[size],
+        borderRadius: '5px', paddingLeft: '0px', paddingRight: '0px',
+        alignItems: 'center', justifyContent: 'center',
+      });
+    }
+    const [regular, explicitFalse] = canvas.getAllByText('Текст');
+    const regularBox = regular.getBoundingClientRect();
+    await expect(regularBox.width).toBeGreaterThan(regularBox.height);
+    await expect(explicitFalse.getBoundingClientRect().width).toBe(regularBox.width);
   },
 };
