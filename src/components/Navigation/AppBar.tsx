@@ -9,6 +9,7 @@ import {
   useContext,
   useEffect,
   useId,
+  useImperativeHandle,
   useMemo,
   useRef,
   useState,
@@ -519,6 +520,7 @@ function AppBarView({
   children,
 }: AppBarViewProps) {
   const hostRef = useRef<HTMLElement | null>(null);
+  useImperativeHandle(takeRootRef ? rootRef : null, () => hostRef.current!, []);
   const bottom = view === 'mobile';
   const sheetOpen = bottom && (menuOpen || accountOpen || menuSheetMounted || accountRowMounted);
   const value = useMemo(
@@ -626,9 +628,6 @@ function AppBarView({
           if (hostRef.current) hostsRef.current.delete(hostRef.current);
           hostRef.current = node;
           if (node) hostsRef.current.add(node);
-          if (!takeRootRef) return;
-          if (typeof rootRef === 'function') rootRef(node);
-          else if (rootRef) rootRef.current = node;
         }}
         id={takeRootRef ? callerId : undefined}
         className={menuRoot({
