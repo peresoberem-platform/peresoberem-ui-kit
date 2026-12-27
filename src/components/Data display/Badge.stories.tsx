@@ -54,7 +54,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у Button, включая yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа угол 10px. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. Ширина следует подписи. Корень — span: без фокуса, hover и disabled.',
+          'square фиксирует ширину по высоте выбранного размера. По умолчанию false. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у Button, включая yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа угол 10px. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. По умолчанию ширина следует подписи. Корень — span: без фокуса, hover и disabled.',
       },
     },
   },
@@ -63,6 +63,7 @@ const meta = {
     variant: 'filled',
     color: 'main',
     size: 'md',
+    square: false,
     stroke: false,
   },
 } satisfies Meta<typeof Badge>;
@@ -237,5 +238,22 @@ export const Uppercase: Story = {
   render: () => <Badge uppercase>Как есть</Badge>,
   play: async ({ canvas }) => {
     await expect(canvas.getByText('Как есть')).toHaveStyle({ textTransform: 'uppercase' });
+  },
+};
+
+export const Square: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 8, width: 100 }}>
+      {sizes.map((size) => (
+        <Badge key={size} data-testid={size} size={size} square>{size === 'xs' ? '123456' : '7'}</Badge>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const size of sizes) {
+      const root = canvas.getByTestId(size);
+      const side = parseFloat(heights[size]);
+      expect(root.getBoundingClientRect()).toMatchObject({ width: side, height: side });
+    }
   },
 };

@@ -54,6 +54,7 @@ export const buttonSurface = tv({
 
 export function buttonSurfaceClassName({
   size = 'md',
+  square = false,
   variant = 'filled',
   color = 'main',
   radius,
@@ -70,6 +71,7 @@ export function buttonSurfaceClassName({
   fullWidth = false,
 }: {
   size?: LabelSize;
+  square?: boolean;
   variant?: SurfaceVariant;
   color?: IconColor;
   radius?: SurfaceRadius;
@@ -88,10 +90,11 @@ export function buttonSurfaceClassName({
 }) {
   return buttonSurface({
     size,
-    fixedSize,
-    fullWidth,
+    fixedSize: !square && fixedSize,
+    fullWidth: !square && fullWidth,
     className: labelSurfaceClassName({
       size,
+      square,
       variant,
       color,
       radius,
