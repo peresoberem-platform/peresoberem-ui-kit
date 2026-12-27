@@ -325,3 +325,20 @@ export const Square: Story = {
     await expect(explicitFalse.getBoundingClientRect().width).toBe(regularBox.width);
   },
 };
+
+export const SquareInNarrowContainer: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 8, width: 100 }}>
+      {sizes.map((size) => (
+        <Button key={size} data-testid={size} size={size} square fixedSize fullWidth>{size === 'xs' ? '123456' : '7'}</Button>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const size of sizes) {
+      const root = canvas.getByTestId(size);
+      const side = parseFloat(heights[size]);
+      expect(root.getBoundingClientRect()).toMatchObject({ width: side, height: side });
+    }
+  },
+};

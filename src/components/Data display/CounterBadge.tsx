@@ -27,6 +27,7 @@ const counterBadge = tv({
       sm: 'h-6 gap-1 px-1 text-15',
       xs: 'h-4 gap-1 px-1 text-15',
     },
+    square: { true: 'min-w-0 shrink-0 px-0' },
     weight: {
       light: 'font-light',
       normal: 'font-normal',
@@ -38,6 +39,11 @@ const counterBadge = tv({
       false: 'normal-case',
     },
   },
+  compoundVariants: [
+    { size: ['lg', 'md', 'sm'], square: true, class: 'w-6' },
+    { size: 'xl', square: true, class: 'w-8' },
+    { size: 'xs', square: true, class: 'w-4' },
+  ],
   defaultVariants: {
     size: 'md',
     weight: 'medium',
@@ -61,6 +67,7 @@ export interface CounterBadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>,
   stroke?: boolean;
   secondaryColor?: ButtonSecondaryColor;
   size?: ButtonSize;
+  square?: boolean;
   icon?: ReactNode;
   iconPosition?: ButtonIconPosition;
   weight?: ButtonWeight;
@@ -76,6 +83,7 @@ export const CounterBadge = forwardRef<HTMLSpanElement, CounterBadgeProps>(funct
     stroke = false,
     secondaryColor,
     size = 'md',
+    square = false,
     icon,
     iconPosition = 'start',
     weight = 'medium',
@@ -96,6 +104,7 @@ export const CounterBadge = forwardRef<HTMLSpanElement, CounterBadgeProps>(funct
       style={{ ...paintStyle(color, secondaryColor), ...style }}
       className={counterBadge({
         size,
+        square,
         weight,
         uppercase,
         className: paintSurfaceClassName({
