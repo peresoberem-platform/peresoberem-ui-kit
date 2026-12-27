@@ -31,18 +31,18 @@
 - **THEN** the button is 20px tall and the text is 15px
 
 ### Requirement: Button width
-Without `fixedSize` or `fullWidth`, the width SHALL be the width of the content and at least a min-width. A longer label SHALL widen the button and stay on one line. `fixedSize` SHALL set the width to 180px at `xl` and 120px at `lg`, `md`, `sm`, and `xs`. `fullWidth` SHALL fill the parent. When both `fixedSize` and `fullWidth` are set, `fullWidth` SHALL win.
+When `square` is omitted or false, the following width rules apply. Without `fixedSize` or `fullWidth`, the width SHALL be the width of the content and at least a min-width. A longer label SHALL widen the button and stay on one line. `fixedSize` SHALL set the width to 180px at `xl` and 120px at `lg`, `md`, `sm`, and `xs`. `fullWidth` SHALL fill the parent. When both `fixedSize` and `fullWidth` are set, `fullWidth` SHALL win.
 
 #### Scenario: Short label
-- **WHEN** the label is shorter than the min-width and neither `fixedSize` nor `fullWidth` is set
+- **WHEN** `square` is false and the label is shorter than the min-width and neither `fixedSize` nor `fullWidth` is set
 - **THEN** the button stays at least as wide as the min-width and keeps the height of its size
 
 #### Scenario: Fixed size
-- **WHEN** the caller sets `fixedSize` and not `fullWidth`
+- **WHEN** `square` is false and the caller sets `fixedSize` and not `fullWidth`
 - **THEN** an `xl` button is 180px wide and every other size is 120px wide, each at the height of its size
 
 #### Scenario: Full width
-- **WHEN** the caller sets `fullWidth`
+- **WHEN** `square` is false and the caller sets `fullWidth`
 - **THEN** the button fills the width of its parent and keeps the height of its size
 
 ### Requirement: Princeps box follows the viewport
@@ -118,7 +118,7 @@ The package SHALL export `Button` and `PrincepsButton` as separate components. I
 - **THEN** that button shows only the label
 
 ### Requirement: Button and MixButton document their props
-The docs page of `Button` SHALL describe `size`, `variant`, `color`, `stroke`, `icon`, `iconPosition`, `weight`, `uppercase`, `secondaryColor`, `radius`, `fixedSize`, `fullWidth`, `disabled`, and `disabledVariant`. It SHALL NOT describe `shape` or `MixButton`. The docs page of `PrincepsButton` SHALL describe `variant`, `halfSize`, `radius`, `disabled`, and the label.
+The docs page of `Button` SHALL describe `square`, `size`, `variant`, `color`, `stroke`, `icon`, `iconPosition`, `weight`, `uppercase`, `secondaryColor`, `radius`, `fixedSize`, `fullWidth`, `disabled`, and `disabledVariant`. It SHALL NOT describe `shape` or `MixButton`. The docs page of `PrincepsButton` SHALL describe `variant`, `halfSize`, `radius`, `disabled`, and the label.
 
 #### Scenario: Button docs
 - **WHEN** a reader opens the docs page of `Inputs/Button`
@@ -239,3 +239,17 @@ The docs page of `Button` SHALL describe `size`, `variant`, `color`, `stroke`, `
 #### Scenario: Uppercase label
 - **WHEN** the caller sets `uppercase`
 - **THEN** the label is uppercase
+
+### Requirement: Square width
+
+`Button` SHALL accept an optional boolean `square` defaulting to false. When true, its width SHALL equal the selected size's height, with zero horizontal padding and centered content. Its radius and type size SHALL follow the existing styling props. Square width SHALL take precedence over the usual minimum width, `fixedSize`, and `fullWidth`.
+
+#### Scenario: Square geometry
+
+- **WHEN** a consumer renders an xs `Button` with `square` and `radius="circle"`
+- **THEN** its box measures 20 × 20 px with fully rounded corners and the standard xs type size
+
+#### Scenario: Square takes precedence over width flags
+
+- **WHEN** an md component has `square` and either or both of `fixedSize` and `fullWidth`
+- **THEN** its box measures 30 × 30 px
