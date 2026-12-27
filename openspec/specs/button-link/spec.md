@@ -7,7 +7,7 @@
 ## Requirements
 
 ### Requirement: Same labeled surface as Button
-`ButtonLink` SHALL accept `size`, `variant`, `color`, `stroke`, `secondaryColor`, `radius`, an optional `icon`, `iconPosition`, `weight`, `uppercase`, `fullWidth`, and `fixedSize` with the same values, defaults, heights, fills, label colors, label weight, casing, border, corner radius, icon inset, and width rules as `Button`. It SHALL NOT accept `shape` or `rotated`. The package root SHALL export `ButtonLink`.
+`ButtonLink` SHALL accept `size`, `variant`, `color`, `stroke`, `secondaryColor`, `radius`, an optional `icon`, `iconPosition`, `weight`, `uppercase`, `fullWidth`, `fixedSize`, and `square` with the same values, defaults, heights, fills, label colors, label weight, casing, border, corner radius, icon inset, and width rules as `Button`. It SHALL NOT accept `shape` or `rotated`. The package root SHALL export `ButtonLink`.
 
 #### Scenario: Default look
 - **WHEN** the caller omits `size`, `variant`, `color`, `stroke`, and `radius`
@@ -26,7 +26,7 @@
 - **THEN** the icon sits after the label with the same inset `Button` uses for that size
 
 #### Scenario: Full width wins
-- **WHEN** the caller sets both `fixedSize` and `fullWidth`
+- **WHEN** the caller sets both `fixedSize` and `fullWidth` with `square` omitted
 - **THEN** the link fills the parent
 
 #### Scenario: Small radius
@@ -67,8 +67,22 @@ When `component` is omitted, the root SHALL be an anchor and `href` SHALL be its
 - **THEN** the fill is subjects light, the label is general black base, and activation does not navigate
 
 ### Requirement: Stories describe the button link
-Stories SHALL use the title `Navigation/ButtonLink`. They SHALL show variants, colors, sizes, an optional icon, `iconPosition`, `weight`, `uppercase`, `secondaryColor`, every `radius` value, `fullWidth`, `fixedSize`, `href`, `component`, and the disabled variants. The Docs story SHALL describe those props, including `radius`, and SHALL NOT describe `shape`.
+Stories SHALL use the title `Navigation/ButtonLink`. They SHALL show variants, colors, sizes, an optional icon, `iconPosition`, `weight`, `uppercase`, `secondaryColor`, every `radius` value, `fullWidth`, `fixedSize`, `href`, `component`, and the disabled variants. The Docs story SHALL describe those props, including `square` and `radius`, and SHALL NOT describe `shape`.
 
 #### Scenario: Docs lists the props
 - **WHEN** a reader opens the Docs story
 - **THEN** the page describes those props and does not describe a package-owned `to` prop
+
+### Requirement: Square width
+
+`ButtonLink` SHALL accept an optional boolean `square` defaulting to false. When true, its width SHALL equal the selected size's height, with zero horizontal padding and centered content. Its radius and type size SHALL follow the existing styling props. Square width SHALL take precedence over the usual minimum width, `fixedSize`, and `fullWidth`.
+
+#### Scenario: Square geometry
+
+- **WHEN** a consumer renders an xs `ButtonLink` with `square` and `radius="circle"`
+- **THEN** its box measures 20 × 20 px with fully rounded corners and the standard xs type size
+
+#### Scenario: Square takes precedence over width flags
+
+- **WHEN** an md component has `square` and either or both of `fixedSize` and `fullWidth`
+- **THEN** its box measures 30 × 30 px

@@ -57,6 +57,37 @@ The bar SHALL choose `full` when the viewport is wider than `lg`, `short` when t
 - **WHEN** `hideView` contains `full`, `short`, and `mobile`
 - **THEN** the bar throws an error and renders nothing
 
+### Requirement: First paint follows the viewport
+The first paint of `AppBar` SHALL show the view selected by the viewport width, including `breakpoints` and `hideView`, even when that markup is produced before the width is known. After the width is known, the page SHALL keep one visible `AppBar`. A later width change SHALL still switch the view.
+
+#### Scenario: Narrow first paint
+- **WHEN** `AppBar` is rendered for a viewport 767px wide and the caller omits `breakpoints`
+- **THEN** the visible bar is the mobile bottom bar and the links are not drawn inside the bar
+
+#### Scenario: Middle first paint
+- **WHEN** `AppBar` is rendered for a viewport 1080px wide
+- **THEN** the visible bar is the short top bar
+
+#### Scenario: Wide first paint
+- **WHEN** `AppBar` is rendered for a viewport 1081px wide and the caller omits `breakpoints`
+- **THEN** the visible bar is the full top bar
+
+#### Scenario: Hidden short on the first paint
+- **WHEN** `hideView` is `short` and `AppBar` is rendered for a viewport 900px wide
+- **THEN** the visible bar is the full view
+
+#### Scenario: Custom full boundary on the first paint
+- **WHEN** the caller sets `lg` to 1200 and `AppBar` is rendered for a viewport 1100px wide
+- **THEN** the visible bar is the short top bar
+
+#### Scenario: One bar after the width is known
+- **WHEN** the viewport width is known
+- **THEN** the page shows one visible `AppBar`
+
+#### Scenario: Resize still switches the view
+- **WHEN** the viewport shrinks from 1081px to 1080px
+- **THEN** the visible bar becomes the short top bar
+
 ### Requirement: Authentication changes the actions
 `account.isAuthenticated` SHALL default to `false`. When it is `false`, the bar SHALL show create and login and SHALL hide notification and the account. When it is `true`, the bar SHALL show create, notification, and the account, and SHALL hide login. On `mobile` with `account.isAuthenticated` `true`, the bar SHALL hide notification.
 
@@ -433,6 +464,29 @@ The mobile menu sheet and the mobile account row SHALL slide their fill with the
 #### Scenario: Account join stays filled
 - **WHEN** the mobile account row is open
 - **THEN** the join between the row and the bar keeps the bar fill
+
+### Requirement: Mobile bar leaves the page usable
+On `mobile` `AppBar` SHALL keep the bottom bar, an open menu sheet, an open account row, and the restore control after collapse. The rest of the page SHALL stay visible and SHALL receive pointer input. `AppBar` SHALL NOT cover the viewport with an empty block. The bar SHALL stay at the bottom of the viewport.
+
+#### Scenario: Closed mobile page stays reachable
+- **WHEN** the view is `mobile`, the menu is closed, and the page has content above the bar
+- **THEN** that content is visible and a press on it reaches the page
+
+#### Scenario: Content after the bar stays in the first viewport
+- **WHEN** the view is `mobile` and `AppBar` is the first node on the page
+- **THEN** the following page content appears in the first viewport above the bar
+
+#### Scenario: Open sheet still takes its own presses
+- **WHEN** the mobile menu is open
+- **THEN** a press on the sheet reaches the sheet, and a press on the page beside the sheet and the bar reaches the page
+
+#### Scenario: Collapsed mobile page stays reachable
+- **WHEN** the view is `mobile` and the bar is collapsed
+- **THEN** the restore control is usable and a press on the page beside it reaches the page
+
+#### Scenario: Narrow first paint leaves the page usable
+- **WHEN** `AppBar` is rendered for a viewport 767px wide before the width is known
+- **THEN** the visible bar is the mobile bottom bar and the page beside that bar stays visible and receives pointer input
 
 ### Requirement: Stories import the public brand marks
 An emerald `AppBar` story SHALL put `LogoWordmark` in the full `Brand` and `LogoIcon` in the short and mobile `Brand`. A white `AppBar` story SHALL put `LogoWordmarkWhite` in the full `Brand` and `LogoWhiteIcon` in the short and mobile `Brand`. The story SHALL import the wordmark from `@peresoberem-platform/ui-kit/assets` and the round mark from `@peresoberem-platform/ui-kit/icons/Logo` or `@peresoberem-platform/ui-kit/icons/LogoWhite`. The Docs page SHALL describe those import paths.
