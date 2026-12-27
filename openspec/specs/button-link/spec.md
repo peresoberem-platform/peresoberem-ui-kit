@@ -75,7 +75,7 @@ Stories SHALL use the title `Navigation/ButtonLink`. They SHALL show variants, c
 
 ### Requirement: Square width
 
-`ButtonLink` SHALL accept an optional boolean `square` defaulting to false. When true, its width SHALL equal the selected size's height, with zero horizontal padding and centered content. Its radius and type size SHALL follow the existing styling props. Square width SHALL take precedence over the usual minimum width, `fixedSize`, and `fullWidth`.
+`ButtonLink` SHALL accept an optional boolean `square` defaulting to false. When true, its root border-box width SHALL equal the selected size's height regardless of content length, with zero horizontal padding and centered content. Its radius and type size SHALL follow the existing styling props. Square width SHALL take precedence over the usual minimum width, `fixedSize`, and `fullWidth`.
 
 #### Scenario: Square geometry
 
@@ -86,3 +86,7 @@ Stories SHALL use the title `Navigation/ButtonLink`. They SHALL show variants, c
 
 - **WHEN** an md component has `square` and either or both of `fixedSize` and `fullWidth`
 - **THEN** its box measures 30 × 30 px
+
+#### Scenario: Square at each size
+- **WHEN** the caller enables `square` at any supported size
+- **THEN** the rendered root has equal width and height and retains the height for that size

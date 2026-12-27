@@ -49,9 +49,13 @@ Stories SHALL use the title `Data display/Badge`. They SHALL show variants, colo
 
 ### Requirement: Square width
 
-`Badge` SHALL accept an optional boolean `square` defaulting to false. When true, its width SHALL equal the selected size's height, with zero horizontal padding and centered content. Its radius and type size SHALL follow the existing styling props.
+`Badge` SHALL accept an optional boolean `square` defaulting to false. When true, its root border-box width SHALL equal the selected size's height regardless of content length, with zero horizontal padding and centered content. Its radius and type size SHALL follow the existing styling props.
 
 #### Scenario: Square geometry
 
 - **WHEN** a consumer renders an xs `Badge` with `square` and `radius="circle"`
 - **THEN** its box measures 20 × 20 px with fully rounded corners and the standard xs type size
+
+#### Scenario: Square at each size
+- **WHEN** the caller enables `square` at any supported size
+- **THEN** the rendered root has equal width and height and retains the height for that size
