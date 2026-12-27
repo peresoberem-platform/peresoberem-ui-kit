@@ -1,6 +1,6 @@
 import { forwardRef, type HTMLAttributes } from 'react';
 
-import type { SurfaceRadius } from '../../surfaces/paint';
+import type { SurfaceRadius } from '../../styles/surfaces/surface.styles';
 import { tv } from '../../styles/tv';
 
 export type PaperRadius = SurfaceRadius;

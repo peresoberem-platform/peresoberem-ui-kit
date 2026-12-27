@@ -1,6 +1,4 @@
-import type { ReactNode } from 'react';
-
-import { tv } from '../styles/tv';
+import { tv } from '../tv';
 
 import {
   paintSurfaceClassName,
@@ -9,12 +7,12 @@ import {
   type SurfaceRadius,
   type SurfaceSize,
   type SurfaceVariant,
-} from './paint';
-import type { IconColor } from '../icons/color';
+} from './surface.styles';
+import type { IconColor } from '../../icons/color';
 
 export type { SurfaceRadius };
 
-const plate = tv({
+export const plate = tv({
   base: 'box-border inline-flex shrink-0 items-center justify-center px-1 font-medium leading-none',
   variants: {
     size: {
@@ -46,7 +44,7 @@ const plate = tv({
   ],
 });
 
-const glyph = tv({
+export const glyph = tv({
   base: 'inline-flex',
   variants: {
     rotated: {
@@ -126,73 +124,6 @@ export function countPaint({
   const look = disabledVariant ?? variant;
   if (look === 'outline' || (look === 'muted' && variant === 'outline')) return 'disabledOutline';
   return 'disabledFilled';
-}
-
-export function IconCountPlate({
-  count,
-  size,
-  radius = 'circle',
-  variant,
-  disabled,
-  disabledVariant,
-}: {
-  count: number;
-  size: SurfaceSize;
-  radius?: SurfaceRadius;
-  variant: SurfaceVariant;
-  disabled?: boolean;
-  disabledVariant?: SurfaceDisabledVariant;
-}) {
-  return (
-    <span
-      data-icon-count=""
-      className={plate({
-        size,
-        radius: radius === 'circle' ? 'circle' : radius,
-        paint: countPaint({ variant, disabled, disabledVariant }),
-      })}
-    >
-      {count}
-    </span>
-  );
-}
-
-export function IconSurfaceContent({
-  icon,
-  count,
-  size,
-  radius = 'circle',
-  variant,
-  disabled,
-  disabledVariant,
-  rotated = false,
-  animateGlyph = true,
-}: {
-  icon: ReactNode;
-  count?: number;
-  size: SurfaceSize;
-  radius?: SurfaceRadius;
-  variant: SurfaceVariant;
-  disabled?: boolean;
-  disabledVariant?: SurfaceDisabledVariant;
-  rotated?: boolean;
-  animateGlyph?: boolean;
-}) {
-  return (
-    <>
-      <span className={glyph({ rotated, animate: animateGlyph && !rotated })}>{icon}</span>
-      {count != null ? (
-        <IconCountPlate
-          count={count}
-          size={size}
-          radius={radius}
-          variant={variant}
-          disabled={disabled}
-          disabledVariant={disabledVariant}
-        />
-      ) : null}
-    </>
-  );
 }
 
 export function iconSurfaceClassName({

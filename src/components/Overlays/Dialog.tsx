@@ -14,7 +14,7 @@ import { tv } from '../../styles/tv';
 
 import { IconButton } from '../Inputs/IconButton';
 import CloseIcon from '../../icons/Close';
-import { buttonPress, buttonText } from '../../styles/button';
+import { buttonPress, buttonText } from '../../styles/buttonBase.styles';
 
 export type DialogVariant = 'base' | 'onboarding';
 export type DialogMaxWidth = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full';

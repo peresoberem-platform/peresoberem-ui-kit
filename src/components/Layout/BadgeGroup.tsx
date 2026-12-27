@@ -9,7 +9,7 @@ import {
 } from 'react';
 
 import type { IconColor } from '../../icons/color';
-import { paintStyle, paintSurfaceClassName, type SurfaceRadius } from '../../surfaces/paint';
+import { paintStyle, paintSurfaceClassName, type SurfaceRadius } from '../../styles/surfaces/surface.styles';
 import { tv } from '../../styles/tv';
 
 import type { ButtonVariant } from '../Inputs/Button';

@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
 import { tv } from '../../styles/tv';
 
-import { buttonDisabledOutline, buttonPress, buttonReset } from '../../styles/button';
+import { buttonDisabledOutline, buttonPress, buttonReset } from '../../styles/buttonBase.styles';
 import type { SurfaceRadius } from './IconButton';
 
 export type PrincepsButtonVariant = 'main' | 'attribute' | 'solution';

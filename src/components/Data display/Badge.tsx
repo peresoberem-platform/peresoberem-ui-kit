@@ -2,8 +2,9 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
 
 import type { IconColor } from '../../icons/color';
-import { LabelSurfaceContent, labelSurfaceClassName } from '../../surfaces/labelSurface';
-import { paintStyle, type SurfaceRadius } from '../../surfaces/paint';
+import { labelSurfaceClassName } from '../../styles/surfaces/labelSurface.styles';
+import { LabelSurfaceContent } from '../../surfaces/LabelSurfaceContent';
+import { paintStyle, type SurfaceRadius } from '../../styles/surfaces/surface.styles';
 
 import type {
   ButtonIconPosition,

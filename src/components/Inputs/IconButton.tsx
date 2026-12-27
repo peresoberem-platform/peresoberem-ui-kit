@@ -4,10 +4,11 @@ import { forwardRef } from 'react';
 import { tv } from '../../styles/tv';
 
 import type { IconColor } from '../../icons/color';
-import { buttonPress, buttonReset } from '../../styles/button';
+import { buttonPress, buttonReset } from '../../styles/buttonBase.styles';
 
-import { paintStyle, type SurfaceRadius } from '../../surfaces/paint';
-import { IconSurfaceContent, iconSurfaceClassName } from '../../surfaces/iconSurface';
+import { paintStyle, type SurfaceRadius } from '../../styles/surfaces/surface.styles';
+import { iconSurfaceClassName } from '../../styles/surfaces/iconSurface.styles';
+import { IconSurfaceContent } from '../../surfaces/IconSurfaceContent';
 
 export type { IconColor, SurfaceRadius };
 

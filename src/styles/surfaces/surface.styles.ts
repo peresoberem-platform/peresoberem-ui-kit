@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 
-import type { IconColor } from '../icons/color';
-import { tv } from '../styles/tv';
+import type { IconColor } from '../../icons/color';
+import { tv } from '../tv';
 
 export type SurfaceRadius = 'small' | 'base' | 'large' | 'circle';
 export type SurfaceVariant = 'filled' | 'outline';

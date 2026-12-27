@@ -1,6 +1,6 @@
 import { tv } from '../../styles/tv';
 
-import { buttonReset } from '../../styles/button';
+import { buttonReset } from '../../styles/buttonBase.styles';
 
 export const menuHost = tv({
   base: 'relative w-full',

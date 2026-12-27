@@ -1,18 +1,18 @@
-import type { IconColor } from '../icons/color';
-import { buttonPress, buttonReset } from '../styles/button';
-import { tv } from '../styles/tv';
+import type { IconColor } from '../../icons/color';
+import { buttonPress, buttonReset } from '../buttonBase.styles';
+import { tv } from '../tv';
 
 import {
   labelSurfaceClassName,
   type LabelIconPosition,
   type LabelSize,
   type LabelWeight,
-} from './labelSurface';
+} from './labelSurface.styles';
 import type {
   SurfaceDisabledVariant,
   SurfaceRadius,
   SurfaceVariant,
-} from './paint';
+} from './surface.styles';
 
 export const buttonSurface = tv({
   extend: buttonReset,
@@ -90,8 +90,8 @@ export function buttonSurfaceClassName({
 }) {
   return buttonSurface({
     size,
-    fixedSize: !square && fixedSize,
-    fullWidth: !square && fullWidth,
+    fixedSize: fixedSize && !square,
+    fullWidth: fullWidth && !square,
     className: labelSurfaceClassName({
       size,
       square,

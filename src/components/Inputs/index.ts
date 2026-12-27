@@ -11,3 +11,13 @@ export type {
   IconButtonVariant,
   IconColor,
 } from './IconButton';
+export { Field } from './Field';
+export type {
+  FieldDescriptionProps,
+  FieldErrorProps,
+  FieldLabelProps,
+  FieldProps,
+  FieldRootProps,
+} from './Field';
+export { Textarea, type TextareaProps } from './Textarea';
+export { Form, type FormProps } from '@base-ui/react/form';
