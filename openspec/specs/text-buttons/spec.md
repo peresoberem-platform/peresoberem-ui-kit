@@ -20,7 +20,7 @@
 
 #### Scenario: Large size
 - **WHEN** the caller sets `lg`
-- **THEN** the button is 30px tall, the text is 18px, and the height, icon inset, and `fixedSize` width match `md`
+- **THEN** the button is 30px tall, the text is 18px, and the height and icon inset match `md`
 
 #### Scenario: Medium and small sizes
 - **WHEN** the caller sets `md` or `sm`
@@ -31,19 +31,24 @@
 - **THEN** the button is 20px tall and the text is 15px
 
 ### Requirement: Button width
-When `square` is omitted or false, the following width rules apply. Without `fixedSize` or `fullWidth`, the width SHALL be the width of the content and at least a min-width. A longer label SHALL widen the button and stay on one line. `fixedSize` SHALL set the width to 180px at `xl` and 120px at `lg`, `md`, `sm`, and `xs`. `fullWidth` SHALL fill the parent. When both `fixedSize` and `fullWidth` are set, `fullWidth` SHALL win.
+`Button` SHALL accept optional `width?: number | "auto" | "square" | "full"`. The component SHALL size to content by default. The legacy width flags SHALL be absent from its public props.
+
 
 #### Scenario: Short label
-- **WHEN** `square` is false and the label is shorter than the min-width and neither `fixedSize` nor `fullWidth` is set
-- **THEN** the button stays at least as wide as the min-width and keeps the height of its size
+- **WHEN** width is omitted or auto
+- **THEN** the root fits its content and padding without a fixed minimum width
 
 #### Scenario: Fixed size
-- **WHEN** `square` is false and the caller sets `fixedSize` and not `fullWidth`
-- **THEN** an `xl` button is 180px wide and every other size is 120px wide, each at the height of its size
+- **WHEN** width is 52
+- **THEN** the root border box is 52 CSS pixels wide
 
 #### Scenario: Full width
-- **WHEN** `square` is false and the caller sets `fullWidth`
-- **THEN** the button fills the width of its parent and keeps the height of its size
+- **WHEN** width is full in a 260px content box
+- **THEN** the root is 260px wide
+
+#### Scenario: Square at every size
+- **WHEN** width is square at any supported size, including in a narrow flex row
+- **THEN** the root stays as wide as its height with centered content, zero horizontal padding and the selected radius
 
 ### Requirement: Princeps box follows the viewport
 `PrincepsButton` SHALL use a box chosen by the viewport width and by `halfSize`. Its width SHALL be that box and SHALL NOT exceed its parent. It SHALL NOT take `size`, `fixedSize`, or `fullWidth`. The label SHALL be Medium, uppercase, and on one line. Tones SHALL be `main`, `attribute`, and `solution`. When the parent is narrower, height, horizontal padding, and text size SHALL stay on the viewport table. When `radius` is omitted, corner radius SHALL stay on the viewport table.
@@ -96,14 +101,14 @@ When `square` is omitted or false, the following width rules apply. Without `fix
 - **THEN** the tone fill stays and an inset press shadow appears
 
 ### Requirement: One labeled button per purpose
-The package SHALL export `Button` and `PrincepsButton` as separate components. It SHALL NOT export `MixButton` or `AddCategoryButton`.
+The package SHALL export `Button` and `PrincepsButton` as separate components. PrincepsButton SHALL be marked deprecated and its documentation SHALL direct consumers to Button. It SHALL NOT export `MixButton` or `AddCategoryButton`.
 
 #### Scenario: Slot button is its own export
 - **WHEN** a consumer lists the package root
 - **THEN** `Button` and `PrincepsButton` are present and `MixButton` and `AddCategoryButton` are not
 
 ### Requirement: Stories are a grid on the component page
-`Button` stories SHALL use the title `Inputs/Button`. `PrincepsButton` stories SHALL use the title `Inputs/PrincepsButton`. There SHALL be no `Inputs/MixButton` page. The `Button` page SHALL show variants, colors, sizes, an optional icon, `iconPosition`, `weight`, `uppercase`, `secondaryColor`, every `radius` value, and the disabled state. The playground size SHALL start at `md`. The story order SHALL be Playground, Variants, Sizes, Secondary Color, Colors, then the remaining stories. Secondary Color and Colors SHALL each show every `color` name, including `yellowLight`, `greyLight`, and `grey`.
+`Button` stories SHALL use the title `Inputs/Button`. `PrincepsButton` stories SHALL use the title `Deprecated/PrincepsButton`. The `Button` page SHALL show variants, colors, sizes, an optional icon, `iconPosition`, `weight`, `uppercase`, `secondaryColor`, every `radius` value, and the disabled state. The playground size SHALL start at `md`.
 
 #### Scenario: Button page
 - **WHEN** a reader opens the `Button` stories
@@ -118,7 +123,7 @@ The package SHALL export `Button` and `PrincepsButton` as separate components. I
 - **THEN** that button shows only the label
 
 ### Requirement: Button and MixButton document their props
-The docs page of `Button` SHALL describe `square`, `size`, `variant`, `color`, `stroke`, `icon`, `iconPosition`, `weight`, `uppercase`, `secondaryColor`, `radius`, `fixedSize`, `fullWidth`, `disabled`, and `disabledVariant`. It SHALL NOT describe `shape` or `MixButton`. The docs page of `PrincepsButton` SHALL describe `variant`, `halfSize`, `radius`, `disabled`, and the label.
+The docs page of `Button` SHALL describe `width`, `size`, `variant`, `color`, `stroke`, `icon`, `iconPosition`, `weight`, `uppercase`, `secondaryColor`, `radius`, `disabled`, and `disabledVariant`. It SHALL NOT describe `shape` or `MixButton`. The docs page of `PrincepsButton` SHALL describe `variant`, `halfSize`, `radius`, `disabled`, and the label.
 
 #### Scenario: Button docs
 - **WHEN** a reader opens the docs page of `Inputs/Button`
@@ -130,7 +135,7 @@ The docs page of `Button` SHALL describe `square`, `size`, `variant`, `color`, `
 
 #### Scenario: Princeps page
 - **WHEN** a reader opens the `PrincepsButton` stories in Storybook
-- **THEN** the page title is `Inputs/PrincepsButton` and the story renders
+- **THEN** the page title is `Deprecated/PrincepsButton` and the story renders
 
 #### Scenario: Princeps boxes in the test
 - **WHEN** the story test runs at a viewport of at least 1080px and at a viewport under 480px
@@ -141,7 +146,7 @@ The docs page of `Button` SHALL describe `square`, `size`, `variant`, `color`, `
 - **THEN** the module does not import `vitest/browser`
 
 #### Scenario: Princeps docs
-- **WHEN** a reader opens the docs page of `Inputs/PrincepsButton`
+- **WHEN** a reader opens the docs page of `Deprecated/PrincepsButton`
 - **THEN** the page describes `variant`, `halfSize`, `radius`, `disabled`, and the label
 
 ### Requirement: Button surface matches IconButton
@@ -239,21 +244,3 @@ The docs page of `Button` SHALL describe `square`, `size`, `variant`, `color`, `
 #### Scenario: Uppercase label
 - **WHEN** the caller sets `uppercase`
 - **THEN** the label is uppercase
-
-### Requirement: Square width
-
-`Button` SHALL accept an optional boolean `square` defaulting to false. When true, its root border-box width SHALL equal the selected size's height regardless of content length, with zero horizontal padding and centered content. Its radius and type size SHALL follow the existing styling props. Square width SHALL take precedence over the usual minimum width, `fixedSize`, and `fullWidth`.
-
-#### Scenario: Square geometry
-
-- **WHEN** a consumer renders an xs `Button` with `square` and `radius="circle"`
-- **THEN** its box measures 20 × 20 px with fully rounded corners and the standard xs type size
-
-#### Scenario: Square takes precedence over width flags
-
-- **WHEN** an md component has `square` and either or both of `fixedSize` and `fullWidth`
-- **THEN** its box measures 30 × 30 px
-
-#### Scenario: Square at each size
-- **WHEN** the caller enables `square` at any supported size
-- **THEN** the rendered root has equal width and height and retains the height for that size

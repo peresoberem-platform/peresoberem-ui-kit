@@ -7,7 +7,7 @@
 ## Requirements
 
 ### Requirement: One dialog export
-The package root SHALL export `Dialog` and SHALL NOT export `ModalWindow`, `OnboardingModal`, `AnswerButton`, or `ONBOARDING_MODAL_VARIANTS`. `Dialog.Button` SHALL be the answer button. `PrincepsButton` SHALL remain its own export.
+The package root SHALL export `Dialog` and SHALL NOT export `ModalWindow`, `OnboardingModal`, `AnswerButton`, or `ONBOARDING_MODAL_VARIANTS`. Consumers SHALL use the package Button directly for actions. The package SHALL remove Dialog.Button and its dedicated answer component and types. `PrincepsButton` SHALL remain its own export.
 
 #### Scenario: Dialog is the window
 - **WHEN** a consumer lists the package root
@@ -116,52 +116,18 @@ Opening SHALL move focus into the dialog. Closing SHALL return focus to the cont
 - **THEN** that content is shown
 
 ### Requirement: Footer buttons
-`Dialog.Footer` SHALL lay out `Dialog.Button` in a centered row that wraps. A footer of `PrincepsButton` children SHALL stack them in a column with 10px between them, and each button SHALL stay inside the panel. The `sm` `base` dialog with the three slot buttons of frame `7430:113105` SHALL match that frame: the message, the question, and the three buttons inside a 260px light panel.
+`Dialog.Footer` SHALL lay out `Button` in a centered row that wraps. A footer of full-width `Button` children SHALL stack them in a column with 10px between them, and each button SHALL stay inside the panel. The `sm` `base` dialog with the three slot buttons of frame `7430:113105` SHALL match that frame: the message, the question, and the three buttons inside a 260px light panel.
 
 #### Scenario: Answer buttons in a row
-- **WHEN** the footer contains two `Dialog.Button` children that fit on one line
+- **WHEN** the footer contains two `Button` children that fit on one line
 - **THEN** they sit in one centered row
 
 #### Scenario: Princeps buttons stack
-- **WHEN** the footer contains the three `PrincepsButton` actions of frame `7430:113105` and `maxWidth` is `sm`
+- **WHEN** the footer contains the three full-width `Button` actions of frame `7430:113105` and `maxWidth` is `sm`
 - **THEN** the buttons form a column with 10px between them and none extends past the panel
 
-### Requirement: Answer button kind and size
-`Dialog.Button` SHALL take `variant` `confirm`, `cancel`, or `skip`. The omitted variant SHALL be `confirm`. It SHALL take `size` `lg`, `md`, or `sm`. The omitted size SHALL be `md`. `lg` SHALL be 40px tall with 24px Medium uppercase text. `md` SHALL be 40px tall with 18px Medium uppercase text. `sm` SHALL be 30px tall with 15px Medium uppercase text. The width SHALL be the width of the label. `disabled` SHALL default to false.
-
-#### Scenario: Defaults
-- **WHEN** the caller omits `variant`, `size`, and `disabled`
-- **THEN** the button is `confirm`, `md`, 40px tall, with 18px Medium uppercase text, and it is enabled
-
-#### Scenario: Large and small
-- **WHEN** the caller sets `lg` or `sm`
-- **THEN** `lg` is 40px tall with 24px text and `sm` is 30px tall with 15px text
-
-#### Scenario: Label width
-- **WHEN** the label is longer
-- **THEN** the button grows to fit the label on one line and keeps the height of its size
-
-### Requirement: Answer button palette
-The palette SHALL follow the dialog `variant` and the button `variant`, as in frame `4046:85975`. On `base`, `confirm` SHALL be yellow with dark text, `cancel` SHALL be light grey with dark text, and `skip` SHALL be light blue with dark text. On `onboarding`, `confirm` SHALL be white with dark text, `cancel` SHALL be dark with light text, and `skip` SHALL be grey with light text. Outside a dialog, the button SHALL use the `base` palette. Hover SHALL come from the pointer, not from a prop.
-
-#### Scenario: Light dialog
-- **WHEN** `Dialog.Button` is inside a `base` dialog
-- **THEN** `confirm` is yellow, `cancel` is light grey, and `skip` is light blue, each with dark text
-
-#### Scenario: Yellow dialog
-- **WHEN** `Dialog.Button` is inside an `onboarding` dialog
-- **THEN** `confirm` is white with dark text, `cancel` is dark with light text, and `skip` is grey with light text
-
-#### Scenario: Disabled answer
-- **WHEN** `disabled` is true on a `base` dialog
-- **THEN** the fill is removed, the border and text are grey, and the button does not activate
-
-#### Scenario: Disabled answer on yellow
-- **WHEN** `disabled` is true on an `onboarding` dialog
-- **THEN** the fill is removed, the border and text are light, and the button does not activate
-
 ### Requirement: Stories open from a button
-Dialog stories SHALL use the title `Overlays/Dialog`. Each example SHALL start closed and SHALL open when the reader activates a `Button`. The docs page SHALL describe `isOpen`, `maxWidth`, `closeOnEscape`, `closeOnBackdropClick`, `showCloseIcon`, `onClose`, `variant`, and the parts `Body`, `BodyRow`, `Footer`, and `Button`, including `Button` `variant`, `size`, and `disabled`. Stories SHALL import `Dialog` and `Button` from the package root.
+Dialog stories SHALL use the title `Overlays/Dialog`. Each example SHALL start closed and SHALL open when the reader activates a `Button`. The docs page SHALL describe `isOpen`, `maxWidth`, `closeOnEscape`, `closeOnBackdropClick`, `showCloseIcon`, `onClose`, `variant`, and the parts `Body`, `BodyRow`, and `Footer`, with direct package Button children for actions. Stories SHALL import `Dialog` and `Button` from the package root.
 
 #### Scenario: Opens from a button
 - **WHEN** a reader opens a Dialog story
@@ -170,14 +136,3 @@ Dialog stories SHALL use the title `Overlays/Dialog`. Each example SHALL start c
 #### Scenario: Docs list the props
 - **WHEN** a reader opens the Dialog docs page
 - **THEN** the page describes the dialog props and the parts listed above
-
-### Requirement: Answer button keeps its own box
-`Dialog.Button` SHALL size itself to its label. It SHALL NOT take the labeled `Button` minimum width, the labeled `Button` default height, or a pill radius. Its corners SHALL stay the dialog corner radius.
-
-#### Scenario: Short label
-- **WHEN** `Dialog.Button` shows a short label at the default size
-- **THEN** the button is 40px tall, only as wide as that label, and its corners are the dialog radius
-
-#### Scenario: Not a labeled button
-- **WHEN** a reader compares `Dialog.Button` with a default `Button`
-- **THEN** the answer button does not have the default `Button` fill, 30px height, 64px minimum width, or pill radius

@@ -7,7 +7,9 @@
 ## Requirements
 
 ### Requirement: Same labeled surface as Button
-`ButtonLink` SHALL accept `size`, `variant`, `color`, `stroke`, `secondaryColor`, `radius`, an optional `icon`, `iconPosition`, `weight`, `uppercase`, `fullWidth`, `fixedSize`, and `square` with the same values, defaults, heights, fills, label colors, label weight, casing, border, corner radius, icon inset, and width rules as `Button`. It SHALL NOT accept `shape` or `rotated`. The package root SHALL export `ButtonLink`.
+`ButtonLink` SHALL use the Button width contract.
+
+`ButtonLink` SHALL accept `size`, `variant`, `color`, `stroke`, `secondaryColor`, `radius`, an optional `icon`, `iconPosition`, `weight`, `uppercase`, `width` with the same values, defaults, heights, fills, label colors, label weight, casing, border, corner radius, icon inset, and width rules as `Button`. It SHALL NOT accept `shape` or `rotated`. The package root SHALL export `ButtonLink`.
 
 #### Scenario: Default look
 - **WHEN** the caller omits `size`, `variant`, `color`, `stroke`, and `radius`
@@ -26,12 +28,27 @@
 - **THEN** the icon sits after the label with the same inset `Button` uses for that size
 
 #### Scenario: Full width wins
-- **WHEN** the caller sets both `fixedSize` and `fullWidth` with `square` omitted
+- **WHEN** the caller sets `width="full"`
 - **THEN** the link fills the parent
 
 #### Scenario: Small radius
 - **WHEN** the caller sets `radius` to `small`
 - **THEN** every corner radius is 5px
+#### Scenario: Automatic width
+- **WHEN** width is omitted or auto
+- **THEN** the root fits its content and padding without a fixed minimum width
+
+#### Scenario: Pixel width
+- **WHEN** width is 52
+- **THEN** the root border box is 52 CSS pixels wide
+
+#### Scenario: Full parent width
+- **WHEN** width is full in a 260px content box
+- **THEN** the root is 260px wide
+
+#### Scenario: Square at every size
+- **WHEN** width is square at any supported size, including in a narrow flex row
+- **THEN** the root stays as wide as its height with centered content, zero horizontal padding and the selected radius
 
 ### Requirement: No underline
 `ButtonLink` SHALL NOT draw an underline under the label. The line SHALL stay absent on hover and when the link is disabled.
@@ -67,26 +84,8 @@ When `component` is omitted, the root SHALL be an anchor and `href` SHALL be its
 - **THEN** the fill is subjects light, the label is general black base, and activation does not navigate
 
 ### Requirement: Stories describe the button link
-Stories SHALL use the title `Navigation/ButtonLink`. They SHALL show variants, colors, sizes, an optional icon, `iconPosition`, `weight`, `uppercase`, `secondaryColor`, every `radius` value, `fullWidth`, `fixedSize`, `href`, `component`, and the disabled variants. The Docs story SHALL describe those props, including `square` and `radius`, and SHALL NOT describe `shape`.
+Stories SHALL use the title `Navigation/ButtonLink`. They SHALL show variants, colors, sizes, an optional icon, `iconPosition`, `weight`, `uppercase`, `secondaryColor`, every `radius` value, `width`, `href`, `component`, and the disabled variants. The Docs story SHALL describe those props, including `width` and `radius`, and SHALL NOT describe `shape`.
 
 #### Scenario: Docs lists the props
 - **WHEN** a reader opens the Docs story
 - **THEN** the page describes those props and does not describe a package-owned `to` prop
-
-### Requirement: Square width
-
-`ButtonLink` SHALL accept an optional boolean `square` defaulting to false. When true, its root border-box width SHALL equal the selected size's height regardless of content length, with zero horizontal padding and centered content. Its radius and type size SHALL follow the existing styling props. Square width SHALL take precedence over the usual minimum width, `fixedSize`, and `fullWidth`.
-
-#### Scenario: Square geometry
-
-- **WHEN** a consumer renders an xs `ButtonLink` with `square` and `radius="circle"`
-- **THEN** its box measures 20 × 20 px with fully rounded corners and the standard xs type size
-
-#### Scenario: Square takes precedence over width flags
-
-- **WHEN** an md component has `square` and either or both of `fixedSize` and `fullWidth`
-- **THEN** its box measures 30 × 30 px
-
-#### Scenario: Square at each size
-- **WHEN** the caller enables `square` at any supported size
-- **THEN** the rendered root has equal width and height and retains the height for that size
