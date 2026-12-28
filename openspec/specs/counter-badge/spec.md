@@ -87,7 +87,7 @@ When `icon` is passed and `iconPosition` is omitted, the icon SHALL sit before t
 - **THEN** the icon sits after the number in a 20px box
 
 ### Requirement: The number is optically centered
-The number SHALL sit on the optical vertical center of the badge. The DIN em box SHALL be trimmed to the cap and alphabetic edges so the digits share the icon’s vertical center.
+The badge SHALL vertically center the number's line box and the icon using the native Sofia Sans metrics.
 
 #### Scenario: Medium number aligns with the icon
 - **WHEN** the caller omits `size` and passes `icon`
