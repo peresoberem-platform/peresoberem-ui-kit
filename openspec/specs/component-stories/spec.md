@@ -80,7 +80,7 @@ For each purpose, the rendered story SHALL keep the appearance Storybook already
 
 #### Scenario: Stack spacing uses a 5px step
 
-- **WHEN** a reader opens the `Stack` story that sets `spacing` to `2`
+- **WHEN** a reader opens the `Stack` story that sets `gap` to `2`
 - **THEN** the gap between neighboring items is 10px
 
 #### Scenario: App bar replaces the header picture
@@ -155,7 +155,7 @@ The catalog SHALL show `Palette`, `Typography`, and `Icons` under the group `Fou
 
 ### Requirement: Source tree prefix is not a catalog group
 
-The catalog SHALL NOT include a group named `components`. A component story SHALL keep its existing group: `Inputs`, `Layout`, `Data display`, `Utils`, `Cards`, `Navigation`, `Overlays`, or `Deprecated`. The story title SHALL remain the component name alone.
+The catalog SHALL NOT include a group named `components`. A component story SHALL keep its existing group: `Inputs`, `Layout`, `Data display`, `Utils`, `Navigation`, `Overlays`, or `Deprecated`. The story title SHALL remain the component name alone.
 
 #### Scenario: Button stays in Inputs
 
@@ -166,6 +166,12 @@ The catalog SHALL NOT include a group named `components`. A component story SHAL
 
 - **WHEN** a reader opens a story marked `deprecated`
 - **THEN** the catalog shows it under `Deprecated` and not under `components`
+
+#### Scenario: Browse the card catalog
+
+- **WHEN** a reader browses the Storybook index
+- **THEN** Card appears under Data display and AchievementCard under Deprecated
+- **AND** the old Cards group and the CatalogCard and EventCard entries are absent
 
 ### Requirement: Wordmarks have no catalog page
 Storybook SHALL NOT add a catalog page for `LogoWordmark` or `LogoWordmarkWhite`. The `Navigation/AppBar` stories SHALL show those wordmarks.
