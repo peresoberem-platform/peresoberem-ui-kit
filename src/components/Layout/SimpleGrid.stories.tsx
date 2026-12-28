@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
-import { SimpleGrid } from '../../index';
+import { SimpleGrid } from '@peresoberem-platform/ui-kit';
 
 const meta = {
   component: SimpleGrid,
   tags: ['autodocs', 'beta'],
-  parameters: { docs: { description: { component: 'SimpleGrid раскладывает детей в равные колонки. columns задаёт их число, minChildWidth подбирает его по ширине контейнера и имеет приоритет. По умолчанию работает автоматическое размещение Grid. Доступны параметры Grid. Числовые gap, rowGap, columnGap и minChildWidth измеряются шагами по 5px. Адаптивные значения принимают объект { base, md, lg, xl } или массив в том же порядке. Пропущенный порог сохраняет предыдущее значение.' } } },
+  parameters: { docs: { source: { type: 'dynamic' }, description: { component: 'SimpleGrid раскладывает детей в равные колонки. columns задаёт их число, minChildWidth подбирает его по ширине контейнера и имеет приоритет. По умолчанию работает автоматическое размещение Grid. Доступны параметры Grid. Числовые gap, rowGap, columnGap и minChildWidth измеряются шагами по 5px. Адаптивные значения принимают объект { base, md, lg, xl } или массив в том же порядке. Пропущенный порог сохраняет предыдущее значение.' } } },
   args: { columns: [1, 2, null, 4], gap: 2 },
   render: args => (
     <SimpleGrid {...args}><span>Математика</span><span>Биология</span><span>История</span></SimpleGrid>

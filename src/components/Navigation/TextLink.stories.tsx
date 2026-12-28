@@ -1,9 +1,10 @@
+import { useCallback } from 'react';
 import type { ComponentPropsWithoutRef } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
 
-import SettingIcon from '../../icons/Setting';
-import { TextLink, type TextLinkSize } from '../../index';
+import SettingIcon from '@peresoberem-platform/ui-kit/icons/Setting';
+import { TextLink, type TextLinkSize } from '@peresoberem-platform/ui-kit';
 
 const sizes: TextLinkSize[] = ['xs', 'sm', 'md', 'lg'];
 const type: Record<TextLinkSize, { size: string; line: string; box: number }> = {
@@ -12,11 +13,6 @@ const type: Record<TextLinkSize, { size: string; line: string; box: number }> = 
   md: { size: '15px', line: '18px', box: 15 },
   lg: { size: '18px', line: '20px', box: 18 },
 };
-const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } as const;
-
-function RouteAnchor({ to, ...rest }: { to: string } & ComponentPropsWithoutRef<'a'>) {
-  return <a href={to} data-route={to} {...rest} />;
-}
 
 function iconBox(link: HTMLElement) {
   return link.querySelector('span');
@@ -27,6 +23,7 @@ const meta = {
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component:
           'size: xs 10px, sm 12px, md 15px, lg 18px, по умолчанию md. color принимает те же имена, что ButtonLink, по умолчанию grey. fontStyle: italic или normal, по умолчанию italic. icon подменяет шеврон. iconPosition: start или end, по умолчанию start. hideIcon прячет иконку. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы.',
@@ -73,8 +70,8 @@ export const Playground: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div style={row}>
-      {sizes.map((size) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
         <TextLink key={size} href={`#${size}`} size={size}>
           {size}
         </TextLink>
@@ -94,7 +91,7 @@ export const Sizes: Story = {
 
 export const FontStyle: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <TextLink href="#italic">курсив</TextLink>
       <TextLink href="#normal" fontStyle="normal">
         прямой
@@ -109,7 +106,7 @@ export const FontStyle: Story = {
 
 export const Colors: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <TextLink href="#grey">grey</TextLink>
       <TextLink href="#blue" color="blue">
         blue
@@ -132,7 +129,7 @@ export const Colors: Story = {
 
 export const IconPosition: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <TextLink href="#start">назад</TextLink>
       <TextLink href="#end" iconPosition="end">
         дальше
@@ -155,7 +152,7 @@ export const IconPosition: Story = {
 
 export const CustomIcon: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <TextLink href="#custom-start" icon={<SettingIcon />}>
         настройки
       </TextLink>
@@ -178,7 +175,7 @@ export const CustomIcon: Story = {
 
 export const HideIcon: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <TextLink href="#hide" hideIcon>
         только текст
       </TextLink>
@@ -200,11 +197,20 @@ export const HideIcon: Story = {
 };
 
 export const Component: Story = {
-  render: () => (
-    <TextLink component={RouteAnchor} to="/about">
-      Маршрут
-    </TextLink>
-  ),
+  render: function RouteExample() {
+    const RouteAnchor = useCallback(
+      ({ to, ...rest }: { to: string } & ComponentPropsWithoutRef<'a'>) => (
+        <a href={to} data-route={to} {...rest} />
+      ),
+      [],
+    );
+
+    return (
+      <TextLink component={RouteAnchor} to="/about">
+        Маршрут
+      </TextLink>
+    );
+  },
   play: async ({ canvas }) => {
     const link = canvas.getByRole('link', { name: 'Маршрут' });
     await expect(link).toHaveAttribute('data-route', '/about');

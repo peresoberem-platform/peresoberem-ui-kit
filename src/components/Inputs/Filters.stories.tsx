@@ -2,13 +2,14 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, screen } from 'storybook/test';
 
-import { Filters, type FiltersValue } from '../../index';
+import { Filters, type FiltersValue } from '@peresoberem-platform/ui-kit';
 
 const meta = {
   component: Filters,
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component:
           'value — словарь имя группы к массиву id, отсутствующий ключ значит пустой выбор. defaultValue задаёт старт, когда value не передан. onValueChange получает весь словарь после выбора, снятия и очистки. collapse по умолчанию выключен; при true и ширине меньше 768px бейджи группы сменяются одним чёрным бейджем с числом. Filters.Group: name — ключ в словаре, label — подпись на кнопке, multiple по умолчанию true и при false держит не больше одного id. Filters.Item: value — id пункта, children — его подпись в списке и в бейдже. Filters.Clear видна, только когда выбран хотя бы один пункт, и сбрасывает все группы; children — текст кнопки.',
@@ -34,9 +35,10 @@ export const Empty: Story = {
       <Filters.Clear>Очистить</Filters.Clear>
     </Filters>
   ),
-  play: async ({ canvas }) => {
+  play: async ({ args, canvas }) => {
     await expect(canvas.getByRole('combobox', { name: 'Все типы' })).toBeVisible();
     await expect(canvas.queryByRole('button', { name: 'Очистить' })).toBeNull();
+    await expect(args.onValueChange).not.toHaveBeenCalled();
   },
 };
 
@@ -51,8 +53,9 @@ export const OneSelection: Story = {
       <Filters.Clear>Очистить</Filters.Clear>
     </Filters>
   ),
-  play: async ({ canvas }) => {
+  play: async ({ args, canvas }) => {
     await expect(canvas.getByRole('combobox', { name: 'Все типы Онлайн' })).toBeVisible();
+    await expect(args.onValueChange).not.toHaveBeenCalled();
   },
 };
 
@@ -71,11 +74,12 @@ export const MultipleSelections: Story = {
       <Filters.Clear>Очистить</Filters.Clear>
     </Filters>
   ),
-  play: async ({ canvas }) => {
+  play: async ({ args, canvas }) => {
     const trigger = canvas.getByRole('combobox', { name: 'Категория Субъекты Последствия Правила' });
     await expect(trigger).toBeVisible();
     const gap = getComputedStyle(trigger.querySelector('span.inline-flex')!).columnGap;
     await expect(gap).toBe('2px');
+    await expect(args.onValueChange).not.toHaveBeenCalled();
   },
 };
 
@@ -119,8 +123,9 @@ export const Collapsed: Story = {
       </Filters.Group>
     </Filters>
   ),
-  play: async ({ canvas }) => {
+  play: async ({ args, canvas }) => {
     await expect(canvas.getByRole('combobox', { name: 'Категория 2' })).toBeVisible();
+    await expect(args.onValueChange).not.toHaveBeenCalled();
   },
 };
 
@@ -175,7 +180,7 @@ export const OpenBelow: Story = {
       </Filters.Group>
     </Filters>
   ),
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ args, canvas, userEvent }) => {
     const trigger = canvas.getByRole('combobox', { name: 'Все типы' });
     await userEvent.click(trigger);
     const list = await screen.findByRole('listbox');
@@ -185,6 +190,7 @@ export const OpenBelow: Story = {
     const listBox = list.getBoundingClientRect();
     await expect(listBox.top).toBeGreaterThanOrEqual(triggerBox.bottom);
     await expect(listBox.top - triggerBox.bottom).toBe(4);
+    await expect(args.onValueChange).not.toHaveBeenCalled();
   },
 };
 

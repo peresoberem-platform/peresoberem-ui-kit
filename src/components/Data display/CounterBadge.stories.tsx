@@ -1,16 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import { iconColors } from '../../icons/color';
-import MoneyIcon from '../../icons/Money';
-import { CounterBadge, type ButtonSize } from '../../index';
+import MoneyIcon from '@peresoberem-platform/ui-kit/icons/Money';
+import { CounterBadge, type ButtonSize } from '@peresoberem-platform/ui-kit';
+
+const iconColors = [
+  'subjects', 'after', 'reasons', 'departments', 'rules',
+  'ally', 'opposite', 'solution', 'costs', 'stages',
+  'result', 'main', 'yellow', 'black', 'white',
+  'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+  'grey',
+] as const;
 
 const sizes: ButtonSize[] = ['xl', 'lg', 'md', 'sm', 'xs'];
 const heights: Record<ButtonSize, string> = { xl: '40px', lg: '30px', md: '30px', sm: '30px', xs: '20px' };
 const textSizes: Record<ButtonSize, string> = { xl: '24px', lg: '24px', md: '18px', sm: '15px', xs: '15px' };
 const paddings: Record<ButtonSize, number> = { xl: 10, lg: 10, md: 10, sm: 5, xs: 5 };
 const gaps: Record<ButtonSize, number> = { xl: 10, lg: 10, md: 5, sm: 5, xs: 5 };
-const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } as const;
 
 function badgeOf(ink: HTMLElement) {
   const badge = ink.parentElement;
@@ -25,6 +31,7 @@ const meta = {
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component:
           'square фиксирует ширину по высоте выбранного размера. По умолчанию false. value — обязательное число, показывается как есть, включая 0. size: xl 40px и 24px, lg 30px и 24px, md 30px и 18px, sm 30px и 15px, xs 20px и 15px, по умолчанию md. Паддинг 10px на xl, lg и md, 5px на sm и xs. Зазор 10px на xl и lg, иначе 5px. Иконка всегда в боксе 20px. variant: filled или outline, по умолчанию filled. color: те же цвета, что у Badge, по умолчанию greyLight. radius: small, base, large или circle; без пропа угол 10px, на sm 5px. stroke включает обводку цветом числа. icon необязателен. iconPosition: start или end, по умолчанию start. weight: light 300, normal 400, medium 500 или large 700, по умолчанию medium. uppercase по умолчанию false. secondaryColor принимает те же имена, что color, и на filled красит число и иконку. По умолчанию ширина следует числу. Корень — span: без фокуса, hover и disabled.',
@@ -63,7 +70,7 @@ export const Playground: Story = {
 
 export const Variants: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <CounterBadge value={500} variant="filled" />
       <CounterBadge value={500} variant="outline" color="subjects" />
     </div>
@@ -76,8 +83,8 @@ export const Variants: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div style={row}>
-      {sizes.map((size) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size) => (
         <CounterBadge key={size} size={size} value={500} icon={<MoneyIcon />} data-size={size} />
       ))}
       <CounterBadge value={5} data-size="short" />
@@ -112,8 +119,14 @@ export const Sizes: Story = {
 
 export const Colors: Story = {
   render: () => (
-    <div style={row}>
-      {iconColors.map((color) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {([
+        'subjects', 'after', 'reasons', 'departments', 'rules',
+        'ally', 'opposite', 'solution', 'costs', 'stages',
+        'result', 'main', 'yellow', 'black', 'white',
+        'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+        'grey',
+      ] as const).map((color) => (
         <CounterBadge key={color} color={color} value={500} />
       ))}
     </div>
@@ -131,8 +144,14 @@ export const Colors: Story = {
 
 export const SecondaryColor: Story = {
   render: () => (
-    <div style={row}>
-      {iconColors.map((secondaryColor) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {([
+        'subjects', 'after', 'reasons', 'departments', 'rules',
+        'ally', 'opposite', 'solution', 'costs', 'stages',
+        'result', 'main', 'yellow', 'black', 'white',
+        'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+        'grey',
+      ] as const).map((secondaryColor) => (
         <CounterBadge key={secondaryColor} color="black" secondaryColor={secondaryColor} value={500} />
       ))}
     </div>
@@ -145,7 +164,7 @@ export const Stroke: Story = {
 
 export const WithIcon: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <CounterBadge value={5} icon={<MoneyIcon />} />
       <CounterBadge value={500} icon={<MoneyIcon />} />
       <CounterBadge value={50000} icon={<MoneyIcon />} />
@@ -160,7 +179,7 @@ export const WithIcon: Story = {
 
 export const IconPosition: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <CounterBadge value={500} icon={<MoneyIcon />} />
       <CounterBadge value={501} icon={<MoneyIcon />} iconPosition="end" />
     </div>
@@ -182,7 +201,7 @@ export const IconPosition: Story = {
 
 export const Weight: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <CounterBadge value={300} weight="light" />
       <CounterBadge value={700} weight="large" />
     </div>
@@ -195,7 +214,7 @@ export const Weight: Story = {
 
 export const Radius: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <CounterBadge value={1} />
       <CounterBadge value={2} size="sm" />
       <CounterBadge value={3} radius="small" />
@@ -232,7 +251,7 @@ export const Zero: Story = {
 export const Square: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 8, width: 100 }}>
-      {sizes.map((size) => (
+      {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size) => (
         <CounterBadge key={size} data-testid={size} size={size} square value={size === 'xs' ? 123456 : 7} />
       ))}
     </div>

@@ -1,25 +1,29 @@
+import { useCallback } from 'react';
 import type { ComponentPropsWithoutRef } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
 
-import { iconColors } from '../../icons/color';
-import SettingIcon from '../../icons/Setting';
-import { ButtonLink, type ButtonSize } from '../../index';
+import SettingIcon from '@peresoberem-platform/ui-kit/icons/Setting';
+import { ButtonLink, type ButtonSize } from '@peresoberem-platform/ui-kit';
+
+const iconColors = [
+  'subjects', 'after', 'reasons', 'departments', 'rules',
+  'ally', 'opposite', 'solution', 'costs', 'stages',
+  'result', 'main', 'yellow', 'black', 'white',
+  'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+  'grey',
+] as const;
 
 const sizes: ButtonSize[] = ['xl', 'lg', 'md', 'sm', 'xs'];
 const heights: Record<ButtonSize, string> = { xl: '40px', lg: '30px', md: '30px', sm: '25px', xs: '20px' };
 const textSizes: Record<ButtonSize, string> = { xl: '18px', lg: '18px', md: '15px', sm: '15px', xs: '15px' };
-const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } as const;
-
-function RouteAnchor({ to, ...rest }: { to: string } & ComponentPropsWithoutRef<'a'>) {
-  return <a href={to} data-route={to} {...rest} />;
-}
 
 const meta = {
   component: ButtonLink,
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component:
           'width принимает число в пикселях, auto (по содержимому, по умолчанию), full (по ширине родителя) или square (по высоте, без боковых отступов). Пример: width={52}, width="auto", width="square" или width="full". Для миграции fixedSize передайте 180 для xl или 120 для остальных размеров. Скругление задаёт radius. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant, color, radius, stroke, icon, iconPosition, weight, uppercase и secondaryColor совпадают с Button. radius: small, base, large или circle; без пропа угол 10px. iconPosition: start или end, по умолчанию start. weight: light, normal, medium или large, по умолчанию normal. uppercase по умолчанию false. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
@@ -58,7 +62,7 @@ export const Playground: Story = {
 
 export const Variants: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <ButtonLink href="#filled">filled</ButtonLink>
       <ButtonLink href="#outline" variant="outline" color="subjects">
         outline
@@ -69,8 +73,8 @@ export const Variants: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div style={row}>
-      {sizes.map((size) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size) => (
         <ButtonLink key={size} href={`#${size}`} size={size} icon={<SettingIcon />}>
           {size}
         </ButtonLink>
@@ -93,8 +97,14 @@ export const Sizes: Story = {
 
 export const SecondaryColor: Story = {
   render: () => (
-    <div style={row}>
-      {iconColors.map((secondaryColor) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {([
+        'subjects', 'after', 'reasons', 'departments', 'rules',
+        'ally', 'opposite', 'solution', 'costs', 'stages',
+        'result', 'main', 'yellow', 'black', 'white',
+        'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+        'grey',
+      ] as const).map((secondaryColor) => (
         <ButtonLink key={secondaryColor} href={`#${secondaryColor}`} color="black" secondaryColor={secondaryColor}>
           {secondaryColor}
         </ButtonLink>
@@ -105,8 +115,14 @@ export const SecondaryColor: Story = {
 
 export const Colors: Story = {
   render: () => (
-    <div style={row}>
-      {iconColors.map((color) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {([
+        'subjects', 'after', 'reasons', 'departments', 'rules',
+        'ally', 'opposite', 'solution', 'costs', 'stages',
+        'result', 'main', 'yellow', 'black', 'white',
+        'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+        'grey',
+      ] as const).map((color) => (
         <ButtonLink key={color} href={`#${color}`} color={color}>
           {color}
         </ButtonLink>
@@ -153,7 +169,7 @@ export const IconPosition: Story = {
 
 export const Weight: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <ButtonLink href="#light" weight="light">
         light
       </ButtonLink>
@@ -181,8 +197,8 @@ export const Uppercase: Story = {
 
 export const FixedSize: Story = {
   render: () => (
-    <div style={row}>
-      {sizes.map((size) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size) => (
         <ButtonLink key={size} href={`#fixed-${size}`} size={size} width={size === 'xl' ? 180 : 120}>
           {size}
         </ButtonLink>
@@ -205,11 +221,20 @@ export const FullWidth: Story = {
 };
 
 export const Component: Story = {
-  render: () => (
-    <ButtonLink component={RouteAnchor} to="/about">
-      Маршрут
-    </ButtonLink>
-  ),
+  render: function RouteExample() {
+    const RouteAnchor = useCallback(
+      ({ to, ...rest }: { to: string } & ComponentPropsWithoutRef<'a'>) => (
+        <a href={to} data-route={to} {...rest} />
+      ),
+      [],
+    );
+
+    return (
+      <ButtonLink component={RouteAnchor} to="/about">
+        Маршрут
+      </ButtonLink>
+    );
+  },
   play: async ({ canvas }) => {
     const link = canvas.getByRole('link', { name: 'Маршрут' });
     await expect(link).toHaveAttribute('data-route', '/about');
@@ -218,7 +243,7 @@ export const Component: Story = {
 
 export const Radius: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <ButtonLink href="#default">стандарт</ButtonLink>
       <ButtonLink href="#small" radius="small">
         small
@@ -246,7 +271,7 @@ export const Radius: Story = {
 
 export const Disabled: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <ButtonLink href="#sink" disabled>
         Заливка
       </ButtonLink>
@@ -283,8 +308,8 @@ export const Disabled: Story = {
 
 export const Square: Story = {
   render: () => (
-    <div style={row}>
-      {sizes.map((size, index) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size, index) => (
         <ButtonLink key={size} href="#square" width="square" size={size} radius="small">
           {index + 1}
         </ButtonLink>
@@ -311,7 +336,7 @@ export const Square: Story = {
 export const SquareInNarrowContainer: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 8, width: 100 }}>
-      {sizes.map((size) => (
+      {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size) => (
         <ButtonLink key={size} data-testid={size} size={size} width="square" href="#square">{size === 'xs' ? '123456' : '7'}</ButtonLink>
       ))}
     </div>

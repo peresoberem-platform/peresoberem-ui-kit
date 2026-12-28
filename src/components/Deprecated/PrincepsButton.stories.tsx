@@ -1,15 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import { PrincepsButton, type PrincepsButtonVariant } from '../../index';
-
-const variants: PrincepsButtonVariant[] = ['main', 'attribute', 'solution'];
+import { PrincepsButton } from '@peresoberem-platform/ui-kit';
 
 const meta = {
   component: PrincepsButton,
   tags: ['autodocs', 'deprecated'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component:
           'Для новых интерфейсов используйте Button. variant: main, attribute или solution, по умолчанию main. halfSize сужает коробку. radius: small, base, large или circle; без пропа угол берётся из ширины окна. disabled снимает заливку, рисует серую обводку 1.5px и не активирует кнопку. children — подпись, Medium, прописными, в одну строку. size, fixedSize и fullWidth нет: коробку задаёт ширина окна.',
@@ -30,7 +29,7 @@ type Story = StoryObj<typeof meta>;
 export const Variants: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-      {variants.map((variant) => (
+      {(['main', 'attribute', 'solution'] as const).map((variant) => (
         <PrincepsButton key={variant} variant={variant}>
           {variant}
         </PrincepsButton>

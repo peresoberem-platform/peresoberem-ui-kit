@@ -1,13 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import { Container } from '../../index';
+import { Container } from '@peresoberem-platform/ui-kit';
 
 const meta = {
   component: Container,
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component:
           'Центрированная коробка на всю ширину родителя. maxWidth: sm, md, lg, xl (по умолчанию) или false. С порога темы коробка не шире него: md 768px, lg 1080px, xl 1440px. Ниже порога потолка нет. sm и false потолок не ставят. fixed добавляет потолок текущего порога, и если подходит ещё и maxWidth, берётся меньший. Отступ 20px со всех сторон, внутри max-width. disableGutters убирает левый и правый, disableVerticalGutters — верхний и нижний. Серый и голубой фон в примерах только для наглядности.',
@@ -15,14 +16,15 @@ const meta = {
     },
   },
   args: {
+    className: 'bg-general-grey-light',
     maxWidth: 'xl',
     fixed: false,
     disableGutters: false,
     children: 'Содержимое страницы',
   },
-  render: ({ children, className, ...args }) => (
-    <Container {...args} className={['bg-general-grey-light', className].filter(Boolean).join(' ')}>
-      <div className="bg-general-blue-light">{children}</div>
+  render: (args) => (
+    <Container {...args}>
+      <div className="bg-general-blue-light">{args.children}</div>
     </Container>
   ),
   argTypes: {
@@ -37,21 +39,16 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-function frame(width: number, height: number) {
+function frameParameters(width: number, height: number) {
   return {
-    parameters: {
-      viewport: {
-        options: {
-          frame: {
-            name: `${width}x${height}`,
-            styles: { width: `${width}px`, height: `${height}px` },
-            type: 'desktop',
-          },
+    viewport: {
+      options: {
+        frame: {
+          name: `${width}x${height}`,
+          styles: { width: `${width}px`, height: `${height}px` },
+          type: 'desktop',
         },
       },
-    },
-    globals: {
-      viewport: { value: 'frame', isRotated: false },
     },
   } as const;
 }
@@ -61,7 +58,8 @@ function box(canvas: { getByText: (text: string) => HTMLElement }) {
 }
 
 export const Default: Story = {
-  ...frame(1920, 1080),
+  parameters: frameParameters(1920, 1080),
+  globals: { viewport: { value: 'frame', isRotated: false } },
   play: async ({ canvas }) => {
     const node = box(canvas);
     const view = node.ownerDocument.defaultView;
@@ -77,7 +75,8 @@ export const Default: Story = {
 };
 
 export const Uncapped: Story = {
-  ...frame(1920, 1080),
+  parameters: frameParameters(1920, 1080),
+  globals: { viewport: { value: 'frame', isRotated: false } },
   args: { maxWidth: false },
   play: async ({ canvas }) => {
     const node = box(canvas);
@@ -88,7 +87,8 @@ export const Uncapped: Story = {
 };
 
 export const Fixed: Story = {
-  ...frame(900, 800),
+  parameters: frameParameters(900, 800),
+  globals: { viewport: { value: 'frame', isRotated: false } },
   args: { fixed: true, maxWidth: 'lg' },
   play: async ({ canvas }) => {
     const node = box(canvas);
@@ -103,7 +103,8 @@ export const Fixed: Story = {
 };
 
 export const NoGutters: Story = {
-  ...frame(1920, 1080),
+  parameters: frameParameters(1920, 1080),
+  globals: { viewport: { value: 'frame', isRotated: false } },
   args: { disableGutters: true, children: 'Без боковых' },
   render: () => (
     <div>

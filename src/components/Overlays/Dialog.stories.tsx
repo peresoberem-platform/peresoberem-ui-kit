@@ -1,9 +1,9 @@
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen, waitFor } from 'storybook/test';
 
-import { Button, Dialog, type DialogProps } from '../../index';
+import { Button, Dialog } from '@peresoberem-platform/ui-kit';
 
 const docs = [
   'isOpen показывает окно. onClose вызывается Escape и щелчком по подложке. При showCloseIcon ещё и кнопкой закрытия.',
@@ -14,28 +14,12 @@ const docs = [
   'Footer располагает обычные Button по центру с переносом. Для действий в колонку задайте каждой кнопке width="full".',
 ].join(' ');
 
-function OpenDialog({
-  label = 'Открыть',
-  children,
-  ...props
-}: Omit<DialogProps, 'isOpen' | 'onClose'> & { label?: string; children?: ReactNode }) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <>
-      <Button onClick={() => setOpen(true)}>{label}</Button>
-      <Dialog isOpen={open} onClose={() => setOpen(false)} {...props}>
-        {children}
-      </Dialog>
-    </>
-  );
-}
-
 const meta = {
   component: Dialog,
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component: docs,
       },
@@ -48,32 +32,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const maxWidths = ['xs', 'sm', 'md', 'lg', 'xl', 'full'] as const;
-
-function PlaygroundDialog({ isOpen, onClose, children, ...props }: DialogProps) {
-  const [open, setOpen] = useState(isOpen);
-  const [seenOpen, setSeenOpen] = useState(isOpen);
-
-  if (isOpen !== seenOpen) {
-    setSeenOpen(isOpen);
-    setOpen(isOpen);
-  }
-
-  return (
-    <>
-      <Button onClick={() => setOpen(true)}>Открыть</Button>
-      <Dialog
-        {...props}
-        isOpen={open}
-        onClose={() => {
-          setOpen(false);
-          onClose();
-        }}
-      >
-        {children}
-      </Dialog>
-    </>
-  );
-}
 
 export const Playground: Story = {
   args: {
@@ -91,15 +49,27 @@ export const Playground: Story = {
     variant: { control: 'inline-radio', options: ['base', 'onboarding'] },
     maxWidth: { control: 'inline-radio', options: [...maxWidths] },
   },
-  render: (args) => (
-    <PlaygroundDialog {...args}>
-      <Dialog.Body>Текст окна</Dialog.Body>
-      <Dialog.Footer>
-        <Button color="greyLight">Нет</Button>
-        <Button color="yellowLight">Да</Button>
-      </Dialog.Footer>
-    </PlaygroundDialog>
-  ),
+  render: function DialogExample(args) {
+    const [open, setOpen] = useState(args.isOpen);
+    const [previousOpen, setPreviousOpen] = useState(args.isOpen);
+    if (args.isOpen !== previousOpen) {
+      setPreviousOpen(args.isOpen);
+      setOpen(args.isOpen);
+    }
+
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Открыть</Button>
+        <Dialog {...args} isOpen={open} onClose={() => { setOpen(false); args.onClose(); }}>
+          <Dialog.Body>Текст окна</Dialog.Body>
+          <Dialog.Footer>
+            <Button color="greyLight">Нет</Button>
+            <Button color="yellowLight">Да</Button>
+          </Dialog.Footer>
+        </Dialog>
+      </>
+    );
+  },
   play: async ({ canvas, userEvent }) => {
     const { dialog } = await openFrom(canvas, userEvent);
     expect(dialog).toHaveStyle({ width: '340px' });
@@ -121,15 +91,22 @@ async function openFrom(canvas: { getByRole: (role: string, options: { name: str
 
 export const Basic: Story = {
   args: { isOpen: false, onClose: () => undefined },
-  render: () => (
-    <OpenDialog>
-      <Dialog.Body>Текст окна</Dialog.Body>
-      <Dialog.Footer>
-        <Button color="greyLight">Нет</Button>
-        <Button color="yellowLight">Да</Button>
-      </Dialog.Footer>
-    </OpenDialog>
-  ),
+  render: function DialogExample() {
+    const [open, setOpen] = useState(false);
+
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Открыть</Button>
+        <Dialog isOpen={open} onClose={() => setOpen(false)}>
+          <Dialog.Body>Текст окна</Dialog.Body>
+          <Dialog.Footer>
+            <Button color="greyLight">Нет</Button>
+            <Button color="yellowLight">Да</Button>
+          </Dialog.Footer>
+        </Dialog>
+      </>
+    );
+  },
   play: async ({ canvas, userEvent }) => {
     const { opener, dialog } = await openFrom(canvas, userEvent);
     expect(screen.queryByRole('button', { name: 'Закрыть' })).toBeNull();
@@ -148,11 +125,18 @@ export const Basic: Story = {
 
 export const Backdrop: Story = {
   args: { isOpen: false, onClose: () => undefined },
-  render: () => (
-    <OpenDialog>
-      <Dialog.Body>Щелчок по подложке закрывает окно</Dialog.Body>
-    </OpenDialog>
-  ),
+  render: function DialogExample() {
+    const [open, setOpen] = useState(false);
+
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Открыть</Button>
+        <Dialog isOpen={open} onClose={() => setOpen(false)}>
+          <Dialog.Body>Щелчок по подложке закрывает окно</Dialog.Body>
+        </Dialog>
+      </>
+    );
+  },
   play: async ({ canvas, userEvent }) => {
     await openFrom(canvas, userEvent);
     await userEvent.click(screen.getByRole('button', { name: 'Подложка' }));
@@ -162,11 +146,18 @@ export const Backdrop: Story = {
 
 export const EscapeStays: Story = {
   args: { isOpen: false, onClose: () => undefined },
-  render: () => (
-    <OpenDialog closeOnEscape={false}>
-      <Dialog.Body>Escape не закрывает</Dialog.Body>
-    </OpenDialog>
-  ),
+  render: function DialogExample() {
+    const [open, setOpen] = useState(false);
+
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Открыть</Button>
+        <Dialog closeOnEscape={false} isOpen={open} onClose={() => setOpen(false)}>
+          <Dialog.Body>Escape не закрывает</Dialog.Body>
+        </Dialog>
+      </>
+    );
+  },
   play: async ({ canvas, userEvent }) => {
     await openFrom(canvas, userEvent);
     await userEvent.keyboard('{Escape}');
@@ -176,11 +167,18 @@ export const EscapeStays: Story = {
 
 export const BackdropStays: Story = {
   args: { isOpen: false, onClose: () => undefined },
-  render: () => (
-    <OpenDialog closeOnBackdropClick={false}>
-      <Dialog.Body>Подложка не закрывает</Dialog.Body>
-    </OpenDialog>
-  ),
+  render: function DialogExample() {
+    const [open, setOpen] = useState(false);
+
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Открыть</Button>
+        <Dialog closeOnBackdropClick={false} isOpen={open} onClose={() => setOpen(false)}>
+          <Dialog.Body>Подложка не закрывает</Dialog.Body>
+        </Dialog>
+      </>
+    );
+  },
   play: async ({ canvas, userEvent }) => {
     await openFrom(canvas, userEvent);
     await userEvent.click(screen.getByRole('button', { name: 'Подложка' }));
@@ -190,15 +188,22 @@ export const BackdropStays: Story = {
 
 export const Onboarding: Story = {
   args: { isOpen: false, onClose: () => undefined },
-  render: () => (
-    <OpenDialog variant="onboarding" maxWidth="lg" showCloseIcon>
-      <Dialog.Body>Жёлтая панель</Dialog.Body>
-      <Dialog.Footer>
-        <Button color="black" secondaryColor="white">Нет</Button>
-        <Button color="white">Ок</Button>
-      </Dialog.Footer>
-    </OpenDialog>
-  ),
+  render: function DialogExample() {
+    const [open, setOpen] = useState(false);
+
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Открыть</Button>
+        <Dialog variant="onboarding" maxWidth="lg" showCloseIcon isOpen={open} onClose={() => setOpen(false)}>
+          <Dialog.Body>Жёлтая панель</Dialog.Body>
+          <Dialog.Footer>
+            <Button color="black" secondaryColor="white">Нет</Button>
+            <Button color="white">Ок</Button>
+          </Dialog.Footer>
+        </Dialog>
+      </>
+    );
+  },
   play: async ({ canvas, userEvent }) => {
     const { dialog } = await openFrom(canvas, userEvent);
     expect(dialog).toHaveStyle({
@@ -219,18 +224,25 @@ export const Onboarding: Story = {
 
 export const Parts: Story = {
   args: { isOpen: false, onClose: () => undefined },
-  render: () => (
-    <OpenDialog maxWidth="lg">
-      <Dialog.Body>
-        <Dialog.BodyRow>Первый ряд</Dialog.BodyRow>
-        <Dialog.BodyRow>Второй ряд</Dialog.BodyRow>
-      </Dialog.Body>
-      <Dialog.Footer>
-        <Button color="greyLight">Нет</Button>
-        <Button color="yellowLight">Да</Button>
-      </Dialog.Footer>
-    </OpenDialog>
-  ),
+  render: function DialogExample() {
+    const [open, setOpen] = useState(false);
+
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Открыть</Button>
+        <Dialog maxWidth="lg" isOpen={open} onClose={() => setOpen(false)}>
+          <Dialog.Body>
+            <Dialog.BodyRow>Первый ряд</Dialog.BodyRow>
+            <Dialog.BodyRow>Второй ряд</Dialog.BodyRow>
+          </Dialog.Body>
+          <Dialog.Footer>
+            <Button color="greyLight">Нет</Button>
+            <Button color="yellowLight">Да</Button>
+          </Dialog.Footer>
+        </Dialog>
+      </>
+    );
+  },
   play: async ({ canvas, userEvent }) => {
     await openFrom(canvas, userEvent);
     const first = screen.getByText('Первый ряд');
@@ -250,11 +262,18 @@ export const Parts: Story = {
 
 export const Close: Story = {
   args: { isOpen: false, onClose: () => undefined },
-  render: () => (
-    <OpenDialog showCloseIcon>
-      <Dialog.Body>Крестик в правом верхнем углу</Dialog.Body>
-    </OpenDialog>
-  ),
+  render: function DialogExample() {
+    const [open, setOpen] = useState(false);
+
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Открыть</Button>
+        <Dialog showCloseIcon isOpen={open} onClose={() => setOpen(false)}>
+          <Dialog.Body>Крестик в правом верхнем углу</Dialog.Body>
+        </Dialog>
+      </>
+    );
+  },
   play: async ({ canvas, userEvent }) => {
     const { dialog } = await openFrom(canvas, userEvent);
     const close = screen.getByRole('button', { name: 'Закрыть' });
@@ -272,17 +291,24 @@ export const Close: Story = {
 
 export const AnswerButtons: Story = {
   args: { isOpen: false, onClose: () => undefined },
-  render: () => (
-    <OpenDialog maxWidth="sm">
-      <Dialog.Body>Выберите действие</Dialog.Body>
-      <Dialog.Footer>
-        <Button size="xl" uppercase secondaryColor="black" color="yellowLight">Да</Button>
-        <Button size="xl" uppercase secondaryColor="black" color="greyLight">Нет</Button>
-        <Button size="xl" uppercase secondaryColor="black" color="blueLight">Пройти</Button>
-        <Button disabled disabledVariant="outline" stroke>Закрыто</Button>
-      </Dialog.Footer>
-    </OpenDialog>
-  ),
+  render: function DialogExample() {
+    const [open, setOpen] = useState(false);
+
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Открыть</Button>
+        <Dialog maxWidth="sm" isOpen={open} onClose={() => setOpen(false)}>
+          <Dialog.Body>Выберите действие</Dialog.Body>
+          <Dialog.Footer>
+            <Button size="xl" uppercase secondaryColor="black" color="yellowLight">Да</Button>
+            <Button size="xl" uppercase secondaryColor="black" color="greyLight">Нет</Button>
+            <Button size="xl" uppercase secondaryColor="black" color="blueLight">Пройти</Button>
+            <Button disabled disabledVariant="outline" stroke>Закрыто</Button>
+          </Dialog.Footer>
+        </Dialog>
+      </>
+    );
+  },
   play: async ({ canvas, userEvent }) => {
     await openFrom(canvas, userEvent);
     expect(screen.getByRole('button', { name: 'Да' })).toHaveStyle({ backgroundColor: 'rgb(255, 242, 203)' });
@@ -296,15 +322,22 @@ export const AnswerButtons: Story = {
 
 export const OnboardingButtons: Story = {
   args: { isOpen: false, onClose: () => undefined },
-  render: () => (
-    <OpenDialog variant="onboarding">
-      <Dialog.Footer>
-        <Button color="white" secondaryColor="black" uppercase size="xl">Да</Button>
-        <Button color="black" secondaryColor="white" uppercase size="xl">Нет</Button>
-        <Button color="grey" secondaryColor="white" uppercase size="xl">Пройти</Button>
-      </Dialog.Footer>
-    </OpenDialog>
-  ),
+  render: function DialogExample() {
+    const [open, setOpen] = useState(false);
+
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Открыть</Button>
+        <Dialog variant="onboarding" isOpen={open} onClose={() => setOpen(false)}>
+          <Dialog.Footer>
+            <Button color="white" secondaryColor="black" uppercase size="xl">Да</Button>
+            <Button color="black" secondaryColor="white" uppercase size="xl">Нет</Button>
+            <Button color="grey" secondaryColor="white" uppercase size="xl">Пройти</Button>
+          </Dialog.Footer>
+        </Dialog>
+      </>
+    );
+  },
   play: async ({ canvas, userEvent }) => {
     await openFrom(canvas, userEvent);
     expect(screen.getByRole('button', { name: 'Нет' })).toHaveStyle({ backgroundColor: 'rgb(16, 24, 32)', color: 'rgb(255, 255, 255)' });
@@ -314,19 +347,25 @@ export const OnboardingButtons: Story = {
 
 export const StackedActions: Story = {
   args: { isOpen: false, onClose: () => undefined },
-  render: () => (
-    <OpenDialog maxWidth="sm" showCloseIcon>
-      <Dialog.Body>
-        <Dialog.BodyRow>Поздравляю! Вы создали минимальное количество контента и теперь можете опубликовать кейс, добавить решение или продолжить дополнять.</Dialog.BodyRow>
-        <Dialog.BodyRow><DialogPrimitive.Title className="font-bold">Что выбираете?</DialogPrimitive.Title></Dialog.BodyRow>
-      </Dialog.Body>
-      <Dialog.Footer>
-        <Button width="full" weight="medium" secondaryColor="black" color="yellow" uppercase radius="small">Опубликовать проблему</Button>
-        <Button width="full" weight="medium" secondaryColor="black" color="blue" uppercase radius="small">Добавить решение</Button>
-        <Button width="full" weight="medium" secondaryColor="black" color="greyLight" uppercase radius="small">Продолжить</Button>
-      </Dialog.Footer>
-    </OpenDialog>
-  ),
+  render: function DialogExample() {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Открыть</Button>
+        <Dialog maxWidth="sm" showCloseIcon isOpen={open} onClose={() => setOpen(false)}>
+          <Dialog.Body>
+            <Dialog.BodyRow>Поздравляю! Вы создали минимальное количество контента и теперь можете опубликовать кейс, добавить решение или продолжить дополнять.</Dialog.BodyRow>
+            <Dialog.BodyRow><DialogPrimitive.Title className="font-bold">Что выбираете?</DialogPrimitive.Title></Dialog.BodyRow>
+          </Dialog.Body>
+          <Dialog.Footer>
+            <Button width="full" weight="medium" secondaryColor="black" color="yellow" uppercase radius="small">Опубликовать проблему</Button>
+            <Button width="full" weight="medium" secondaryColor="black" color="blue" uppercase radius="small">Добавить решение</Button>
+            <Button width="full" weight="medium" secondaryColor="black" color="greyLight" uppercase radius="small">Продолжить</Button>
+          </Dialog.Footer>
+        </Dialog>
+      </>
+    );
+  },
   play: async ({ canvas, userEvent }) => {
     const { dialog } = await openFrom(canvas, userEvent);
     expect(dialog.offsetWidth).toBe(260);
@@ -344,11 +383,18 @@ export const StackedActions: Story = {
 
 export const Widths: Story = {
   args: { isOpen: false, onClose: () => undefined },
-  render: () => (
-    <OpenDialog label="Открыть" maxWidth="xs">
-      <Dialog.Body>Узкое</Dialog.Body>
-    </OpenDialog>
-  ),
+  render: function DialogExample() {
+    const [open, setOpen] = useState(false);
+
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Открыть</Button>
+        <Dialog maxWidth="xs" isOpen={open} onClose={() => setOpen(false)}>
+          <Dialog.Body>Узкое</Dialog.Body>
+        </Dialog>
+      </>
+    );
+  },
   play: async ({ canvas, userEvent }) => {
     const { dialog } = await openFrom(canvas, userEvent);
     const expected = Math.min(160, window.innerWidth);

@@ -1,20 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor } from 'storybook/test';
 
-import { Avatar, type AvatarSize } from '../../index';
+import { Avatar, type AvatarSize } from '@peresoberem-platform/ui-kit';
 
 const sizes: AvatarSize[] = ['lg', 'md', 'sm'];
 const diameters: Record<AvatarSize, number> = { lg: 80, md: 40, sm: 30 };
 const annaSrc = 'https://api.dicebear.com/10.x/rings/svg?seed=258f443d';
 const explicitSrc = 'https://api.dicebear.com/10.x/rings/svg?seed=photo';
 const brokenPhoto = 'data:image/png;base64,aaaa';
-const row = { display: 'flex', gap: 12, alignItems: 'center' } as const;
 
 const meta = {
   component: Avatar,
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component:
           'Один компонент Avatar. name обязателен: доступное имя, инициалы (первая буква одного слова или первые буквы первых двух) и адрес https://api.dicebear.com/10.x/rings/svg?seed=<хэш name>, если src не задан. Непустой src заменяет этот адрес. size: lg 80px, md 40px (по умолчанию), sm 30px. Если картинка не загрузилась, круг --color-subjects-base и буквы.',
@@ -51,8 +51,8 @@ export const Playground: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div style={row}>
-      {sizes.map((size) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+      {(['lg', 'md', 'sm'] as const).map((size) => (
         <Avatar key={size} name="Анна" size={size} />
       ))}
     </div>
@@ -95,10 +95,10 @@ export const Photo: Story = {
 
 export const Fallback: Story = {
   render: () => (
-    <div style={row}>
-      <Avatar name="Анна" src={brokenPhoto} />
-      <Avatar name="Иван Петров" size="lg" src={brokenPhoto} />
-      <Avatar name="Я" size="sm" src={brokenPhoto} />
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+      <Avatar name="Анна" src={'data:image/png;base64,aaaa'} />
+      <Avatar name="Иван Петров" size="lg" src={'data:image/png;base64,aaaa'} />
+      <Avatar name="Я" size="sm" src={'data:image/png;base64,aaaa'} />
     </div>
   ),
   play: async ({ canvas }) => {

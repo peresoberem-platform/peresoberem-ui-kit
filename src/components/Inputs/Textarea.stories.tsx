@@ -1,20 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, waitFor } from 'storybook/test';
 
-import { Field, Textarea } from '../../index';
+import { Field, Textarea } from '@peresoberem-platform/ui-kit';
 
 const meta = {
   component: Textarea,
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component: 'Многострочное поле. rows задаёт начальную высоту, по умолчанию 3 строки. Передайте placeholder, value или defaultValue, onValueChange, required и disabled. Для подписи, пояснения и ошибки используйте Field.Root, Field.Label, Field.Description и Field.Error.',
       },
     },
   },
   decorators: [(Story) => <div className="w-full max-w-[520px]"><Story /></div>],
-  args: { placeholder: 'Описание', onChange: fn(), onValueChange: fn() },
+  args: { placeholder: 'Описание' },
   render: (args) => (
     <Field.Root name="description">
       <Field.Label>Описание проекта</Field.Label>
@@ -28,6 +29,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
+  args: { onChange: fn(), onValueChange: fn() },
   play: async ({ args, canvas, userEvent }) => {
     const control = canvas.getByRole('textbox', { name: 'Описание проекта' });
     await expect(control.tagName).toBe('TEXTAREA');
