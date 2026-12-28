@@ -55,11 +55,15 @@ Category paints SHALL keep the steps `base`, `medium`, and `light` for subjects,
 - **THEN** it has `base` and `selected` and does not rename `selected` to `light`
 
 ### Requirement: Alpha paints
-The theme SHALL provide `general-black` and `general-white` at 25% and at 50% opacity. Press shadows SHALL reference those paints.
+The theme SHALL provide `general-black` and `general-white` at 25% and at 50% opacity. Press shadows and the raised surface shadow SHALL reference those paints.
 
 #### Scenario: Press shadow on dark
 - **WHEN** a consumer reads the press shadow used on a dark fill
 - **THEN** its color is the 50% white paint, not a separate raw color
+
+#### Scenario: Raised shadow color
+- **WHEN** a consumer reads the raised surface shadow
+- **THEN** its color is the 25% black paint, not a separate raw color
 
 ### Requirement: Shared measures
 The theme SHALL keep radii 5px, 10px, 20px, and full circle, named `small`, `base`, `large`, and `circle`, the sans font, and the press transition. It SHALL add a 1.5px border width and font weights 300, 400, 500, and 700. It SHALL add one focus ring of 2px in `general-emerald` with a 2px offset. Button heights and dialog widths SHALL NOT become theme tokens. Type size and line height live in the type scale, not as a separate list of pairs.
@@ -216,3 +220,14 @@ A live component that shows running text SHALL take its font size from one of th
 #### Scenario: Avatar initials
 - **WHEN** a consumer reads the type styles
 - **THEN** the avatar initial sizes are not among them
+
+### Requirement: Raised surface shadow
+The theme SHALL provide one raised surface shadow. The shadow SHALL be 0 offset, 6px blur, and the `general-black` paint at 25% opacity. `Paper` SHALL take its shadow from that theme shadow.
+
+#### Scenario: Host reads the raised shadow
+- **WHEN** a consumer reads the raised surface shadow
+- **THEN** the shadow is 0 offset, 6px blur, and `general-black` at 25% opacity
+
+#### Scenario: Paper uses the named shadow
+- **WHEN** a consumer renders `Paper`
+- **THEN** the paper shadow is the raised surface shadow, not a separate raw shadow
