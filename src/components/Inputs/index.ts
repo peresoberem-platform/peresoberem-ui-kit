@@ -1,6 +1,5 @@
 export * from './Button';
 export * from './Filters';
-export * from './PrincepsButton';
 export { IconButton } from './IconButton';
 export type {
   IconButtonDisabledVariant,

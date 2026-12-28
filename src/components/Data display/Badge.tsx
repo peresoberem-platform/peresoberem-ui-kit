@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
 
+import type { SurfaceWidth } from '../../styles/surfaces/labelSurface.styles';
 import type { IconColor } from '../../icons/color';
 import { labelSurfaceClassName } from '../../styles/surfaces/labelSurface.styles';
 import { LabelSurfaceContent } from '../../surfaces/LabelSurfaceContent';
@@ -21,7 +22,7 @@ export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'child
   stroke?: boolean;
   secondaryColor?: ButtonSecondaryColor;
   size?: ButtonSize;
-  square?: boolean;
+  width?: SurfaceWidth;
   icon?: ReactNode;
   iconPosition?: ButtonIconPosition;
   weight?: ButtonWeight;
@@ -37,7 +38,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
     stroke = false,
     secondaryColor,
     size = 'md',
-    square = false,
+    width = 'auto',
     icon,
     iconPosition = 'start',
     weight = 'normal',
@@ -53,10 +54,10 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
     <span
       ref={ref}
       {...rest}
-      style={{ ...paintStyle(color, secondaryColor), ...style }}
+      style={{ ...paintStyle(color, secondaryColor), ...(typeof width === 'number' && { width }), ...style }}
       className={labelSurfaceClassName({
         size,
-        square,
+        width,
         weight,
         uppercase,
         leadingIcon: icon != null && iconPosition === 'start',

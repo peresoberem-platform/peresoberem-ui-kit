@@ -1,3 +1,4 @@
+import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen, waitFor } from 'storybook/test';
@@ -10,8 +11,7 @@ const docs = [
   'maxWidth: xs 160, sm 260, md 340 (по умолчанию), lg 440, xl 700, full — ширина окна просмотра.',
   'variant: base — светлая панель и крестик 20px, onboarding — жёлтая панель и крестик 40px.',
   'Body — содержимое. BodyRow — ряд, между соседними рядами 20px.',
-  'Footer собирает Dialog.Button или PrincepsButton.',
-  'Dialog.Button: variant confirm (по умолчанию), cancel, skip; size lg 40px / 24, md 40px / 18, sm 30px / 15; disabled по умолчанию выключен. Палитра следует variant окна.',
+  'Footer располагает обычные Button по центру с переносом. Для действий в колонку задайте каждой кнопке width="full".',
 ].join(' ');
 
 const meta = {
@@ -63,8 +63,8 @@ export const Playground: Story = {
         <Dialog {...args} isOpen={open} onClose={() => { setOpen(false); args.onClose(); }}>
           <Dialog.Body>Текст окна</Dialog.Body>
           <Dialog.Footer>
-            <Dialog.Button variant="cancel">Нет</Dialog.Button>
-            <Dialog.Button>Да</Dialog.Button>
+            <Button color="greyLight">Нет</Button>
+            <Button color="yellowLight">Да</Button>
           </Dialog.Footer>
         </Dialog>
       </>
@@ -100,8 +100,8 @@ export const Basic: Story = {
         <Dialog isOpen={open} onClose={() => setOpen(false)}>
           <Dialog.Body>Текст окна</Dialog.Body>
           <Dialog.Footer>
-            <Dialog.Button variant="cancel">Нет</Dialog.Button>
-            <Dialog.Button>Да</Dialog.Button>
+            <Button color="greyLight">Нет</Button>
+            <Button color="yellowLight">Да</Button>
           </Dialog.Footer>
         </Dialog>
       </>
@@ -197,8 +197,8 @@ export const Onboarding: Story = {
         <Dialog variant="onboarding" maxWidth="lg" showCloseIcon isOpen={open} onClose={() => setOpen(false)}>
           <Dialog.Body>Жёлтая панель</Dialog.Body>
           <Dialog.Footer>
-            <Dialog.Button variant="cancel">Нет</Dialog.Button>
-            <Dialog.Button>Ок</Dialog.Button>
+            <Button color="black" secondaryColor="white">Нет</Button>
+            <Button color="white">Ок</Button>
           </Dialog.Footer>
         </Dialog>
       </>
@@ -236,8 +236,8 @@ export const Parts: Story = {
             <Dialog.BodyRow>Второй ряд</Dialog.BodyRow>
           </Dialog.Body>
           <Dialog.Footer>
-            <Dialog.Button variant="cancel">Нет</Dialog.Button>
-            <Dialog.Button>Да</Dialog.Button>
+            <Button color="greyLight">Нет</Button>
+            <Button color="yellowLight">Да</Button>
           </Dialog.Footer>
         </Dialog>
       </>
@@ -252,6 +252,10 @@ export const Parts: Story = {
     const no = screen.getByRole('button', { name: 'Нет' });
     const yes = screen.getByRole('button', { name: 'Да' });
     expect(no.offsetTop).toBe(yes.offsetTop);
+    const footer = no.parentElement!.getBoundingClientRect();
+    const leftSpace = no.getBoundingClientRect().left - footer.left;
+    const rightSpace = footer.right - yes.getBoundingClientRect().right;
+    expect(Math.abs(leftSpace - rightSpace)).toBeLessThan(1);
     expect(screen.queryByRole('button', { name: 'Закрыть' })).toBeNull();
   },
 };
@@ -292,33 +296,27 @@ export const AnswerButtons: Story = {
 
     return (
       <>
-        <Dialog.Button>Вне</Dialog.Button>
         <Button onClick={() => setOpen(true)}>Открыть</Button>
-        <Dialog isOpen={open} onClose={() => setOpen(false)}>
-          <Dialog.Body>Палитра</Dialog.Body>
+        <Dialog maxWidth="sm" isOpen={open} onClose={() => setOpen(false)}>
+          <Dialog.Body>Выберите действие</Dialog.Body>
           <Dialog.Footer>
-            <Dialog.Button variant="confirm" size="lg">Да</Dialog.Button>
-            <Dialog.Button variant="cancel" size="md">Нет</Dialog.Button>
-            <Dialog.Button variant="skip" size="sm">Пройти</Dialog.Button>
-            <Dialog.Button disabled>Закрыто</Dialog.Button>
+            <Button size="xl" uppercase secondaryColor="black" color="yellowLight">Да</Button>
+            <Button size="xl" uppercase secondaryColor="black" color="greyLight">Нет</Button>
+            <Button size="xl" uppercase secondaryColor="black" color="blueLight">Пройти</Button>
+            <Button disabled disabledVariant="outline" stroke>Закрыто</Button>
           </Dialog.Footer>
         </Dialog>
       </>
     );
   },
   play: async ({ canvas, userEvent }) => {
-    const outside = canvas.getByRole('button', { name: 'Вне' });
-    expect(outside).toHaveStyle({ height: '40px', fontSize: '18px', backgroundColor: 'rgb(255, 242, 203)', borderRadius: '10px' });
-    expect(getComputedStyle(outside).minWidth).not.toBe('64px');
-    expect(getComputedStyle(outside).textTransform).toBe('uppercase');
-
-    await userEvent.click(canvas.getByRole('button', { name: 'Открыть' }));
-    expect(screen.getByRole('button', { name: 'Да' })).toHaveStyle({ height: '40px', fontSize: '24px', backgroundColor: 'rgb(255, 242, 203)' });
-    expect(screen.getByRole('button', { name: 'Нет' })).toHaveStyle({ height: '40px', fontSize: '18px', backgroundColor: 'rgb(230, 230, 230)' });
-    expect(screen.getByRole('button', { name: 'Пройти' })).toHaveStyle({ height: '30px', fontSize: '15px', backgroundColor: 'rgb(183, 234, 255)' });
+    await openFrom(canvas, userEvent);
+    expect(screen.getByRole('button', { name: 'Да' })).toHaveStyle({ backgroundColor: 'rgb(255, 242, 203)' });
+    expect(screen.getByRole('button', { name: 'Нет' })).toHaveStyle({ backgroundColor: 'rgb(230, 230, 230)' });
+    expect(screen.getByRole('button', { name: 'Пройти' })).toHaveStyle({ backgroundColor: 'rgb(183, 234, 255)' });
     const locked = screen.getByRole('button', { name: 'Закрыто' });
     expect(locked).toBeDisabled();
-    expect(locked).toHaveStyle({ backgroundColor: 'rgba(0, 0, 0, 0)', color: 'rgb(136, 135, 135)' });
+    expect(locked.offsetTop).toBeGreaterThan(screen.getByRole('button', { name: 'Да' }).offsetTop);
   },
 };
 
@@ -332,10 +330,9 @@ export const OnboardingButtons: Story = {
         <Button onClick={() => setOpen(true)}>Открыть</Button>
         <Dialog variant="onboarding" isOpen={open} onClose={() => setOpen(false)}>
           <Dialog.Footer>
-            <Dialog.Button>Да</Dialog.Button>
-            <Dialog.Button variant="cancel">Нет</Dialog.Button>
-            <Dialog.Button variant="skip">Пройти</Dialog.Button>
-            <Dialog.Button disabled>Закрыто</Dialog.Button>
+            <Button color="white" secondaryColor="black" uppercase size="xl">Да</Button>
+            <Button color="black" secondaryColor="white" uppercase size="xl">Нет</Button>
+            <Button color="grey" secondaryColor="white" uppercase size="xl">Пройти</Button>
           </Dialog.Footer>
         </Dialog>
       </>
@@ -343,14 +340,44 @@ export const OnboardingButtons: Story = {
   },
   play: async ({ canvas, userEvent }) => {
     await openFrom(canvas, userEvent);
-    expect(screen.getByRole('button', { name: 'Да' })).toHaveStyle({ backgroundColor: 'rgb(255, 255, 255)', color: 'rgb(16, 24, 32)' });
     expect(screen.getByRole('button', { name: 'Нет' })).toHaveStyle({ backgroundColor: 'rgb(16, 24, 32)', color: 'rgb(255, 255, 255)' });
-    expect(screen.getByRole('button', { name: 'Пройти' })).toHaveStyle({ backgroundColor: 'rgb(136, 135, 135)', color: 'rgb(255, 255, 255)' });
-    expect(screen.getByRole('button', { name: 'Закрыто' })).toHaveStyle({
-      backgroundColor: 'rgba(0, 0, 0, 0)',
-      color: 'rgb(255, 255, 255)',
-      borderColor: 'rgb(255, 255, 255)',
-    });
+    expect(screen.getByRole('button', { name: 'Пройти' })).toHaveStyle({ backgroundColor: 'rgb(136, 135, 135)' });
+  },
+};
+
+export const StackedActions: Story = {
+  args: { isOpen: false, onClose: () => undefined },
+  render: function DialogExample() {
+    const [open, setOpen] = useState(false);
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Открыть</Button>
+        <Dialog maxWidth="sm" showCloseIcon isOpen={open} onClose={() => setOpen(false)}>
+          <Dialog.Body>
+            <Dialog.BodyRow>Поздравляю! Вы создали минимальное количество контента и теперь можете опубликовать кейс, добавить решение или продолжить дополнять.</Dialog.BodyRow>
+            <Dialog.BodyRow><DialogPrimitive.Title className="font-bold">Что выбираете?</DialogPrimitive.Title></Dialog.BodyRow>
+          </Dialog.Body>
+          <Dialog.Footer>
+            <Button width="full" weight="medium" secondaryColor="black" color="yellow" uppercase radius="small">Опубликовать проблему</Button>
+            <Button width="full" weight="medium" secondaryColor="black" color="blue" uppercase radius="small">Добавить решение</Button>
+            <Button width="full" weight="medium" secondaryColor="black" color="greyLight" uppercase radius="small">Продолжить</Button>
+          </Dialog.Footer>
+        </Dialog>
+      </>
+    );
+  },
+  play: async ({ canvas, userEvent }) => {
+    const { dialog } = await openFrom(canvas, userEvent);
+    expect(dialog.offsetWidth).toBe(260);
+    const actions = ['Опубликовать проблему', 'Добавить решение', 'Продолжить']
+      .map(name => screen.getByRole('button', { name }));
+    for (const [index, action] of actions.entries()) {
+      expect(action.offsetWidth).toBe(220);
+      if (index > 0) {
+        const previous = actions[index - 1];
+        expect(action.offsetTop - previous.offsetTop - previous.offsetHeight).toBe(10);
+      }
+    }
   },
 };
 

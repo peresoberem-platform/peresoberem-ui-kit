@@ -5,3 +5,4 @@ export * from './Comment';
 export * from './Notification';
 export * from './CategoryMark';
 export * from './AchievementCard';
+export * from './PrincepsButton';

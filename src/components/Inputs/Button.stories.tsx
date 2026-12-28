@@ -24,7 +24,7 @@ const meta = {
       source: { type: 'dynamic' },
       description: {
         component:
-          'square задаёт ширину по высоте выбранного размера и убирает боковые отступы. Скругление задаёт radius. При square ширина имеет приоритет над fixedSize и fullWidth. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у IconButton, включая yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа угол 10px. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false и сохраняет регистр подписи. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. fixedSize задаёт ширину 180px у xl и 120px у lg, md, sm и xs. fullWidth растягивает кнопку на родителя. disabledVariant: filled, outline или muted, по умолчанию равен variant.',
+          'width принимает число в пикселях, auto (по содержимому, по умолчанию), full (по ширине родителя) или square (по высоте, без боковых отступов). Пример: width={52}, width="auto", width="square" или width="full". Для миграции fixedSize передайте 180 для xl или 120 для остальных размеров. Скругление задаёт radius. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у IconButton, включая yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа угол 10px. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false и сохраняет регистр подписи. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. disabledVariant: filled, outline или muted, по умолчанию равен variant.',
       },
     },
   },
@@ -33,10 +33,8 @@ const meta = {
     variant: 'filled',
     color: 'main',
     size: 'md',
-    square: false,
+    width: 'auto',
     disabled: false,
-    fullWidth: false,
-    fixedSize: false,
     stroke: false,
   },
 } satisfies Meta<typeof Button>;
@@ -234,7 +232,7 @@ export const FixedSize: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size) => (
-        <Button key={size} size={size} fixedSize>
+        <Button key={size} size={size} width={size === 'xl' ? 180 : 120}>
           {size}
         </Button>
       ))}
@@ -251,7 +249,7 @@ export const FixedSize: Story = {
 export const FullWidth: Story = {
   render: () => (
     <div style={{ width: 320 }}>
-      <Button fullWidth>На всю ширину</Button>
+      <Button width="full">На всю ширину</Button>
     </div>
   ),
   play: async ({ canvas }) => {
@@ -321,12 +319,12 @@ export const Square: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size, index) => (
-        <Button key={size} square size={size} radius="small" fixedSize={index === 1 || index === 3} fullWidth={index === 2 || index === 3}>
+        <Button key={size} width="square" size={size} radius="small">
           {index + 1}
         </Button>
       ))}
       <Button>Текст</Button>
-      <Button square={false}>Текст</Button>
+      <Button width="auto">Текст</Button>
     </div>
   ),
   play: async ({ canvas }) => {
@@ -348,7 +346,7 @@ export const SquareInNarrowContainer: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 8, width: 100 }}>
       {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size) => (
-        <Button key={size} data-testid={size} size={size} square fixedSize fullWidth>{size === 'xs' ? '123456' : '7'}</Button>
+        <Button key={size} data-testid={size} size={size} width="square">{size === 'xs' ? '123456' : '7'}</Button>
       ))}
     </div>
   ),
@@ -358,5 +356,23 @@ export const SquareInNarrowContainer: Story = {
       const side = parseFloat(heights[size]);
       expect(root.getBoundingClientRect()).toMatchObject({ width: side, height: side });
     }
+  },
+};
+
+export const WidthModes: Story = {
+  render: () => (
+    <div style={{ display: 'grid', width: 260 }}>
+      <Button>А</Button>
+      <Button width="auto">А</Button>
+      <Button width={52}>52</Button>
+      <Button width="full">Ряд</Button>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const [implicit, explicit] = canvas.getAllByText('А');
+    expect(implicit.offsetWidth).toBe(explicit.offsetWidth);
+    expect(implicit.offsetWidth).toBeLessThan(64);
+    expect(canvas.getByText('52').offsetWidth).toBe(52);
+    expect(canvas.getByText('Ряд').offsetWidth).toBe(260);
   },
 };

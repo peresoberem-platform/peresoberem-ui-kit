@@ -2,6 +2,7 @@ import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { forwardRef } from 'react';
 
+import type { SurfaceWidth } from '../../styles/surfaces/labelSurface.styles';
 import type { IconColor } from '../../icons/color';
 import { buttonSurfaceClassName } from '../../styles/surfaces/buttonSurface.styles';
 import { LabelSurfaceContent } from '../../surfaces/LabelSurfaceContent';
@@ -28,9 +29,7 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   secondaryColor?: ButtonSecondaryColor;
   disabledVariant?: ButtonDisabledVariant;
   size?: ButtonSize;
-  square?: boolean;
-  fullWidth?: boolean;
-  fixedSize?: boolean;
+  width?: SurfaceWidth;
   icon?: ReactNode;
   iconPosition?: ButtonIconPosition;
   weight?: ButtonWeight;
@@ -47,9 +46,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     secondaryColor,
     disabledVariant,
     size = 'md',
-    square = false,
-    fullWidth = false,
-    fixedSize = false,
+    width = 'auto',
     icon,
     iconPosition = 'start',
     weight = 'normal',
@@ -66,12 +63,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     <ButtonPrimitive
       ref={ref}
       type={type}
-      style={{ ...paintStyle(color, secondaryColor), ...style }}
+      style={{ ...paintStyle(color, secondaryColor), ...(typeof width === 'number' && { width }), ...style }}
       className={buttonSurfaceClassName({
         size,
-        square,
-        fixedSize,
-        fullWidth,
+        width,
         weight,
         uppercase,
         leadingIcon: icon != null && iconPosition === 'start',

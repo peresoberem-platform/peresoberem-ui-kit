@@ -32,7 +32,7 @@ export const CompleteField: Story = {
   render: (args) => (
     <Field.Root name="title">
       <Field.Label>
-        <Badge aria-hidden square size="xs" radius="circle" weight="medium" className="text-18">1</Badge>
+        <Badge aria-hidden width="square" size="xs" radius="circle" weight="medium" className="text-18">1</Badge>
         Название проекта
       </Field.Label>
       <Field {...args} />

@@ -5,13 +5,13 @@ import { PrincepsButton } from '@peresoberem-platform/ui-kit';
 
 const meta = {
   component: PrincepsButton,
-  tags: ['autodocs', 'beta'],
+  tags: ['autodocs', 'deprecated'],
   parameters: {
     docs: {
       source: { type: 'dynamic' },
       description: {
         component:
-          'variant: main, attribute или solution, по умолчанию main. halfSize сужает коробку. radius: small, base, large или circle; без пропа угол берётся из ширины окна. disabled снимает заливку, рисует серую обводку 1.5px и не активирует кнопку. children — подпись, Medium, прописными, в одну строку. size, fixedSize и fullWidth нет: коробку задаёт ширина окна.',
+          'Для новых интерфейсов используйте Button. variant: main, attribute или solution, по умолчанию main. halfSize сужает коробку. radius: small, base, large или circle; без пропа угол берётся из ширины окна. disabled снимает заливку, рисует серую обводку 1.5px и не активирует кнопку. children — подпись, Medium, прописными, в одну строку. size, fixedSize и fullWidth нет: коробку задаёт ширина окна.',
       },
     },
   },

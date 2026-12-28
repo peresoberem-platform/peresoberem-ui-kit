@@ -1,12 +1,9 @@
-import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
 import {
   createContext,
-  forwardRef,
   useContext,
   useLayoutEffect,
   useRef,
-  type ButtonHTMLAttributes,
   type HTMLAttributes,
   type ReactNode,
 } from 'react';
@@ -14,12 +11,9 @@ import { tv } from '../../styles/tv';
 
 import { IconButton } from '../Inputs/IconButton';
 import CloseIcon from '../../icons/Close';
-import { buttonPress, buttonText } from '../../styles/buttonBase.styles';
 
 export type DialogVariant = 'base' | 'onboarding';
 export type DialogMaxWidth = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full';
-export type DialogButtonVariant = 'confirm' | 'cancel' | 'skip';
-export type DialogButtonSize = 'lg' | 'md' | 'sm';
 
 type DialogContextValue = {
   variant: DialogVariant;
@@ -80,45 +74,6 @@ const footer = tv({
   base: 'flex w-full min-w-0 max-w-full flex-wrap items-center justify-center gap-2',
 });
 
-const answer = tv({
-  extend: buttonText,
-  base: [
-    'w-fit flex-none border-[1.5px] px-4 font-sans leading-none whitespace-nowrap',
-    'disabled:pointer-events-none disabled:cursor-not-allowed disabled:shadow-none',
-  ],
-  variants: {
-    surface: {
-      base: '',
-      onboarding: '',
-    },
-    variant: {
-      confirm: '',
-      cancel: '',
-      skip: '',
-    },
-    size: {
-      lg: 'h-8 text-24',
-      md: 'h-8 text-18',
-      sm: 'h-[30px] px-3 text-15',
-    },
-    disabled: {
-      true: '',
-      false: '',
-    },
-  },
-  compoundVariants: [
-    { surface: 'base', variant: 'confirm', disabled: false, class: [buttonPress(), 'bg-general-yellow-light text-general-black'] },
-    { surface: 'base', variant: 'cancel', disabled: false, class: [buttonPress(), 'bg-general-grey-light text-general-black'] },
-    { surface: 'base', variant: 'skip', disabled: false, class: [buttonPress(), 'bg-general-blue-light text-general-black'] },
-    { surface: 'base', disabled: true, class: 'border-general-grey bg-transparent text-general-grey' },
-    { surface: 'onboarding', variant: 'confirm', disabled: false, class: [buttonPress(), 'bg-general-white text-general-black'] },
-    { surface: 'onboarding', variant: 'cancel', disabled: false, class: [buttonPress({ shadow: 'onDark' }), 'bg-general-black text-general-white'] },
-    { surface: 'onboarding', variant: 'skip', disabled: false, class: [buttonPress({ shadow: 'onGrey' }), 'bg-general-grey text-general-white'] },
-    { surface: 'onboarding', disabled: true, class: 'border-general-white bg-transparent text-general-white' },
-  ],
-  defaultVariants: { surface: 'base', variant: 'confirm', size: 'md', disabled: false },
-});
-
 function CloseButton() {
   const { variant } = useContext(DialogContext);
 
@@ -168,31 +123,6 @@ export function DialogFooter({ children, className, ...rest }: DialogFooterProps
     </div>
   );
 }
-
-export interface DialogButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
-  variant?: DialogButtonVariant;
-  size?: DialogButtonSize;
-  children: ReactNode;
-}
-
-export const DialogButton = forwardRef<HTMLButtonElement, DialogButtonProps>(function DialogButton(
-  { variant = 'confirm', size = 'md', children, className, disabled, ...rest },
-  ref,
-) {
-  const { variant: surface } = useContext(DialogContext);
-
-  return (
-    <ButtonPrimitive
-      ref={ref}
-      className={answer({ surface, variant, size, disabled: Boolean(disabled), className })}
-      disabled={disabled}
-      type="button"
-      {...rest}
-    >
-      {children}
-    </ButtonPrimitive>
-  );
-});
 
 export type DialogProps = {
   isOpen: boolean;
@@ -275,5 +205,4 @@ export const Dialog = Object.assign(DialogRoot, {
   Body: DialogBody,
   BodyRow: DialogBodyRow,
   Footer: DialogFooter,
-  Button: DialogButton,
 });
