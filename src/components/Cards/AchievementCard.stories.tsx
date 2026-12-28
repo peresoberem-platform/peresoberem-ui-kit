@@ -77,8 +77,9 @@ export const Unreceived: Story = {
 
     await expect(copy).toBeVisible();
     await expect(getComputedStyle(copy).webkitLineClamp).toBe('3');
-    await expect(copy.clientHeight).toBeGreaterThanOrEqual(40);
-    await expect(copy.clientHeight).toBeLessThanOrEqual(52);
+    const lineHeight = Number.parseFloat(getComputedStyle(copy).lineHeight);
+    await expect(copy.clientHeight).toBe(3 * lineHeight);
+    await expect(copy.getBoundingClientRect().bottom).toBeLessThanOrEqual(card.getBoundingClientRect().bottom);
     await expect(card.getBoundingClientRect().height).toBe(260);
     await expect(imageBox?.width).toBe(160);
     await expect(imageBox?.height).toBe(160);

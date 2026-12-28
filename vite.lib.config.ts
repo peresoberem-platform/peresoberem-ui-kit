@@ -29,10 +29,11 @@ function bundleTokenStylesheet(): Plugin {
     enforce: 'post',
     writeBundle(options) {
       const dir = options.dir ?? 'dist';
+      const fonts = readFileSync(new URL('./src/fonts.css', import.meta.url), 'utf8');
       const cssPath = `${dir}/index.css`;
       const css = readFileSync(cssPath, 'utf8');
-      if (css.startsWith(tokens)) return;
-      writeFileSync(cssPath, `${tokens}\n${css}`);
+
+      writeFileSync(cssPath, `${fonts}\n${tokens}\n${css}`);
     },
   };
 }
@@ -73,6 +74,10 @@ export default defineConfig({
     {
       name: 'publish-asset-files',
       generateBundle() {
+        const fonts = new URL('./src/fonts/', import.meta.url);
+        for (const name of readdirSync(fonts)) {
+          this.emitFile({ type: 'asset', fileName: `fonts/${name}`, source: readFileSync(new URL(name, fonts)) });
+        }
         const directory = new URL('./src/assets/', import.meta.url);
         for (const file of readdirSync(directory, { withFileTypes: true })) {
           if (file.isFile() && /\.(svg|png)$/.test(file.name)) {

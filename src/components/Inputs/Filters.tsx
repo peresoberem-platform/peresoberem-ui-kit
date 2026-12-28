@@ -47,7 +47,7 @@ const row = tv({
 const trigger = tv({
   base: [
     'inline-flex h-[20px] cursor-pointer items-center gap-[5px] rounded-base border-0',
-    'bg-general-grey-light py-0 pr-[5px] pl-[10px] font-sans text-15 leading-[18px] font-normal text-general-black italic',
+    'bg-general-grey-light py-0 pr-[5px] pl-[10px] font-sans text-15 font-normal text-general-black italic',
     'hover:shadow-[inset_0_1px_2px_var(--color-general-black-25)]',
   ],
 });
@@ -57,7 +57,7 @@ const badges = tv({
 });
 
 const badge = tv({
-  base: 'inline-flex h-[20px] shrink-0 items-center justify-center rounded-base bg-general-black px-[10px] font-normal text-15 leading-[18px] text-general-white italic',
+  base: 'inline-flex h-[20px] shrink-0 items-center justify-center rounded-base bg-general-black px-[10px] font-normal text-15 text-general-white italic',
   variants: {
     count: {
       true: 'size-[20px] rounded-full px-0',
@@ -76,7 +76,7 @@ const positioner = tv({
 const popup = tv({
   base: [
     'flex flex-col items-start gap-[5px] rounded-base bg-general-white p-[10px]',
-    'font-sans text-15 leading-[18px] font-light text-general-black italic',
+    'font-sans text-15 font-light text-general-black italic',
     'shadow-[0_0_4px_0_var(--color-general-black-25)] outline-none',
   ],
 });
@@ -93,7 +93,7 @@ const item = tv({
 const clearButton = tv({
   base: [
     'inline-flex h-[20px] cursor-pointer items-center gap-[5px] rounded-base border-0',
-    'bg-general-grey-light py-0 pr-[5px] pl-[10px] font-sans text-15 leading-[18px] font-normal text-general-black italic',
+    'bg-general-grey-light py-0 pr-[5px] pl-[10px] font-sans text-15 font-normal text-general-black italic',
     'hover:shadow-[inset_0_1px_2px_var(--color-general-black-25)]',
   ],
 });

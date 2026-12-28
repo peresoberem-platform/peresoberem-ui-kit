@@ -20,6 +20,9 @@ const weights = [
 function Typography() {
   return (
     <div className="flex flex-col gap-4 font-sans text-general-black">
+      <p className="text-36" lang="und">
+        <span>Л</span> <i>Л</i>
+      </p>
       {styles.map((style) => (
         <p key={style.name} className={style.name}>
           {style.sample}
@@ -41,7 +44,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Шрифт sans. Стили text-10 (10/12), text-12 (12/15), text-15 (15/18), text-18 (18/20), text-24 (24/26), text-36 (36/40) ставят кегль и высоту строки. Вес отдельно: font-light 300, font-normal 400, font-medium 500, font-large 700.',
+          'Sofia Sans с включённым Stylistic Set 1 (ss01). Стили text-10 (10/12), text-12 (12/15), text-15 (15/18), text-18 (18/20), text-24 (24/26), text-36 (36/40) ставят кегль и высоту строки. Вес отдельно: font-light 300, font-normal 400, font-medium 500, font-large 700.',
       },
     },
   },
@@ -53,10 +56,28 @@ type Story = StoryObj<typeof meta>;
 
 export const Overview: Story = {
   play: async ({ canvas }) => {
+    // In Russian, localized forms can match ss01 even when it is off.
+    // The language-neutral sample isolates the OpenType feature.
+    for (const glyph of canvas.getAllByText('Л')) {
+      const faces = await document.fonts.load(`${getComputedStyle(glyph).fontStyle} 36px "Sofia Sans"`, 'Л');
+      await expect(faces.length).toBeGreaterThan(0);
+      const width = glyph.getBoundingClientRect().width;
+      const reference = glyph.cloneNode(true) as HTMLElement;
+      glyph.after(reference);
+      try {
+        reference.style.fontFeatureSettings = '"ss01" 1';
+        await expect(reference.getBoundingClientRect().width).toBe(width);
+        reference.style.fontFeatureSettings = '"ss01" 0';
+        await expect(reference.getBoundingClientRect().width).not.toBe(width);
+      } finally {
+        reference.remove();
+      }
+    }
+
     for (const style of styles) {
       const line = canvas.getByText(style.sample);
       await expect(line).toHaveStyle({ fontSize: style.size, lineHeight: style.line });
-      await expect(getComputedStyle(line).fontFamily.toLowerCase()).toContain('pf dindisplay pro');
+      await expect(getComputedStyle(line).fontFamily.toLowerCase()).toContain('sofia sans');
     }
 
     for (const weight of weights) {

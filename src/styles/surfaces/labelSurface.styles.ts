@@ -42,6 +42,10 @@ export const labelSurface = tv({
       false: 'normal-case',
     },
   },
+  compoundVariants: [
+    { square: false, leadingIcon: true, class: 'justify-start' },
+    { square: false, trailingIcon: true, class: 'justify-end' },
+  ],
   defaultVariants: {
     size: 'md',
     leadingIcon: false,
