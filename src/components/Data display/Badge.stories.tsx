@@ -1,14 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import { iconColors } from '../../icons/color';
-import SettingIcon from '../../icons/Setting';
-import { Badge, type ButtonSize } from '../../index';
+import SettingIcon from '@peresoberem-platform/ui-kit/icons/Setting';
+import { Badge, type ButtonSize } from '@peresoberem-platform/ui-kit';
+
+const iconColors = [
+  'subjects', 'after', 'reasons', 'departments', 'rules',
+  'ally', 'opposite', 'solution', 'costs', 'stages',
+  'result', 'main', 'yellow', 'black', 'white',
+  'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+  'grey',
+] as const;
 
 const sizes: ButtonSize[] = ['xl', 'lg', 'md', 'sm', 'xs'];
 const heights: Record<ButtonSize, string> = { xl: '40px', lg: '30px', md: '30px', sm: '25px', xs: '20px' };
 const textSizes: Record<ButtonSize, string> = { xl: '18px', lg: '18px', md: '15px', sm: '15px', xs: '15px' };
-const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } as const;
 
 function specifiedBorderWidth(element: Element) {
   let width = '';
@@ -52,6 +58,7 @@ const meta = {
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component:
           'square задаёт ширину по высоте выбранного размера и убирает боковые отступы. Скругление задаёт radius. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у Button, включая yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа угол 10px. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. По умолчанию ширина следует подписи. Корень — span: без фокуса, hover и disabled.',
@@ -87,7 +94,7 @@ export const Playground: Story = {
 
 export const Variants: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <Badge variant="filled">filled</Badge>
       <Badge variant="outline" color="subjects">
         outline
@@ -98,8 +105,8 @@ export const Variants: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div style={row}>
-      {sizes.map((size) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size) => (
         <Badge key={size} size={size} icon={<SettingIcon />}>
           {size}
         </Badge>
@@ -122,8 +129,14 @@ export const Sizes: Story = {
 
 export const SecondaryColor: Story = {
   render: () => (
-    <div style={row}>
-      {iconColors.map((secondaryColor) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {([
+        'subjects', 'after', 'reasons', 'departments', 'rules',
+        'ally', 'opposite', 'solution', 'costs', 'stages',
+        'result', 'main', 'yellow', 'black', 'white',
+        'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+        'grey',
+      ] as const).map((secondaryColor) => (
         <Badge key={secondaryColor} color="black" secondaryColor={secondaryColor}>
           {secondaryColor}
         </Badge>
@@ -134,8 +147,14 @@ export const SecondaryColor: Story = {
 
 export const Colors: Story = {
   render: () => (
-    <div style={row}>
-      {iconColors.map((color) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {([
+        'subjects', 'after', 'reasons', 'departments', 'rules',
+        'ally', 'opposite', 'solution', 'costs', 'stages',
+        'result', 'main', 'yellow', 'black', 'white',
+        'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+        'grey',
+      ] as const).map((color) => (
         <Badge key={color} color={color}>
           {color}
         </Badge>
@@ -155,7 +174,7 @@ export const Colors: Story = {
 
 export const Stroke: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <Badge>Без обводки</Badge>
       <Badge stroke>Обводка</Badge>
     </div>
@@ -173,7 +192,7 @@ export const Stroke: Story = {
 
 export const WithIcon: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <Badge icon={<SettingIcon />}>С иконкой</Badge>
       <Badge>Коротко</Badge>
       <Badge>Длинная подпись значка</Badge>
@@ -203,7 +222,7 @@ export const IconPosition: Story = {
 
 export const Weight: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <Badge weight="light">light</Badge>
       <Badge weight="large">large</Badge>
     </div>
@@ -216,7 +235,7 @@ export const Weight: Story = {
 
 export const Radius: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <Badge>стандарт</Badge>
       <Badge radius="small">small</Badge>
       <Badge radius="base">base</Badge>
@@ -243,8 +262,8 @@ export const Uppercase: Story = {
 
 export const Square: Story = {
   render: () => (
-    <div style={row}>
-      {sizes.map((size, index) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size, index) => (
         <Badge key={size} square size={size} radius="small">
           {index + 1}
         </Badge>
@@ -271,7 +290,7 @@ export const Square: Story = {
 export const SquareInNarrowContainer: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 8, width: 100 }}>
-      {sizes.map((size) => (
+      {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size) => (
         <Badge key={size} data-testid={size} size={size} square>{size === 'xs' ? '123456' : '7'}</Badge>
       ))}
     </div>

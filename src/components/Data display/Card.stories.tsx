@@ -1,21 +1,21 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import { useState } from 'react';
-import Comments from '../../icons/Comments';
-import Like from '../../icons/Like';
-import Doublelike from '../../icons/Doublelike';
-import Dislike from '../../icons/Dislike';
-import Favorite from '../../icons/Favorite';
-import Minus from '../../icons/Minus';
-import Plus from '../../icons/Plus';
-import Money from '../../icons/Money';
-import { Badge, Button, Card, CounterBadge, Flex, Grid, IconButton, TextLink, UserBox } from '../../index';
+import Comments from '@peresoberem-platform/ui-kit/icons/Comments';
+import Like from '@peresoberem-platform/ui-kit/icons/Like';
+import Doublelike from '@peresoberem-platform/ui-kit/icons/Doublelike';
+import Dislike from '@peresoberem-platform/ui-kit/icons/Dislike';
+import Favorite from '@peresoberem-platform/ui-kit/icons/Favorite';
+import Minus from '@peresoberem-platform/ui-kit/icons/Minus';
+import Plus from '@peresoberem-platform/ui-kit/icons/Plus';
+import Money from '@peresoberem-platform/ui-kit/icons/Money';
+import { Badge, Button, Card, CounterBadge, Flex, Grid, IconButton, TextLink, UserBox } from '@peresoberem-platform/ui-kit';
 
 const meta = {
   component: Card.Root,
   tags: ['autodocs', 'beta'],
   parameters: {
-    docs: { description: { component:
+    docs: { source: { type: 'dynamic' }, description: { component:
       'Card.Root задаёт поверхность (variant, radius, stroke, backgroundColor, color) и раскладку (direction, gap, padding). Card.Section группирует детей и принимает direction, gap и padding. Шаг gap и padding равен 5px. Padding задаёт общий отступ со всех сторон. Для разных сторон передайте классы через className. Card.Title принимает as (h1–h6, по умолчанию h2) и color. Card.Description выводит абзац с необязательным color. Текст наследует цвет карточки.' } },
   },
   render: args => (
@@ -68,44 +68,32 @@ export const Elevated: Story = {
   },
 };
 
-function Photo({ square = false }: { square?: boolean }) {
-  return <div aria-hidden className={`shrink-0 rounded-small bg-general-grey-light ${square ? 'size-[150px]' : 'aspect-[320/169] w-full'}`} />;
-}
-
-const projectTitle = 'Архитектурное решение дворов';
-const projectText = 'Предлагаем соединить три двора пешеходной дорожкой. У входов появятся скамейки и освещение, а у детской площадки — сад с дождевым поливом.';
-
-const reasons = [
-  'Пешеходные маршруты сложились после строительства домов. Существующие дорожки ведут к подъездам, а кратчайший путь к остановке проходит по газону.',
-  'Вода с парковки стекает к тропинке. Ливневый сток находится выше уровня грунта, поэтому после дождя вода остаётся на пути несколько дней.',
-  'Фонари освещают въезды во дворы. На участке между домами свет перекрывают деревья, и вечером жители выбирают более длинный путь.',
-];
-
-function Budget() {
-  return <Card.Section gap={1} className="items-start">
-    <CounterBadge value={500} icon={<Money />} iconPosition="end" />
-    <Card.Description className="italic">Бюджет проекта</Card.Description>
-  </Card.Section>;
-}
-
-function downloadCalendar() {
-  const event = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//UI Kit//Card Usage//RU', 'BEGIN:VEVENT',
-    'UID:courtyard-vote@ui-kit.example', 'DTSTAMP:20261001T000000Z', 'DTSTART;VALUE=DATE:20261008',
-    'SUMMARY:Завершение голосования', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
-  const url = URL.createObjectURL(new Blob([event], { type: 'text/calendar' }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'courtyard-vote.ics';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 export const Usage: Story = {
   parameters: {
     controls: { disable: true },
-    docs: { source: { type: 'code' } },
   },
   render: function UsageGallery() {
+    const projectTitle = 'Архитектурное решение дворов';
+    const projectText = 'Предлагаем соединить три двора пешеходной дорожкой. У входов появятся скамейки и освещение, а у детской площадки — сад с дождевым поливом.';
+
+    const reasons = [
+      'Пешеходные маршруты сложились после строительства домов. Существующие дорожки ведут к подъездам, а кратчайший путь к остановке проходит по газону.',
+      'Вода с парковки стекает к тропинке. Ливневый сток находится выше уровня грунта, поэтому после дождя вода остаётся на пути несколько дней.',
+      'Фонари освещают въезды во дворы. На участке между домами свет перекрывают деревья, и вечером жители выбирают более длинный путь.',
+    ];
+
+    function downloadCalendar() {
+      const event = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//UI Kit//Card Usage//RU', 'BEGIN:VEVENT',
+        'UID:courtyard-vote@ui-kit.example', 'DTSTAMP:20261001T000000Z', 'DTSTART;VALUE=DATE:20261008',
+        'SUMMARY:Завершение голосования', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+      const url = URL.createObjectURL(new Blob([event], { type: 'text/calendar' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'courtyard-vote.ics';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     const [expanded, setExpanded] = useState(false);
     const [amount, setAmount] = useState(0);
 
@@ -163,13 +151,16 @@ export const Usage: Story = {
                 avatar={<span aria-hidden className="inline-grid size-8 place-items-center rounded-circle bg-general-blue-light">АУ</span>}
                 icon={<Favorite />}
               />
-              <Photo />
+              <div aria-hidden className="shrink-0 rounded-small bg-general-grey-light aspect-[320/169] w-full" />
               <Card.Title>{projectTitle}</Card.Title>
               <Card.Description>{projectText}</Card.Description>
             </Card.Section>
             <TextLink href="#project-discussion" className="self-end" iconPosition="end">Обсуждение проекта</TextLink>
             <Flex justify="space-between" gap={2}>
-              <Budget />
+              <Card.Section gap={1} className="items-start">
+                <CounterBadge value={500} icon={<Money />} iconPosition="end" />
+                <Card.Description className="italic">Бюджет проекта</Card.Description>
+              </Card.Section>
               <Card.Description className="max-w-32 text-right italic">Голосование продлится до 8 октября. Ожидайте!</Card.Description>
             </Flex>
             <Button className="self-center" size="sm" onClick={downloadCalendar}>Добавить в календарь</Button>
@@ -183,14 +174,17 @@ export const Usage: Story = {
               icon={<Favorite />}
             />
             <Flex wrap="wrap" gap={2}>
-              <Photo square />
+              <div aria-hidden className="shrink-0 rounded-small bg-general-grey-light size-[150px]" />
               <Card.Section gap={2} className="min-w-0 flex-[1_1_240px] justify-between">
                 <Card.Title>{projectTitle}</Card.Title>
                 <Card.Description>{projectText}</Card.Description>
                 <TextLink href="#project-discussion" className="self-end" iconPosition="end">Обсуждение проекта</TextLink>
               </Card.Section>
               <Card.Section gap={4} className="items-end">
-                <Budget />
+                <Card.Section gap={1} className="items-start">
+                  <CounterBadge value={500} icon={<Money />} iconPosition="end" />
+                  <Card.Description className="italic">Бюджет проекта</Card.Description>
+                </Card.Section>
                 <Card.Section className="items-end pt-1" data-testid="contribution">
                   <Flex align="center" gap={1}>
                     <IconButton size="xs" aria-label="Уменьшить взнос" disabled={!amount} icon={<Minus />} onClick={() => setAmount(amount - 1)} />
@@ -220,8 +214,12 @@ export const Usage: Story = {
     await expect(canvas.getByTestId('contribution')).toHaveStyle({ paddingTop: '5px' });
     await userEvent.click(canvas.getByRole('button', { name: 'Читать далее' }));
     await userEvent.click(canvas.getByRole('button', { name: 'Свернуть' }));
+    await expect(canvas.getByRole('button', { name: 'Читать далее' })).toBeVisible();
     await userEvent.click(canvas.getByRole('button', { name: 'Увеличить взнос' }));
     await expect(canvas.getByLabelText('Сумма взноса')).toHaveTextContent('1');
-    await userEvent.click(canvas.getByRole('button', { name: 'Уменьшить взнос' }));
+    const decrease = canvas.getByRole('button', { name: 'Уменьшить взнос' });
+    await userEvent.click(decrease);
+    await expect(canvas.getByLabelText('Сумма взноса')).toHaveTextContent('0');
+    await expect(decrease).toBeDisabled();
   },
 };

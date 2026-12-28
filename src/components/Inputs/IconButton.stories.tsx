@@ -1,39 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import ArrowRightIcon from '../../icons/ArrowRight';
-import SettingIcon from '../../icons/Setting';
-import { IconButton, type IconColor } from '../../index';
-
-const colors: IconColor[] = [
-  'subjects',
-  'after',
-  'reasons',
-  'departments',
-  'rules',
-  'ally',
-  'opposite',
-  'solution',
-  'costs',
-  'stages',
-  'result',
-  'main',
-  'yellow',
-  'black',
-  'white',
-  'blueLight',
-  'blue',
-  'emerald',
-  'yellowLight',
-  'greyLight',
-  'grey',
-];
+import ArrowRightIcon from '@peresoberem-platform/ui-kit/icons/ArrowRight';
+import SettingIcon from '@peresoberem-platform/ui-kit/icons/Setting';
+import { IconButton } from '@peresoberem-platform/ui-kit';
 
 const meta = {
   component: IconButton,
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component:
           'size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main, emerald, yellowLight, greyLight и grey, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. radius: small, base, large или circle; без пропа кнопка остаётся кругом. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. secondaryColor принимает те же имена, что color, и на filled красит иконку. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки. count — необязательное число рядом с иконкой; без пропа числа нет, 0 показывается. Корень всегда button. Размер глифа задаёт врезка кнопки, цвет — variant, color и secondaryColor.',
@@ -54,8 +31,6 @@ const meta = {
 export default meta;
 
 type Story = StoryObj<typeof meta>;
-
-const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } as const;
 
 function specifiedBorderWidth(element: Element) {
   let width = '';
@@ -112,7 +87,7 @@ export const Playground: Story = {
 
 export const Variants: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconButton variant="filled" aria-label="Заливка" icon={<SettingIcon />} />
       <IconButton variant="outline" color="subjects" aria-label="Контур" icon={<SettingIcon />} />
       <IconButton variant="outline" color="main" aria-label="Контур main" icon={<SettingIcon />} />
@@ -137,7 +112,7 @@ export const Variants: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconButton size="lg" aria-label="Большая" icon={<SettingIcon />} />
       <IconButton size="md" aria-label="Средняя" icon={<SettingIcon />} />
       <IconButton size="sm" aria-label="Маленькая" icon={<SettingIcon />} />
@@ -176,8 +151,14 @@ export const Sizes: Story = {
 
 export const SecondaryColor: Story = {
   render: () => (
-    <div style={row}>
-      {colors.map((secondaryColor) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {([
+        'subjects', 'after', 'reasons', 'departments', 'rules',
+        'ally', 'opposite', 'solution', 'costs', 'stages',
+        'result', 'main', 'yellow', 'black', 'white',
+        'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+        'grey',
+      ] as const).map((secondaryColor) => (
         <IconButton
           key={secondaryColor}
           color="black"
@@ -200,8 +181,14 @@ export const SecondaryColor: Story = {
 
 export const Colors: Story = {
   render: () => (
-    <div style={row}>
-      {colors.map((color) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {([
+        'subjects', 'after', 'reasons', 'departments', 'rules',
+        'ally', 'opposite', 'solution', 'costs', 'stages',
+        'result', 'main', 'yellow', 'black', 'white',
+        'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+        'grey',
+      ] as const).map((color) => (
         <IconButton key={color} color={color} aria-label={color} icon={<SettingIcon />} />
       ))}
     </div>
@@ -259,7 +246,7 @@ export const OutlineGrey: Story = {
 
 export const Radius: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconButton radius="small" aria-label="small" icon={<SettingIcon />} />
       <IconButton radius="base" aria-label="base" icon={<SettingIcon />} />
       <IconButton radius="large" aria-label="large" icon={<SettingIcon />} />
@@ -286,7 +273,7 @@ export const Radius: Story = {
 
 export const Stroke: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconButton aria-label="Без обводки" icon={<SettingIcon />} />
       <IconButton stroke aria-label="С обводкой" icon={<SettingIcon />} />
     </div>
@@ -306,7 +293,7 @@ export const Stroke: Story = {
 
 export const Rotated: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconButton variant="filled" color="white" aria-label="Прямая" icon={<ArrowRightIcon />} />
       <IconButton
         variant="filled"
@@ -325,7 +312,7 @@ export const Rotated: Story = {
 
 export const Count: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconButton count={3} aria-label="Заливка 3" icon={<SettingIcon />} />
       <IconButton variant="outline" color="subjects" count={3} aria-label="Контур 3" icon={<SettingIcon />} />
       <IconButton variant="outline" count={3} aria-label="Контур main 3" icon={<SettingIcon />} />
@@ -389,7 +376,7 @@ export const Count: Story = {
 
 export const CountDisabled: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconButton disabled count={3} aria-label="Заливка 3" icon={<SettingIcon />} />
       <IconButton variant="outline" color="subjects" disabled count={3} aria-label="Контур 3" icon={<SettingIcon />} />
     </div>
@@ -413,7 +400,7 @@ export const CountDisabled: Story = {
 
 export const Disabled: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconButton disabled aria-label="Заливка" icon={<SettingIcon />} />
       <IconButton variant="outline" color="subjects" disabled aria-label="Контур" icon={<SettingIcon />} />
       <IconButton

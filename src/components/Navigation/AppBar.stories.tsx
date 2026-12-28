@@ -1,11 +1,12 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react';
-import { Component } from 'react';
+import { Component, useCallback } from 'react';
+import { Controls, Description, Primary, Title } from '@storybook/addon-docs/blocks';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor } from 'storybook/test';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 
-import { AppBar } from '../../index';
+import { AppBar } from '@peresoberem-platform/ui-kit';
 import { LogoWordmark, LogoWordmarkWhite } from '@peresoberem-platform/ui-kit/assets';
 import LogoIcon from '@peresoberem-platform/ui-kit/icons/Logo';
 import LogoWhiteIcon from '@peresoberem-platform/ui-kit/icons/LogoWhite';
@@ -25,26 +26,16 @@ const account = { name: 'Анна', isAuthenticated: true };
 const downCaret = 'M15 22.5L24 10.5H6L15 22.5Z';
 const rightCaret = 'M22.5 15L10.5 6V24L22.5 15Z';
 
-function RouteAnchor({ to, ...rest }: { to: string } & ComponentPropsWithoutRef<'a'>) {
-  return <a {...rest} href={to} data-route={to} />;
-}
-
-function frame(width: number, height: number) {
+function frameParameters(width: number, height: number) {
   return {
-    parameters: {
-      docs: { disable: true },
-      viewport: {
-        options: {
-          frame: {
-            name: `${width}x${height}`,
-            styles: { width: `${width}px`, height: `${height}px` },
-            type: width < 768 ? 'mobile' : 'desktop',
-          },
+    viewport: {
+      options: {
+        frame: {
+          name: `${width}x${height}`,
+          styles: { width: `${width}px`, height: `${height}px` },
+          type: width < 768 ? 'mobile' : 'desktop',
         },
       },
-    },
-    globals: {
-      viewport: { value: 'frame', isRotated: false },
     },
   } as const;
 }
@@ -151,6 +142,15 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
     docs: {
+      source: { type: 'dynamic' },
+      page: () => (
+        <>
+          <Title />
+          <Description />
+          <Primary />
+          <Controls />
+        </>
+      ),
       description: {
         component:
           'color: emerald или white, по умолчанию emerald. breakpoints задаёт md, lg и xl. hideView прячет full, short или mobile. links — массив { name, href?, to?, component? }, name: createProblem, login или notification. account: name, src и isAuthenticated. setAccountMenu переписывает пункты «Профиль», «FAQ» и «Выйти». Части: Brand, Menu, Item, Link, Trigger и Content. AppBar.Item ставится прямо в AppBar.Menu. На full в Brand ставят надпись: import { LogoWordmark, LogoWordmarkWhite } from \'@peresoberem-platform/ui-kit/assets\'. На short и mobile — круглую марку: import LogoIcon from \'@peresoberem-platform/ui-kit/icons/Logo\' или import LogoWhiteIcon from \'@peresoberem-platform/ui-kit/icons/LogoWhite\'.',
@@ -167,7 +167,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Docs: Story = {
+export const Overview: Story = {
   render: (args) => (
     <AppBar {...args}>
       <AppBar.Brand full>
@@ -203,7 +203,8 @@ export const Docs: Story = {
 
 export const FullSignIn: Story = {
   name: 'Full - SignIn',
-  ...frame(1440, 900),
+  parameters: frameParameters(1440, 900),
+  globals: { viewport: { value: 'frame', isRotated: false } },
   args: {
     links: signedInLinks,
     account,
@@ -212,39 +213,48 @@ export const FullSignIn: Story = {
       { name: 'settings', label: 'Настройки', href: '#settings#' },
     ],
   },
-  render: (args) => (
-    <AppBar aria-label="Полоса" {...args}>
-      <AppBar.Brand full>
-        <LogoWordmark />
-      </AppBar.Brand>
-      <AppBar.Brand short mobile>
-        <LogoIcon />
-      </AppBar.Brand>
-      <AppBar.Menu>
-          <AppBar.Item>
-            <AppBar.Trigger>Миссия</AppBar.Trigger>
-            <AppBar.Content>
-              <AppBar.Link href="#Открытые#">Открытые</AppBar.Link>
-              <AppBar.Link component={RouteAnchor} to="#Маршрут#">
-                Маршрут
-              </AppBar.Link>
-            </AppBar.Content>
-          </AppBar.Item>
-          <AppBar.Item>
-            <AppBar.Link href="#Кейсы#">Кейсы</AppBar.Link>
-          </AppBar.Item>
-          <AppBar.Item>
-            <AppBar.Link href="#Мероприятия#">Мероприятия</AppBar.Link>
-          </AppBar.Item>
-          <AppBar.Item>
-            <AppBar.Link href="#Команда#">Команда</AppBar.Link>
-          </AppBar.Item>
-          <AppBar.Item>
-            <AppBar.Link href="#Контакты#">Контакты</AppBar.Link>
-          </AppBar.Item>
-      </AppBar.Menu>
-    </AppBar>
-  ),
+  render: function RouteExample(args) {
+    const RouteAnchor = useCallback(
+      ({ to, ...rest }: { to: string } & ComponentPropsWithoutRef<'a'>) => (
+        <a {...rest} href={to} data-route={to} />
+      ),
+      [],
+    );
+
+    return (
+      <AppBar aria-label="Полоса" {...args}>
+        <AppBar.Brand full>
+          <LogoWordmark />
+        </AppBar.Brand>
+        <AppBar.Brand short mobile>
+          <LogoIcon />
+        </AppBar.Brand>
+        <AppBar.Menu>
+            <AppBar.Item>
+              <AppBar.Trigger>Миссия</AppBar.Trigger>
+              <AppBar.Content>
+                <AppBar.Link href="#Открытые#">Открытые</AppBar.Link>
+                <AppBar.Link component={RouteAnchor} to="#Маршрут#">
+                  Маршрут
+                </AppBar.Link>
+              </AppBar.Content>
+            </AppBar.Item>
+            <AppBar.Item>
+              <AppBar.Link href="#Кейсы#">Кейсы</AppBar.Link>
+            </AppBar.Item>
+            <AppBar.Item>
+              <AppBar.Link href="#Мероприятия#">Мероприятия</AppBar.Link>
+            </AppBar.Item>
+            <AppBar.Item>
+              <AppBar.Link href="#Команда#">Команда</AppBar.Link>
+            </AppBar.Item>
+            <AppBar.Item>
+              <AppBar.Link href="#Контакты#">Контакты</AppBar.Link>
+            </AppBar.Item>
+        </AppBar.Menu>
+      </AppBar>
+    );
+  },
   play: async ({ canvas, userEvent }) => {
     await expect(window.innerWidth).toBe(1440);
     const signed = visibleBanner(canvas);
@@ -288,7 +298,8 @@ export const FullSignIn: Story = {
 
 export const FullGuest: Story = {
   name: 'Full - Guest',
-  ...frame(1440, 900),
+  parameters: frameParameters(1440, 900),
+  globals: { viewport: { value: 'frame', isRotated: false } },
   render: (args) => (
     <AppBar aria-label="Полоса" {...args}>
       <AppBar.Brand full>
@@ -355,7 +366,8 @@ export const FullGuest: Story = {
 
 export const FullOverflow: Story = {
   name: 'Full - Overflow',
-  ...frame(1440, 900),
+  parameters: frameParameters(1440, 900),
+  globals: { viewport: { value: 'frame', isRotated: false } },
   render: (args) => (
     <AppBar aria-label="Полоса" {...args}>
       <AppBar.Brand full>
@@ -424,7 +436,8 @@ export const FullOverflow: Story = {
 
 export const ShortSignIn: Story = {
   name: 'Short - SignIn',
-  ...frame(1080, 800),
+  parameters: frameParameters(1080, 800),
+  globals: { viewport: { value: 'frame', isRotated: false } },
   args: {
     links: signedInLinks,
     account,
@@ -493,7 +506,8 @@ export const ShortSignIn: Story = {
 
 export const ShortGuest: Story = {
   name: 'Short - Guest',
-  ...frame(1080, 800),
+  parameters: frameParameters(1080, 800),
+  globals: { viewport: { value: 'frame', isRotated: false } },
   render: (args) => (
     <AppBar aria-label="Полоса" {...args}>
       <AppBar.Brand full>
@@ -561,48 +575,58 @@ export const ShortGuest: Story = {
 
 export const MobileSignIn: Story = {
   name: 'Mobile - SignIn',
-  ...frame(767, 800),
+  parameters: frameParameters(767, 800),
+  globals: { viewport: { value: 'frame', isRotated: false } },
   args: {
     links: signedInLinks,
     account,
   },
-  render: (args) => (
-    <AppBar aria-label="Полоса" {...args}>
-      <AppBar.Brand full>
-        <LogoWordmark />
-      </AppBar.Brand>
-      <AppBar.Brand short mobile>
-        <LogoIcon />
-      </AppBar.Brand>
-      <AppBar.Menu>
-          <AppBar.Item>
-            <AppBar.Trigger>Миссия</AppBar.Trigger>
-            <AppBar.Content>
-              <AppBar.Link href="#Открытые#">Открытые</AppBar.Link>
-              <AppBar.Link component={RouteAnchor} to="#Маршрут#">
-                Маршрут
-              </AppBar.Link>
-            </AppBar.Content>
-          </AppBar.Item>
-          <AppBar.Item>
-            <AppBar.Trigger>Кейсы</AppBar.Trigger>
-            <AppBar.Content>
-              <AppBar.Link href="#ВсеКейсы#">Все кейсы</AppBar.Link>
-              <AppBar.Link href="#АрхивКейсов#">Архив</AppBar.Link>
-            </AppBar.Content>
-          </AppBar.Item>
-          <AppBar.Item>
-            <AppBar.Link href="#Мероприятия#">Мероприятия</AppBar.Link>
-          </AppBar.Item>
-          <AppBar.Item>
-            <AppBar.Link href="#Команда#">Команда</AppBar.Link>
-          </AppBar.Item>
-          <AppBar.Item>
-            <AppBar.Link href="#Контакты#">Контакты</AppBar.Link>
-          </AppBar.Item>
-      </AppBar.Menu>
-    </AppBar>
-  ),
+  render: function RouteExample(args) {
+    const RouteAnchor = useCallback(
+      ({ to, ...rest }: { to: string } & ComponentPropsWithoutRef<'a'>) => (
+        <a {...rest} href={to} data-route={to} />
+      ),
+      [],
+    );
+
+    return (
+      <AppBar aria-label="Полоса" {...args}>
+        <AppBar.Brand full>
+          <LogoWordmark />
+        </AppBar.Brand>
+        <AppBar.Brand short mobile>
+          <LogoIcon />
+        </AppBar.Brand>
+        <AppBar.Menu>
+            <AppBar.Item>
+              <AppBar.Trigger>Миссия</AppBar.Trigger>
+              <AppBar.Content>
+                <AppBar.Link href="#Открытые#">Открытые</AppBar.Link>
+                <AppBar.Link component={RouteAnchor} to="#Маршрут#">
+                  Маршрут
+                </AppBar.Link>
+              </AppBar.Content>
+            </AppBar.Item>
+            <AppBar.Item>
+              <AppBar.Trigger>Кейсы</AppBar.Trigger>
+              <AppBar.Content>
+                <AppBar.Link href="#ВсеКейсы#">Все кейсы</AppBar.Link>
+                <AppBar.Link href="#АрхивКейсов#">Архив</AppBar.Link>
+              </AppBar.Content>
+            </AppBar.Item>
+            <AppBar.Item>
+              <AppBar.Link href="#Мероприятия#">Мероприятия</AppBar.Link>
+            </AppBar.Item>
+            <AppBar.Item>
+              <AppBar.Link href="#Команда#">Команда</AppBar.Link>
+            </AppBar.Item>
+            <AppBar.Item>
+              <AppBar.Link href="#Контакты#">Контакты</AppBar.Link>
+            </AppBar.Item>
+        </AppBar.Menu>
+      </AppBar>
+    );
+  },
   play: async ({ canvas, userEvent }) => {
     await expect(window.innerWidth).toBe(767);
     const signed = await waitFor(() => visibleBanner(canvas));
@@ -707,7 +731,8 @@ export const MobileSignIn: Story = {
 
 export const MobileGuest: Story = {
   name: 'Mobile - Guest',
-  ...frame(767, 800),
+  parameters: frameParameters(767, 800),
+  globals: { viewport: { value: 'frame', isRotated: false } },
   render: (args) => (
     <>
       <AppBar aria-label="Полоса" {...args}>
@@ -849,7 +874,8 @@ export const MobileGuest: Story = {
 
 export const WhiteFull: Story = {
   name: 'White - full',
-  ...frame(1440, 900),
+  parameters: frameParameters(1440, 900),
+  globals: { viewport: { value: 'frame', isRotated: false } },
   args: {
     color: 'white',
     links: guestLinks,
@@ -911,7 +937,8 @@ export const WhiteFull: Story = {
 
 export const WhiteShort: Story = {
   name: 'White - short',
-  ...frame(1080, 800),
+  parameters: frameParameters(1080, 800),
+  globals: { viewport: { value: 'frame', isRotated: false } },
   args: {
     color: 'white',
     links: guestLinks,
@@ -965,7 +992,8 @@ export const WhiteShort: Story = {
 
 export const WhiteMobile: Story = {
   name: 'White - mobile',
-  ...frame(767, 800),
+  parameters: frameParameters(767, 800),
+  globals: { viewport: { value: 'frame', isRotated: false } },
   args: {
     color: 'white',
     links: guestLinks,

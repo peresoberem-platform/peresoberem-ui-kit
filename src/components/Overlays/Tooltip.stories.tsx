@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen, waitFor } from 'storybook/test';
 
-import { Tooltip, type TooltipPlacement } from '../../index';
+import { Tooltip, type TooltipPlacement } from '@peresoberem-platform/ui-kit';
 
 const placements: TooltipPlacement[] = [
   'bottom',
@@ -83,7 +83,7 @@ const meta = {
     ),
   ],
   parameters: {
-    docs: { description: { component: docs } },
+    docs: { source: { type: 'dynamic' }, description: { component: docs } },
   },
   args: {
     title: 'Заголовок подсказки',
@@ -109,17 +109,6 @@ export const Playground: Story = {
   },
 };
 
-const board = {
-  display: 'grid',
-  gridTemplateColumns: 'repeat(3, 340px)',
-  justifyContent: 'center',
-  justifyItems: 'center',
-  rowGap: 140,
-  width: '100%',
-  boxSizing: 'border-box',
-  padding: '96px 24px',
-} as const;
-
 const centered = {
   display: 'flex',
   justifyContent: 'center',
@@ -132,8 +121,8 @@ const centered = {
 
 export const Placements: Story = {
   render: () => (
-    <div style={board}>
-      {placements.map((placement) => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 340px)', justifyContent: 'center', justifyItems: 'center', rowGap: 140, width: '100%', boxSizing: 'border-box', padding: '96px 24px' }}>
+      {([ 'bottom', 'bottom-start', 'bottom-end', 'top', 'top-start', 'top-end'] as const).map((placement) => (
         <Tooltip key={placement} title="Заголовок подсказки" placement={placement} open>
           <button type="button">{placement}</button>
         </Tooltip>
@@ -149,7 +138,7 @@ export const Placements: Story = {
 
 export const Arrow: Story = {
   render: () => (
-    <div style={board}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 340px)', justifyContent: 'center', justifyItems: 'center', rowGap: 140, width: '100%', boxSizing: 'border-box', padding: '96px 24px' }}>
       <Tooltip title="Заголовок подсказки" open>
         <button type="button">Со стрелкой</button>
       </Tooltip>
@@ -166,7 +155,7 @@ export const Arrow: Story = {
 
 export const Open: Story = {
   render: () => (
-    <div style={board}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 340px)', justifyContent: 'center', justifyItems: 'center', rowGap: 140, width: '100%', boxSizing: 'border-box', padding: '96px 24px' }}>
       <Tooltip title="Заголовок подсказки" open>
         <button type="button">Открыта</button>
       </Tooltip>
@@ -197,7 +186,7 @@ function touch(button: HTMLElement, type: 'pointerdown' | 'pointerup') {
 
 export const Triggers: Story = {
   render: () => (
-    <div style={centered}>
+    <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 32, width: '100%', boxSizing: 'border-box', padding: '80px 24px' }}>
       <Tooltip title="Добавить" disableFocusListener>
         <button type="button">Наведение или касание</button>
       </Tooltip>

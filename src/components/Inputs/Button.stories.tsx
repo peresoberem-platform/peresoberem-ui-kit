@@ -1,21 +1,27 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import { iconColors } from '../../icons/color';
-import SettingIcon from '../../icons/Setting';
-import { Button, type ButtonSize } from '../../index';
+import SettingIcon from '@peresoberem-platform/ui-kit/icons/Setting';
+import { Button, type ButtonSize } from '@peresoberem-platform/ui-kit';
+
+const iconColors = [
+  'subjects', 'after', 'reasons', 'departments', 'rules',
+  'ally', 'opposite', 'solution', 'costs', 'stages',
+  'result', 'main', 'yellow', 'black', 'white',
+  'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+  'grey',
+] as const;
 
 const sizes: ButtonSize[] = ['xl', 'lg', 'md', 'sm', 'xs'];
 const heights: Record<ButtonSize, string> = { xl: '40px', lg: '30px', md: '30px', sm: '25px', xs: '20px' };
 const textSizes: Record<ButtonSize, string> = { xl: '18px', lg: '18px', md: '15px', sm: '15px', xs: '15px' };
-
-const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } as const;
 
 const meta = {
   component: Button,
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component:
           'square задаёт ширину по высоте выбранного размера и убирает боковые отступы. Скругление задаёт radius. При square ширина имеет приоритет над fixedSize и fullWidth. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у IconButton, включая yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа угол 10px. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false и сохраняет регистр подписи. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. fixedSize задаёт ширину 180px у xl и 120px у lg, md, sm и xs. fullWidth растягивает кнопку на родителя. disabledVariant: filled, outline или muted, по умолчанию равен variant.',
@@ -54,7 +60,7 @@ export const Playground: Story = {
 
 export const Variants: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <Button variant="filled">filled</Button>
       <Button variant="outline" color="subjects">
         outline
@@ -67,8 +73,8 @@ const iconBox: Record<ButtonSize, number> = { xl: 40, lg: 20, md: 20, sm: 20, xs
 
 export const Sizes: Story = {
   render: () => (
-    <div style={row}>
-      {sizes.map((size) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size) => (
         <Button key={size} size={size} icon={<SettingIcon />}>
           {size}
         </Button>
@@ -96,7 +102,7 @@ export const Sizes: Story = {
 
 export const WithIcon: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <Button icon={<SettingIcon />}>С иконкой</Button>
       <Button>Без иконки</Button>
     </div>
@@ -114,8 +120,14 @@ export const WithIcon: Story = {
 
 export const SecondaryColor: Story = {
   render: () => (
-    <div style={row}>
-      {iconColors.map((secondaryColor) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {([
+        'subjects', 'after', 'reasons', 'departments', 'rules',
+        'ally', 'opposite', 'solution', 'costs', 'stages',
+        'result', 'main', 'yellow', 'black', 'white',
+        'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+        'grey',
+      ] as const).map((secondaryColor) => (
         <Button key={secondaryColor} color="black" secondaryColor={secondaryColor} icon={<SettingIcon />}>
           {secondaryColor}
         </Button>
@@ -134,8 +146,14 @@ export const SecondaryColor: Story = {
 
 export const Colors: Story = {
   render: () => (
-    <div style={row}>
-      {iconColors.map((color) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {([
+        'subjects', 'after', 'reasons', 'departments', 'rules',
+        'ally', 'opposite', 'solution', 'costs', 'stages',
+        'result', 'main', 'yellow', 'black', 'white',
+        'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+        'grey',
+      ] as const).map((color) => (
         <Button key={color} color={color}>
           {color}
         </Button>
@@ -163,7 +181,7 @@ export const Colors: Story = {
 
 export const IconPosition: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <Button icon={<SettingIcon />}>Слева</Button>
       <Button icon={<SettingIcon />} iconPosition="end">
         Справа
@@ -184,7 +202,7 @@ export const IconPosition: Story = {
 
 export const Weight: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <Button weight="light">light</Button>
       <Button weight="normal">normal</Button>
       <Button weight="medium">medium</Button>
@@ -201,7 +219,7 @@ export const Weight: Story = {
 
 export const Uppercase: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <Button>Как есть</Button>
       <Button uppercase>Как есть капс</Button>
     </div>
@@ -214,8 +232,8 @@ export const Uppercase: Story = {
 
 export const FixedSize: Story = {
   render: () => (
-    <div style={row}>
-      {sizes.map((size) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size) => (
         <Button key={size} size={size} fixedSize>
           {size}
         </Button>
@@ -243,7 +261,7 @@ export const FullWidth: Story = {
 
 export const Radius: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <Button>стандарт</Button>
       <Button radius="small">small</Button>
       <Button radius="base">base</Button>
@@ -263,7 +281,7 @@ export const Radius: Story = {
 
 export const Disabled: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <Button disabled>Заливка</Button>
       <Button variant="outline" color="subjects" disabled>
         Контур
@@ -301,8 +319,8 @@ export const Disabled: Story = {
 
 export const Square: Story = {
   render: () => (
-    <div style={row}>
-      {sizes.map((size, index) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size, index) => (
         <Button key={size} square size={size} radius="small" fixedSize={index === 1 || index === 3} fullWidth={index === 2 || index === 3}>
           {index + 1}
         </Button>
@@ -329,7 +347,7 @@ export const Square: Story = {
 export const SquareInNarrowContainer: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 8, width: 100 }}>
-      {sizes.map((size) => (
+      {(['xl', 'lg', 'md', 'sm', 'xs'] as const).map((size) => (
         <Button key={size} data-testid={size} size={size} square fixedSize fullWidth>{size === 'xs' ? '123456' : '7'}</Button>
       ))}
     </div>
