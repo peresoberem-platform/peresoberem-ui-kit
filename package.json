@@ -22,6 +22,8 @@
       "import": "./dist/icons/*.js",
       "require": "./dist/icons/*.cjs"
     },
+    "./assets/*.svg": "./dist/assets/*.svg",
+    "./assets/*.png": "./dist/assets/*.png",
     "./assets": {
       "types": "./dist/assets/index.d.ts",
       "import": "./dist/assets/index.js",
