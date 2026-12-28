@@ -20,26 +20,15 @@ import "@peresoberem-platform/ui-kit/style.css";
 Components are then imported from the package root:
 
 ```tsx
-import { Button, EventCard, Icon } from "@peresoberem-platform/ui-kit";
+import { Card } from "@peresoberem-platform/ui-kit";
 
 export const Example = () => (
-  <>
-    <Button variant="main" size="l">
-      К проблеме
-    </Button>
-
-    <EventCard
-      type="past"
-      title="Воркшоп в Твери"
-      time="19.00"
-      dateParts={["25", "мая", "2024"]}
-      mode="offline"
-      sphere="Город"
-      subtitle="Итоги встречи"
-    />
-
-    <Icon.Like size={20} variant="line" />
-  </>
+  <Card.Root variant="elevated" padding={2}>
+    <Card.Section gap={1}>
+      <Card.Title>Воркшоп в Твери</Card.Title>
+      <Card.Description>Итоги встречи 25 мая</Card.Description>
+    </Card.Section>
+  </Card.Root>
 );
 ```
 
@@ -58,7 +47,8 @@ Their SIL Open Font License is included in `dist/fonts/OFL.txt`.
 | Group | Components |
 |---|---|
 | Buttons | `Button`, `IconButton`, `PrincepsButton`, `ProfileCategoryButton` |
-| Cards | `EventCard`, `CatalogCard`, `AchiveCard`, `CardText`, `CardFooterStat` |
+| Data display | `Card` |
+| Deprecated | `AchievementCard` |
 | Comments | `Comment` |
 | Navigation | `Header`, `HeaderLogo`, `HeaderMenuLink`, `BreadcrumbLinks`, `SolutionsTopper`, `Pagination` (составной ряд: `Item`, `Link`, `Previous`, `Next`, `Ellipsis`), `CaretCategoryIcon` |
 | User | `UserBox`, `UserProfileExpertIcon` |
@@ -75,23 +65,6 @@ Both button families share a primitive. `BaseButton` owns the tag, the
 `type="button"` default, ref forwarding and native props; `BaseIconButton` adds
 the glyph wrapper and requires `aria-label`, since an icon button has no text of
 its own to name it.
-
-### Event card
-
-`EventCard` covers both states of an event, selected by the `type` prop:
-
-- `type="announcement"` — upcoming: a wide yellow card that shows an
-  illustration on the right above 700px of container width, with a sign-up
-  button underneath;
-- `type="past"` — a 340px tile that expands to reveal the summary.
-
-An API object can be passed as a whole — `type` also decides which of its fields
-are used:
-
-```tsx
-<EventCard type="announcement" event={event} onAction={register} />
-<EventCard type="past" event={event} />
-```
 
 ### Typography
 

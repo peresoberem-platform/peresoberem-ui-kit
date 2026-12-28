@@ -24,7 +24,7 @@ export interface BadgeGroupProps extends HTMLAttributes<HTMLDivElement> {
   variant?: BadgeGroupVariant;
   radius?: BadgeGroupRadius;
   stroke?: boolean;
-  spacing?: number;
+  gap?: number;
   padding?: number;
 }
 
@@ -76,7 +76,7 @@ export const BadgeGroup = forwardRef<HTMLDivElement, BadgeGroupProps>(function B
     variant = 'filled',
     radius,
     stroke = false,
-    spacing = 0,
+    gap = 0,
     padding = 0,
     className,
     style,
@@ -88,7 +88,6 @@ export const BadgeGroup = forwardRef<HTMLDivElement, BadgeGroupProps>(function B
   const painted = color != null;
   const hasSurface = painted || stroke;
   const resolvedRadius = radius ?? (hasSurface ? 'base' : undefined);
-  const gap = step(spacing);
   const inset = step(padding);
   const items = Children.toArray(children).map(renderChild);
 
@@ -116,7 +115,7 @@ export const BadgeGroup = forwardRef<HTMLDivElement, BadgeGroupProps>(function B
       style={{
         ...(painted ? paintStyle(color) : {}),
         ...style,
-        gap: `calc(var(--spacing) * ${gap})`,
+        gap: `calc(var(--spacing) * ${step(gap)})`,
         padding: `calc(var(--spacing) * ${inset})`,
       }}
       className={
