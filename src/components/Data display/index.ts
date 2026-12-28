@@ -6,3 +6,4 @@ export { Badge } from './Badge';
 export type { BadgeProps } from './Badge';
 export { CounterBadge } from './CounterBadge';
 export type { CounterBadgeProps } from './CounterBadge';
+export * from './Card';

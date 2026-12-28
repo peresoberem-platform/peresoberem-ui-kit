@@ -24,7 +24,7 @@ const meta = {
     layout: 'padded',
     docs: { description: { component: docs } },
   },
-  tags: ['autodocs', 'beta'],
+  tags: ['autodocs', 'deprecated'],
   args: {
     title: 'название Ачивки две строчки',
     src: image,

@@ -53,3 +53,23 @@ For each purpose, the rendered story SHALL keep the appearance Storybook already
 
 - **WHEN** a reader opens the `Pagination` stories
 - **THEN** previous and next are 20px stroked `IconButton` hosts with `ArrowLeftFullIcon` and `ArrowRightFullIcon`
+
+### Requirement: Source tree prefix is not a catalog group
+
+The catalog SHALL NOT include a group named `components`. A component story SHALL keep its existing group: `Inputs`, `Layout`, `Data display`, `Utils`, `Navigation`, `Overlays`, or `Deprecated`. The story title SHALL remain the component name alone.
+
+#### Scenario: Button stays in Inputs
+
+- **WHEN** a reader opens the `Button` stories
+- **THEN** the catalog shows `Inputs/Button` and does not show `components/Inputs/Button`
+
+#### Scenario: Deprecated stories stay together
+
+- **WHEN** a reader opens a story marked `deprecated`
+- **THEN** the catalog shows it under `Deprecated` and not under `components`
+
+#### Scenario: Browse the card catalog
+
+- **WHEN** a reader browses the Storybook index
+- **THEN** Card appears under Data display and AchievementCard under Deprecated
+- **AND** the old Cards group and the CatalogCard and EventCard entries are absent

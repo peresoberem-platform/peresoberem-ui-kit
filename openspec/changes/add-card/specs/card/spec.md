@@ -42,3 +42,14 @@ Storybook SHALL include a short Docs story describing the public props and examp
 #### Scenario: Read the component docs
 - **WHEN** a reader opens Card documentation
 - **THEN** all four parts and their props are described
+
+#### Scenario: Browse card compositions
+- **WHEN** a reader opens `Data display/Card/Usage`
+- **THEN** the story shows the four Figma compositions built with kit components and image placeholders
+
+### Requirement: Public card exports
+The package root SHALL export Card and AchievementCard. It SHALL omit CatalogCard, EventCard and their component-specific types and constants.
+
+#### Scenario: Inspect published exports
+- **WHEN** a consumer checks the library entry point and its TypeScript declarations
+- **THEN** Card and AchievementCard remain importable and the retired card APIs are absent
