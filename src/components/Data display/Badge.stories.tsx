@@ -54,7 +54,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'square задаёт ширину по высоте выбранного размера и убирает боковые отступы. Скругление задаёт radius. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у Button, включая yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа угол 10px. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. По умолчанию ширина следует подписи. Корень — span: без фокуса, hover и disabled.',
+          'width принимает число в пикселях, auto (по содержимому, по умолчанию), full (по ширине родителя) или square (по высоте, без боковых отступов). Пример: width={52}, width="auto", width="square" или width="full". Скругление задаёт radius. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у Button, включая yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа угол 10px. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. По умолчанию ширина следует подписи. Корень — span: без фокуса, hover и disabled.',
       },
     },
   },
@@ -63,7 +63,7 @@ const meta = {
     variant: 'filled',
     color: 'main',
     size: 'md',
-    square: false,
+    width: 'auto',
     stroke: false,
   },
 } satisfies Meta<typeof Badge>;
@@ -245,12 +245,12 @@ export const Square: Story = {
   render: () => (
     <div style={row}>
       {sizes.map((size, index) => (
-        <Badge key={size} square size={size} radius="small">
+        <Badge key={size} width="square" size={size} radius="small">
           {index + 1}
         </Badge>
       ))}
       <Badge>Текст</Badge>
-      <Badge square={false}>Текст</Badge>
+      <Badge width="auto">Текст</Badge>
     </div>
   ),
   play: async ({ canvas }) => {
@@ -272,7 +272,7 @@ export const SquareInNarrowContainer: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 8, width: 100 }}>
       {sizes.map((size) => (
-        <Badge key={size} data-testid={size} size={size} square>{size === 'xs' ? '123456' : '7'}</Badge>
+        <Badge key={size} data-testid={size} size={size} width="square">{size === 'xs' ? '123456' : '7'}</Badge>
       ))}
     </div>
   ),
@@ -282,5 +282,23 @@ export const SquareInNarrowContainer: Story = {
       const side = parseFloat(heights[size]);
       expect(root.getBoundingClientRect()).toMatchObject({ width: side, height: side });
     }
+  },
+};
+
+export const WidthModes: Story = {
+  render: () => (
+    <div style={{ display: 'grid', width: 260 }}>
+      <Badge>А</Badge>
+      <Badge width="auto">А</Badge>
+      <Badge width={52}>52</Badge>
+      <Badge width="full">Ряд</Badge>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const [implicit, explicit] = canvas.getAllByText('А');
+    expect(implicit.offsetWidth).toBe(explicit.offsetWidth);
+    expect(implicit.offsetWidth).toBeLessThan(64);
+    expect(canvas.getByText('52').offsetWidth).toBe(52);
+    expect(canvas.getByText('Ряд').offsetWidth).toBe(260);
   },
 };

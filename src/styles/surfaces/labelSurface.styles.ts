@@ -8,6 +8,7 @@ import {
   type SurfaceVariant,
 } from './surface.styles';
 
+export type SurfaceWidth = number | 'auto' | 'square' | 'full';
 export type LabelSize = 'xl' | 'lg' | 'md' | 'sm' | 'xs';
 export type LabelIconPosition = 'start' | 'end';
 export type LabelWeight = 'light' | 'normal' | 'medium' | 'large';
@@ -30,7 +31,12 @@ export const labelSurface = tv({
       true: 'pr-0',
       false: '',
     },
-    square: { true: 'w-(--label-height) min-w-0 shrink-0 px-0' },
+    width: {
+      auto: 'w-fit',
+      square: 'w-(--label-height) min-w-0 shrink-0 px-0',
+      full: 'w-full',
+      pixels: 'min-w-0 shrink-0',
+    },
     weight: {
       light: 'font-light',
       normal: 'font-normal',
@@ -43,8 +49,8 @@ export const labelSurface = tv({
     },
   },
   compoundVariants: [
-    { square: false, leadingIcon: true, class: 'justify-start' },
-    { square: false, trailingIcon: true, class: 'justify-end' },
+    { width: ['auto', 'full', 'pixels'], leadingIcon: true, class: 'justify-start' },
+    { width: ['auto', 'full', 'pixels'], trailingIcon: true, class: 'justify-end' },
   ],
   defaultVariants: {
     size: 'md',
@@ -82,7 +88,7 @@ export const labelIconSlot = tv({
 
 export function labelSurfaceClassName({
   size = 'md',
-  square = false,
+  width = 'auto',
   variant = 'filled',
   color = 'main',
   radius,
@@ -97,7 +103,7 @@ export function labelSurfaceClassName({
   trailingIcon = false,
 }: {
   size?: LabelSize;
-  square?: boolean;
+  width?: SurfaceWidth;
   variant?: SurfaceVariant;
   color?: IconColor;
   radius?: SurfaceRadius;
@@ -113,7 +119,7 @@ export function labelSurfaceClassName({
 }) {
   return labelSurface({
     size,
-    square,
+    width: typeof width === 'number' ? 'pixels' : width,
     weight,
     uppercase,
     leadingIcon,

@@ -4,7 +4,7 @@ import { forwardRef } from 'react';
 import { tv } from '../../styles/tv';
 
 import { buttonDisabledOutline, buttonPress, buttonReset } from '../../styles/buttonBase.styles';
-import type { SurfaceRadius } from './IconButton';
+import type { SurfaceRadius } from '../Inputs/IconButton';
 
 export type PrincepsButtonVariant = 'main' | 'attribute' | 'solution';
 
@@ -62,6 +62,7 @@ const princepsButton = tv({
   defaultVariants: { variant: 'main', halfSize: false, viewportCorners: true },
 });
 
+/** @deprecated Используйте Button. */
 export const PrincepsButton = forwardRef<HTMLButtonElement, PrincepsButtonProps>(
   function PrincepsButton(
     { variant = 'main', halfSize = false, radius, children, className, type = 'button', ...rest },

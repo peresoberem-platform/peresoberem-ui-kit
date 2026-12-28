@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'square задаёт ширину по высоте выбранного размера и убирает боковые отступы. Скругление задаёт radius. При square ширина имеет приоритет над fixedSize и fullWidth. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant, color, radius, stroke, icon, iconPosition, weight, uppercase, secondaryColor, fixedSize и fullWidth совпадают с Button. radius: small, base, large или circle; без пропа угол 10px. iconPosition: start или end, по умолчанию start. weight: light, normal, medium или large, по умолчанию normal. uppercase по умолчанию false. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
+          'width принимает число в пикселях, auto (по содержимому, по умолчанию), full (по ширине родителя) или square (по высоте, без боковых отступов). Пример: width={52}, width="auto", width="square" или width="full". Для миграции fixedSize передайте 180 для xl или 120 для остальных размеров. Скругление задаёт radius. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant, color, radius, stroke, icon, iconPosition, weight, uppercase и secondaryColor совпадают с Button. radius: small, base, large или circle; без пропа угол 10px. iconPosition: start или end, по умолчанию start. weight: light, normal, medium или large, по умолчанию normal. uppercase по умолчанию false. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
       },
     },
   },
@@ -32,10 +32,8 @@ const meta = {
     variant: 'filled',
     color: 'main',
     size: 'md',
-    square: false,
+    width: 'auto',
     disabled: false,
-    fullWidth: false,
-    fixedSize: false,
     stroke: false,
   },
 } satisfies Meta<typeof ButtonLink>;
@@ -185,7 +183,7 @@ export const FixedSize: Story = {
   render: () => (
     <div style={row}>
       {sizes.map((size) => (
-        <ButtonLink key={size} href={`#fixed-${size}`} size={size} fixedSize>
+        <ButtonLink key={size} href={`#fixed-${size}`} size={size} width={size === 'xl' ? 180 : 120}>
           {size}
         </ButtonLink>
       ))}
@@ -196,7 +194,7 @@ export const FixedSize: Story = {
 export const FullWidth: Story = {
   render: () => (
     <div style={{ width: 320 }}>
-      <ButtonLink href="#wide" fullWidth fixedSize>
+      <ButtonLink href="#wide" width="full">
         На всю ширину
       </ButtonLink>
     </div>
@@ -287,12 +285,12 @@ export const Square: Story = {
   render: () => (
     <div style={row}>
       {sizes.map((size, index) => (
-        <ButtonLink key={size} href="#square" square size={size} radius="small" fixedSize={index === 1 || index === 3} fullWidth={index === 2 || index === 3}>
+        <ButtonLink key={size} href="#square" width="square" size={size} radius="small">
           {index + 1}
         </ButtonLink>
       ))}
       <ButtonLink href="#square">Текст</ButtonLink>
-      <ButtonLink href="#square" square={false}>Текст</ButtonLink>
+      <ButtonLink href="#square" width="auto">Текст</ButtonLink>
     </div>
   ),
   play: async ({ canvas }) => {
@@ -314,7 +312,7 @@ export const SquareInNarrowContainer: Story = {
   render: () => (
     <div style={{ display: 'flex', gap: 8, width: 100 }}>
       {sizes.map((size) => (
-        <ButtonLink key={size} data-testid={size} size={size} square href="#square" fixedSize fullWidth>{size === 'xs' ? '123456' : '7'}</ButtonLink>
+        <ButtonLink key={size} data-testid={size} size={size} width="square" href="#square">{size === 'xs' ? '123456' : '7'}</ButtonLink>
       ))}
     </div>
   ),
@@ -324,5 +322,23 @@ export const SquareInNarrowContainer: Story = {
       const side = parseFloat(heights[size]);
       expect(root.getBoundingClientRect()).toMatchObject({ width: side, height: side });
     }
+  },
+};
+
+export const WidthModes: Story = {
+  render: () => (
+    <div style={{ display: 'grid', width: 260 }}>
+      <ButtonLink href="#width">А</ButtonLink>
+      <ButtonLink href="#width" width="auto">А</ButtonLink>
+      <ButtonLink href="#width" width={52}>52</ButtonLink>
+      <ButtonLink href="#width" width="full">Ряд</ButtonLink>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const [implicit, explicit] = canvas.getAllByText('А');
+    expect(implicit.offsetWidth).toBe(explicit.offsetWidth);
+    expect(implicit.offsetWidth).toBeLessThan(64);
+    expect(canvas.getByText('52').offsetWidth).toBe(52);
+    expect(canvas.getByText('Ряд').offsetWidth).toBe(260);
   },
 };

@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from 'react';
 
+import type { SurfaceWidth } from '../../styles/surfaces/labelSurface.styles';
 import type { IconColor } from '../../icons/color';
 import { buttonSurfaceClassName } from '../../styles/surfaces/buttonSurface.styles';
 import { LabelSurfaceContent } from '../../surfaces/LabelSurfaceContent';
@@ -24,9 +25,7 @@ type ButtonLinkOwn = {
   disabledVariant?: ButtonDisabledVariant;
   disabled?: boolean;
   size?: ButtonSize;
-  square?: boolean;
-  fullWidth?: boolean;
-  fixedSize?: boolean;
+  width?: SurfaceWidth;
   icon?: ReactNode;
   iconPosition?: ButtonIconPosition;
   weight?: ButtonWeight;
@@ -48,9 +47,7 @@ export function ButtonLink<T extends ElementType = 'a'>({
   disabledVariant,
   disabled = false,
   size = 'md',
-  square = false,
-  fullWidth = false,
-  fixedSize = false,
+  width = 'auto',
   icon,
   iconPosition = 'start',
   weight = 'normal',
@@ -69,12 +66,10 @@ export function ButtonLink<T extends ElementType = 'a'>({
     <Root
       {...rest}
       {...(disabled ? { 'aria-disabled': true } : {})}
-      style={{ ...paintStyle(color, secondaryColor), ...style }}
+      style={{ ...paintStyle(color, secondaryColor), ...(typeof width === 'number' && { width }), ...style }}
       className={buttonSurfaceClassName({
         size,
-        square,
-        fixedSize,
-        fullWidth,
+        width,
         weight,
         uppercase,
         leadingIcon: icon != null && iconPosition === 'start',

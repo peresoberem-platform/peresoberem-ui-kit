@@ -6,6 +6,7 @@ import {
   labelSurfaceClassName,
   type LabelIconPosition,
   type LabelSize,
+  type SurfaceWidth,
   type LabelWeight,
 } from './labelSurface.styles';
 import type {
@@ -19,42 +20,12 @@ export const buttonSurface = tv({
   base: [
     buttonPress(),
     'disabled:cursor-not-allowed disabled:shadow-none',
-    'min-w-[64px]',
   ],
-  variants: {
-    fixedSize: {
-      true: '',
-      false: '',
-    },
-    fullWidth: {
-      true: 'w-full',
-      false: '',
-    },
-    size: {
-      xl: '',
-      lg: '',
-      md: '',
-      sm: '',
-      xs: '',
-    },
-  },
-  compoundVariants: [
-    { size: 'lg', fixedSize: true, fullWidth: false, class: 'w-[120px]' },
-    { size: 'md', fixedSize: true, fullWidth: false, class: 'w-[120px]' },
-    { size: 'sm', fixedSize: true, fullWidth: false, class: 'w-[120px]' },
-    { size: 'xs', fixedSize: true, fullWidth: false, class: 'w-[120px]' },
-    { size: 'xl', fixedSize: true, fullWidth: false, class: 'w-[180px]' },
-  ],
-  defaultVariants: {
-    size: 'md',
-    fixedSize: false,
-    fullWidth: false,
-  },
 });
 
 export function buttonSurfaceClassName({
   size = 'md',
-  square = false,
+  width = 'auto',
   variant = 'filled',
   color = 'main',
   radius,
@@ -67,11 +38,9 @@ export function buttonSurfaceClassName({
   uppercase = false,
   leadingIcon = false,
   trailingIcon = false,
-  fixedSize = false,
-  fullWidth = false,
 }: {
   size?: LabelSize;
-  square?: boolean;
+  width?: SurfaceWidth;
   variant?: SurfaceVariant;
   color?: IconColor;
   radius?: SurfaceRadius;
@@ -85,16 +54,11 @@ export function buttonSurfaceClassName({
   leadingIcon?: boolean;
   trailingIcon?: boolean;
   iconPosition?: LabelIconPosition;
-  fixedSize?: boolean;
-  fullWidth?: boolean;
 }) {
   return buttonSurface({
-    size,
-    fixedSize: fixedSize && !square,
-    fullWidth: fullWidth && !square,
     className: labelSurfaceClassName({
       size,
-      square,
+      width,
       variant,
       color,
       radius,
