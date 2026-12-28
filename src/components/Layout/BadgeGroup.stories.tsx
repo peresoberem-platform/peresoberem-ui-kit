@@ -52,12 +52,12 @@ const meta = {
     docs: {
       description: {
         component:
-          'color: те же имена, что у Badge; без пропа группа прозрачная. variant: filled или outline, по умолчанию filled. radius: small, base, large или circle; без пропа угол 10px, если есть заливка или stroke. stroke рисует рамку 1.5px: без color — серую, с color — цветом чернил Badge. spacing и padding — число шагов по 5px, по умолчанию 0: spacing={2} даёт зазор 10px, padding={1} даёт отступ 5px. Separator передают ребёнком только между нужными частями. Смешанный зазор собирают вложенной прозрачной группой. Корень — div: сама группа не кнопка и не в порядке табуляции.',
+          'color: те же имена, что у Badge; без пропа группа прозрачная. variant: filled или outline, по умолчанию filled. radius: small, base, large или circle; без пропа угол 10px, если есть заливка или stroke. stroke рисует рамку 1.5px: без color — серую, с color — цветом чернил Badge. gap и padding — число шагов по 5px, по умолчанию 0: gap={2} даёт зазор 10px, padding={1} даёт отступ 5px. Separator передают ребёнком только между нужными частями. Смешанный зазор собирают вложенной прозрачной группой. Корень — div: сама группа не кнопка и не в порядке табуляции.',
       },
     },
   },
   args: {
-    spacing: 0,
+    gap: 0,
     padding: 0,
     stroke: false,
   },
@@ -92,7 +92,7 @@ export const Playground: Story = {
 
 export const Filled: Story = {
   render: () => (
-    <BadgeGroup color="main" padding={1} spacing={2} aria-label="Жёлтая плашка">
+    <BadgeGroup color="main" padding={1} gap={2} aria-label="Жёлтая плашка">
       <CounterBadge value={500} icon={<MoneyIcon />} iconPosition="end" color="yellowLight" size="xs" />
       <IconButton size="xs" variant="outline" color="main" aria-label="Уменьшить" icon={<MinusIcon />} />
       <IconButton size="xs" variant="outline" color="main" aria-label="Увеличить" icon={<PlusIcon />} />
@@ -144,14 +144,14 @@ export const Stroke: Story = {
   },
 };
 
-export const Spacing: Story = {
+export const Gap: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <BadgeGroup spacing={2} aria-label="Зазор два шага">
+      <BadgeGroup gap={2} aria-label="Зазор два шага">
         <IconButton size="xs" variant="outline" color="main" aria-label="Уменьшить" icon={<MinusIcon />} />
         <IconButton size="xs" variant="outline" color="main" aria-label="Увеличить" icon={<PlusIcon />} />
       </BadgeGroup>
-      <BadgeGroup spacing={-1} aria-label="Отрицательный зазор">
+      <BadgeGroup gap={-1} aria-label="Отрицательный зазор">
         <IconButton size="xs" variant="outline" color="main" aria-label="Уменьшить" icon={<MinusIcon />} />
         <IconButton size="xs" variant="outline" color="main" aria-label="Увеличить" icon={<PlusIcon />} />
       </BadgeGroup>
@@ -206,7 +206,7 @@ export const Padding: Story = {
 export const WithSeparator: Story = {
   render: () => (
     <div style={row}>
-      <BadgeGroup spacing={1} aria-label="С разделителем">
+      <BadgeGroup gap={1} aria-label="С разделителем">
         <IconButton size="xs" variant="outline" color="main" aria-label="Уменьшить" icon={<MinusIcon />} />
         <Separator />
         <IconButton size="xs" variant="outline" color="main" aria-label="Увеличить" icon={<PlusIcon />} />
@@ -238,7 +238,7 @@ export const WithSeparator: Story = {
 
 export const Nested: Story = {
   render: () => (
-    <BadgeGroup color="main" padding={2} spacing={2} aria-label="Внешняя группа">
+    <BadgeGroup color="main" padding={2} gap={2} aria-label="Внешняя группа">
       <CounterBadge
         value={500}
         icon={<MoneyIcon />}
@@ -247,7 +247,7 @@ export const Nested: Story = {
         color="black"
         size="xs"
       />
-      <BadgeGroup spacing={1} aria-label="Внутренняя группа">
+      <BadgeGroup gap={1} aria-label="Внутренняя группа">
         <IconButton size="xs" variant="outline" color="main" aria-label="Уменьшить" icon={<MinusIcon />} />
         <Separator />
         <IconButton size="xs" variant="outline" color="main" aria-label="Увеличить" icon={<PlusIcon />} />

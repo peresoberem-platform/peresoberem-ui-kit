@@ -14,7 +14,7 @@ export type StackDirection = 'column-reverse' | 'column' | 'row-reverse' | 'row'
 export interface StackProps extends HTMLAttributes<HTMLDivElement> {
   direction?: StackDirection;
   divider?: ReactNode;
-  spacing?: number;
+  gap?: number;
 }
 
 const stack = tv({
@@ -47,11 +47,10 @@ function renderDivider(divider: ReactNode, direction: StackDirection, key: strin
 }
 
 export const Stack = forwardRef<HTMLDivElement, StackProps>(function Stack(
-  { direction = 'column', divider, spacing = 0, className, style, children, ...rest },
+  { direction = 'column', divider, gap = 0, className, style, children, ...rest },
   ref,
 ) {
   const items = Children.toArray(children);
-  const gap = spacing < 0 ? 0 : spacing;
   const content: ReactNode[] = [];
 
   items.forEach((child, index) => {
@@ -65,7 +64,7 @@ export const Stack = forwardRef<HTMLDivElement, StackProps>(function Stack(
     <div
       ref={ref}
       className={stack({ direction, className })}
-      style={{ ...style, gap: `calc(var(--spacing) * ${gap})` }}
+      style={{ ...style, gap: `calc(var(--spacing) * ${Math.max(0, gap)})` }}
       {...rest}
     >
       {content}

@@ -1,0 +1,41 @@
+## MODIFIED Requirements
+
+### Requirement: Spacing is a 5px step
+`gap` SHALL be a number of 5px steps. The omitted spacing SHALL be `0`. The gap between neighboring items SHALL be `gap` times 5px. `gap={2}` SHALL be 10px. A negative spacing SHALL be treated as `0`.
+
+#### Scenario: Default gap
+- **WHEN** the caller omits `gap`
+- **THEN** neighboring children touch, with no extra gap
+
+#### Scenario: Two steps
+- **WHEN** the caller sets `gap` to `2`
+- **THEN** the gap between neighboring items is 10px
+
+### Requirement: Divider sits between neighbors
+When `divider` is set, `Stack` SHALL place that node between each pair of neighboring children. It SHALL NOT place the divider before the first child or after the last child. Empty children (`null`, `undefined`, and booleans) SHALL be omitted and SHALL NOT create a divider beside them. With a divider, the same `gap` gap SHALL appear on each side of the divider.
+
+#### Scenario: Divider between three children
+- **WHEN** the caller passes three children and a `divider`
+- **THEN** the divider appears twice: after the first child and after the second
+
+#### Scenario: One child has no divider
+- **WHEN** the caller passes one child and a `divider`
+- **THEN** the divider is not shown
+
+#### Scenario: Empty child is skipped
+- **WHEN** the caller passes a child, then `null`, then another child, and a `divider`
+- **THEN** one divider stands between the two real children
+
+### Requirement: Stack API stays the listed props
+The public props of `Stack` SHALL be `direction`, `divider`, and `gap`, plus the children and the native attributes of its root. `Stack` SHALL NOT accept `alignItems`, `justifyContent`, `flexWrap`, or `useFlexGap`.
+
+#### Scenario: Listed props only
+- **WHEN** a consumer reads the `Stack` props
+- **THEN** the layout props are `direction`, `divider`, and `gap`
+
+### Requirement: Docs page describes the props
+The docs page SHALL be titled `Layout/Stack`. It SHALL describe `direction`, `divider`, and `gap`, including the default direction, the default spacing, and that `gap` is a count of 5px steps. Stories SHALL show a column, a row, both reverse directions, a non-zero spacing, and a divider between children.
+
+#### Scenario: Reader opens the docs
+- **WHEN** a reader opens `Layout/Stack`
+- **THEN** the page describes `direction`, `divider`, and `gap`, and the stories show the four directions, a spaced stack, and a stack with a divider

@@ -166,10 +166,10 @@ function targetProps(target: AppBarLinkTarget | undefined) {
   return target.href != null ? { href: target.href } : {};
 }
 
-function renderMenuStack(children: ReactNode, direction: 'row' | 'column', spacing: number) {
+function renderMenuStack(children: ReactNode, direction: 'row' | 'column', gap: number) {
   const stack = findPart(children, Stack);
   if (stack) {
-    return cloneElement(stack, { direction, spacing } as { direction: 'row' | 'column'; spacing: number });
+    return cloneElement(stack, { direction, gap } as { direction: 'row' | 'column'; gap: number });
   }
   return <div className={menuItems({ direction })}>{children}</div>;
 }

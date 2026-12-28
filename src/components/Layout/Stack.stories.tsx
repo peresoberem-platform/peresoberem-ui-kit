@@ -26,13 +26,13 @@ const meta = {
     docs: {
       description: {
         component:
-          'direction: column (по умолчанию), column-reverse, row, row-reverse. divider — узел между соседними детьми. spacing — число шагов по 5px, по умолчанию 0: spacing={2} даёт зазор 10px. Выравнивания, переноса и useFlexGap нет.',
+          'direction: column (по умолчанию), column-reverse, row, row-reverse. divider — узел между соседними детьми. gap — число шагов по 5px, по умолчанию 0: gap={2} даёт зазор 10px. Выравнивания, переноса и useFlexGap нет.',
       },
     },
   },
   args: {
     direction: 'column',
-    spacing: 0,
+    gap: 0,
   },
   argTypes: {
     direction: {
@@ -102,8 +102,8 @@ export const RowReverse: Story = {
   },
 };
 
-export const Spacing: Story = {
-  args: { spacing: 2 },
+export const Gap: Story = {
+  args: { gap: 2 },
   render: (args) => <Stack {...args}>{items}</Stack>,
   play: async ({ canvas }) => {
     const first = canvas.getByText('Первый');
