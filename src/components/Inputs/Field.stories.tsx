@@ -1,13 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor } from 'storybook/test';
 
-import { Badge, Field } from '../../index';
+import { Badge, Field } from '@peresoberem-platform/ui-kit';
 
 const meta = {
   component: Field,
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component: 'Однострочное поле. Передайте placeholder, value или defaultValue, onValueChange, required и disabled. Field.Root группирует части и принимает name и правила валидации. Field.Label задаёт доступное имя, Field.Description добавляет пояснение, Field.Error выводит ошибку и принимает match.',
       },

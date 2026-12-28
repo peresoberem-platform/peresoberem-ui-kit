@@ -1,13 +1,18 @@
+import { useCallback } from 'react';
 import type { ComponentPropsWithoutRef } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
 
-import { iconColors } from '../../icons/color';
-import SettingIcon from '../../icons/Setting';
-import { IconLink, type IconButtonSize } from '../../index';
+import SettingIcon from '@peresoberem-platform/ui-kit/icons/Setting';
+import { IconLink } from '@peresoberem-platform/ui-kit';
 
-const sizes: IconButtonSize[] = ['lg', 'md', 'sm', 'xs'];
-const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } as const;
+const iconColors = [
+  'subjects', 'after', 'reasons', 'departments', 'rules',
+  'ally', 'opposite', 'solution', 'costs', 'stages',
+  'result', 'main', 'yellow', 'black', 'white',
+  'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+  'grey',
+] as const;
 
 function specifiedBorderWidth(element: Element) {
   let width = '';
@@ -46,15 +51,12 @@ function resolveSpecifiedLength(element: Element, value: string) {
   return getComputedStyle(element).getPropertyValue(variable).trim() || value;
 }
 
-function RouteAnchor({ to, ...rest }: { to: string } & ComponentPropsWithoutRef<'a'>) {
-  return <a href={to} data-route={to} {...rest} />;
-}
-
 const meta = {
   component: IconLink,
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component:
           'size: lg, md, sm, xs, по умолчанию md. variant, color, radius, stroke, secondaryColor, icon и count совпадают с IconButton, включая yellowLight, greyLight и grey. radius: small, base, large или circle; без пропа ссылка остаётся кругом. count — необязательное число рядом с иконкой; без пропа числа нет, 0 показывается. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции, не показывает hover-тень и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
@@ -89,7 +91,7 @@ export const Playground: Story = {
 
 export const Variants: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconLink href="#filled" aria-label="filled" icon={<SettingIcon />} />
       <IconLink href="#outline" variant="outline" color="subjects" aria-label="outline" icon={<SettingIcon />} />
     </div>
@@ -98,8 +100,8 @@ export const Variants: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div style={row}>
-      {sizes.map((size) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {(['lg', 'md', 'sm', 'xs'] as const).map((size) => (
         <IconLink key={size} href={`#${size}`} size={size} aria-label={size} icon={<SettingIcon />} />
       ))}
     </div>
@@ -108,7 +110,7 @@ export const Sizes: Story = {
 
 export const Radius: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconLink href="#small" radius="small" aria-label="small" icon={<SettingIcon />} />
       <IconLink href="#base" radius="base" aria-label="base" icon={<SettingIcon />} />
       <IconLink href="#large" radius="large" aria-label="large" icon={<SettingIcon />} />
@@ -138,8 +140,14 @@ export const Radius: Story = {
 
 export const SecondaryColor: Story = {
   render: () => (
-    <div style={row}>
-      {iconColors.map((secondaryColor) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {([
+        'subjects', 'after', 'reasons', 'departments', 'rules',
+        'ally', 'opposite', 'solution', 'costs', 'stages',
+        'result', 'main', 'yellow', 'black', 'white',
+        'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+        'grey',
+      ] as const).map((secondaryColor) => (
         <IconLink
           key={secondaryColor}
           href={`#${secondaryColor}`}
@@ -155,8 +163,14 @@ export const SecondaryColor: Story = {
 
 export const Colors: Story = {
   render: () => (
-    <div style={row}>
-      {iconColors.map((color) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {([
+        'subjects', 'after', 'reasons', 'departments', 'rules',
+        'ally', 'opposite', 'solution', 'costs', 'stages',
+        'result', 'main', 'yellow', 'black', 'white',
+        'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+        'grey',
+      ] as const).map((color) => (
         <IconLink key={color} href={`#${color}`} color={color} aria-label={color} icon={<SettingIcon />} />
       ))}
     </div>
@@ -190,7 +204,7 @@ export const OutlineGrey: Story = {
 
 export const Stroke: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconLink href="#plain" aria-label="Без обводки" icon={<SettingIcon />} />
       <IconLink href="#stroke" stroke aria-label="Обводка" icon={<SettingIcon />} />
     </div>
@@ -209,7 +223,18 @@ export const Stroke: Story = {
 };
 
 export const Component: Story = {
-  render: () => <IconLink component={RouteAnchor} to="/settings" aria-label="Маршрут" icon={<SettingIcon />} />,
+  render: function RouteExample() {
+    const RouteAnchor = useCallback(
+      ({ to, ...rest }: { to: string } & ComponentPropsWithoutRef<'a'>) => (
+        <a href={to} data-route={to} {...rest} />
+      ),
+      [],
+    );
+
+    return (
+      <IconLink component={RouteAnchor} to="/settings" aria-label="Маршрут" icon={<SettingIcon />} />
+    );
+  },
   play: async ({ canvas }) => {
     const link = canvas.getByRole('link', { name: 'Маршрут' });
     await expect(link).toHaveAttribute('data-route', '/settings');
@@ -219,7 +244,7 @@ export const Component: Story = {
 
 export const Count: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconLink href="#filled" count={3} aria-label="Заливка 3" icon={<SettingIcon />} />
       <IconLink href="#outline" variant="outline" color="subjects" count={3} aria-label="Контур 3" icon={<SettingIcon />} />
       <IconLink href="#wide" count={12} aria-label="Две цифры 12" icon={<SettingIcon />} />
@@ -247,7 +272,7 @@ export const Count: Story = {
 
 export const CountDisabled: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconLink href="#filled-off" disabled count={3} aria-label="Заливка 3" icon={<SettingIcon />} />
       <IconLink
         href="#outline-off"
@@ -274,7 +299,7 @@ export const CountDisabled: Story = {
 
 export const Disabled: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconLink href="#sink" disabled aria-label="Заливка" icon={<SettingIcon />} />
       <IconLink href="#outline" variant="outline" color="subjects" disabled aria-label="Контур" icon={<SettingIcon />} />
       <IconLink

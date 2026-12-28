@@ -1,17 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import { Paper } from '../../index';
-
-const frame = {
-  background: 'var(--color-general-grey-light)',
-  padding: 20,
-} as const;
-
-const fill = {
-  background: 'var(--color-general-blue-light)',
-  minHeight: 40,
-} as const;
+import { Paper } from '@peresoberem-platform/ui-kit';
 
 function paperOf(canvas: { getByText: (text: string) => HTMLElement }) {
   return canvas.getByText('Содержимое').parentElement as HTMLElement;
@@ -28,6 +18,7 @@ const meta = {
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component:
           'Пустая белая поверхность для любого содержимого. radius: small 5px, base 10px (по умолчанию), large 20px, circle — полный круг темы. Тень 0 0 6px цвета general-black 25%. Своего отступа нет. Серый фон и заливка примера только для наглядности.',
@@ -40,10 +31,10 @@ const meta = {
   argTypes: {
     radius: { control: 'select', options: ['small', 'base', 'large', 'circle'] },
   },
-  render: ({ children, className, ...args }) => (
-    <div style={frame}>
-      <Paper {...args} className={className}>
-        <div style={fill}>{children}</div>
+  render: (args) => (
+    <div style={{ background: 'var(--color-general-grey-light)', padding: 20 }}>
+      <Paper {...args}>
+        <div style={{ background: 'var(--color-general-blue-light)', minHeight: 40 }}>{args.children}</div>
       </Paper>
     </div>
   ),
@@ -99,10 +90,10 @@ export const Large: Story = {
 
 export const Circle: Story = {
   args: { radius: 'circle' },
-  render: ({ children, className, ...args }) => (
-    <div style={frame}>
-      <Paper {...args} className={className} style={{ width: 80, height: 80 }}>
-        <div style={{ ...fill, minHeight: 80 }}>{children}</div>
+  render: (args) => (
+    <div style={{ background: 'var(--color-general-grey-light)', padding: 20 }}>
+      <Paper {...args} style={{ width: 80, height: 80 }}>
+        <div style={{ background: 'var(--color-general-blue-light)', minHeight: 80 }}>{args.children}</div>
       </Paper>
     </div>
   ),
@@ -114,10 +105,10 @@ export const Circle: Story = {
 };
 
 export const ParentWidth: Story = {
-  render: ({ children, className, ...args }) => (
+  render: (args) => (
     <div style={{ width: 260, background: 'var(--color-general-grey-light)' }}>
-      <Paper {...args} className={className}>
-        <div style={fill}>{children}</div>
+      <Paper {...args}>
+        <div style={{ background: 'var(--color-general-blue-light)', minHeight: 40 }}>{args.children}</div>
       </Paper>
     </div>
   ),

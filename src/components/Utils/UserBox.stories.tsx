@@ -1,14 +1,15 @@
-﻿import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import EditIcon from '../../icons/Edit';
-import { Avatar, IconButton, UserBox } from '../../index';
+import EditIcon from '@peresoberem-platform/ui-kit/icons/Edit';
+import { Avatar, IconButton, UserBox } from '@peresoberem-platform/ui-kit';
 
 const meta = {
   component: UserBox,
   parameters: {
     layout: 'padded',
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component:
           'avatar — готовый аватар. icon — Icon, IconBadge или IconButton, прижат к правому краю. name — имя, обрезается многоточием, в том числе при sm. karma — карма. dateTime — дата. Между соседями одной строки синяя точка по центру букв. size — md (по умолчанию) или sm: sm прячет карму и дату. layout — stacked (по умолчанию: дата под именем и справа от аватара) или inline (шире 767px дата в одной строке с именем). Незаданный слот не рисуется. Фон прозрачный.',
@@ -62,14 +63,14 @@ export const WithKarma: Story = {
 
 export const NoDate: Story = {
   args: {
-    name: base.name,
+    name: 'Имя Пользователя',
     avatar,
   },
 };
 
 export const NoAvatar: Story = {
   args: {
-    name: base.name,
+    name: 'Имя Пользователя',
     dateTime,
   },
 };

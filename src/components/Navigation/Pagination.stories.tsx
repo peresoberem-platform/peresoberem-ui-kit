@@ -1,12 +1,9 @@
+import { useCallback } from 'react';
 import type { ComponentPropsWithoutRef } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, waitFor } from 'storybook/test';
 
-import { Pagination } from '../../index';
-
-function RouteAnchor({ to, ...rest }: { to: string } & ComponentPropsWithoutRef<'a'>) {
-  return <a href={to} data-route={to} {...rest} />;
-}
+import { Pagination } from '@peresoberem-platform/ui-kit';
 
 async function restPointer(item: HTMLElement, hover: (element: HTMLElement) => Promise<void>) {
   if (import.meta.env.MODE === 'test') {
@@ -75,6 +72,7 @@ const meta = {
   parameters: {
     layout: 'padded',
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component:
           'count — число страниц, нумерация с 1. page задаёт текущую страницу снаружи, defaultPage — старт без page, по умолчанию 1. onChange получает событие и номер следующей страницы. siblingCount и boundaryCount задают ширину окна, по умолчанию 1. renderItem получает page, type, selected, disabled и onClick и может вернуть свой Pagination.Item. Pagination.Item без component — кнопка; component рисует переданный элемент и получает его пропы, своего пропа to нет. aria-label по умолчанию: Страницы, Предыдущая страница, Следующая страница.',
@@ -252,19 +250,28 @@ export const DisabledStep: Story = {
 };
 
 export const Component: Story = {
-  render: () => (
-    <Pagination
-      count={11}
-      defaultPage={6}
-      renderItem={(item) => (
-        <Pagination.Item
-          component={RouteAnchor}
-          to={`/items${item.page === 1 || item.page == null ? '' : `?page=${item.page}`}`}
-          {...item}
-        />
-      )}
-    />
-  ),
+  render: function RouteExample() {
+    const RouteAnchor = useCallback(
+      ({ to, ...rest }: { to: string } & ComponentPropsWithoutRef<'a'>) => (
+        <a href={to} data-route={to} {...rest} />
+      ),
+      [],
+    );
+
+    return (
+      <Pagination
+        count={11}
+        defaultPage={6}
+        renderItem={(item) => (
+          <Pagination.Item
+            component={RouteAnchor}
+            to={`/items${item.page === 1 || item.page == null ? '' : `?page=${item.page}`}`}
+            {...item}
+          />
+        )}
+      />
+    );
+  },
   play: async ({ canvas }) => {
     const current = canvas.getByRole('link', { name: '6' });
     await expect(current).toHaveAttribute('data-route', '/items?page=6');

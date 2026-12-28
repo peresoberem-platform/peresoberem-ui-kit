@@ -1,29 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import { Separator, Stack } from '../../index';
-
-const itemStyle = {
-  padding: '8px 12px',
-  background: 'var(--color-general-black)',
-  color: 'var(--color-general-white)',
-} as const;
-
-function Item({ children }: { children: string }) {
-  return <div style={itemStyle}>{children}</div>;
-}
-
-const items = [
-  <Item key="first">Первый</Item>,
-  <Item key="second">Второй</Item>,
-  <Item key="third">Третий</Item>,
-];
+import { Separator, Stack } from '@peresoberem-platform/ui-kit';
 
 const meta = {
   component: Stack,
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component:
           'direction: column (по умолчанию), column-reverse, row, row-reverse. divider — узел между соседними детьми. gap — число шагов по 5px, по умолчанию 0: gap={2} даёт зазор 10px. Выравнивания, переноса и useFlexGap нет.',
@@ -48,7 +33,13 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
-  render: (args) => <Stack {...args}>{items}</Stack>,
+  render: (args) => (
+    <Stack {...args}>
+      <div className="bg-general-black px-[12px] py-[8px] text-general-white">Первый</div>
+      <div className="bg-general-black px-[12px] py-[8px] text-general-white">Второй</div>
+      <div className="bg-general-black px-[12px] py-[8px] text-general-white">Третий</div>
+    </Stack>
+  ),
   play: async ({ canvas }) => {
     const first = canvas.getByText('Первый');
     const second = canvas.getByText('Второй');
@@ -62,7 +53,13 @@ export const Playground: Story = {
 
 export const Row: Story = {
   args: { direction: 'row' },
-  render: (args) => <Stack {...args}>{items}</Stack>,
+  render: (args) => (
+    <Stack {...args}>
+      <div className="bg-general-black px-[12px] py-[8px] text-general-white">Первый</div>
+      <div className="bg-general-black px-[12px] py-[8px] text-general-white">Второй</div>
+      <div className="bg-general-black px-[12px] py-[8px] text-general-white">Третий</div>
+    </Stack>
+  ),
   play: async ({ canvas }) => {
     const first = canvas.getByText('Первый');
     const second = canvas.getByText('Второй');
@@ -76,7 +73,13 @@ export const Row: Story = {
 
 export const ColumnReverse: Story = {
   args: { direction: 'column-reverse' },
-  render: (args) => <Stack {...args}>{items}</Stack>,
+  render: (args) => (
+    <Stack {...args}>
+      <div className="bg-general-black px-[12px] py-[8px] text-general-white">Первый</div>
+      <div className="bg-general-black px-[12px] py-[8px] text-general-white">Второй</div>
+      <div className="bg-general-black px-[12px] py-[8px] text-general-white">Третий</div>
+    </Stack>
+  ),
   play: async ({ canvas }) => {
     const first = canvas.getByText('Первый');
     const second = canvas.getByText('Второй');
@@ -90,7 +93,13 @@ export const ColumnReverse: Story = {
 
 export const RowReverse: Story = {
   args: { direction: 'row-reverse' },
-  render: (args) => <Stack {...args}>{items}</Stack>,
+  render: (args) => (
+    <Stack {...args}>
+      <div className="bg-general-black px-[12px] py-[8px] text-general-white">Первый</div>
+      <div className="bg-general-black px-[12px] py-[8px] text-general-white">Второй</div>
+      <div className="bg-general-black px-[12px] py-[8px] text-general-white">Третий</div>
+    </Stack>
+  ),
   play: async ({ canvas }) => {
     const first = canvas.getByText('Первый');
     const second = canvas.getByText('Второй');
@@ -104,7 +113,13 @@ export const RowReverse: Story = {
 
 export const Gap: Story = {
   args: { gap: 2 },
-  render: (args) => <Stack {...args}>{items}</Stack>,
+  render: (args) => (
+    <Stack {...args}>
+      <div className="bg-general-black px-[12px] py-[8px] text-general-white">Первый</div>
+      <div className="bg-general-black px-[12px] py-[8px] text-general-white">Второй</div>
+      <div className="bg-general-black px-[12px] py-[8px] text-general-white">Третий</div>
+    </Stack>
+  ),
   play: async ({ canvas }) => {
     const first = canvas.getByText('Первый');
     const second = canvas.getByText('Второй');
@@ -118,12 +133,14 @@ export const WithSeparator: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       <Stack aria-label="Колонка с разделителем" divider={<Separator />}>
-        {items}
+        <div className="bg-general-black px-[12px] py-[8px] text-general-white">Первый</div>
+        <div className="bg-general-black px-[12px] py-[8px] text-general-white">Второй</div>
+        <div className="bg-general-black px-[12px] py-[8px] text-general-white">Третий</div>
       </Stack>
       <Stack aria-label="Ряд с разделителем" direction="row" divider={<Separator />}>
-        <div style={{ ...itemStyle, height: 40 }}>Первый</div>
-        <div style={{ ...itemStyle, height: 40 }}>Второй</div>
-        <div style={{ ...itemStyle, height: 40 }}>Третий</div>
+        <div className="bg-general-black px-[12px] py-[8px] text-general-white h-[40px]">Первый</div>
+        <div className="bg-general-black px-[12px] py-[8px] text-general-white h-[40px]">Второй</div>
+        <div className="bg-general-black px-[12px] py-[8px] text-general-white h-[40px]">Третий</div>
       </Stack>
     </div>
   ),

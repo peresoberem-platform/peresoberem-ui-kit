@@ -1,12 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import MinusIcon from '../../icons/Minus';
-import MoneyIcon from '../../icons/Money';
-import PlusIcon from '../../icons/Plus';
-import { BadgeGroup, CounterBadge, IconButton, Separator } from '../../index';
-
-const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } as const;
+import MinusIcon from '@peresoberem-platform/ui-kit/icons/Minus';
+import MoneyIcon from '@peresoberem-platform/ui-kit/icons/Money';
+import PlusIcon from '@peresoberem-platform/ui-kit/icons/Plus';
+import { BadgeGroup, CounterBadge, IconButton, Separator } from '@peresoberem-platform/ui-kit';
 
 function specifiedBorderWidth(element: Element) {
   let width = '';
@@ -50,6 +48,7 @@ const meta = {
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component:
           'color: те же имена, что у Badge; без пропа группа прозрачная. variant: filled или outline, по умолчанию filled. radius: small, base, large или circle; без пропа угол 10px, если есть заливка или stroke. stroke рисует рамку 1.5px: без color — серую, с color — цветом чернил Badge. gap и padding — число шагов по 5px, по умолчанию 0: gap={2} даёт зазор 10px, padding={1} даёт отступ 5px. Separator передают ребёнком только между нужными частями. Смешанный зазор собирают вложенной прозрачной группой. Корень — div: сама группа не кнопка и не в порядке табуляции.',
@@ -111,7 +110,7 @@ export const Filled: Story = {
 
 export const Stroke: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <BadgeGroup stroke aria-label="Прозрачная с обводкой">
         <IconButton size="xs" variant="outline" color="main" aria-label="Уменьшить" icon={<MinusIcon />} />
         <IconButton size="xs" variant="outline" color="main" aria-label="Увеличить" icon={<PlusIcon />} />
@@ -176,7 +175,7 @@ export const Gap: Story = {
 
 export const Padding: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <BadgeGroup color="main" padding={1} aria-label="Паддинг один шаг">
         <CounterBadge value={500} icon={<MoneyIcon />} iconPosition="end" color="yellowLight" size="xs" />
       </BadgeGroup>
@@ -205,7 +204,7 @@ export const Padding: Story = {
 
 export const WithSeparator: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <BadgeGroup gap={1} aria-label="С разделителем">
         <IconButton size="xs" variant="outline" color="main" aria-label="Уменьшить" icon={<MinusIcon />} />
         <Separator />

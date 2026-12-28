@@ -1,10 +1,17 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
-import ArrowRightIcon from '../../icons/ArrowRight';
-import { iconColors } from '../../icons/color';
-import SettingIcon from '../../icons/Setting';
-import { IconBadge } from '../../index';
+import ArrowRightIcon from '@peresoberem-platform/ui-kit/icons/ArrowRight';
+import SettingIcon from '@peresoberem-platform/ui-kit/icons/Setting';
+import { IconBadge } from '@peresoberem-platform/ui-kit';
+
+const iconColors = [
+  'subjects', 'after', 'reasons', 'departments', 'rules',
+  'ally', 'opposite', 'solution', 'costs', 'stages',
+  'result', 'main', 'yellow', 'black', 'white',
+  'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+  'grey',
+] as const;
 
 const colors = iconColors;
 
@@ -13,6 +20,7 @@ const meta = {
   tags: ['autodocs', 'beta'],
   parameters: {
     docs: {
+      source: { type: 'dynamic' },
       description: {
         component:
           'Неинтерактивный значок. size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main, emerald, yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа значок остаётся кругом. stroke включает обводку цветом иконки. rotated поворачивает иконку на 180°. secondaryColor принимает те же имена, что color, и на filled красит иконку. icon — компонент иконки. count — необязательное число рядом с иконкой; без пропа числа нет, 0 показывается. Свойств кнопки и disabled нет.',
@@ -32,8 +40,6 @@ const meta = {
 export default meta;
 
 type Story = StoryObj<typeof meta>;
-
-const row = { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' } as const;
 
 function specifiedBorderWidth(element: Element) {
   let width = '';
@@ -95,8 +101,14 @@ export const Playground: Story = {
 
 export const Colors: Story = {
   render: () => (
-    <div style={row}>
-      {colors.map((color) => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      {([
+        'subjects', 'after', 'reasons', 'departments', 'rules',
+        'ally', 'opposite', 'solution', 'costs', 'stages',
+        'result', 'main', 'yellow', 'black', 'white',
+        'blueLight', 'blue', 'emerald', 'yellowLight', 'greyLight',
+        'grey',
+      ] as const).map((color) => (
         <IconBadge data-testid={color} key={color} color={color} icon={<SettingIcon />} />
       ))}
     </div>
@@ -132,7 +144,7 @@ export const OutlineGrey: Story = {
 
 export const Variants: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconBadge data-testid="icon-badge" variant="filled" icon={<SettingIcon />} />
       <IconBadge data-testid="icon-badge" variant="outline" color="subjects" icon={<SettingIcon />} />
       <IconBadge data-testid="icon-badge" variant="outline" color="main" icon={<SettingIcon />} />
@@ -153,7 +165,7 @@ export const Variants: Story = {
 
 export const Radius: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconBadge data-testid="small" radius="small" icon={<SettingIcon />} />
       <IconBadge data-testid="base" radius="base" icon={<SettingIcon />} />
       <IconBadge data-testid="large" radius="large" icon={<SettingIcon />} />
@@ -183,7 +195,7 @@ export const Radius: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconBadge data-testid="icon-badge" size="lg" icon={<SettingIcon />} />
       <IconBadge data-testid="icon-badge" size="md" icon={<SettingIcon />} />
       <IconBadge data-testid="icon-badge" size="sm" icon={<SettingIcon />} />
@@ -201,7 +213,7 @@ export const Sizes: Story = {
 
 export const Stroke: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconBadge data-testid="icon-badge" icon={<SettingIcon />} />
       <IconBadge data-testid="icon-badge" stroke icon={<SettingIcon />} />
     </div>
@@ -219,7 +231,7 @@ export const Stroke: Story = {
 
 export const Rotated: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconBadge data-testid="icon-badge" variant="filled" color="white" icon={<ArrowRightIcon />} />
       <IconBadge data-testid="icon-badge" variant="filled" color="white" rotated icon={<ArrowRightIcon />} />
     </div>
@@ -232,7 +244,7 @@ export const Rotated: Story = {
 
 export const Count: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconBadge data-testid="filled" radius="small" count={3} icon={<SettingIcon />} />
       <IconBadge data-testid="outline" variant="outline" color="subjects" count={3} icon={<SettingIcon />} />
       <IconBadge data-testid="zero" count={0} icon={<SettingIcon />} />
@@ -261,7 +273,7 @@ export const Count: Story = {
 
 export const IconTones: Story = {
   render: () => (
-    <div style={row}>
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconBadge data-testid="icon-badge" color="subjects" secondaryColor="white" icon={<SettingIcon />} />
       <IconBadge data-testid="icon-badge" color="subjects" secondaryColor="black" icon={<SettingIcon />} />
       <IconBadge data-testid="icon-badge" variant="outline" color="subjects" secondaryColor="white" icon={<SettingIcon />} />
