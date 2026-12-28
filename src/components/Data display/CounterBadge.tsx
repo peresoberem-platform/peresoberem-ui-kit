@@ -55,10 +55,6 @@ const iconSlot = tv({
   base: 'inline-flex size-4 shrink-0 items-center justify-center text-[20px]',
 });
 
-const valueInk = tv({
-  base: '[text-box-trim:trim-both] [text-box-edge:cap_alphabetic]',
-});
-
 export interface CounterBadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
   value: number;
   variant?: ButtonVariant;
@@ -119,7 +115,7 @@ export const CounterBadge = forwardRef<HTMLSpanElement, CounterBadgeProps>(funct
       })}
     >
       {iconPosition === 'end' ? null : iconNode}
-      <span className={valueInk()}>{String(value)}</span>
+      <span>{String(value)}</span>
       {iconPosition === 'end' ? iconNode : null}
     </span>
   );

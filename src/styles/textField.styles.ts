@@ -5,7 +5,7 @@ export const fieldLabel = tv({
   base: 'inline-flex items-center gap-2 font-sans text-18 font-medium text-general-black',
 });
 export const fieldDescription = tv({
-  base: 'm-0 font-sans text-15 font-light italic text-general-grey [text-box-edge:cap_alphabetic] [text-box-trim:trim-both]',
+  base: 'm-0 font-sans text-15 font-light italic text-general-grey',
 });
 export const fieldError = tv({ base: 'm-0 font-sans text-15 font-medium text-general-black' });
 

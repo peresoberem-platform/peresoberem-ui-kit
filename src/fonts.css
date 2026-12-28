@@ -1,0 +1,17 @@
+@font-face {
+  font-family: 'Sofia Sans';
+  src: url('./fonts/SofiaSans.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 1 1000;
+  font-display: swap;
+  font-feature-settings: 'ss01' 1;
+}
+
+@font-face {
+  font-family: 'Sofia Sans';
+  src: url('./fonts/SofiaSans-Italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 1 1000;
+  font-display: swap;
+  font-feature-settings: 'ss01' 1;
+}
