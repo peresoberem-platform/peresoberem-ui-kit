@@ -25,10 +25,10 @@ const card = tv({
     fog: 'absolute inset-0 bg-general-black mix-blend-color pointer-events-none',
     badge: 'absolute top-1 right-1 pointer-events-none',
     title:
-      'm-0 w-full shrink-0 font-sans text-15 font-medium text-general-black uppercase box-content overflow-hidden leading-5 line-clamp-2',
-    date: 'm-0 w-full shrink-0 font-sans text-15 font-[200] text-general-grey text-center overflow-hidden leading-5 whitespace-nowrap text-ellipsis',
+      'm-0 w-full shrink-0 font-sans text-15 font-medium text-general-black uppercase box-content overflow-hidden line-clamp-2',
+    date: 'm-0 w-full shrink-0 font-sans text-15 font-[200] text-general-grey text-center overflow-hidden whitespace-nowrap text-ellipsis',
     description:
-      'm-0 w-full shrink-0 font-sans text-15 font-[200] text-general-grey text-center overflow-hidden line-clamp-3 [text-box-trim:trim-both] [text-box-edge:cap_alphabetic]',
+      'm-0 w-full shrink-0 font-sans text-15 font-[200] text-general-grey text-center overflow-hidden line-clamp-3',
     dialogImage: 'block w-full aspect-square object-cover pointer-events-none rounded-base',
     dialogTitle: 'm-0 w-full font-sans text-18 font-medium text-general-black uppercase',
     dialogDate: 'm-0 w-full font-sans text-15 font-[200] text-general-grey text-center',
@@ -37,7 +37,7 @@ const card = tv({
   variants: {
     received: {
       true: {},
-      false: { image: 'opacity-50' },
+      false: { image: 'opacity-50', root: 'gap-1' },
     },
   },
 });

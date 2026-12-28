@@ -1,6 +1,5 @@
 :root {
-  /* Типографика карточек (Figma: PF DinDisplay Pro) */
-  --font-sans: 'PF DinDisplay Pro', 'DIN Pro', 'DIN Alternate', system-ui, sans-serif;
+  --font-sans: 'Sofia Sans', system-ui, sans-serif;
 
   /* General */
   --color-general-black: #101820;

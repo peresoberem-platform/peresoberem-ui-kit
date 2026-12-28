@@ -45,11 +45,13 @@ export const Example = () => (
 
 ## Font
 
-Components are designed for **PF DinDisplay Pro** and reach it through the
-`--font-sans` token. The font itself is not bundled — it is licensed, so load it
-in your application. Without it the browser falls back to the other families in
-the token (`DIN Pro`, `DIN Alternate`, `system-ui`) and the layout shifts with
-the metrics.
+Import `@peresoberem-platform/ui-kit/style.css` to load the packaged **Sofia Sans**
+variable faces (normal and italic) with Stylistic Set 1 (`ss01`). Components use
+the `--font-sans` token. When upgrading, remove PF DinDisplay Pro declarations
+and metric overrides used solely for the kit.
+
+The WOFF2 files come from the full Google Fonts Sofia Sans fonts (version 4.101).
+Their SIL Open Font License is included in `dist/fonts/OFL.txt`.
 
 ## What's inside
 
