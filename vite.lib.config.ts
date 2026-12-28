@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import { esmExternalRequirePlugin } from 'rolldown/plugins';
 import react from '@vitejs/plugin-react';
@@ -69,6 +70,21 @@ export default defineConfig({
       tsconfigPath: './tsconfig.lib.json',
       entryRoot: 'src',
     }),
+    {
+      name: 'publish-asset-files',
+      generateBundle() {
+        const directory = new URL('./src/assets/', import.meta.url);
+        for (const file of readdirSync(directory, { withFileTypes: true })) {
+          if (file.isFile() && /\.(svg|png)$/.test(file.name)) {
+            this.emitFile({
+              type: 'asset',
+              fileName: `assets/${file.name}`,
+              source: readFileSync(join(file.parentPath, file.name)),
+            });
+          }
+        }
+      },
+    },
     bundleTokenStylesheet(),
     copyThemeStylesheet(),
   ],
