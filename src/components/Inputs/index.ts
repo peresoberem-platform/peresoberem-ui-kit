@@ -20,3 +20,4 @@ export type {
 } from './Field';
 export { Textarea, type TextareaProps } from './Textarea';
 export { Form, type FormProps } from '@base-ui/react/form';
+export { FileField, type FileFieldProps } from './FileField';
