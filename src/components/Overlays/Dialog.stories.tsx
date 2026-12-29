@@ -118,8 +118,10 @@ export const Basic: Story = {
     await userEvent.tab();
     expect(dialog.contains(document.activeElement)).toBe(true);
     await userEvent.keyboard('{Escape}');
-    expect(screen.queryByRole('dialog')).toBeNull();
-    expect(document.activeElement).toBe(opener);
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).toBeNull();
+      expect(opener).toHaveFocus();
+    });
   },
 };
 
@@ -140,7 +142,7 @@ export const Backdrop: Story = {
   play: async ({ canvas, userEvent }) => {
     await openFrom(canvas, userEvent);
     await userEvent.click(screen.getByRole('button', { name: 'Подложка' }));
-    expect(screen.queryByRole('dialog')).toBeNull();
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   },
 };
 
