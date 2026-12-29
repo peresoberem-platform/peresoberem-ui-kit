@@ -1,0 +1,99 @@
+# schema: spec-driven
+#
+# context: |
+#   Development uses GitHub pull requests targeting dev.
+#   Each change is developed on feature/<change> or fix/<change> in its own linked Git worktree.
+#   Archive only after its implementation PR is merged into dev.
+#   Archive in a separate linked worktree on chore/archive-<change>.
+#   Archive PRs must contain changes exclusively under openspec/.
+#   Do not directly commit to or push dev or main; never force-push.
+#   Workflow scripts are authoritative: stop on nonzero exit; do not bypass failed checks.
+#   Zed manages worktree creation and the user refreshes origin/dev from the main checkout
+#   before starting a development or archive worktree. Use the locally available origin/dev.
+#   Do not run git fetch, git pull, git ls-remote, or override GIT_SSH_COMMAND in agent
+#   workflows. If synchronization is needed, stop and ask the user to refresh in Zed.
+#   Do not initiate standalone spec synchronization or archiving in the implementation
+#   worktree. Remote branch freshness must be enforced by GitHub merge requirements,
+#   not assumed from the cached origin/dev reference.
+#
+# lifecycle:
+#   actions:
+#     feature-start:
+#       title: Prepare feature worktree
+#       instructions: |
+#         Use the resolved OpenSpec change name (kebab-case). From the current linked
+#         worktree root, run bash openspec/scripts/feature-start.sh "<change-name>",
+#         replacing the placeholder with the actual change name.
+#         Do this before creating any change files. If it fails, stop and report why.
+#         Do not create a worktree, switch branches yourself, or bypass the script.
+#         After success, continue generating planning artifacts only; do not implement yet.
+#
+#     feature-finish:
+#       title: Review and submit implementation PR
+#       instructions: |
+#         Only perform this action after explicit user approval of the submission.
+#         Check that the locally available origin/dev is an ancestor of HEAD. If it is
+#         not, stop and ask the user to synchronize the worktree in Zed. Do not fetch,
+#         pull, merge automatically, rewrite history, or push yet.
+#         Read the current change artifacts; verify implementation against requirements,
+#         using OpenSpec Verify if the skill is installed (otherwise review requirements,
+#         scenarios and implementation directly). Ensure all tasks are completed
+#         legitimately, and run relevant tests, lint, type checks and build using the project's documented commands.
+#         Review the full diff. If a check fails, stop and report it.
+#         Show the final diff summary and obtain approval to commit and push if not
+#         already explicitly granted for this reviewed result.
+#         Commit only reviewed changes belonging to this change; do not stage
+#         unrelated files or secrets. Use Conventional Commits.
+#         Run bash openspec/scripts/feature-finish.sh "<change-name>", with the actual
+#         name, from the linked worktree root. Stop on nonzero exit.
+#         The script checks against the locally available origin/dev, not the live remote.
+#         If synchronization is required or GitHub reports that the branch is out of date,
+#         ask the user to synchronize in Zed. Rerun checks and obtain approval of the
+#         updated result before retrying. Do not treat a successful push as proof that the
+#         branch is current with remote dev.
+#         Report the PR URL.
+#         Never merge or archive the implementation PR automatically.
+#
+#     archive-start:
+#       title: Prepare archive worktree
+#       instructions: |
+#         Use a separate linked Git worktree created from updated dev in Zed, not the
+#         implementation worktree. If origin/dev has not been refreshed after the merge,
+#         stop and ask the user to refresh it from the main checkout. Run
+#         bash openspec/scripts/archive-start.sh "<change-name>" with the actual
+#         change name before modifying specs or moving the change.
+#         Stop on failure; do not perform archive edits, switch branches yourself,
+#         or bypass the check for a merged implementation PR or another open archive PR.
+#         After success, sync the delta specs into the canonical specs and archive
+#         the change. Change files only under openspec/.
+#
+#     archive-finish:
+#       title: Review and submit archive PR
+#       instructions: |
+#         Only perform this action after explicit user approval of the submission.
+#         Verify that all tasks are completed, all delta requirements have been
+#         correctly synchronized to canonical specs (or the change legitimately has
+#         no spec deltas), and the change is in the dated archive.
+#         Review the complete archive branch and working-tree diff; stop if any changes
+#         outside openspec/ or unrelated changes within openspec/ exist. If specs have
+#         not been synced, stop and report the problem.
+#         Run bash openspec/scripts/archive-finish.sh "<change-name>" with the actual
+#         name from the linked worktree root. It validates, commits and submits the
+#         archive PR. Stop on nonzero exit. Report the PR URL; never merge it automatically.
+#
+#   triggers:
+#     - "on": change.create.before
+#       action: feature-start
+#       mode: auto
+#
+#     - "on": change.apply.completed
+#       action: feature-finish
+#       mode: suggest
+#
+#     - "on": change.archive.before
+#       action: archive-start
+#       mode: auto
+#
+#     - "on": change.archive.completed
+#       action: archive-finish
+#       mode: suggest

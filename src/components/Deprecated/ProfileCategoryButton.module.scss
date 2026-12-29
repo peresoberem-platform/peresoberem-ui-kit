@@ -1,0 +1,46 @@
+@use './button-reset' as btn;
+
+.button {
+  @include btn.button-reset;
+
+  width: auto;
+  max-width: 100%;
+  height: 20px;
+  padding: 0 calc(var(--spacing) * 2);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-base);
+  font-size: 15px;
+  line-height: 18px;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  transition: box-shadow 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.active {
+  background-color: var(--color-general-yellow);
+  color: var(--color-general-black);
+}
+
+.inactive {
+  background-color: var(--color-general-yellow-light);
+  color: var(--color-general-black);
+}
+
+.locked {
+  pointer-events: none;
+  background-color: var(--color-general-white);
+  border-color: var(--color-general-grey);
+  color: var(--color-general-grey);
+  box-shadow: none;
+}
+
+.active:hover:not(:disabled),
+.inactive:hover:not(:disabled) {
+  box-shadow: var(--shadow-press);
+}
+
+.locked:hover {
+  box-shadow: none;
+}

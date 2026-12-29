@@ -1,0 +1,36 @@
+# Spec Delta
+
+## Purpose
+
+Задаёт неинтерактивный значок с подписью и тем же внешним видом, что у `Button`.
+
+## ADDED Requirements
+
+### Requirement: The badge is not a control
+`Badge` SHALL render a `span`. It SHALL NOT be a `button` or a link, SHALL NOT be focusable, and SHALL NOT expose click, hover, press, or disabled behavior. The package root SHALL export `Badge`.
+
+#### Scenario: Static element
+- **WHEN** a consumer renders `Badge`
+- **THEN** the root is a `span` and it is not in the tab order
+
+### Requirement: Same labeled surface as Button
+`Badge` SHALL accept `size`, `variant`, `color`, `stroke`, `secondaryColor`, and an optional `icon` with the same values, defaults, heights, fills, label colors, border, corner radius, and leading-icon inset as `Button`. It SHALL NOT accept `shape`, `disabled`, `disabledVariant`, `fullWidth`, `fixedSize`, or `rotated`. The width SHALL follow the label.
+
+#### Scenario: Default look
+- **WHEN** the caller omits `size`, `variant`, `color`, and `stroke`
+- **THEN** the badge is filled with general yellow base, the label is general black base, the height is 30px, and every corner radius is 10px
+
+#### Scenario: Outline subjects
+- **WHEN** the caller sets `variant` to `outline` and `color` to `subjects`
+- **THEN** the badge has no fill, no border, and a subjects label
+
+#### Scenario: Leading icon
+- **WHEN** the caller passes `icon` at size `md`
+- **THEN** the icon sits before the label in a 20px box inset by 5px
+
+### Requirement: Stories describe the badge
+Stories SHALL use the title `Data display/Badge`. They SHALL show variants, colors, sizes, `stroke`, `secondaryColor`, and an optional icon. The Docs story SHALL describe `size`, `variant`, `color`, `stroke`, `secondaryColor`, and `icon`. It SHALL NOT describe `shape`.
+
+#### Scenario: Docs lists the props
+- **WHEN** a reader opens the Docs story
+- **THEN** the page describes those props and does not describe button, link, or disabled behavior

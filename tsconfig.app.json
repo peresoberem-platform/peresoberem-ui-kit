@@ -7,14 +7,21 @@
     "module": "ESNext",
     "types": ["vite/client"],
     "skipLibCheck": true,
+    "composite": true,
 
     /* Bundler mode */
     "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
+    "paths": {
+      "@peresoberem-platform/ui-kit": ["./src/index.ts"],
+      "@peresoberem-platform/ui-kit/assets": ["./src/assets/index.ts"],
+      "@peresoberem-platform/ui-kit/icons/*": ["./src/icons/*"]
+    },
+    "allowImportingTsExtensions": false,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
+    "rootDir": "./src",
 
     /* Linting */
     "strict": true,

@@ -1,0 +1,89 @@
+.root {
+  margin: 0;
+  font-family: var(--font-sans);
+}
+
+.alignStart {
+  text-align: left;
+}
+
+.alignCenter {
+  text-align: center;
+}
+
+.titleL {
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 20px;
+  text-transform: uppercase;
+  color: var(--color-general-black);
+}
+
+.titleM {
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 20px;
+  color: var(--color-general-black);
+}
+
+.titleS {
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-general-black);
+}
+
+.variant {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-general-grey);
+}
+
+.placeholderLight {
+  font-weight: 300;
+  font-style: italic;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-general-grey);
+}
+
+.placeholderBold {
+  font-weight: 500;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 20px;
+  color: var(--color-general-grey);
+}
+
+.textProblem {
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 20px;
+  color: var(--color-general-black);
+}
+
+.textProblemCompact {
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-general-black);
+}
+
+.textAttribute {
+  font-weight: 200;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--color-general-grey);
+}
+
+.textAttribute strong {
+  font-weight: 500;
+  font-style: normal;
+  color: var(--color-general-grey);
+}
+
+.lineClamp {
+  overflow: hidden;
+}

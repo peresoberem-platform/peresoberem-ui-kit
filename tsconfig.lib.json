@@ -8,9 +8,6 @@
     "declarationDir": "dist"
   },
   "exclude": [
-    "src/stories",
-    "src/**/*.stories.*",
-    "src/App.tsx",
-    "src/main.tsx"
+    "src/**/*.stories.*"
   ]
 }

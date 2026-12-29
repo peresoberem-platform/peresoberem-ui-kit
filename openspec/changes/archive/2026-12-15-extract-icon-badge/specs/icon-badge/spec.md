@@ -1,0 +1,47 @@
+# Spec Delta
+
+## Purpose
+
+Задаёт неинтерактивный значок с тем же внешним видом, что у `IconButton`. Глиф внутри рисует отдельный компонент иконки.
+
+## ADDED Requirements
+
+### Requirement: The badge is not a button
+`IconBadge` SHALL render a `span`. It SHALL NOT be a `button`, SHALL NOT be focusable, and SHALL NOT expose click, hover, press, or disabled behavior. The package root SHALL export `IconBadge`.
+
+#### Scenario: Static element
+- **WHEN** a consumer renders `IconBadge`
+- **THEN** the root is a `span` and it is not in the tab order
+
+#### Scenario: No button props
+- **WHEN** a consumer reads the props of `IconBadge`
+- **THEN** there is no `disabled`, no `disabledVariant`, and no button event prop
+
+### Requirement: The icon is a prop
+`IconBadge` SHALL center the icon component passed in `icon`. It SHALL NOT take the glyph as `children`. The glyph SHALL NOT be selected by name.
+
+#### Scenario: Caller supplies an icon
+- **WHEN** the caller passes `icon={<SettingIcon />}`
+- **THEN** that icon is centered in the inset box
+
+### Requirement: Same visual props as the button
+`IconBadge` SHALL accept `size`, `variant`, `color`, `shape`, `stroke`, `rotated`, and `iconTone` with the same values, defaults, diameters, insets, fills, glyph colors, border, and rotation as `IconButton`. `className` SHALL be accepted.
+
+#### Scenario: Default look
+- **WHEN** the caller omits `size`, `variant`, `color`, and `shape`
+- **THEN** the badge is a filled circle 40px across in general yellow base with a general black base icon
+
+#### Scenario: Outline subjects
+- **WHEN** the caller sets `variant` to `outline` and `color` to `subjects`
+- **THEN** the badge has no fill, no border, and a subjects icon
+
+#### Scenario: Stroke and rotation
+- **WHEN** the caller sets `stroke` and `rotated`
+- **THEN** the badge has a 1.5px border in the resolved glyph color and the icon sits at 180°
+
+### Requirement: Stories describe the badge
+Stories SHALL use the title `Data display/IconBadge`. They SHALL show variants, both shapes, colors, diameters, `stroke`, `rotated`, and icon tones. The Docs story SHALL describe `variant`, `shape`, `color`, `stroke`, `rotated`, `iconTone`, `size`, and `icon`.
+
+#### Scenario: Docs lists the props
+- **WHEN** a reader opens the Docs story
+- **THEN** the page describes those props and does not describe button or disabled behavior

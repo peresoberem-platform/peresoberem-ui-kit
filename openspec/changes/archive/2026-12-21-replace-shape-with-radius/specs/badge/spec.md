@@ -1,0 +1,37 @@
+# Spec Delta
+
+## MODIFIED Requirements
+
+### Requirement: Same labeled surface as Button
+`Badge` SHALL accept `size`, `variant`, `color`, `stroke`, `secondaryColor`, `radius`, an optional `icon`, `iconPosition`, `weight`, and `uppercase` with the same values, defaults, heights, fills, label colors, label weight, casing, border, corner radius, and icon inset as `Button`. It SHALL NOT accept `shape`, `disabled`, `disabledVariant`, `fullWidth`, `fixedSize`, or `rotated`. The width SHALL follow the label.
+
+#### Scenario: Default look
+- **WHEN** the caller omits `size`, `variant`, `color`, `stroke`, and `radius`
+- **THEN** the badge is filled with general yellow base, the label is general black base, the height is 30px, and every corner radius is 10px
+
+#### Scenario: Outline subjects
+- **WHEN** the caller sets `variant` to `outline` and `color` to `subjects`
+- **THEN** the badge has no fill, no border, and a subjects label
+
+#### Scenario: Leading icon
+- **WHEN** the caller passes `icon` at size `md` and omits `iconPosition`
+- **THEN** the icon sits before the label in a 20px box inset by 5px
+
+#### Scenario: Large matches medium except text
+- **WHEN** the caller sets `size` to `lg` and passes `icon`
+- **THEN** the badge is 30px tall, the text is 18px, and the icon sits in a 20px box inset by 5px
+
+#### Scenario: Trailing icon
+- **WHEN** the caller passes `icon` at size `md` and sets `iconPosition` to `end`
+- **THEN** the icon sits after the label in a 20px box inset by 5px
+
+#### Scenario: Small radius
+- **WHEN** the caller sets `radius` to `small`
+- **THEN** every corner radius is 5px
+
+### Requirement: Stories describe the badge
+Stories SHALL use the title `Data display/Badge`. They SHALL show variants, colors, sizes, `stroke`, `secondaryColor`, every `radius` value, an optional icon, `iconPosition`, `weight`, and `uppercase`. The Docs story SHALL describe `size`, `variant`, `color`, `stroke`, `secondaryColor`, `radius`, `icon`, `iconPosition`, `weight`, and `uppercase`. It SHALL NOT describe `shape`.
+
+#### Scenario: Docs lists the props
+- **WHEN** a reader opens the Docs story
+- **THEN** the page describes those props and does not describe button, link, or disabled behavior

@@ -1,0 +1,21 @@
+$properties: display, row-gap, column-gap, align-content, align-items, justify-content, justify-items,
+  flex-direction, flex-wrap, flex-basis, flex-grow, flex-shrink, grid-template-columns, grid-template-rows,
+  grid-template-areas, grid-auto-columns, grid-auto-rows, grid-auto-flow, grid-column, grid-row, grid-area,
+  grid-column-start, grid-column-end, grid-row-start, grid-row-end, align-self, justify-self;
+
+@mixin layout-slot($breakpoint, $property) {
+  .ui-layout-#{$breakpoint}-#{$property} {
+    #{$property}: var(--ui-layout-#{$breakpoint}-#{$property});
+  }
+}
+
+// Emit each longhand after its shorthand across all breakpoints. An updated
+// grid-area must preserve an explicit edge supplied at a smaller breakpoint.
+@each $property in $properties {
+  @include layout-slot(base, $property);
+  @each $name, $width in (md: 768px, lg: 1080px, xl: 1440px) {
+    @media (min-width: $width) {
+      @include layout-slot($name, $property);
+    }
+  }
+}

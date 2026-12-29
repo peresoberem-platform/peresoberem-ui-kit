@@ -1,5 +1,4 @@
-export * from './components';
-export { Icon } from './icons/Icon';
-export type { IconSize, IconVariant, IconComponentProps } from './icons/Icon';
+import './styles/tailwind.css';
 
-import './index.css';
+export * from './components';
+export { formatDateTime } from './utils/formatDateTime';

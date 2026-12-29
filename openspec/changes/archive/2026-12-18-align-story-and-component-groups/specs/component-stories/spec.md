@@ -1,0 +1,77 @@
+# Spec Delta
+
+## ADDED Requirements
+
+### Requirement: Catalog group comes from the story folder
+
+The Storybook catalog SHALL take a component's group from the folder of its story. The story title SHALL be the component name alone and SHALL NOT include a group segment.
+
+#### Scenario: Container sits in Layout
+
+- **WHEN** a reader opens the `Container` stories
+- **THEN** the catalog shows `Layout/Container` and the story title is `Container`
+
+#### Scenario: Button sits in Inputs
+
+- **WHEN** a reader opens the `Button` stories
+- **THEN** the catalog shows `Inputs/Button` and the story title is `Button`
+
+### Requirement: Deprecated stories share one temporary group
+
+A story marked `deprecated` SHALL appear in the catalog group `Deprecated`. A story that is not marked `deprecated` SHALL NOT appear in that group. The `deprecated` mark SHALL stay on the story.
+
+#### Scenario: Current button is not filed as Deprecated
+
+- **WHEN** a reader opens the `Button` stories
+- **THEN** the catalog does not place them under `Deprecated`
+
+## MODIFIED Requirements
+
+### Requirement: Accepted appearance stays
+
+For each purpose, the rendered story SHALL keep the appearance Storybook already shows for that purpose. Renaming a component or folding a duplicate into one export MUST NOT change that picture. The window, `IconButton`, the achievement card, `UserBox`, `AppBar`, and `Stack` are the exceptions.
+
+#### Scenario: Same purpose, same picture
+
+- **WHEN** a purpose that already has an accepted story is shown under its public name, and that purpose is not the window, not `IconButton`, not the achievement card, not `UserBox`, not `AppBar`, and not `Stack`
+- **THEN** the rendered result matches the previously accepted appearance of that purpose
+
+#### Scenario: Duplicate frames collapse without a new look
+
+- **WHEN** two previous stories were the same purpose, and that purpose is not the window, not `IconButton`, not the achievement card, not `UserBox`, not `AppBar`, and not `Stack`
+- **THEN** the remaining story shows both lasting kinds, and each kind keeps its previous appearance
+
+#### Scenario: Window opens as Dialog
+
+- **WHEN** a reader opens the stories for the window
+- **THEN** the catalog shows `Overlays/Dialog`, a `Button` opens the panel, and the former inline window and answer-button pages are absent
+
+#### Scenario: Icon button uses the new picture
+
+- **WHEN** a reader opens the `IconButton` stories
+- **THEN** the picture shows `filled` and `outline` together, the colors including `main` and `emerald`, `circle` and `square`, and a root that is not a button
+
+#### Scenario: Achievement card fits the potential frame
+
+- **WHEN** a reader opens the unreceived achievement card story
+- **THEN** the card is 160×260 and shows three lines of the short description
+
+#### Scenario: Achievement window stays open
+
+- **WHEN** a reader opens the achievement card story that starts with the details window
+- **THEN** the window is still open after the story checks finish
+
+#### Scenario: User box uses slots
+
+- **WHEN** a reader opens the `UserBox` stories
+- **THEN** the docs page describes the seven props and says `sm` hides karma and the date. The canvas base is avatar, name, and date. Further frames add an icon, add karma, drop the date, and drop the avatar. `Inline` adds karma and puts the date on the name line with marks. `LongName` cuts a medium name in a narrow box while the date stays under it and the icon stays on the first line. `Small` passes karma and the date and shows only avatar and a short name. `SmallLongName` cuts a small name beside an avatar and an icon
+
+#### Scenario: Stack spacing uses a 5px step
+
+- **WHEN** a reader opens the `Stack` story that sets `spacing` to `2`
+- **THEN** the gap between neighboring items is 10px
+
+#### Scenario: App bar replaces the header picture
+
+- **WHEN** a reader opens the application bar stories
+- **THEN** the catalog shows `Navigation/NavigationMenu` and does not show `Header`
