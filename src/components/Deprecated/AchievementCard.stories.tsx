@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fn, screen } from 'storybook/test';
+import { expect, fn, screen, waitFor } from 'storybook/test';
 
 import { AchievementCard, formatDateTime } from '../../index';
 
@@ -125,7 +125,7 @@ export const Close: Story = {
     await expect(screen.getByRole('dialog')).toBeVisible();
     await userEvent.click(screen.getByRole('button', { name: 'Закрыть' }));
     await expect(args.onOpenChange).toHaveBeenCalledWith(false);
-    await expect(screen.queryByRole('dialog')).toBeNull();
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   },
 };
 
