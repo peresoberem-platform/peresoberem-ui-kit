@@ -4,7 +4,7 @@ import type { IconColor } from '../../icons/color';
 import { buttonPress, buttonReset } from '../../styles/buttonBase.styles';
 import { paintStyle, type SurfaceRadius } from '../../styles/surfaces/surface.styles';
 import { iconSurfaceClassName } from '../../styles/surfaces/iconSurface.styles';
-import { IconSurfaceContent } from '../../surfaces/IconSurfaceContent';
+import { IconSurfaceContent, type IconSize } from '../../surfaces/IconSurfaceContent';
 import { tv } from '../../styles/tv';
 
 import type {
@@ -22,6 +22,7 @@ const iconLink = tv({
 
 type IconLinkOwn = {
   size?: IconButtonSize;
+  iconSize?: IconSize;
   variant?: IconButtonVariant;
   color?: IconColor;
   radius?: SurfaceRadius;
@@ -48,6 +49,7 @@ export function IconLink<T extends ElementType = 'a'>({
   disabledVariant,
   disabled = false,
   icon,
+  iconSize,
   count,
   className,
   style,
@@ -90,6 +92,7 @@ export function IconLink<T extends ElementType = 'a'>({
     >
       <IconSurfaceContent
         icon={icon}
+        iconSize={iconSize}
         count={count}
         size={size}
         radius={radius}

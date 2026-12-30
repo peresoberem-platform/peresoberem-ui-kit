@@ -13,7 +13,7 @@ const meta = {
       source: { type: 'dynamic' },
       description: {
         component:
-          'size: lg, md, sm, xs, по умолчанию md. variant: filled или outline, по умолчанию filled. color: включая main, emerald, yellowLight, greyLight и grey, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. radius: small, base, large или circle; без пропа кнопка остаётся кругом. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. secondaryColor принимает те же имена, что color, и на filled красит иконку. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки. count — необязательное число рядом с иконкой; без пропа числа нет, 0 показывается. Корень всегда button. Размер глифа задаёт врезка кнопки, цвет — variant, color и secondaryColor.',
+          'size: lg, md, sm, xs, по умолчанию md. Размер иконки берётся из size независимо от count. iconSize принимает число в пикселях или имя размера: xs — 17,5 px, sm — 20 px, md — 29,5 px, lg — 69,5 px. variant: filled или outline, по умолчанию filled. color: включая main, emerald, yellowLight, greyLight и grey, по умолчанию main — жёлтая заливка, чёрные иконка и обводка. radius: small, base, large или circle; без пропа кнопка остаётся кругом. stroke включает обводку кнопки цветом иконки, по умолчанию выключен. rotated поворачивает иконку на 180° с переходом. secondaryColor принимает те же имена, что color, и на filled красит иконку. disabledVariant: filled, outline или muted, по умолчанию равен variant. icon — компонент иконки. count — необязательное число рядом с иконкой; без пропа числа нет, 0 показывается. Корень всегда button.',
       },
     },
   },
@@ -325,8 +325,8 @@ export const Count: Story = {
   ),
   play: async ({ canvas }) => {
     const filled = canvas.getByRole('button', { name: 'Заливка 3' });
-    await expect(filled).toHaveStyle({ width: '70px', height: '40px' });
-    await expect(filled.querySelector('svg')).toHaveStyle({ width: '20px', height: '20px' });
+    await expect(filled).toHaveStyle({ width: '79.5px', height: '40px' });
+    await expect(filled.querySelector('svg')).toHaveStyle({ width: '29.5px', height: '29.5px' });
     const filledCount = filled.querySelector('[data-icon-count]') as HTMLElement;
     await expect(filledCount).toHaveTextContent('3');
     await expect(filledCount).toHaveStyle({
@@ -437,5 +437,38 @@ export const Disabled: Story = {
       borderTopColor: 'rgb(136, 135, 135)',
     });
     await expect(specifiedBorderWidth(disabledRing)).toBe('1.5px');
+  },
+};
+
+export const IconSizes: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+      <IconButton aria-label="Настройки" data-testid="named" icon={<SettingIcon />} iconSize="sm" />
+      <IconButton aria-label="Настройки 0" data-testid="pixels" icon={<SettingIcon />} iconSize={24.5} count={0} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const named = canvas.getByTestId('named');
+    const pixels = canvas.getByTestId('pixels');
+    await expect(named.querySelector('svg')).toHaveStyle({ width: '20px', height: '20px' });
+    await expect(pixels.querySelector('svg')).toHaveStyle({ width: '24.5px', height: '24.5px' });
+    await expect(pixels).not.toHaveAttribute('iconsize');
+    await expect(pixels).toHaveStyle({ height: '40px' });
+  },
+};
+
+export const CountedSizes: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+      {(['xs', 'sm', 'md', 'lg'] as const).map(size => (
+        <IconButton key={size} size={size} count={0} aria-label={`Настройки ${size} 0`} icon={<SettingIcon />} />
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const [size, pixels] of Object.entries({ xs: 17.5, sm: 20, md: 29.5, lg: 69.5 })) {
+      const icon = canvas.getByRole('button', { name: `Настройки ${size} 0` }).querySelector('svg');
+      await expect(icon).toHaveStyle({ width: `${pixels}px`, height: `${pixels}px` });
+    }
   },
 };
