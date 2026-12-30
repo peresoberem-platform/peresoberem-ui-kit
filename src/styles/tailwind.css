@@ -5,3 +5,9 @@
 @import "../theme.css";
 
 @source "../";
+
+@property --accordion-icon-rotation {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
