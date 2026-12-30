@@ -59,7 +59,7 @@ const meta = {
       source: { type: 'dynamic' },
       description: {
         component:
-          'size: lg, md, sm, xs, по умолчанию md. variant, color, radius, stroke, secondaryColor, icon и count совпадают с IconButton, включая yellowLight, greyLight и grey. radius: small, base, large или circle; без пропа ссылка остаётся кругом. count — необязательное число рядом с иконкой; без пропа числа нет, 0 показывается. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции, не показывает hover-тень и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
+          'size: lg, md, sm, xs, по умолчанию md. Размер иконки берётся из size независимо от count. iconSize принимает число в пикселях или имя размера: xs — 17,5 px, sm — 20 px, md — 29,5 px, lg — 69,5 px. variant, color, radius, stroke, secondaryColor, icon и count совпадают с IconButton, включая yellowLight, greyLight и grey. radius: small, base, large или circle; без пропа ссылка остаётся кругом. count — необязательное число рядом с иконкой; без пропа числа нет, 0 показывается. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции, не показывает hover-тень и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
       },
     },
   },
@@ -328,5 +328,22 @@ export const Disabled: Story = {
       backgroundColor: 'rgb(195, 247, 228)',
       color: 'rgb(16, 24, 32)',
     });
+  },
+};
+
+export const IconSizes: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+      <IconLink href="#settings" aria-label="Настройки" data-testid="named" icon={<SettingIcon />} iconSize="sm" />
+      <IconLink href="#settings" aria-label="Настройки 0" data-testid="pixels" icon={<SettingIcon />} iconSize={24.5} count={0} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const named = canvas.getByTestId('named');
+    const pixels = canvas.getByTestId('pixels');
+    await expect(named.querySelector('svg')).toHaveStyle({ width: '20px', height: '20px' });
+    await expect(pixels.querySelector('svg')).toHaveStyle({ width: '24.5px', height: '24.5px' });
+    await expect(pixels).not.toHaveAttribute('iconsize');
+    await expect(pixels).toHaveStyle({ height: '40px' });
   },
 };

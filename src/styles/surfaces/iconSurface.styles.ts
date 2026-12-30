@@ -45,8 +45,14 @@ export const plate = tv({
 });
 
 export const glyph = tv({
-  base: 'inline-flex',
+  base: 'inline-flex shrink-0',
   variants: {
+    size: {
+      lg: 'text-[69.5px]',
+      md: 'text-[29.5px]',
+      sm: 'text-[20px]',
+      xs: 'text-[17.5px]',
+    },
     rotated: {
       true: '[transform:rotate(180deg)]',
       false: '',
@@ -62,10 +68,10 @@ export const iconSurface = tv({
   base: 'inline-flex items-center justify-center leading-none',
   variants: {
     size: {
-      lg: 'size-16 min-w-16 min-h-16 p-[5.25px] text-[69.5px]',
-      md: 'size-8 min-w-8 min-h-8 p-[5.25px] text-[29.5px]',
-      sm: 'size-6 min-w-6 min-h-6 p-1 text-[20px]',
-      xs: 'size-4 min-w-4 min-h-4 p-[1.25px] text-[17.5px]',
+      lg: 'size-16 min-w-16 min-h-16 p-[5.25px]',
+      md: 'size-8 min-w-8 min-h-8 p-[5.25px]',
+      sm: 'size-6 min-w-6 min-h-6 p-1',
+      xs: 'size-4 min-w-4 min-h-4 p-[1.25px]',
     },
     count: {
       true: 'group w-auto min-w-0',
@@ -86,22 +92,22 @@ export const iconSurface = tv({
     {
       count: true,
       size: 'lg',
-      class: 'h-16 min-h-16 gap-2 p-2 text-[40px]',
+      class: 'h-16 min-h-16 gap-2 p-2',
     },
     {
       count: true,
       size: 'md',
-      class: 'h-8 min-h-8 gap-2 p-2 text-[20px]',
+      class: 'h-8 min-h-8 gap-2 p-2',
     },
     {
       count: true,
       size: 'sm',
-      class: 'h-6 min-h-6 gap-1 p-1 text-[20px]',
+      class: 'h-6 min-h-6 gap-1 p-1',
     },
     {
       count: true,
       size: 'xs',
-      class: 'h-4 min-h-4 gap-1 py-0 pr-1 pl-0 text-[20px]',
+      class: 'h-4 min-h-4 gap-1 py-0 pr-1 pl-0',
     },
     {
       count: true,

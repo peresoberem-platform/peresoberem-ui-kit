@@ -8,7 +8,7 @@ import { buttonPress, buttonReset } from '../../styles/buttonBase.styles';
 
 import { paintStyle, type SurfaceRadius } from '../../styles/surfaces/surface.styles';
 import { iconSurfaceClassName } from '../../styles/surfaces/iconSurface.styles';
-import { IconSurfaceContent } from '../../surfaces/IconSurfaceContent';
+import { IconSurfaceContent, type IconSize } from '../../surfaces/IconSurfaceContent';
 
 export type { IconColor, SurfaceRadius };
 
@@ -19,6 +19,7 @@ export type IconButtonDisabledVariant = 'filled' | 'outline' | 'muted';
 
 export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   size?: IconButtonSize;
+  iconSize?: IconSize;
   variant?: IconButtonVariant;
   color?: IconColor;
   radius?: SurfaceRadius;
@@ -46,6 +47,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
     secondaryColor,
     disabledVariant,
     icon,
+    iconSize,
     count,
     className,
     type = 'button',
@@ -76,6 +78,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
     <ButtonPrimitive ref={ref} type={type} className={classes} style={paint} disabled={disabled} {...rest}>
       <IconSurfaceContent
         icon={icon}
+        iconSize={iconSize}
         count={count}
         size={size}
         radius={radius}

@@ -10,10 +10,11 @@ import type {
 } from '../Inputs/IconButton';
 import { paintStyle, type SurfaceRadius } from '../../styles/surfaces/surface.styles';
 import { iconSurfaceClassName } from '../../styles/surfaces/iconSurface.styles';
-import { IconSurfaceContent } from '../../surfaces/IconSurfaceContent';
+import { IconSurfaceContent, type IconSize } from '../../surfaces/IconSurfaceContent';
 
 export interface IconBadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
   size?: IconButtonSize;
+  iconSize?: IconSize;
   variant?: IconButtonVariant;
   color?: IconColor;
   radius?: SurfaceRadius;
@@ -34,6 +35,7 @@ export const IconBadge = forwardRef<HTMLSpanElement, IconBadgeProps>(function Ic
     rotated = false,
     secondaryColor,
     icon,
+    iconSize,
     count,
     className,
     style,
@@ -59,6 +61,7 @@ export const IconBadge = forwardRef<HTMLSpanElement, IconBadgeProps>(function Ic
     >
       <IconSurfaceContent
         icon={icon}
+        iconSize={iconSize}
         count={count}
         size={size}
         radius={radius}

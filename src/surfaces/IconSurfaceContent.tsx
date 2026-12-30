@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 import { countPaint, glyph, plate } from '../styles/surfaces/iconSurface.styles';
 import type { SurfaceDisabledVariant, SurfaceRadius, SurfaceSize, SurfaceVariant } from '../styles/surfaces/surface.styles';
 
+export type IconSize = SurfaceSize | number;
+
 export function IconCountPlate({
   count,
   size,
@@ -36,6 +38,7 @@ export function IconSurfaceContent({
   icon,
   count,
   size,
+  iconSize = size,
   radius = 'circle',
   variant,
   disabled,
@@ -44,6 +47,7 @@ export function IconSurfaceContent({
   animateGlyph = true,
 }: {
   icon: ReactNode;
+  iconSize?: IconSize;
   count?: number;
   size: SurfaceSize;
   radius?: SurfaceRadius;
@@ -55,7 +59,12 @@ export function IconSurfaceContent({
 }) {
   return (
     <>
-      <span className={glyph({ rotated, animate: animateGlyph && !rotated })}>{icon}</span>
+      <span
+        className={glyph({ size: typeof iconSize === 'string' ? iconSize : undefined, rotated, animate: animateGlyph && !rotated })}
+        style={typeof iconSize === 'number' ? { fontSize: iconSize } : undefined}
+      >
+        {icon}
+      </span>
       {count != null ? (
         <IconCountPlate
           count={count}
