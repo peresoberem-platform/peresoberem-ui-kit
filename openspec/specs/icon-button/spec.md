@@ -61,7 +61,7 @@ The button SHALL take size `lg`, `md`, `sm`, or `xs`. The omitted size SHALL be 
 - **THEN** the button is 40px tall, wider than 40px, and keeps fully rounded ends
 
 ### Requirement: Icon inset
-`lg` and `md` SHALL inset the icon by 5.25px. `sm` SHALL inset it by 5px. `xs` SHALL inset it by 1.25px. `lg` is absent from the frame and SHALL use the `md` inset. The glyph’s used width and height SHALL be the side minus that inset on both sides, and that size SHALL NOT be 1rem. The icon component SHALL NOT replace that size. When `count` is passed, the glyph box SHALL be 40px on `lg`, 20px on `md`, 20px on `sm`, and 20px on `xs`.
+Without count, host padding SHALL be 5.25px for lg and md, 5px for sm and 1.25px for xs. Glyph width and height SHALL follow the glyph scale for the selected size regardless of count, including zero. In ascending size order (xs, sm, md, lg) the scale SHALL be 17.5, 20, 29.5 and 69.5 CSS pixels.
 
 #### Scenario: Medium and large inset
 - **WHEN** the size is `md` or `lg` and `count` is omitted
@@ -77,7 +77,7 @@ The button SHALL take size `lg`, `md`, `sm`, or `xs`. The omitted size SHALL be 
 
 #### Scenario: Count uses the frame icon box
 - **WHEN** the size is `md`, `count` is `3`, and the icon is `SettingIcon`
-- **THEN** the glyph’s used width and height are 20px
+- **THEN** the glyph’s used width and height are 29.5px
 
 ### Requirement: Add category is not a story
 The package SHALL NOT export `AddCategoryButton`. `IconButton` stories SHALL NOT include a Plus story.
@@ -299,11 +299,11 @@ For `disabledVariant` `muted`, the light tone SHALL be subjects light, after lig
 - **THEN** the button shows `12` beside the icon
 
 ### Requirement: Count grows the host
-When `count` is passed, the host height SHALL stay the side of `size`. The width SHALL grow with the number of digits. A one-digit `md` host SHALL be 70px wide and 40px tall. A two-digit number SHALL make the host wider than the one-digit host of the same size. An omitted radius or `circle` SHALL keep fully rounded ends. `small`, `base`, and `large` SHALL keep that token’s corner radius. The count plate SHALL sit after the icon.
+When `count` is passed, the host height SHALL stay the side of `size`. The width SHALL grow with the number of digits. With default glyph sizing, a one-digit `md` host SHALL be 79.5px wide and 40px tall. A two-digit number SHALL make the host wider than the one-digit host of the same size. An omitted radius or `circle` SHALL keep fully rounded ends. `small`, `base`, and `large` SHALL keep that token’s corner radius. The count plate SHALL sit after the icon.
 
 #### Scenario: Medium one digit
-- **WHEN** the caller sets `size` to `md` and `count` to `3` and omits `radius`
-- **THEN** the button is 70px wide and 40px tall and shows `3` after the icon
+- **WHEN** the caller sets `size` to `md` and `count` to `3` and omits `radius` and `iconSize`
+- **THEN** the button is 79.5px wide and 40px tall and shows `3` after the icon
 
 #### Scenario: Two digits widen the host
 - **WHEN** the caller sets `count` to `12` on an `md` button
@@ -369,3 +369,14 @@ When `IconButton` is disabled and `count` is passed, the count paint SHALL follo
 #### Scenario: Muted filled count
 - **WHEN** the caller disables a `filled` button with `disabledVariant` `muted` and `count` `3`
 - **THEN** the number is general grey on a general white plate
+
+### Requirement: Independent icon size
+An optional `iconSize` SHALL override the glyph dimensions from `size`. A number sets both dimensions in CSS pixels. A named value selects the corresponding entry in the glyph scale. The host height, uncounted host width and count plate metrics SHALL continue to follow `size`.
+
+#### Scenario: Numeric override
+- **WHEN** an md button has iconSize 24.5 and count changes from omitted to zero
+- **THEN** the glyph measures 24.5px square in both states and the host stays 40px tall
+
+#### Scenario: Named override
+- **WHEN** an md button has iconSize sm with or without a count
+- **THEN** the glyph measures 20px square and the host stays 40px tall
