@@ -1,6 +1,7 @@
 import "../src/styles/tailwind.css";
 import "../src/index.css";
 import "../src/fonts.css";
+import "./preview.css";
 import type { Preview } from '@storybook/react-vite'
 
 const preview: Preview = {
