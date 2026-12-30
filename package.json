@@ -43,7 +43,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "storybook": "storybook dev -p 6006 --open",
-    "build-storybook": "storybook build",
+    "build:storybook": "storybook build",
     "icons:generate": "node scripts/generate-icons.mjs"
   },
   "packageManager": "pnpm@12.26.0",
