@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
+import PlusIcon from '@peresoberem-platform/ui-kit/icons/Plus';
 import SettingIcon from '@peresoberem-platform/ui-kit/icons/Setting';
 import { Badge, type ButtonSize } from '@peresoberem-platform/ui-kit';
 
@@ -61,7 +62,7 @@ const meta = {
       source: { type: 'dynamic' },
       description: {
         component:
-          'width принимает число в пикселях, auto (по содержимому, по умолчанию), full (по ширине родителя) или square (по высоте, без боковых отступов). Пример: width={52}, width="auto", width="square" или width="full". Скругление задаёт radius. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у Button, включая yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа угол 10px. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. По умолчанию ширина следует подписи. Корень — span: без фокуса, hover и disabled.',
+          'iconStroke добавляет вокруг иконки круглую рамку её цвета. stroke задаёт внешнюю рамку компонента. width принимает число в пикселях, auto (по содержимому, по умолчанию), full (по ширине родителя) или square (по высоте, без боковых отступов). Пример: width={52}, width="auto", width="square" или width="full". Скругление задаёт radius. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у Button, включая yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа угол 10px. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. По умолчанию ширина следует подписи. Корень — span: без фокуса, hover и disabled.',
       },
     },
   },
@@ -78,6 +79,30 @@ const meta = {
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+export const IconStroke: Story = {
+  args: {
+    icon: <PlusIcon />,
+    iconStroke: true,
+    secondaryColor: 'black',
+    color: 'yellow',
+    radius: 'small',
+  },
+  play: async ({ canvas, args }) => {
+    const host = canvas.getByText(String(args.children));
+    await expect(host.tagName).toBe('SPAN');
+    await expect(host).toHaveStyle({ backgroundColor: 'rgb(252, 215, 87)' });
+    await expect(host).not.toHaveAttribute('iconstroke');
+    const slot = host.firstElementChild!;
+    const style = getComputedStyle(slot);
+    const ink = getComputedStyle(slot.querySelector('svg')!).color;
+    await expect(ink).toBe('rgb(16, 24, 32)');
+    await expect(style.boxShadow).toContain(ink);
+    await expect(style.boxShadow).toContain('0px 0px 0px 1.5px');
+    await expect(style.boxShadow).toContain('inset');
+    await expect(style.borderTopLeftRadius).not.toBe(getComputedStyle(host).borderTopLeftRadius);
+  },
+};
 
 export const Playground: Story = {
   play: async ({ canvas }) => {
@@ -319,5 +344,53 @@ export const WidthModes: Story = {
     expect(implicit.offsetWidth).toBeLessThan(64);
     expect(canvas.getByText('52').offsetWidth).toBe(52);
     expect(canvas.getByText('Ряд').offsetWidth).toBe(260);
+  },
+};
+
+export const OptionalIconStroke: Story = {
+  render: () => (
+    <div className="flex gap-2">
+      <Badge icon={<SettingIcon />}>По умолчанию</Badge>
+      <Badge stroke iconStroke={false} icon={<SettingIcon />}>Внешняя рамка</Badge>
+      <Badge iconStroke>Без иконки</Badge>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const label of ['По умолчанию', 'Внешняя рамка']) {
+      const slot = canvas.getByText(label).firstElementChild!;
+      await expect(getComputedStyle(slot).boxShadow).toBe('none');
+    }
+    await expect(canvas.getByText('Без иконки').childElementCount).toBe(0);
+  },
+};
+
+export const IconStrokeSizes: Story = {
+  render: () => (
+    <div className="flex flex-col items-start gap-2">
+      {sizes.map((size) => (
+        <div key={size} className="flex items-center gap-2">
+          {(['start', 'end'] as const).map((position) => (
+            <Badge key={position} size={size} radius="small" stroke iconStroke
+              icon={<PlusIcon />} iconPosition={position}>
+              {size} {position}
+            </Badge>
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const size of sizes) {
+      for (const position of ['start', 'end']) {
+        const host = canvas.getByText(size + ' ' + position);
+        const slot = host.firstElementChild!;
+        const circle = slot.getBoundingClientRect();
+        const glyph = slot.querySelector('svg')!.getBoundingClientRect();
+        await expect(circle.width).toBe(circle.height);
+        await expect(circle.width).toBe(size === 'xl' ? 40 : 20);
+        await expect(glyph.width).toBe(circle.width);
+        await expect(glyph.height).toBe(circle.height);
+      }
+    }
   },
 };

@@ -3,6 +3,7 @@ import type { ComponentPropsWithoutRef } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
 
+import PlusIcon from '@peresoberem-platform/ui-kit/icons/Plus';
 import SettingIcon from '@peresoberem-platform/ui-kit/icons/Setting';
 import { ButtonLink, type ButtonSize } from '@peresoberem-platform/ui-kit';
 
@@ -26,7 +27,7 @@ const meta = {
       source: { type: 'dynamic' },
       description: {
         component:
-          'width принимает число в пикселях, auto (по содержимому, по умолчанию), full (по ширине родителя) или square (по высоте, без боковых отступов). Пример: width={52}, width="auto", width="square" или width="full". Для миграции fixedSize передайте 180 для xl или 120 для остальных размеров. Скругление задаёт radius. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant, color, radius, stroke, icon, iconPosition, weight, uppercase и secondaryColor совпадают с Button. radius: small, base, large или circle; без пропа угол 10px. iconPosition: start или end, по умолчанию start. weight: light, normal, medium или large, по умолчанию normal. uppercase по умолчанию false. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
+          'iconStroke добавляет вокруг иконки круглую рамку её цвета. stroke задаёт внешнюю рамку компонента. width принимает число в пикселях, auto (по содержимому, по умолчанию), full (по ширине родителя) или square (по высоте, без боковых отступов). Пример: width={52}, width="auto", width="square" или width="full". Для миграции fixedSize передайте 180 для xl или 120 для остальных размеров. Скругление задаёт radius. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant, color, radius, stroke, icon, iconPosition, weight, uppercase и secondaryColor совпадают с Button. radius: small, base, large или circle; без пропа угол 10px. iconPosition: start или end, по умолчанию start. weight: light, normal, medium или large, по умолчанию normal. uppercase по умолчанию false. disabled и disabledVariant: filled, outline или muted, по умолчанию равен variant. Отключённая ссылка остаётся в порядке табуляции и не переходит. href задаёт адрес якоря. component рисует переданный элемент и получает его пропы; собственного пропа to у пакета нет.',
       },
     },
   },
@@ -45,6 +46,31 @@ const meta = {
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+export const IconStroke: Story = {
+  args: {
+    icon: <PlusIcon />,
+    iconStroke: true,
+    iconPosition: 'end',
+    secondaryColor: 'black',
+    color: 'yellow',
+    radius: 'small',
+  },
+  play: async ({ canvas, args }) => {
+    const host = canvas.getByRole('link', { name: String(args.children) });
+    await expect(host).not.toHaveAttribute('aria-disabled', 'true');
+    await expect(host).toHaveStyle({ backgroundColor: 'rgb(252, 215, 87)' });
+    await expect(host).not.toHaveAttribute('iconstroke');
+    const slot = host.firstElementChild!;
+    const style = getComputedStyle(slot);
+    const ink = getComputedStyle(slot.querySelector('svg')!).color;
+    await expect(ink).toBe('rgb(16, 24, 32)');
+    await expect(style.boxShadow).toContain(ink);
+    await expect(style.boxShadow).toContain('0px 0px 0px 1.5px');
+    await expect(style.boxShadow).toContain('inset');
+    await expect(style.borderTopLeftRadius).not.toBe(getComputedStyle(host).borderTopLeftRadius);
+  },
+};
 
 export const Playground: Story = {
   play: async ({ canvas }) => {

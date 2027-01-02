@@ -24,6 +24,7 @@ export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'child
   size?: ButtonSize;
   width?: SurfaceWidth;
   icon?: ReactNode;
+  iconStroke?: boolean;
   iconPosition?: ButtonIconPosition;
   weight?: ButtonWeight;
   uppercase?: boolean;
@@ -40,6 +41,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
     size = 'md',
     width = 'auto',
     icon,
+    iconStroke,
     iconPosition = 'start',
     weight = 'normal',
     uppercase = false,
@@ -70,7 +72,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
         className: ['cursor-default min-w-0', className].filter(Boolean).join(' '),
       })}
     >
-      <LabelSurfaceContent icon={icon} iconPosition={iconPosition} size={size}>
+      <LabelSurfaceContent icon={icon} iconStroke={iconStroke} iconPosition={iconPosition} size={size}>
         {children}
       </LabelSurfaceContent>
     </span>
