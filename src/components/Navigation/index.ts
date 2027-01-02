@@ -30,3 +30,4 @@ export type {
   AppBarProps,
   AppBarView,
 } from './AppBar';
+export { Tabs } from './Tabs';
