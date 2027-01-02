@@ -111,7 +111,10 @@ async function hideAndRestore(
   fill = 'rgb(0, 149, 122)',
 ) {
   const collapse = canvas.getByRole('button', { name: 'Свернуть' });
+  const banner = visibleBanner(canvas);
+  const openPanels = '[data-account-popup], [data-expanding-menu], [data-menu-sheet], [data-account-row]';
   await userEvent.click(collapse);
+  await expect(banner.querySelector(openPanels)).toBeNull();
   const restore = await waitFor(() => {
     const button = canvas.getByRole('button', { name: 'Показать' });
     expect(getComputedStyle(button.parentElement as HTMLElement).pointerEvents).not.toBe('none');
@@ -125,6 +128,7 @@ async function hideAndRestore(
   await expect(getComputedStyle(restore.parentElement as HTMLElement).transitionDuration).toBe('0.3s');
   await userEvent.click(restore);
   await waitFor(() => expect(visibleBanner(canvas)).toBeVisible());
+  await expect(visibleBanner(canvas).querySelector(openPanels)).toBeNull();
 }
 
 async function clickOutside(userEvent: { click: (element: HTMLElement) => Promise<void> }) {
@@ -292,6 +296,8 @@ export const FullSignIn: Story = {
     await expect(signed.querySelector('a[href="#logout"]')).not.toBeNull();
     await clickOutside(userEvent);
     await waitFor(() => expect(signed.querySelector('[data-account-popup]')).toBeNull());
+    await userEvent.click(canvas.getByRole('button', { name: 'Анна' }));
+    await expect(canvas.getByRole('link', { name: 'Профиль' })).toBeVisible();
     await hideAndRestore(canvas, userEvent);
   },
 };
@@ -569,7 +575,11 @@ export const ShortGuest: Story = {
     await expect(['none', '0deg']).toContain(caretRotate(first));
     await clickOutside(userEvent);
     await waitFor(() => expect(guest.querySelector('[data-expanded]')).toBeNull());
+    await userEvent.click(canvas.getByRole('button', { name: 'Ещё' }));
+    await userEvent.click(missionTrigger(guest));
+    await waitFor(() => expect(guest.querySelector('[data-expanding-menu]')).toBeVisible());
     await hideAndRestore(canvas, userEvent);
+    await expect(canvas.getByRole('button', { name: 'Ещё' })).toBeVisible();
   },
 };
 
@@ -709,9 +719,13 @@ export const MobileSignIn: Story = {
       expect(closed).not.toBeNull();
       expect((closed!.closest('[data-nested-panel]') as HTMLElement).getBoundingClientRect().height).toBe(0);
     }, { timeout: 2000 });
+    await userEvent.click(trigger);
+    await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'true'));
     await userEvent.click(close);
     await waitFor(() => expect(signed.querySelector('[data-menu-sheet]')).toBeNull());
+    await hideAndRestore(canvas, userEvent);
     await userEvent.click(signed.querySelector('button[aria-label="Меню"]') as HTMLElement);
+    await expect(missionTrigger(signed)).toHaveAttribute('aria-expanded', 'false');
     await waitFor(() => signed.querySelector('[data-menu-sheet]'));
     await clickOutside(userEvent);
     await waitFor(() => expect(signed.querySelector('[data-menu-sheet]')).toBeNull());
@@ -726,6 +740,9 @@ export const MobileSignIn: Story = {
     const accountClose = signed.querySelector('button[aria-label="Закрыть"]') as HTMLElement;
     await expect(profile.getBoundingClientRect().bottom).toBeLessThanOrEqual(accountClose.getBoundingClientRect().top);
     await expect(signed.querySelector('button[aria-label="Свернуть"]')).toBeNull();
+    await userEvent.click(accountClose);
+    await waitFor(() => expect(signed.querySelector('[data-account-row]')).toBeNull());
+    await hideAndRestore(canvas, userEvent);
   },
 };
 

@@ -429,6 +429,11 @@ const AppBarRoot = forwardRef<HTMLElement, AppBarProps>(function AppBar(
           setAccountOpen={setAccountOpen}
           setShortExpanded={setShortExpanded}
           closeSheetBranch={closeSheetBranch}
+          onCollapse={() => {
+            closeOpenMenus();
+            setRestorePhase('hidden');
+            setCollapsed(true);
+          }}
           setCollapsed={setCollapsed}
           setRestorePhase={setRestorePhase}
           setSheetValue={setSheetValue}
@@ -473,6 +478,7 @@ type AppBarViewProps = {
   setAccountOpen: (open: boolean) => void;
   setShortExpanded: (open: boolean) => void;
   closeSheetBranch: () => void;
+  onCollapse: () => void;
   setCollapsed: (collapsed: boolean) => void;
   setRestorePhase: (phase: 'hidden' | 'entering' | 'shown' | 'leaving') => void;
   setSheetValue: (value: string | null) => void;
@@ -512,6 +518,7 @@ function AppBarView({
   setAccountOpen,
   setShortExpanded,
   closeSheetBranch,
+  onCollapse,
   setCollapsed,
   setRestorePhase,
   setSheetValue,
@@ -724,10 +731,7 @@ function AppBarView({
               rotated={bottom}
               aria-label="Свернуть"
               icon={<RollUpIcon />}
-              onClick={() => {
-                setRestorePhase('hidden');
-                setCollapsed(true);
-              }}
+              onClick={onCollapse}
             />
           ) : null}
         </div>
