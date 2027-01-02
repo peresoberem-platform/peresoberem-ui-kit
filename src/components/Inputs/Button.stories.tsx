@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 
+import PlusIcon from '@peresoberem-platform/ui-kit/icons/Plus';
 import SettingIcon from '@peresoberem-platform/ui-kit/icons/Setting';
 import { Button, type ButtonSize } from '@peresoberem-platform/ui-kit';
 
@@ -24,7 +25,7 @@ const meta = {
       source: { type: 'dynamic' },
       description: {
         component:
-          'width принимает число в пикселях, auto (по содержимому, по умолчанию), full (по ширине родителя) или square (по высоте, без боковых отступов). Пример: width={52}, width="auto", width="square" или width="full". Для миграции fixedSize передайте 180 для xl или 120 для остальных размеров. Скругление задаёт radius. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у IconButton, включая yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа угол 10px. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false и сохраняет регистр подписи. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. disabledVariant: filled, outline или muted, по умолчанию равен variant.',
+          'iconStroke добавляет вокруг иконки круглую рамку её цвета. stroke задаёт внешнюю рамку компонента. width принимает число в пикселях, auto (по содержимому, по умолчанию), full (по ширине родителя) или square (по высоте, без боковых отступов). Пример: width={52}, width="auto", width="square" или width="full". Для миграции fixedSize передайте 180 для xl или 120 для остальных размеров. Скругление задаёт radius. size: xl 40px и 18px, lg 30px и 18px, md 30px и 15px, sm 25px и 15px, xs 20px и 15px, по умолчанию md. lg совпадает с md во всём, кроме текста. variant: filled или outline, по умолчанию filled. color: те же цвета, что у IconButton, включая yellowLight, greyLight и grey, по умолчанию main. radius: small, base, large или circle; без пропа угол 10px. stroke включает обводку цветом подписи. icon необязателен. iconPosition: start или end, по умолчанию start. При start иконка слева: xl 40px вплотную, lg, md и sm 20px с отступом 5px, xs 20px вплотную. При end иконка справа с тем же отступом. weight: light 300, normal 400, medium 500 или large 700, по умолчанию normal. uppercase по умолчанию false и сохраняет регистр подписи. secondaryColor принимает те же имена, что color, и на filled красит подпись и иконку. disabledVariant: filled, outline или muted, по умолчанию равен variant.',
       },
     },
   },
@@ -53,6 +54,31 @@ export const Playground: Story = {
       fontWeight: '400',
     });
     expect(button.querySelector('svg')).toBeNull();
+  },
+};
+
+export const IconStroke: Story = {
+  args: {
+    children: 'Добавить',
+    icon: <PlusIcon />,
+    iconStroke: true,
+    secondaryColor: 'black',
+    color: 'yellow',
+    radius: 'small',
+  },
+  play: async ({ canvas }) => {
+    const host = canvas.getByRole('button', { name: 'Добавить' });
+    await expect(host).toBeEnabled();
+    await expect(host).toHaveStyle({ backgroundColor: 'rgb(252, 215, 87)' });
+    await expect(host).not.toHaveAttribute('iconstroke');
+    const slot = host.firstElementChild!;
+    const style = getComputedStyle(slot);
+    const ink = getComputedStyle(slot.querySelector('svg')!).color;
+    await expect(ink).toBe('rgb(16, 24, 32)');
+    await expect(style.boxShadow).toContain(ink);
+    await expect(style.boxShadow).toContain('0px 0px 0px 1.5px');
+    await expect(style.boxShadow).toContain('inset');
+    await expect(style.borderTopLeftRadius).not.toBe(getComputedStyle(host).borderTopLeftRadius);
   },
 };
 

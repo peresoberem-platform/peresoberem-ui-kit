@@ -71,6 +71,9 @@ export const labelIconSlot = tv({
       sm: 'size-4 text-[20px]',
       xs: 'size-4 text-[20px]',
     },
+    iconStroke: {
+      true: 'rounded-full shadow-[inset_0_0_0_var(--border-width)_currentColor]',
+    },
     iconPosition: {
       start: '',
       end: '',

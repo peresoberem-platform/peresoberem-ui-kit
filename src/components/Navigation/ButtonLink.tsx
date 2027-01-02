@@ -27,6 +27,7 @@ type ButtonLinkOwn = {
   size?: ButtonSize;
   width?: SurfaceWidth;
   icon?: ReactNode;
+  iconStroke?: boolean;
   iconPosition?: ButtonIconPosition;
   weight?: ButtonWeight;
   uppercase?: boolean;
@@ -49,6 +50,7 @@ export function ButtonLink<T extends ElementType = 'a'>({
   size = 'md',
   width = 'auto',
   icon,
+  iconStroke,
   iconPosition = 'start',
   weight = 'normal',
   uppercase = false,
@@ -99,7 +101,7 @@ export function ButtonLink<T extends ElementType = 'a'>({
         block.onKeyDown(event);
       }}
     >
-      <LabelSurfaceContent icon={icon} iconPosition={iconPosition} size={size}>
+      <LabelSurfaceContent icon={icon} iconStroke={iconStroke} iconPosition={iconPosition} size={size}>
         {children}
       </LabelSurfaceContent>
     </Root>

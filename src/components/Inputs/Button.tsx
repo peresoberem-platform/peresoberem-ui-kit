@@ -31,6 +31,7 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   size?: ButtonSize;
   width?: SurfaceWidth;
   icon?: ReactNode;
+  iconStroke?: boolean;
   iconPosition?: ButtonIconPosition;
   weight?: ButtonWeight;
   uppercase?: boolean;
@@ -48,6 +49,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     size = 'md',
     width = 'auto',
     icon,
+    iconStroke,
     iconPosition = 'start',
     weight = 'normal',
     uppercase = false,
@@ -82,7 +84,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       })}
       {...rest}
     >
-      <LabelSurfaceContent icon={icon} iconPosition={iconPosition} size={size}>
+      <LabelSurfaceContent icon={icon} iconStroke={iconStroke} iconPosition={iconPosition} size={size}>
         {children}
       </LabelSurfaceContent>
     </ButtonPrimitive>
